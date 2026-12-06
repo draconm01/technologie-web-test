@@ -1,0 +1,56 @@
+{
+  "source_sha256": "4c529ce833ada935148b9deeb4d0eefbe14adc8707b72375399db9447d2ae9f9",
+  "source_size_bytes": 55873735,
+  "index_size_bytes": 5471733,
+  "externalized_art_count": 229,
+  "invalid_original_blocks": [
+    "full-t5",
+    "thumb-t6",
+    "full-s14",
+    "full-n5",
+    "full-h16",
+    "full-b7",
+    "thumb-n11",
+    "thumb-nx10",
+    "thumb-nx16"
+  ],
+  "verified_images_sha256": 229,
+  "original_and_output_script_count": 244,
+  "executable_script_blocks_changed": 1,
+  "css_byte_identical": true,
+  "node_check": "PASS",
+  "chromium_set_content": [
+    {
+      "viewport": [
+        1440,
+        900
+      ],
+      "observation": {
+        "title": "TECHNOLOGIE Conquête de l’Énergie",
+        "scriptCount": 244,
+        "imageReferences": 229,
+        "overflow": false,
+        "hasGame": true,
+        "hasImageFunction": false
+      },
+      "errors": []
+    },
+    {
+      "viewport": [
+        412,
+        915
+      ],
+      "observation": {
+        "title": "TECHNOLOGIE Conquête de l’Énergie",
+        "scriptCount": 244,
+        "imageReferences": 229,
+        "overflow": false,
+        "hasGame": true,
+        "hasImageFunction": false
+      },
+      "errors": []
+    }
+  ],
+  "network_test": "BLOCKED_BY_ADMINISTRATOR for localhost",
+  "published": false
+}
