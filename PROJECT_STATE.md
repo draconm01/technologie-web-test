@@ -12,6 +12,9 @@ Mise à jour : 2026-12-07. Version Web : v2.10.3, préversion, qualification non
 ## Correctif du passage en réaction — 2026-12-07
 Sur la branche QA, un ciblage réussi qui ouvre une nouvelle réaction affiche désormais la fenêtre et sauvegarde la partie. Les règles et l’équilibrage ne changent pas. Validation locale : 2/2 cas ciblés, 76/76 tests fonctionnels, 2/2 smoke et 238 WebP. Qualification globale encore ouverte ; `main` reste inchangée.
 
+## Reprise après fermeture en format mobile — 2026-12-07
+Deux scénarios ont réussi sur Chromium avec profil tactile Pixel 7 émulé : fermeture complète du navigateur en phase de réaction, redémarrage avec le même profil, reprise et résolution. La validation sur appareil Android physique reste à faire. Voir [TEST_REPORT.md](TEST_REPORT.md).
+
 ## Historique : blocage reproduit localement
 Sur `3375c0e`, les deux échecs de ciblage sont confirmés : le jeu reçoit bien le clic et l’IA contre, mais la phase de réaction n’est ni affichée ni sauvegardée. Une correction essayée en copie temporaire passe les deux cas, sans modification du jeu dans le dépôt. **NO GO** jusqu’à correction approuvée et qualification.
 
