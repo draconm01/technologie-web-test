@@ -22,3 +22,6 @@ SHA testé : 986f7d92272c723cfc402674108c57d45bb77a3d. [Run fonctionnel 47795885
 
 ### Résultat final de la campagne
 Run 47795885295, job 146549372146 : journal vérifié, 22 passed (18.2s), aucun échec. Run 47795885298, job 146549372639 : terminé avec succès, manifeste/médias, smoke/décodage et qualification fonctionnelle réussis. SHA de référence : 986f7d92272c723cfc402674108c57d45bb77a3d. Ne pas extrapoler aux parties complètes ni à Android ; NO GO global maintenu.
+
+## Campagne de parties complètes — en cours de qualification
+18 scénarios (six factions, trois IA, adversaires tournants, une graine par combinaison). Le joueur automatisé déploie unités/modules abordables, attaque avec les unités éligibles, utilise la défense automatique et passe les réactions ; l’IA adverse est celle du jeu. Contrôles : progression, ressources finies/non négatives, PV, fin naturelle, gagnant cohérent, erreurs JS, trace JSON. Limites : 650 actions, 120 tours et 90 s par scénario ; dépassement = échec à diagnostiquer. Cette politique n’exerce pas toutes les technologies du joueur et ne prouve pas l’équilibrage. Runs 47800825686 et 47800825718 observés en cours au SHA 0b79b242406f12d63562132921f24ae42d62e6ef. Aucun résultat nouveau confirmé à cette étape.
