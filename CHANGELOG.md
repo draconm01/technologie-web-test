@@ -26,3 +26,6 @@ Lecture des six documents, comparaison main/branche au SHA 584bc59, vérificatio
 
 ## 2026-12-07 — diversification des parties complètes
 54c2d78 : 36 scénarios supplémentaires, profils économique et technologique, graines/adversaires variés, trace enrichie. Diff contrôlé : un seul script de test (+31/-8), aucune modification du moteur. CI déclenchée ; résultats à confirmer.
+
+## Audit de reprise — 2026-12-07 (matrice étendue)
+Audit documentaire : confirmation 74/76 sur les deux runs de la matrice étendue, 2/2 smoke ; comparaison main/branche au HEAD d95963fb. Aucun changement de gameplay ni nouveau test exécuté.
