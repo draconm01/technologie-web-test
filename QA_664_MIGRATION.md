@@ -1,0 +1,40 @@
+# Migration des 664 tests historiques — registre de traçabilité
+
+Date : 2026-12-07. Source : `draconm01/jdc-technologie`, branche `qa/v310-functional-coverage`, dossier `tests/active`. Cible : `draconm01/technologie-web-test`, branche `qa/v2103-functional-qualification`.
+
+**Important : ce document est un inventaire et un plan de transfert, pas une preuve d'exécution ou de couverture équivalente.** Les tests historiques reposent sur une copie HTML à empreinte figée, un moteur adapté et parfois des injections `engine`. La cible Web doit être testée telle que livrée. Aucun test de parité ne doit être remplacé par un simple smoke test.
+
+| Suite source | Décompte Playwright | Source de vérité | Adaptation attendue | État |
+|---|---:|---|---|---|
+| `user-journey.spec.cjs` | 2 | Actions de menu, préférences | Parcours sur URL Web | 2 équivalents Web documentés, pas une réexécution des originaux |
+| `advanced.spec.cjs` | 50 | 8 cas × 3 graines, 6 politiques de contre, 18 duels reproductibles, 1 bouclier après contre, 1 groupe de 72 cas | Séparer tests d'interface, invariants moteur et oracle IA ; préserver les assertions | Partiel : plusieurs équivalents Web, 3 cas limites ajoutés sans exécution |
+| `tactical.spec.cjs` | 18 | 6 factions × 3 IA ; 6 sous-cas chacun | Conserver 108 assertions tactiques dans les 18 tests ou les individualiser | Non transféré |
+| `hidden.spec.cjs` | 36 | 6 factions × 3 IA × 2 camps | Contrôle d'indépendance vis-à-vis des informations cachées, oracle isolé | Non transféré |
+| `audit.spec.cjs` | 90 | 6 factions × 5 adversaires × 3 IA | Comparaison d'états et traces avec oracle compatible Web | Non transféré |
+| `full.spec.cjs` | 90 | 6 factions × 5 adversaires × 3 IA | Vérifier les résultats et points de contrôle de partie, pas seulement la terminaison | Couverture partielle par 54 parties Web, équivalence non établie |
+| `differential.spec.cjs` | 108 | 6 factions × 3 IA × 6 étapes | Comparer les résultats de init/decision/combat/turn/end/reaction | Non transféré |
+| `action.spec.cjs` | 270 | 6 factions × 5 adversaires × 3 IA × 3 graines | Comparaison de traces d'actions et première divergence | Non transféré |
+| **Total** | **664** | | | **Migration non terminée** |
+
+## Conditions de validation d'un cas transféré
+
+1. Identifier précisément le cas historique et son oracle ; conserver son identifiant ou une correspondance explicite.
+2. Exécuter le jeu Web réel (HTTP) ; pas de substitution du HTML autonome, du moteur ni d'un simulateur comme cible.
+3. Décrire le niveau de couverture : interface réelle, sauvegarde synthétique + interface, comparaison moteur, ou simulateur seulement.
+4. Préserver les assertions métier, graines, factions et niveaux IA ; documenter toute adaptation nécessaire.
+5. Exécuter les tests ciblés, puis la suite Web entière, médias et smoke sur le **même SHA** ; enregistrer commande, environnement, réussis/échoués/ignorés.
+6. Ne compter un test historique comme transféré que si son équivalence est démontrée ; ne pas additionner les 93 tests Web aux 664 comme s'ils étaient disjoints.
+7. Ne modifier ni gameplay, ni cartes, ni équilibrage, ni `main`.
+
+## État à la création
+
+Les suites sources et leur logique de génération ont été inspectées par lecture ciblée via le connecteur GitHub. Les trois nouveaux scénarios de limites de bouclier sont présents sur la branche QA mais ne sont pas exécutés. Dernière campagne Web prouvée dans le rapport : 93/93, sur un état antérieur. **Aucune campagne des 664 tests n'a été exécutée lors de cette reprise.**
+
+## Ordre de travail
+
+1. Exécuter les trois nouveaux tests et les 96 tests Web attendus, plus smoke/médias.
+2. Établir la correspondance individuelle des 24 cas avancés paramétrés, sans doublons ; transférer les invariants manquants.
+3. Transférer les 18 tests tactiques (108 sous-cas) et les 36 tests d'information cachée avec oracle.
+4. Porter les 90 tests de parties complètes et les 108 différentiels.
+5. Construire l'oracle de parité Web nécessaire aux 90 audits et 270 tests d'actions ; contrôler les divergences au lieu d'affaiblir les assertions.
+6. Qualifier les 664 cas par identifiant, puis produire le rapport final GO/NO GO.
