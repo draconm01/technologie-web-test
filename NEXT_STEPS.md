@@ -1,5 +1,8 @@
 # Prochaines étapes
 
+## Priorité actuelle — après l’audit de réutilisation
+Test sur Android physique en pause selon la demande du 7 décembre. Étendre par petits lots la couverture du jeu Web à partir des cas historiques, sans reprendre leurs références figées : en priorité les réactions par l’interface (contre, bouclier, énergie insuffisante et cible non admissible). Tester les deux camps lorsque pertinent. En parallèle du futur bilan, mesurer les performances du Web séparément. Ne pas modifier le gameplay sans demande, lancer GitHub Actions ni fusionner vers `main`.
+
 ## Priorité après correction — 2026-12-07
 Le parcours de reprise après fermeture réussit sur deux scénarios en Chromium mobile émulé. Refaire le même parcours sur Android physique, sur la version QA, pas sur le site public qui sert `main`.
 Vérifier sur un vrai téléphone Android, sur cet état exact du jeu : affichage de la réaction après un ciblage, bouton utilisable, sauvegarde et reprise à cet instant, puis résolution et retour à la phase d’origine. Le smoke à largeur mobile sous Chromium n’est pas un essai sur appareil. Ensuite, établir les mesures de performance et vérifier la compatibilité des suites historiques avant toute qualification finale. Pas de GitHub Actions ni de fusion vers `main`.

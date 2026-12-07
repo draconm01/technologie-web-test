@@ -7,10 +7,13 @@ Mise à jour : 2026-12-07. Version Web : v2.10.3, préversion, qualification non
 - Site : https://draconm01.github.io/technologie-web-test/
 - Six factions ; format de 60 cartes retenu selon les décisions de conversation, à recouper avec le code si nécessaire.
 - 238 WebP externes et 238 références uniques selon QA_STATUS_2026-12-07.md.
-- Qualification fonctionnelle : voir [TEST_REPORT.md](TEST_REPORT.md). Priorité : valider le parcours sur Android physique, puis approfondir la non-régression et les performances.
+- Qualification fonctionnelle : voir [TEST_REPORT.md](TEST_REPORT.md). Priorité : approfondir la non-régression et les performances. Essai sur Android physique mis en pause à la demande de l’utilisateur.
 
 ## Correctif du passage en réaction — 2026-12-07
 Sur la branche QA, un ciblage réussi qui ouvre une nouvelle réaction affiche désormais la fenêtre et sauvegarde la partie. Les règles et l’équilibrage ne changent pas. Validation locale : 2/2 cas ciblés, 76/76 tests fonctionnels, 2/2 smoke et 238 WebP. Qualification globale encore ouverte ; `main` reste inchangée.
+
+## Compatibilité des suites historiques — 2026-12-07
+Deux contrôles d’interface historiques adaptés à l’URL Web ont passé la validation locale : menu d’accueil et persistance des préférences. Les 664 tests historiques restent liés à leur cible d’origine et ne valident pas la version Web. Voir [TEST_REPORT.md](TEST_REPORT.md).
 
 ## Reprise après fermeture en format mobile — 2026-12-07
 Deux scénarios ont réussi sur Chromium avec profil tactile Pixel 7 émulé : fermeture complète du navigateur en phase de réaction, redémarrage avec le même profil, reprise et résolution. La validation sur appareil Android physique reste à faire. Voir [TEST_REPORT.md](TEST_REPORT.md).
