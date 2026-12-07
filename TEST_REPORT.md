@@ -31,3 +31,6 @@ Runs 47800825686 (job 146566157359) et 47800825718 (job 146566157017) : succès.
 
 ## Matrice étendue — 2026-12-07
 SHA 54c2d78b300f13be8c81947d29a6854d9e4b6e13 : 18 parties de référence conservées, 18 économiques (coût croissant), 18 technologiques (priorité aux technologies de phase principale, cibles unités valides via UI, engagement contrôlé par séquence persistée). Graines et adversaires variés ; les réactions restent passées, les cibles base ne sont pas exercées explicitement. Les traces comptent les actions technologiques, sans garantir chaque effet ni l'équilibrage. 76 tests attendus, runs [47812940981](https://github.com/draconm01/technologie-web-test/actions/runs/47812940981) et [47812940974](https://github.com/draconm01/technologie-web-test/actions/runs/47812940974) observés en cours. Aucun résultat nouveau acquis à ce contrôle.
+
+## Audit de reprise — 2026-12-07 (matrice étendue)
+Résultats vérifiés : SHA source 54c2d78b300f13be8c81947d29a6854d9e4b6e13, merge de test 470abe6. Runs 47812940981 (job 146607771723) et 47812940974 (job 146607771837) : 74 réussis, 2 échoués, respectivement 2,9 et 2,5 min ; smoke 2/2. Échecs : nexus vs synode / discovery / seed 20263212 et spectre vs nyx / strategic / seed 20263310, profil technology. Erreur commune : Valid technology target did not commit. Cause non confirmée ; aucune nouvelle exécution. NO GO.
