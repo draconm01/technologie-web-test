@@ -1,6 +1,9 @@
 # Prochaines étapes
 
-## Priorité actuelle : nettoyer les effets temporaires à la fin du tour
+## Priorité actuelle : lot fin de tour et énergie du second joueur
+Regrouper la remise à zéro des effets temporaires, la première compensation d’énergie et son report unique. Exécuter les tests ciblés pendant la préparation, puis la suite locale complète, les smoke et les médias avant publication ; voir [CONVENTIONS.md](CONVENTIONS.md).
+
+### Critères pour les effets temporaires
 Le contre simple et son témoin sans contre sont vérifiés en local. Prochain cas inédit : préparer une unité survivante avec un bonus d’attaque et des dégâts temporaires, terminer le tour via l’interface, puis vérifier que ces deux valeurs reviennent à zéro. Garder une assertion sur la conservation de l’unité et distinguer ce nettoyage d’une régénération de la base ou d’un changement de tour qui masquerait l’erreur. Voir [QA_664_MIGRATION.md](QA_664_MIGRATION.md) pour les cas déjà couverts et les écarts. Android physique en pause ; pas de GitHub Actions ni de fusion vers `main`.
 
 ## Historique : rapprocher les cas avancés historiques des tests Web

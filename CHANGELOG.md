@@ -59,3 +59,6 @@ Correction des trois tests de limites du bouclier : vérification distincte du p
 
 ## Contre simple : sort de l’unité ciblée — 2026-12-07
 Deux cas Web appariés avec/sans contre sur la même technologie létale ; registre historique complété. Aucun changement de jeu. En local : 2/2 ciblés, 98/98 fonctionnels, 2/2 smoke et 238 WebP.
+
+## 2026-12-07 — cadence de qualification
+Documentation de la méthode par lots validée. Aucun test ni fichier du jeu modifié dans ce commit.
