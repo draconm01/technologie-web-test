@@ -1,6 +1,9 @@
 # Prochaines étapes
 
-## Priorité actuelle : rapprocher les cas avancés historiques des tests Web
+## Priorité actuelle : nettoyer les effets temporaires à la fin du tour
+Le contre simple et son témoin sans contre sont vérifiés en local. Prochain cas inédit : préparer une unité survivante avec un bonus d’attaque et des dégâts temporaires, terminer le tour via l’interface, puis vérifier que ces deux valeurs reviennent à zéro. Garder une assertion sur la conservation de l’unité et distinguer ce nettoyage d’une régénération de la base ou d’un changement de tour qui masquerait l’erreur. Voir [QA_664_MIGRATION.md](QA_664_MIGRATION.md) pour les cas déjà couverts et les écarts. Android physique en pause ; pas de GitHub Actions ni de fusion vers `main`.
+
+## Historique : rapprocher les cas avancés historiques des tests Web
 Les limites du bouclier sont validées dans la suite locale. Pour le prochain petit lot, identifier par scénario les cas avancés historiques sur le contre, le nettoyage des effets, la reprise et l’énergie, puis les comparer aux tests Web déjà présents. Commencer par un cas de condition de jeu qui change entre la mise en pile et la résolution, seulement si le registre montre qu'il n'est pas déjà couvert. Conserver les assertions métier et distinguer l'équivalence vérifiée de la simple inspiration. Les 664 tests ne sont pas requalifiés. Android physique en pause ; pas de GitHub Actions ni de fusion vers `main`.
 
 ## Historique : isoler le coût du bouclier de la transition de tour

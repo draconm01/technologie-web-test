@@ -56,3 +56,6 @@ Les deux campagnes existantes sur `7da7b7e` confirment 93/96. L'écart des trois
 
 ## Bouclier après le combat adverse : contrôle d’énergie corrigé — 2026-12-07
 Correction des trois tests de limites du bouclier : vérification distincte du paiement unique et du rechargement au début du nouveau tour. Aucun changement de jeu. En local : 3/3 ciblés, 96/96 fonctionnels, 2/2 smoke et 238 WebP vérifiés.
+
+## Contre simple : sort de l’unité ciblée — 2026-12-07
+Deux cas Web appariés avec/sans contre sur la même technologie létale ; registre historique complété. Aucun changement de jeu. En local : 2/2 ciblés, 98/98 fonctionnels, 2/2 smoke et 238 WebP.

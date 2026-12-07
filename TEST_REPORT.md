@@ -110,3 +110,14 @@ Candidat : base `458bd1e432a58483815f0534b0057ad4616e0ccc`, seul `tests/web-regr
 - `playwright test -c local.smoke.cjs --workers=1` : **2/2** (6,2 s) ; `node scripts/verify-media.cjs` : **238 WebP**.
 
 Aucun workflow relancé ; pas d’Android physique ni de validation globale des performances ou des 664 cas historiques. **NO GO global maintenu.**
+
+## Contre simple : sort de l’unité ciblée — 2026-12-07
+Deux cas via l’interface Web, à partir de sauvegardes synthétiques : une technologie létale est déjà en pile et vise une unité adverse intacte. Avec un contre en pile, l’unité reste intacte ; sans contre, elle est éliminée. Dans les deux cas, la pile se vide, le jeu revient en phase principale, les soldes d’énergie ne changent pas après résolution et aucune erreur JavaScript ne remonte.
+
+Candidat local : base `b1d115a7484862cd539a5f78570223a208212eaf`, seul `tests/web-regressions.spec.cjs` modifié (SHA-256 `682fae03f7bfcae0a609abc681fc8bb16080715ea539551eac38a49bf597cd34`). Même HTML de jeu (blob `d04adbcf64a1779d8033b7de36de45e48b4d0e8b`). Node 24.22.3, Playwright 1.65.1 et Chromium 158.0.8127.0 ; serveur HTTP local. Seuls le chemin du binaire Chromium et le rapporteur sont adaptés dans les copies locales des configurations.
+
+- `playwright test -c local.functional.cjs --workers=1 --grep 'a lethal technology'` : **2/2** (5,4 s).
+- `playwright test -c local.functional.cjs --workers=3 --fully-parallel` : **98/98** (3,4 min).
+- `playwright test -c local.smoke.cjs --workers=1` : **2/2** (4,7 s) ; `node scripts/verify-media.cjs` : **238 WebP**.
+
+Le témoin sans contre vérifie que l’effet est effectivement létal. La sauvegarde prépare le contre ; sa sélection par l’IA n’est pas évaluée dans ces deux tests. Aucun résultat n’est extrapolé aux 664 historiques. **NO GO global maintenu.**

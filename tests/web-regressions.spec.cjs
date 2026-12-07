@@ -194,3 +194,40 @@ for (const attack of [1, 2, 5]) {
     expect(errors).toEqual([]);
   });
 }
+
+for (const opposed of [true, false]) {
+  test(`a lethal technology ${opposed ? 'leaves its target intact when countered' : 'destroys its target without a counter'}`, async ({page}) => {
+    const errors = [];
+    page.on('pageerror', error => errors.push(error.message));
+    await openReactionFixture(page, ({key, opposed}) => {
+      const save = JSON.parse(localStorage.getItem(key));
+      const game = save.game;
+      const uid = game.uid + 1;
+      const stack = [{kind: 'tech', sid: 1, owner: 'p', id: 't1', target: {team: 'a', uid}, countered: false}];
+      if (opposed) {
+        stack.push({kind: 'tech', sid: 2, owner: 'a', id: 't7', target: {stackId: 1}, countered: false});
+      }
+      Object.assign(game, {uid, seq: stack.length, phase: 'reaction',
+        reaction: {after: 'player_main', phase: 'main1'}, stack});
+      Object.assign(game.p, {hand: [], gold: 2});
+      Object.assign(game.a, {hand: [], gold: 0,
+        units: [{uid, id: 'n2', atk: 2, hp: 3, dmg: 0, exhaust: false, entered: 0, bonus: 0}]});
+      localStorage.setItem(key, JSON.stringify(save));
+    }, {opposed});
+    const before = await storedGame(page);
+    const [strike, counter] = before.stack;
+    expect(strike).toMatchObject({owner: 'p', target: {team: 'a', uid: before.a.units[0].uid}});
+    if (opposed) expect(counter).toMatchObject({owner: 'a', target: {stackId: strike.sid}});
+    else expect(counter).toBeUndefined();
+    await page.locator('[data-act="resolveReact"]').click();
+    const after = await storedGame(page);
+    expect(after.phase).toBe('main1');
+    expect(after.reaction).toBeNull();
+    expect(after.stack).toEqual([]);
+    expect(after.a.units).toEqual(opposed ? before.a.units : []);
+    expect(after.p.gold).toBe(before.p.gold);
+    expect(after.a.gold).toBe(before.a.gold);
+    expect(after.log.some(entry => /a été contrée:\s*aucun effet/.test(entry.t))).toBe(opposed);
+    expect(errors).toEqual([]);
+  });
+}

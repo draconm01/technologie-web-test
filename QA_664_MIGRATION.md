@@ -44,3 +44,18 @@ Deux campagnes Web existantes sur `7da7b7e` : 93 réussites et 3 échecs, tous s
 
 ## Validation Web des trois cas limites — 2026-12-07
 Les trois cas passent en local après distinction entre paiement et recharge, puis 96/96 fonctionnels, 2/2 smoke et 238 WebP. Voir [TEST_REPORT.md](TEST_REPORT.md). Ces preuves concernent le Web ; elles ne constituent pas une réexécution des scénarios sources, et le rapprochement exact de leurs identifiants reste à faire.
+
+## Rapprochement ciblé des cas avancés — 2026-12-07
+Les lignes ci-dessous concernent des invariants vérifiés ou à vérifier, pas une équivalence avec l’oracle d’état complet des tests historiques.
+
+| Cas historique dans `advanced.spec.cjs` | Couverture côté Web | Écart à combler |
+|---|---|---|
+| `counter seed …` (3 graines) | Les nouveaux cas comparent, par clic réel, le même sort létal avec et sans contre et vérifient le sort de l’unité et la pile. | Invariant couvert, mais pas les trois états complets de référence ni la décision de l’IA ; aucun de ces trois scénarios historiques n’est compté comme entièrement transféré. |
+| `double-counter seed …` (3) | Contre sur contre déjà vérifié avec un bonus appliqué une seule fois. | Effet comparé différent et pas d’oracle d’état complet ; ne pas dupliquer simplement les tests. |
+| `missing-target seed …` (3) | Disparition de la cible d’un renfort, autre unité inchangée, pas de remboursement. | La séquence historique de technologies et la comparaison d’état complet ne sont pas couvertes. |
+| `cleanup seed …` (3) | Pas de scénario Web dédié qui montre la remise à zéro du bonus et des dégâts temporaires sur une même unité survivante. | Nouveau cas prioritaire via la fin du tour. |
+| `resume seed …` (3) | Retour à la phase d’origine après résolution vérifié ; redémarrage du navigateur vérifié séparément en profil mobile émulé. | Comparaison d’état historique non établie. |
+| `energy seed …` (3) | Recharge du joueur vérifiée après le bouclier. | Compensation et report unique du second joueur non couverts de manière dédiée. |
+| `counter policy …` (6) | Les parties Web couvrent des réactions de l’IA, mais le nouveau test ne met pas à l’épreuve sa décision. | Comparaison des deux camps et trois niveaux, avec oracle adapté. |
+
+Bilan local du candidat : 2/2 nouveaux cas, 98/98 fonctionnels, 2/2 smoke et 238 WebP. Les 664 tests historiques restent distincts.
