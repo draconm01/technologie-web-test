@@ -29,3 +29,6 @@ Au SHA 584bc59ba90d9ee5425a0049ad1c66325d3b7fc1 : 35 commits devant main, 0 derr
 
 ## Extension de la qualification — 2026-12-07
 SHA 54c2d78b300f13be8c81947d29a6854d9e4b6e13 : 54 parties complètes, 76 tests fonctionnels attendus. Diff vérifié : seul le script de parties complètes change. Les 40/40 précédents restent la dernière preuve acquise tant que la nouvelle CI n'est pas confirmée. NO GO global.
+
+## Audit de reprise — 2026-12-07 (matrice étendue)
+Audit de reprise : HEAD d95963fb8c46103495ea475d88682800ca927b5e, 44 commits devant main, 0 derrière, 12 fichiers exclusivement QA/configuration/documentation. Matrice 74/76 dans les deux runs ; NO GO maintenu.
