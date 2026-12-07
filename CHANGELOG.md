@@ -12,3 +12,6 @@ Ne pas inventer les versions intermédiaires : consulter les commits et rapports
 
 ## 2026-12-07 — audit de reprise
 Vérification des six documents, comparaison main/branche au SHA c27c699f04bffd196b13f450c93a9eca2894ceab et recoupement des deux runs Actions. Bilan fonctionnel 1/22 ; médias et smoke réussis. Documentation uniquement, aucun nouveau test ni modification du jeu.
+
+## 2026-12-07 — correction des scripts de qualification
+986f7d92272c723cfc402674108c57d45bb77a3d : remplacer les lectures ambiguës de game par l’état persisté et les exports réels ; attendre le plateau et la main ; renforcer refus, restauration et annulation. Aucun changement de gameplay. Diff vérifié : un seul fichier de test, +56/-19. Résultats CI à recouper.
