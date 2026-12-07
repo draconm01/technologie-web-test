@@ -19,3 +19,6 @@ SHA de branche : c27c699f04bffd196b13f450c93a9eca2894ceab. [Run fonctionnel 4779
 
 ## Nouvelle campagne — 2026-12-07
 SHA testé : 986f7d92272c723cfc402674108c57d45bb77a3d. [Run fonctionnel 47795885295](https://github.com/draconm01/technologie-web-test/actions/runs/47795885295), [run Web 47795885298](https://github.com/draconm01/technologie-web-test/actions/runs/47795885298). Au premier contrôle, les deux runs sont en cours ; validation du manifeste/médias réussie dans le run Web. Aucun bilan Chromium nouveau acquis à ce stade. Diagnostic : id HTML game et état JS distinct ; lecture via stockage réel, plateau visible et exports. 22 scénarios maintenus ; validation dynamique de la correction encore nécessaire.
+
+### Résultat final de la campagne
+Run 47795885295, job 146549372146 : journal vérifié, 22 passed (18.2s), aucun échec. Run 47795885298, job 146549372639 : terminé avec succès, manifeste/médias, smoke/décodage et qualification fonctionnelle réussis. SHA de référence : 986f7d92272c723cfc402674108c57d45bb77a3d. Ne pas extrapoler aux parties complètes ni à Android ; NO GO global maintenu.
