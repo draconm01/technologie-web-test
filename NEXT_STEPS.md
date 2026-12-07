@@ -24,3 +24,6 @@ Consulter les runs 47800825686 et 47800825718, ainsi que ceux du dernier SHA si 
 
 ## Priorité actualisée — 2026-12-07
 40/40 confirmés dans les deux runs de la matrice. Prochaine étape : étendre la couverture des parties complètes (graines déterministes supplémentaires, stratégies diversifiées, technologies du joueur, adversaires), puis vérifier la compatibilité des suites historiques et effectuer les non-régressions. Vérifier également la CI sur le dernier état de branche ; ne pas extrapoler les preuves d'un SHA précédent. Responsive, Android et performances restent à qualifier. Aucun changement de gameplay ni fusion main.
+
+## Priorité après extension — 2026-12-07
+Vérifier les runs 47812940981 et 47812940974 et le décompte de 76 tests ; analyser les traces et le nombre d'actions technologiques, distinguer défaut du pilote et bug moteur. Ensuite compléter les effets/cibles/réactions insuffisamment couverts, examiner la compatibilité des 664 tests historiques et la non-régression. Ne pas fusionner main.
