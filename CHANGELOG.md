@@ -65,3 +65,6 @@ Documentation de la méthode par lots validée. Aucun test ni fichier du jeu mod
 
 ## Fin de tour et énergie du second joueur — 2026-12-07
 Quatre scénarios Web couvrent le nettoyage des effets, le bonus ponctuel initial, son report unique et le refus du report à solde nul. En local : 4/4 ciblés, 102/102 fonctionnels, 2/2 smoke et 238 WebP. Jeu inchangé.
+
+## 2026-12-07 — campagne complète réservée à la fin des travaux
+Tests ciblés uniquement pendant les lots intermédiaires ; une campagne complète sur le candidat final à la fin de l’ensemble des travaux. Harmonisation du terme « technologie » dans la priorité active. Documentation uniquement ; aucun test lancé ni changement du jeu.

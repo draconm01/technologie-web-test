@@ -18,5 +18,8 @@ La version Web doit rester jouable et lisible dans un navigateur mobile tactile 
 ## 2026-12-07 — fonds de faction sombres
 Avec l’accord de l’utilisateur, harmoniser les fonds des factions de Nouvelle partie, Choisir son adversaire et Encyclopédie avec les teintes sombres du Guide. Préserver le Guide, le thème clair, les emblèmes, la géométrie et les contours de sélection.
 
-## 2026-12-07 — qualification Web par lots
+## Historique — qualification Web par lots (cadence initiale du 7 décembre 2026)
 L’utilisateur valide des lots cohérents de 3 à 5 scénarios, avec vérifications ciblées pendant la préparation et une campagne complète locale avant la publication du lot sur QA. Repérer les recouvrements historiques avant transfert. Cette décision ne réduit pas le périmètre de qualification et n’autorise ni changement de gameplay ni fusion.
+
+## 2026-12-07 — cadence de validation finale (en vigueur)
+L’utilisateur décide de réserver une seule campagne complète à la fin de tous les travaux. Les lots intermédiaires ne déclenchent que des tests ciblés. Cette décision remplace la campagne complète en fin de chaque lot ; le travail par lots et les garde-fous existants sont conservés.

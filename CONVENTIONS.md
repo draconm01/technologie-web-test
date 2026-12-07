@@ -11,5 +11,6 @@
 
 ## Cadence de qualification Web par lots
 - Regrouper 3 à 5 scénarios cohérents par lot lorsque le périmètre le permet ; ne pas créer de doublons pour atteindre un quota. Comparer les cas historiques au registre avant de les réécrire.
-- Exécuter les tests ciblés au fur et à mesure. Sur le candidat final du lot, lancer une seule campagne Chromium locale complète, les smoke et le contrôle médias avant publication sur QA. Si le candidat change après un échec, vérifier de nouveau son état final ; ne pas publier un lot comme validé sans preuve.
+- Pendant les travaux, exécuter uniquement les tests ciblés sur les changements du lot. Sur QA, documenter où ils ont été exécutés et leur résultat sans présenter le lot comme qualifié globalement.
+- Lancer la campagne Chromium locale complète une seule fois à la fin de l’ensemble des travaux, sur le candidat final, avec les smoke et le contrôle intégral des médias. Ne la lancer ni à la fin d’un lot intermédiaire ni lors d’un audit documentaire. Un échec ou une preuve manquante bloque la qualification finale.
 - Documenter les résultats et le prochain lot dans le dépôt. Garder les 664 cas historiques distincts de leurs équivalents Web. Pas de GitHub Actions pour ces lots ; Android physique en pause ; aucune fusion vers `main` sans validation.
