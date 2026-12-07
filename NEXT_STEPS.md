@@ -12,3 +12,6 @@
 
 ## Reprise vérifiée — 2026-12-07
 Étape 1 effectuée : SHA et runs identifiés, bilan 1/22 confirmé. Priorité : étape 2, inspecter uniquement la structure d’état réelle et les chemins game utilisés par les assertions ; distinguer accès erroné, synchronisation et anomalie réelle. Corriger les tests sans réduire la couverture, puis relancer Chromium. Ne pas modifier le moteur sans diagnostic.
+
+## Priorité actualisée — 2026-12-07
+Correction de l’accès aux données des tests enregistrée au SHA 986f7d92272c723cfc402674108c57d45bb77a3d. Priorité immédiate : lire les conclusions des runs 47795885295 et 47795885298, compter succès/échecs et analyser uniquement les erreurs résiduelles. Ne pas modifier le moteur avant confirmation d’un bug. Ne pas fusionner.
