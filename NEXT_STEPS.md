@@ -15,3 +15,6 @@
 
 ## Priorité actualisée — 2026-12-07
 Correction de l’accès aux données des tests enregistrée au SHA 986f7d92272c723cfc402674108c57d45bb77a3d. Priorité immédiate : lire les conclusions des runs 47795885295 et 47795885298, compter succès/échecs et analyser uniquement les erreurs résiduelles. Ne pas modifier le moteur avant confirmation d’un bug. Ne pas fusionner.
+
+## Suite après validation des scripts
+Étape de fiabilisation terminée : 22/22. Aucun bug moteur confirmé nécessitant correction dans cette campagne. Priorité suivante : concevoir des scénarios reproductibles de parties complètes avec les six factions et les trois niveaux IA, assertions de victoire/défaite et limites de durée ; vérifier ensuite la non-régression. Ne pas fusionner main.
