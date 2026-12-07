@@ -23,3 +23,6 @@ Commit de test 986f7d92272c723cfc402674108c57d45bb77a3d : seul tests/functional-
 
 ## Campagne de parties complètes — 2026-12-07
 18 scénarios ajoutés (6 factions × 3 IA), tirages déterministes, commandes UI réelles. Config CI étendue à 40 tests au commit 0b79b242406f12d63562132921f24ae42d62e6ef ; résultats non encore confirmés. NO GO maintenu.
+
+## Audit de reprise — 2026-12-07
+Au SHA 584bc59ba90d9ee5425a0049ad1c66325d3b7fc1 : 35 commits devant main, 0 derrière, 12 fichiers limités aux tests, workflows, configuration et documentation. Campagne 40/40 confirmée sur 0b79b242 (merge de test 8d2add9). NO GO global maintenu. Priorité : couverture approfondie des parties et non-régression, voir NEXT_STEPS.md.
