@@ -1,5 +1,7 @@
 # Qualification fonctionnelle TECHNOLOGIE v2.10.3 — état vérifiable
 
+> **Archive d’étape antérieure à la campagne finale.** Son constat « tests non exécutés dans cette session » ne décrit que cette étape historique. Pour l’état courant après fusion de la PR #1 dans `main` (`4fd12b7f44aa824a7042e8bc9443bf2bbbf01a25`), consulter [TEST_REPORT.md](TEST_REPORT.md) et [QA_FINAL_SUMMARY.md](QA_FINAL_SUMMARY.md). Les limites Firefox Android et Safari iOS sur appareil réel restent ouvertes si ces compatibilités doivent être annoncées.
+
 > Historique : les preuves actuelles sont dans [TEST_REPORT.md](TEST_REPORT.md), section « Correction approuvée et matrice locale ». Les constats ci-dessous décrivent des étapes antérieures.
 
 Base stable : `main` au commit `9a2f268eae37fc1c49dc30e7ae1a6dfeb1ece9e2`.
