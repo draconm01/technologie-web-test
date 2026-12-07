@@ -1,0 +1,11 @@
+module.exports={
+ testDir:'./tests',
+ testMatch:['functional-qualification.spec.cjs','full-game-qualification.spec.cjs','web-regressions.spec.cjs','responsive-qualification.spec.cjs','faction-theme-qualification.spec.cjs'],
+ timeout:120000,
+ expect:{timeout:15000},
+ workers:1,
+ retries:0,
+ use:{acceptDownloads:true},
+ projects:[{name:'chromium-functional',use:{browserName:'chromium'}}],
+ reporter:[['list'],['html',{open:'never'}]]
+};
