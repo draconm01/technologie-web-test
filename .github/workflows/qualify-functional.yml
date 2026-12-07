@@ -3,6 +3,7 @@ on:
   pull_request:
     paths:
       - 'tests/functional-qualification.spec.cjs'
+      - 'tests/full-game-qualification.spec.cjs'
       - 'playwright.functional.config.cjs'
       - '.github/workflows/qualify-functional.yml'
       - 'index.html'
@@ -12,7 +13,7 @@ permissions:
 jobs:
   functional:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
