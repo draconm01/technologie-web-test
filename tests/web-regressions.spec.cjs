@@ -30,24 +30,28 @@ test('theme and readable text size remain selected after reload', async ({page})
   await expect(large).toHaveAttribute('aria-pressed', 'true');
 });
 
-async function openShieldFixture(page, gold) {
+async function openReactionFixture(page, setup, options) {
   await page.goto(base);
   await page.locator('.home-menu [data-act="new"]').click();
   await page.locator('[data-act="start"]').click();
   await expect(page.locator('#fieldSection')).toBeVisible();
   // Set up a fresh, synthetic reaction save. The game retains control of all subsequent actions.
-  await page.evaluate(({key, gold}) => {
+  await page.evaluate(setup, {key: saveKey, ...options});
+  await page.reload();
+  await page.locator('.home-modal [data-act="resume"]').click();
+  await expect(page.locator('.reaction-panel')).toBeVisible();
+}
+
+function openShieldFixture(page, gold, attack = 4) {
+  return openReactionFixture(page, ({key, gold, attack}) => {
     const save = JSON.parse(localStorage.getItem(key));
     const game = save.game;
     const uid = game.uid + 1;
     Object.assign(game, {uid, phase: 'reaction', reaction: {after: 'ai_combat', attackers: [uid], blocks: {}}, pendingAttack: [uid], stack: []});
     Object.assign(game.p, {hand: ['t8'], gold, shield: 0, mods: []});
-    Object.assign(game.a, {gold: 0, mods: [], units: [{uid, id: 'n2', atk: 4, hp: 3, dmg: 0, exhaust: false, entered: 0, bonus: 0}]});
+    Object.assign(game.a, {gold: 0, mods: [], units: [{uid, id: 'n2', atk: attack, hp: 3, dmg: 0, exhaust: false, entered: 0, bonus: 0}]});
     localStorage.setItem(key, JSON.stringify(save));
-  }, {key: saveKey, gold});
-  await page.reload();
-  await page.locator('.home-modal [data-act="resume"]').click();
-  await expect(page.locator('.reaction-panel')).toBeVisible();
+  }, {gold, attack});
 }
 
 test('an affordable phase shield spends energy once and grants protection on resolution', async ({page}) => {
@@ -82,4 +86,75 @@ test('a phase shield with no energy cannot be selected in the hand or reaction p
   expect(resolved.p.hand).toContain('t8');
   expect(resolved.p.hp).toBe(before.p.hp - 4);
   expect(resolved.p.shield).toBe(0);
+});
+
+function openCounterFixture(page, missingTarget = false) {
+  return openReactionFixture(page, ({key, missingTarget}) => {
+    const save = JSON.parse(localStorage.getItem(key));
+    const game = save.game;
+    const uid = game.uid + 1;
+    const targetUid = missingTarget ? uid + 1 : uid;
+    const stack = [{kind: 'tech', sid: 1, owner: 'p', id: 't4', target: {team: 'p', uid: targetUid}, countered: false}];
+    if (!missingTarget) {
+      stack.push({kind: 'tech', sid: 2, owner: 'a', id: 't7', target: {stackId: 1}, countered: false});
+    }
+    Object.assign(game, {uid: targetUid, seq: stack.length, phase: 'reaction', reaction: {after: 'player_main', phase: 'main1'}, stack});
+    Object.assign(game.p, {hand: missingTarget ? [] : ['t7'], gold: missingTarget ? 0 : 2,
+      units: [{uid, id: 'n2', atk: 2, hp: 3, dmg: 0, exhaust: false, entered: 0, bonus: 0}]});
+    game.a.gold = 0;
+    localStorage.setItem(key, JSON.stringify(save));
+  }, {missingTarget});
+}
+
+test('countering an opposing counter lets the original effect resolve exactly once', async ({page}) => {
+  await openCounterFixture(page);
+  const before = await storedGame(page);
+  expect(before.stack.map(entry => entry.id)).toEqual(['t4', 't7']);
+  await page.locator('#handSection [data-act="hand"][data-i="0"]').click();
+  await page.locator('[data-act="playselected"]').click();
+  const staged = await storedGame(page);
+  expect(staged.stack).toHaveLength(3);
+  expect(staged.stack[2]).toMatchObject({owner: 'p', id: 't7', target: {stackId: before.stack[1].sid}});
+  expect(staged.p.gold).toBe(before.p.gold - 2);
+  expect(staged.p.hand).toEqual([]);
+  expect(staged.p.units[0].bonus).toBe(before.p.units[0].bonus);
+  await page.locator('[data-act="resolveReact"]').click();
+  const after = await storedGame(page);
+  expect(after.phase).toBe('main1');
+  expect(after.reaction).toBeNull();
+  expect(after.stack).toEqual([]);
+  expect(after.p.units[0].bonus).toBe(before.p.units[0].bonus + 3);
+  expect(after.p.gold).toBe(staged.p.gold);
+});
+
+test('a spell with a missing target resolves without acting on another unit or refunding energy', async ({page}) => {
+  await openCounterFixture(page, true);
+  const before = await storedGame(page);
+  expect(before.stack).toHaveLength(1);
+  expect(before.p.units.map(unit => unit.uid)).not.toContain(before.stack[0].target.uid);
+  await page.locator('[data-act="resolveReact"]').click();
+  const after = await storedGame(page);
+  expect(after.phase).toBe('main1');
+  expect(after.reaction).toBeNull();
+  expect(after.stack).toEqual([]);
+  expect(after.p.units).toEqual(before.p.units);
+  expect(after.p.gold).toBe(before.p.gold);
+  expect(after.log.some(entry => /cible disparue, aucun effet/.test(entry.t))).toBe(true);
+});
+
+test('a phase shield fully absorbs a direct attack worth three damage', async ({page}) => {
+  await openShieldFixture(page, 1, 3);
+  const before = await storedGame(page);
+  await page.locator('#handSection [data-act="hand"][data-i="0"]').click();
+  await page.locator('[data-act="playselected"]').click();
+  const staged = await storedGame(page);
+  expect(staged.stack).toMatchObject([{owner: 'p', id: 't8'}]);
+  expect(staged.p.gold).toBe(0);
+  await page.locator('[data-act="resolveReact"]').click();
+  const after = await storedGame(page);
+  expect(after.phase).not.toBe('reaction');
+  expect(after.stack).toEqual([]);
+  expect(after.p.hp).toBe(before.p.hp);
+  expect(after.p.shield).toBe(0);
+  expect(after.log.some(entry => /3\s*dégât\(s\) direct\(s\) absorbé/.test(entry.t))).toBe(true);
 });

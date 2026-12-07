@@ -81,3 +81,13 @@ Jeu testé : `5004b170665734bc3a37af5a66ce6e738ae38a78`, HTML inchangé (blob `f
 Base `3743445ba67ccec2a2bb006fa0f2635fa169d1ed`, candidat HTML SHA-256 `68240ef58728aebd28fce0d8aa4e3b1977fab7e385d295a5274736e705ad9d90`. Les fichiers public et QA avant correction avaient le même bloc CSS. En sombre, trois écrans utilisaient un dégradé uniforme au repos ; le Guide gardait six fonds distincts. Correction limitée au bloc CSS, HTML hors styles et JavaScript identiques.
 
 Avant : 2 échecs sombres et 2 réussites claires ; après : **4/4** en Chromium (9,5 s), avec les six factions, sur mobile émulé et PC. Comparaison avant/après des styles calculés sur les quatre écrans et les deux formats : Guide et clair identiques ; sur les trois écrans sombres, seuls les fonds changent parmi les propriétés comparées (couleur du texte, dimensions, rayons, bordures, contours, ombres et filtre inchangés). Les 238 médias passent le contrôle d’intégrité ; les deux smoke Chromium (accueil et décodage des illustrations) passent également en 9,3 s. Suite fonctionnelle complète : **90/90** (4,3 min), Chromium 158.0.8127.0 / Playwright 1.65.1, serveur local, trois workers. Pas de GitHub Actions ni de fusion.
+
+## Non-régression Web, deuxième lot — 2026-12-07
+Base `98568c51c9e71ca7ef9bfaa3dac596e63a2d44e8`, HTML du jeu inchangé (blob `d04adbcf64a1779d8033b7de36de45e48b4d0e8b`). Chromium 158.0.8127.0 / Playwright 1.65.1 ; serveur local, trois workers sur la campagne complète. Lot de sept tests Web : **7/7** (10,9 s). Campagne fonctionnelle entière : **93/93** (3,9 min).
+
+Trois nouveaux cas avec sauvegarde de départ synthétique et commandes réelles de l’interface :
+- Le joueur contre le contre adverse. L’effet original se résout une seule fois (+3 ATQ), la pile se vide et le coût n’est payé qu’une fois.
+- La cible du renforcement n’existe plus au début de la résolution. Aucun effet sur l’unité restée en jeu, aucun remboursement d’énergie, message de cible disparue.
+- Le bouclier de phase absorbe une attaque directe de trois dégâts ; les PV restent identiques et le bouclier ne se reporte pas après le combat.
+
+Ce sont des cas Web nouveaux inspirés des anciens scénarios, pas une exécution de la suite historique. Aucun fichier du jeu, workflow ni branche principale modifié.

@@ -47,3 +47,6 @@ Ajout de six contrôles Chromium du parcours principal pour des tailles d’écr
 
 ## 2026-12-07 — fonds des factions, thème sombre
 La palette sombre du Guide est étendue aux sélecteurs Nouvelle partie/Adversaire et à l’Encyclopédie. Correction strictement CSS. 4/4 vérifications ciblées et 90/90 en local.
+
+## 2026-12-07 — deuxième lot de non-régression Web
+Trois cas de réaction ajoutés : double contre, cible disparue et absorption totale par bouclier. 93/93 sous Chromium local ; aucune modification des règles ou du jeu.

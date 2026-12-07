@@ -1,7 +1,10 @@
 # Prochaines étapes
 
+## Priorité après le deuxième lot fonctionnel
+Compléter la couverture des réactions pour les deux camps et vérifier les cas où un contre ou un bouclier est proposé alors que sa condition de jeu n’est plus remplie. Côté historique, séparer les cas réécrits via l’interface des scénarios qui nécessitent un oracle de parité adapté au moteur Web. Ne pas revendiquer l’exécution des 664 sur le Web. Android physique en pause ; pas de GitHub Actions ni de fusion vers `main`.
+
 ## Contrôles de thème après harmonisation
-Conserver le contrôle des fonds distincts sur les quatre écrans, dans les deux thèmes et en largeur mobile et PC. Le correctif est validé en Chromium local ; aucune fusion ni validation des navigateurs supplémentaires. Reprendre ensuite le deuxième lot fonctionnel (double contre et cible disparue).
+Conserver le contrôle des fonds distincts sur les quatre écrans, dans les deux thèmes et en largeur mobile et PC. Le correctif est validé en Chromium local ; aucune fusion ni validation des navigateurs supplémentaires. Le deuxième lot fonctionnel a été réalisé ; voir la priorité actuelle ci-dessus.
 
 ## Adaptation mobile et PC
 Les six formats Chromium émulés passent sur le parcours principal. Compléter lors de la qualification avec tests des écrans denses en cours de partie, rotation à chaud, navigation clavier complète et autres moteurs de navigateur. Les essais physiques restent en pause. Conserver les vérifications responsive dans les campagnes Web suivantes.

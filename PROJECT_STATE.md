@@ -12,6 +12,9 @@ Mise à jour : 2026-12-07. Version Web : v2.10.3, préversion, qualification non
 ## Correctif du passage en réaction — 2026-12-07
 Sur la branche QA, un ciblage réussi qui ouvre une nouvelle réaction affiche désormais la fenêtre et sauvegarde la partie. Les règles et l’équilibrage ne changent pas. Validation locale : 2/2 cas ciblés, 76/76 tests fonctionnels, 2/2 smoke et 238 WebP. Qualification globale encore ouverte ; `main` reste inchangée.
 
+## Deuxième lot de non-régression Web — 2026-12-07
+Trois cas de réaction issus de la référence historique sont maintenant exercés par l’interface Web : double contre, cible disparue et absorption totale. Jeu inchangé. Campagne Chromium locale : **93/93**. Les 664 tests historiques restent une référence distincte.
+
 ## Fonds de faction en thème sombre — 2026-12-07
 Nouvelle partie, choix d’adversaire et Encyclopédie utilisent les teintes sombres du Guide, au repos et en sélection. Guide, thème clair, texte, bordures et logique du jeu inchangés. Validation sur Chromium mobile émulé et PC : 4/4 contrôles de couleur ; 90/90 sur la campagne complète.
 
