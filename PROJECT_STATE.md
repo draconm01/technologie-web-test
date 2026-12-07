@@ -1,0 +1,13 @@
+# TECHNOLOGIE — état de référence
+
+Mise à jour : 2026-12-07. Version Web : v2.10.3, préversion, qualification non acquise (NO GO).
+
+- Dépôt Web : draconm01/technologie-web-test ; branche de qualification : qa/v2103-functional-qualification ; main à préserver.
+- Dépôt privé du HTML autonome et des suites approfondies : draconm01/jdc-technologie. Ne pas confondre les versions ni les résultats des deux dépôts.
+- Site : https://draconm01.github.io/technologie-web-test/
+- Six factions ; format de 60 cartes retenu selon les décisions de conversation, à recouper avec le code si nécessaire.
+- 238 WebP externes et 238 références uniques selon QA_STATUS_2026-12-07.md.
+- Qualification fonctionnelle : voir [TEST_REPORT.md](TEST_REPORT.md). Priorité : fiabiliser les tests.
+
+## Reprise rapide
+Lire ce fichier puis [NEXT_STEPS.md](NEXT_STEPS.md), [CONVENTIONS.md](CONVENTIONS.md), [DECISIONS.md](DECISIONS.md), [TEST_REPORT.md](TEST_REPORT.md) et [CHANGELOG.md](CHANGELOG.md). Vérifier la branche et le dernier commit avant toute action. Lire uniquement les portions de code nécessaires. Ne pas relire les anciens chats ou les logs complets par défaut.
