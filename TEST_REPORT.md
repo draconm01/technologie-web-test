@@ -5,7 +5,7 @@ Date : 2026-12-07. Verdict : NO GO (qualification non démontrée).
 ## Preuves documentaires du dépôt Web
 QA_STATUS_2026-12-07.md : audit du commit 14d33c1d927916e729fd8c9bc1b359ab9addbc87 ; 238 WebP et 238 références HTML uniques, aucune correspondance manquante. Déploiement de départ successful. Ce résultat ne prouve pas le chargement effectif ni la jouabilité.
 
-## Résultats rapportés dans TECHNOLOGIE 15 — à recouper avec Actions
+## Historique : premiers résultats rapportés dans TECHNOLOGIE 15
 22 scénarios : 1 réussi, 21 échoués. Cause suspectée : accès aux données internes par les scripts Playwright ; aucun décompte de bugs confirmés. Identifiant de run et commit testés non vérifiés dans cette mise en place.
 
 ## Historique privé
@@ -137,3 +137,6 @@ Base `0ee5628821cd394aef82d81ee3db4729dfd7a688`. Seul fichier de test modifié :
 - `playwright test -c local.smoke.cjs --workers=1` : **2/2** (4,3 s) ; `node scripts/verify-media.cjs` : **238 WebP**.
 
 Aucune relance GitHub Actions, aucun essai Android physique. Ces scénarios ciblent les invariants Web ; ils ne requalifient pas les 664 tests historiques. **NO GO global maintenu.**
+
+## Vérification de reprise — 2026-12-07
+SHA QA vérifié : `1f0f01411ff789078adb7e552d47b423c5553279`. Le blob Git du test publié (`8f81247937f0d1a02fba824432ad44e9719af5dd`) correspond au fichier validé dans la campagne locale ci-dessus. L’HTML et les médias du candidat sont inchangés depuis ce lot. **102/102 fonctionnels, 2/2 smoke et 238 WebP** restent les dernières preuves locales ; aucune réexécution durant cette reprise, aucune campagne Actions sur ce SHA. La qualification globale reste ouverte ; les 664 cas historiques ne sont pas déclarés validés sur le Web.
