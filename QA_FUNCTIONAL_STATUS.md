@@ -56,3 +56,6 @@ Le statut historique NON EXÉCUTÉS ci-dessus est désormais dépassé : run 477
 
 ## Campagne de fiabilisation — 2026-12-07
 Tests corrigés au SHA 986f7d92272c723cfc402674108c57d45bb77a3d ; 22 scénarios conservés. Deux runs CI déclenchés, résultats en attente au premier contrôle. Références et prochaines étapes dans TEST_REPORT.md et NEXT_STEPS.md.
+
+### Résultats vérifiés
+Les deux jobs de la campagne corrigée sont terminés avec succès ; 22/22 tests fonctionnels en 18,2 s selon journal du run 47795885295. Le run Web 47795885298 confirme également médias et smoke. Qualification globale incomplète.
