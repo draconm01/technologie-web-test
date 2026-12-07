@@ -68,3 +68,6 @@ Quatre scénarios Web couvrent le nettoyage des effets, le bonus ponctuel initia
 
 ## 2026-12-07 — campagne complète réservée à la fin des travaux
 Tests ciblés uniquement pendant les lots intermédiaires ; une campagne complète sur le candidat final à la fin de l’ensemble des travaux. Harmonisation du terme « technologie » dans la priorité active. Documentation uniquement ; aucun test lancé ni changement du jeu.
+
+## Cible disparue pendant la résolution — 2026-12-07
+Trois scénarios d’interface ajoutés : élimination de la cible pendant l’un des deux ordres de résolution et témoin où elle survit aux deux effets. Cas existant renommé pour employer « technologie ». 4/4 ciblés ; aucune campagne complète, aucun changement de jeu.

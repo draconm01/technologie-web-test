@@ -1,6 +1,9 @@
 # Prochaines étapes
 
-## Priorité actuelle : cible qui disparaît pendant la résolution
+## Priorité actuelle : vérifier les réactions proposées après un contre
+Le cas de la cible qui disparaît en cours de résolution est couvert sur le Web. Pour le prochain lot, partir du cas historique « bouclier après contre » et inventorier les situations inédites où le camp qui défend peut encore jouer un bouclier, ou doit en être empêché. Distinguer une réaction composée dans une sauvegarde synthétique d’une décision réellement prise par l’IA ; la parité des deux camps et des trois niveaux reste un travail distinct. Tests ciblés uniquement ; une seule campagne complète à la fin de l’ensemble des travaux. Pas de GitHub Actions, d’Android physique ni de fusion vers `main`.
+
+## Historique : cible qui disparaît pendant la résolution
 Repérer dans le registre les cas Web déjà couverts avant de choisir le prochain lot. Priorité à une technologie qui perd sa cible entre deux résolutions de la même pile ; le test Web existant ne vérifie que le cas où elle manque dès le départ. Préparer un lot cohérent sans dupliquer les contrôles de reprise ou de ciblage déjà validés. Pour la parité des 664 cas historiques, l’oracle d’état complet reste à traiter séparément. Pendant les lots intermédiaires, exécuter uniquement les tests ciblés. Réserver la campagne complète locale à la fin de l’ensemble des travaux, sur le candidat final. Pas de GitHub Actions, d’Android physique ni de fusion vers `main`.
 
 Critère du premier cas du lot : la cible est présente quand les deux effets entrent en pile ; le premier effet résolu élimine l’unité, le suivant signale la cible disparue sans toucher un autre élément ni rembourser l’énergie déjà dépensée. Confirmer le retour à la phase d’origine et la pile vide. Prévoir un témoin sans l’effet qui retire la cible si cela permet de distinguer le résultat d’une technologie inactive.

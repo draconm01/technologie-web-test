@@ -9,6 +9,9 @@ Mise à jour : 2026-12-07. Version Web : v2.10.3, préversion, qualification non
 - 238 WebP externes et 238 références uniques selon QA_STATUS_2026-12-07.md.
 - Qualification fonctionnelle : voir [TEST_REPORT.md](TEST_REPORT.md). Priorité : approfondir la non-régression et les performances. Essai sur Android physique mis en pause à la demande de l’utilisateur.
 
+## Cible disparue pendant la résolution — 2026-12-07
+Dernier lot : trois nouveaux cas sur deux technologies visant la même unité ; **4/4 ciblés** avec le cas existant. L’ordre de résolution, l’absence d’effet si la cible disparaît, le témoin et l’absence de remboursement sont vérifiés en local. Playwright recense **105 tests fonctionnels** ; la dernière campagne complète reste **102/102 sur le lot précédent**. Aucun changement de jeu. Qualification globale ouverte.
+
 ## Fin de tour et énergie du second joueur — 2026-12-07
 Candidat local (base `0ee5628`) : **102/102** fonctionnels, **2/2** smoke Chromium et **238 WebP** vérifiés. Quatre nouveaux cas couvrent le nettoyage des effets temporaires et la compensation énergétique du second joueur. Jeu inchangé. Qualification globale encore ouverte ; Android physique en pause.
 

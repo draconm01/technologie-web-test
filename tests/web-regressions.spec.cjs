@@ -131,7 +131,7 @@ test('countering an opposing counter lets the original effect resolve exactly on
   expect(after.p.gold).toBe(staged.p.gold);
 });
 
-test('a spell with a missing target resolves without acting on another unit or refunding energy', async ({page}) => {
+test('a technology with a missing target resolves without acting on another unit or refunding energy', async ({page}) => {
   await openCounterFixture(page, true);
   const before = await storedGame(page);
   expect(before.stack).toHaveLength(1);
@@ -309,6 +309,59 @@ for (const remaining of [1, 0]) {
     expect(third.a).toMatchObject({turns: 3, goldMax: 3, gold: 3, hand: ['t7', 't7']});
     expect(third.secondSeatCarryActiveV2D).toBe(false);
     expect(third.log.filter(entry => entry.who === 'a' && /reportée une seule fois/.test(entry.t))).toHaveLength(remaining);
+    expect(errors).toEqual([]);
+  });
+}
+
+for (const scenario of [
+  {name: 'damage probe removes the shared target before the strike', ids: ['t1', 't6'], hp: 2, hits: ['hit', 'missing']},
+  {name: 'strike removes the shared target before the damage probe', ids: ['t6', 't1'], hp: 3, hits: ['hit', 'missing']},
+  {name: 'both technologies hit when the shared target survives the first effect', ids: ['t1', 't6'], hp: 7, hits: ['hit', 'hit']},
+]) {
+  test('shared-target resolution: ' + scenario.name, async ({page}) => {
+    const errors = [];
+    page.on('pageerror', error => errors.push(error.message));
+    await openReactionFixture(page, ({key, ids, hp}) => {
+      const save = JSON.parse(localStorage.getItem(key));
+      const game = save.game;
+      const uid = game.uid + 1;
+      const unit = {id: 'n2', atk: 2, bonus: 0, exhaust: false, entered: 0};
+      const stack = ids.map((id, i) => ({kind: 'tech', sid: i + 1, owner: 'p', id,
+        target: {team: 'a', uid}, countered: false}));
+      Object.assign(game, {uid: uid + 1, seq: stack.length, phase: 'reaction',
+        reaction: {after: 'player_main', phase: 'main1'}, stack});
+      // This snapshot represents a pile already paid for; actual resolution is through the UI.
+      Object.assign(game.p, {hand: [], gold: 1});
+      Object.assign(game.a, {hand: [], gold: 0,
+        units: [{...unit, uid, hp, dmg: 0}, {...unit, uid: uid + 1, hp: 5, dmg: 1}]});
+      localStorage.setItem(key, JSON.stringify(save));
+    }, scenario);
+    const before = await storedGame(page);
+    const [target, bystander] = before.a.units;
+    expect(target).toMatchObject({hp: scenario.hp, dmg: 0});
+    expect(before.stack.map(({id, target, countered}) => ({id, target, countered})))
+      .toEqual(scenario.ids.map(id => ({id, target: {team: 'a', uid: target.uid}, countered: false})));
+    await page.locator('[data-act="resolveReact"]').click();
+    await expect(page.locator('.reaction-panel')).toBeHidden();
+    const after = await storedGame(page);
+    expect(after.phase).toBe('main1');
+    expect(after.reaction).toBeNull();
+    expect(after.stack).toEqual([]);
+    const effects = after.log.filter(entry => entry.who === 'p').map(entry => entry.t)
+      .filter(message => /cible disparue, aucun effet|touche/.test(message))
+      .reverse().map(message => message.includes('cible disparue') ? 'missing' : 'hit');
+    expect(effects).toEqual(scenario.hits);
+    const names = {t1: 'Frappe orbitale', t6: 'Tir perforant'};
+    const resolutions = after.log.filter(entry => entry.who === 'p' && entry.t.startsWith('↳ Résolution:'))
+      .map(entry => entry.t).reverse();
+    const resolvedIds = scenario.ids.slice().reverse();
+    expect(resolutions).toEqual(resolvedIds.map(id => '↳ Résolution:' + names[id] + '.'));
+    expect(after.a.units).toEqual(scenario.hits.includes('missing') ? [bystander] : [{...target, dmg: 6}, bystander]);
+    for (const camp of ['p', 'a']) {
+      expect(after[camp].gold).toBe(before[camp].gold);
+      expect(after[camp].hand).toEqual(before[camp].hand);
+      expect(after[camp].hp).toBe(before[camp].hp);
+    }
     expect(errors).toEqual([]);
   });
 }

@@ -52,7 +52,7 @@ Les lignes ci-dessous concernent des invariants vérifiés ou à vérifier, pas 
 |---|---|---|
 | `counter seed …` (3 graines) | Les nouveaux cas comparent, par clic réel, le même sort létal avec et sans contre et vérifient le sort de l’unité et la pile. | Invariant couvert, mais pas les trois états complets de référence ni la décision de l’IA ; aucun de ces trois scénarios historiques n’est compté comme entièrement transféré. |
 | `double-counter seed …` (3) | Contre sur contre déjà vérifié avec un bonus appliqué une seule fois. | Effet comparé différent et pas d’oracle d’état complet ; ne pas dupliquer simplement les tests. |
-| `missing-target seed …` (3) | Disparition de la cible d’un renfort, autre unité inchangée, pas de remboursement. | La séquence historique de technologies et la comparaison d’état complet ne sont pas couvertes. |
+| `missing-target seed …` (3) | Cible absente au départ et séquence de deux technologies offensives sur une cible commune, avec les deux ordres et un témoin. | Invariant couvert, mais pas de comparaison des états historiques complets sur les trois graines. |
 | `cleanup seed …` (3) | Cas dédié via la fin du tour : bonus et dégâts temporaires remis à zéro sur une unité survivante, avant le prochain tour du joueur. | Invariant couvert, comparaison d’état complet non établie. |
 | `resume seed …` (3) | Retour à la phase d’origine après résolution vérifié ; redémarrage du navigateur vérifié séparément en profil mobile émulé. | Comparaison d’état historique non établie. |
 | `energy seed …` (3) | Recharge du joueur après le bouclier et trois cas Web du second joueur : bonus initial, report unique et absence de report à solde nul. | Invariants couverts, comparaison des états historiques complets non établie. |
@@ -62,3 +62,6 @@ Bilan local du candidat : 2/2 nouveaux cas, 98/98 fonctionnels, 2/2 smoke et 238
 
 ## Validation Web du lot fin de tour et énergie — 2026-12-07
 Quatre nouveaux cas d’interface passent ; 102/102 fonctionnels, 2/2 smoke et 238 WebP. Voir [TEST_REPORT.md](TEST_REPORT.md). Le nettoyage des effets et l’énergie du second joueur sont maintenant couverts au niveau des invariants ciblés. Ces preuves ne constituent pas une réexécution des scénarios sources.
+
+## Validation Web du lot de cible disparue — 2026-12-07
+**4/4 ciblés**, dont trois nouveaux cas et le cas existant renommé. 105 tests recensés, pas de campagne complète. Le rapprochement du comportement est établi sans réexécution des trois cas historiques ni oracle d’état complet. Voir [TEST_REPORT.md](TEST_REPORT.md).
