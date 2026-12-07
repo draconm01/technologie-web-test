@@ -1,3 +1,8 @@
+## 2026-12-08 — réconciliation après fusion sur main
+- État vérifié : `main` à `4fd12b7f44aa824a7042e8bc9443bf2bbbf01a25`, PR #1 fusionnée le 7 décembre 2026.
+- Les preuves de qualification restent celles du candidat local `9f5476bf81acd755dc255e622d1357d03795efd2` : 127/127 fonctionnels Web, 2/2 smoke, 664/664 vérifications historiques adaptées et 238 médias.
+- Audit documentaire uniquement : aucune nouvelle campagne de tests ni modification du jeu. Aucun statut Actions n’est attaché au commit de fusion (`[skip ci]`). Les limites Firefox Android et Safari iOS sur appareil réel restent ouvertes si une compatibilité sur ces supports doit être annoncée.
+
 # Journal des modifications
 
 ## 2026-12-07 — documentation de continuité
