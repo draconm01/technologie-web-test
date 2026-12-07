@@ -59,3 +59,6 @@ Vérifier les runs 47812940981 et 47812940974 et le décompte de 76 tests ; anal
 
 ## Audit de reprise — 2026-12-07 (matrice étendue)
 Priorité immédiate : reproduire les deux échecs technology (graines 20263212 et 20263310), inspecter le ciblage UI, la séquence persistée et les traces ; distinguer pilote et moteur avant correction. Relancer les deux scénarios puis les 76 tests et smoke. Ne pas réduire les assertions ni fusionner main.
+
+## Reprise ciblée — 2026-12-07 : dédoublonnage du troisième lot
+Lecture du seul fichier `tests/web-regressions.spec.cjs` : le contre sur contre, le bouclier à énergie nulle et la cible disparue disposent déjà de scénarios Web. Ne pas les dupliquer pour atteindre un total arbitraire. Priorité : inventorier les lacunes sur les réactions des deux camps, les conditions d'éligibilité qui changent et les coûts à la résolution ; ajouter uniquement des assertions métier inédites. Les nouveaux tests doivent être exécutés sur le candidat exact avant toute déclaration de réussite. Environnement de reprise actuel sans copie locale du dépôt ni accès réseau Git depuis le conteneur : aucune campagne Chromium exécutée. Ne pas déclencher GitHub Actions ni fusionner `main`.
