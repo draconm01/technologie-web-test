@@ -545,3 +545,88 @@ test.describe('mobile rotation', () => {
     expect(errors).toEqual([]);
   });
 });
+
+async function observeAiWithHiddenCards(browser, level, decision, variant) {
+  const context = await browser.newContext();
+  try {
+    await context.addInitScript(() => {
+      let state = 42;
+      Math.random = () => {
+        state = (Math.imul(state, 1664525) + 1013904223) >>> 0;
+        return state / 4294967296;
+      };
+    });
+    const page = await context.newPage();
+    const errors = [];
+    page.on('pageerror', e => errors.push(e.message));
+    await openSyntheticSave(page, ({key, decision, level, variant}) => {
+      const save = JSON.parse(localStorage.getItem(key));
+      const g = save.game;
+      const uid = g.uid + 1;
+      const unit = (id, atk, hp) => ({uid:id, id:'n2', atk, hp, dmg:0, entered:0, bonus:0, exhaust:false});
+      // Change card identities only, not the public hand/deck sizes, energy or visible board.
+      const hidden = variant ? ['t7','t8','t6'] : ['t1','t2','t4'];
+      Object.assign(g.p, {hand: decision === 'counter' ? ['t7',...hidden] : hidden,
+        deck: variant ? ['t8','t8','t7','t7'] : ['t1','t1','t2','t2'],
+        hp:20, gold:2, turns:2, units:[], mods:[], shield:0});
+      Object.assign(g.a, {hand: [], deck:['t7','t7','t7','t7'], hp:20, gold:2, goldMax:2,
+        turns:2, units:[unit(uid+1,3,2)], mods:[], shield:0});
+      Object.assign(g, {uid:uid+1, aiDifficulty:level, seq:0, stack:[], reaction:null,
+        pendingAttack:[], aiStage:null, phase:'main2'});
+      if (decision === 'turn') g.a.hand = ['n2'];
+      if (decision === 'block') {
+        g.p.units = [unit(uid,4,3)];
+        g.a.units.push(unit(uid+2,2,2));
+        g.a.hp = 3;
+        Object.assign(g,{uid:uid+2,phase:'select_attack'});
+      }
+      if (decision === 'counter') {
+        g.a.hand = ['t7'];
+        Object.assign(g,{phase:'reaction',seq:1,reaction:{after:'player_main',phase:'main1'},
+          stack:[{kind:'tech',sid:1,owner:'a',id:'t4',target:{team:'a',uid:uid+1},countered:false}]});
+      }
+      localStorage.setItem(key,JSON.stringify(save));
+    },{decision,level,variant});
+    const before = await storedGame(page);
+    expect(before.aiDifficulty).toBe(level);
+    if (decision === 'turn') {
+      const after = await endTurnThroughUi(page,'end');
+      expect(after.phase).toBe('block');
+      expect(after.a.units).toHaveLength(2);
+      expect(after.a.hand).not.toContain('n2');
+      expect(after.pendingAttack).toContain(before.a.units[0].uid);
+      expect(errors).toEqual([]);
+      return {phase:after.phase, gold:after.a.gold, units:after.a.units, hand:after.a.hand, attackers:after.pendingAttack};
+    }
+    if (decision === 'block') {
+      await page.locator('[data-act="allattack"]').click({timeout:8000});
+      await page.locator('[data-act="attack"]').click({timeout:8000});
+      await page.locator('#modal [data-act="confirmattack"]').click({timeout:8000});
+      const after = await storedGame(page);
+      expect(after.phase).toBe('reaction');
+      expect(after.reaction.after).toBe('player_attack');
+      expect(after.reaction.attackers).toEqual([before.p.units[0].uid]);
+      expect(after.reaction.blocks[before.p.units[0].uid]?.length).toBeGreaterThan(0);
+      expect(errors).toEqual([]);
+      return {phase:after.phase, reaction:after.reaction, a:after.a};
+    }
+    const after = await playFrontReaction(page);
+    expect(after.stack.map(e=>e.id)).toEqual(['t4','t7','t7']);
+    expect(after.stack[2]).toMatchObject({owner:'a', target:{stackId:after.stack[1].sid}});
+    expect(after.a.gold).toBe(0);
+    expect(errors).toEqual([]);
+    return {phase:after.phase, stack:after.stack, a:after.a};
+  } finally {
+    await context.close();
+  }
+}
+
+for (const level of ['discovery','strategic','expert']) {
+  for (const decision of ['turn','block','counter']) {
+    test('AI visible information: ' + level + ' ' + decision, async ({browser}) => {
+      const reference = await observeAiWithHiddenCards(browser,level,decision,false);
+      const alternate = await observeAiWithHiddenCards(browser,level,decision,true);
+      expect(alternate).toEqual(reference);
+    });
+  }
+}

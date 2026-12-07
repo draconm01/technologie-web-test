@@ -1,6 +1,11 @@
 # Prochaines étapes
 
-## Priorité actuelle : qualifier les supports et cadrer la couverture restante
+## Suite après le bilan final local
+Verdict : GO technique local pour le périmètre Web testé. Voir [QA_FINAL_SUMMARY.md](QA_FINAL_SUMMARY.md). Ne pas relancer la campagne complète inchangée et ne pas fusionner vers `main` sans validation. Si une diffusion doit garantir Firefox Android ou Safari iOS sur un appareil, obtenir un accès à ce support et effectuer les contrôles ciblés avant d’annoncer la compatibilité. Ne pas modifier le journal du jeu au titre de la normalisation utilisée par les tests.
+
+Aucun correctif fonctionnel requis par les contrôles exécutés. La décision de diffusion reste séparée.
+
+## Historique : qualifier les supports et cadrer la couverture restante
 Les lots Web de bouclier après contre, de reprise portable et d’ergonomie ciblée sont intégrés. Les premières mesures locales sont documentées, sans seuil de qualification. Sur Firefox PC, les contrôles d’affichage ciblés réussissent aussi en largeurs mobile et PC : six formats et deux cas de plateau chargé. Firefox pour Android reste non testé : l’émulateur logiciel n’a pas permis d’installer et de piloter le navigateur. Reprendre sur un émulateur accéléré ou un appareil Android connecté ; tester l’accueil et la lisibilité, une nouvelle partie au tactile, le retour/rechargement et la reprise d’une réaction. Utiliser le candidat QA, pas le site public basé sur `main`. Pour la suite : compléter les écrans denses non couverts si le périmètre retenu l’exige. Côté historique, définir puis vérifier une référence de comparaison pour les politiques de contre des deux camps et les autres suites avant de déclarer les 664 transférés. Fixer le périmètre de qualification et les seuils de performance avant la campagne finale. Tests ciblés seulement tant que les travaux ne sont pas terminés ; une seule campagne complète finale, pas de GitHub Actions, d’Android physique ni de fusion vers `main`.
 
 ## Historique : vérifier les réactions proposées après un contre

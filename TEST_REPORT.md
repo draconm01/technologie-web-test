@@ -1,6 +1,6 @@
 # Rapport synthétique de qualification
 
-Date : 2026-12-07. Verdict : NO GO (qualification non démontrée).
+Date : 2026-12-07. Verdict actuel : GO technique local pour le périmètre Web testé. Voir la [synthèse finale](QA_FINAL_SUMMARY.md).
 
 ## Preuves documentaires du dépôt Web
 QA_STATUS_2026-12-07.md : audit du commit 14d33c1d927916e729fd8c9bc1b359ab9addbc87 ; 238 WebP et 238 références HTML uniques, aucune correspondance manquante. Déploiement de départ successful. Ce résultat ne prouve pas le chargement effectif ni la jouabilité.
@@ -180,3 +180,18 @@ Base QA `b9ec08a84aae0da03c636ff64ced3bf528a95f00`. Firefox 159.0 PC, Playwright
 - **2 cas d’écran chargé** : 8 unités de chaque côté, 10 cartes et 3 technologies en pile, en très grands caractères. À 320 px, passage à 844 × 390 puis retour, sans perte de pile ni débordement ; témoin PC à 1280 × 800. Résolution à la souris, retour à la phase d’origine, les trois effets s’appliquent aux trois unités attendues.
 
 Sous Chromium 158, sans l’option `QA_VIEWPORT_ONLY`, **4/4 ciblés (6,7 s)** : parcours compact tactile, thème sombre tactile et deux cas de plateau chargé à la souris. **118 tests recensés** avec `--list`, non exécutés ensemble. HTML SHA-256 inchangé : `68240ef58728aebd28fce0d8aa4e3b1977fab7e385d295a5274736e705ad9d90`. Aucun essai Firefox Android, aucune campagne complète ni GitHub Actions. **NO GO global maintenu.**
+
+## Bilan de la campagne finale locale — 2026-12-07
+Base QA `9f5476bf81acd755dc255e622d1357d03795efd2`. Jeu intact. Nouveau fichier de tests Web : `tests/web-regressions.spec.cjs` (SHA-256 `beadc559411d9d76e4f0348361317872a073d9c57a0395579a403584690cb9e3`). Générateur : `scripts/prepare-historical-web-checks.cjs` (SHA-256 `5c06ecc1352378b5362b8b46d4f0a3c672a0d17937f241f9d9be7aea804eb8e2`). Chromium 158.0.8127.0 / Playwright 1.65.1 / Node 24.22.3, HTTP local. Après les vérifications ciblées, un seul lancement combiné de 793 cas, plus le contrôle médias : **127/127** fonctionnels Web, **2/2** smoke, **664/664** historiques adaptés, **238 WebP**. Durée totale Playwright : 6 min 10 s.
+
+Neuf nouveaux tests d’interface comparent deux états qui ne diffèrent que par l’identité des cartes cachées du joueur, sans modifier la taille de sa main, la taille du paquet ni le plateau visible. Pour Découverte, Stratégique et Expert, vérifier trois décisions observées : déploiement et attaque de l’IA, attribution d’un blocage et réponse de contre. Les neuf cas ciblés ont réussi en 16,3 s. Ils complètent la matrice historique mais n’en reproduisent pas les six factions ni les deux sièges en interface.
+
+Périmètre historique : 2 parcours à l’URL Web réelle, 600 comparaisons du moteur Web instrumenté dans Chromium, et 62 cas en exécution isolée du moteur ou de son pilote. Le jeu public n’est pas modifié : le pont de test, rendu neutralisé pour ces comparaisons, n’est injecté qu’en copie de test. L’oracle indépendant est l’extraction historique épinglée, pas un second jeu de résultats produit par le candidat. Les 18 départs et 18 duels du pilote correspondaient ; le catalogue dénombre 116 identifiants dans chaque moteur, sans différence sur les attributs métier comparés. Les 132 états associés aux 24 cas avancés et 108 différentiels ne sont pas textuellement identiques dans leur journal. Les assertions portent toujours sur l’état complet, avec une normalisation limitée aux espaces, à deux séparateurs et au signe de présentation du débit ; aucun extra ni statistique n’est masqué.
+
+Échantillon local Chromium 158, 7 contextes neufs par profil. Médianes (min–max), en ms : PC 1280 × 800, accueil **272 (243–563)**, première carte **185 (154–346)**, résolution sur plateau chargé **97 (83–107)** ; format tactile émulé 320 × 720, **268 (205–321)**, **149 (123–210)**, **88 (74–104)**. Les mesures incluent l’interaction Playwright et l’attente de visibilité de l’élément. Aucun débit Internet, Android physique ni objectif de performance contractuel n’est représenté.
+
+Le générateur `scripts/prepare-historical-web-checks.cjs` vérifie 18 empreintes Git des entrées historiques et exige un dossier de sortie neuf hors du dépôt Web. Utiliser `node scripts/prepare-historical-web-checks.cjs <dossier-prive-tests-active> <dossier-temporaire-hors-depot>`. Avec Playwright 1.65.1 et Chromium 158.0.8127.0, servir la racine Web en HTTP local à l’URL `QA_BASE_URL` (par défaut `http://127.0.0.1:8765/`), pointer le projet historique Chromium sur le dossier généré et ajouter les dépendances Playwright du dépôt Web à la résolution de modules (par exemple `NODE_PATH`). La campagne locale a agrégé les configurations Web fonctionnelle et smoke et le projet historique, avec 4 workers sans nouvelle tentative. Aucun fichier historique n’est inclus dans le dépôt Web.
+
+Aucun échec, test ignoré ou réessai dans la campagne finale. Le journal historique n’est pas garanti à l’identique ; la normalisation est uniquement dans le test. La mise en ligne et une validation sur appareil réel restent des décisions séparées.
+
+Pas de GitHub Actions, de modification du jeu, de déploiement ni de fusion vers `main`.

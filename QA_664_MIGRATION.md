@@ -1,10 +1,10 @@
 # Migration des 664 tests historiques — registre de traçabilité
 
-Date : 2026-12-07. Source : `draconm01/jdc-technologie`, branche `qa/v310-functional-coverage`, dossier `tests/active`. Cible : `draconm01/technologie-web-test`, branche `qa/v2103-functional-qualification`.
+Date : 2026-12-07. Source : `draconm01/jdc-technologie`, branche `qa/v310-functional-coverage`, dossier `tests/active`. Cible : `draconm01/technologie-web-test`, branche `qa/v2103-functional-qualification`. Voir le bilan d’exécution au bas de ce document.
 
 **Important : ce document est un inventaire et un plan de transfert, pas une preuve d'exécution ou de couverture équivalente.** Les tests historiques reposent sur une copie HTML à empreinte figée, un moteur adapté et parfois des injections `engine`. La cible Web doit être testée telle que livrée. Aucun test de parité ne doit être remplacé par un simple smoke test.
 
-| Suite source | Décompte Playwright | Source de vérité | Adaptation attendue | État |
+| Suite source | Décompte Playwright | Source de vérité | Adaptation attendue | État avant la campagne finale |
 |---|---:|---|---|---|
 | `user-journey.spec.cjs` | 2 | Actions de menu, préférences | Parcours sur URL Web | 2 équivalents Web documentés, pas une réexécution des originaux |
 | `advanced.spec.cjs` | 50 | 8 cas × 3 graines, 6 politiques de contre, 18 duels reproductibles, 1 bouclier après contre, 1 groupe de 72 cas | Séparer tests d'interface, invariants moteur et oracle IA ; préserver les assertions | Partiel : plusieurs équivalents Web, 3 cas limites validés sur le Web après correction du contrôle d’énergie ; correspondance historique à établir par identifiant |
@@ -14,7 +14,7 @@ Date : 2026-12-07. Source : `draconm01/jdc-technologie`, branche `qa/v310-functi
 | `full.spec.cjs` | 90 | 6 factions × 5 adversaires × 3 IA | Vérifier les résultats et points de contrôle de partie, pas seulement la terminaison | Couverture partielle par 54 parties Web, équivalence non établie |
 | `differential.spec.cjs` | 108 | 6 factions × 3 IA × 6 étapes | Comparer les résultats de init/decision/combat/turn/end/reaction | Non transféré |
 | `action.spec.cjs` | 270 | 6 factions × 5 adversaires × 3 IA × 3 graines | Comparaison de traces d'actions et première divergence | Non transféré |
-| **Total** | **664** | | | **Migration non terminée** |
+| **Total** | **664** | | | **Bilan final ci-dessous** |
 
 ## Conditions de validation d'un cas transféré
 
@@ -30,7 +30,7 @@ Date : 2026-12-07. Source : `draconm01/jdc-technologie`, branche `qa/v310-functi
 
 Les suites sources et leur logique de génération ont été inspectées par lecture ciblée via le connecteur GitHub. Les trois nouveaux scénarios de limites de bouclier sont présents sur la branche QA mais ne sont pas exécutés. Dernière campagne Web prouvée dans le rapport : 93/93, sur un état antérieur. **Aucune campagne des 664 tests n'a été exécutée lors de cette reprise.**
 
-## Ordre de travail
+## Ordre de travail initial
 
 1. Étape faite : diagnostiquer et valider les trois cas limites du bouclier sur le candidat Web (96/96, smoke et médias).
 2. Établir la correspondance individuelle des 24 cas avancés paramétrés, sans doublons ; transférer les invariants manquants.
@@ -68,3 +68,21 @@ Quatre nouveaux cas d’interface passent ; 102/102 fonctionnels, 2/2 smoke et 2
 
 ## Bouclier après contre, reprise et ergonomie — 2026-12-07
 11/11 ciblés sous Chromium. Le comportement « bouclier après contre » est vérifié sur l’interface pour le joueur et via la décision du jeu côté IA sur les trois niveaux. Cette preuve ne compare pas l’IA à un simulateur historique et ne transfère pas les six cas `counter policy …`. Le parcours de reprise portable d’une pile payée complète les contrôles de reprise. Les 664 tests historiques restent distincts ; aucune relance de leur campagne.
+
+## Exécution finale du transfert adapté — 2026-12-07
+**664/664** au total. Ces résultats ne sont pas une réexécution des anciens fichiers HTML inchangés ni 664 scénarios joués par l’interface.
+
+| Suite | Réussis |
+|---|---:|
+| Parcours UI | 2/2 |
+| Avancés | 50/50 |
+| Tactiques | 18/18 |
+| Informations cachées | 36/36 |
+| Audit | 90/90 |
+| Parties complètes historiques | 90/90 |
+| Différentiels | 108/108 |
+| Traces d’actions | 270/270 |
+
+Périmètre historique : 2 parcours à l’URL Web réelle, 600 comparaisons du moteur Web instrumenté dans Chromium, et 62 cas en exécution isolée du moteur ou de son pilote. Le jeu public n’est pas modifié : le pont de test, rendu neutralisé pour ces comparaisons, n’est injecté qu’en copie de test. L’oracle indépendant est l’extraction historique épinglée, pas un second jeu de résultats produit par le candidat. Les 18 départs et 18 duels du pilote correspondaient ; le catalogue dénombre 116 identifiants dans chaque moteur, sans différence sur les attributs métier comparés. Les 132 états associés aux 24 cas avancés et 108 différentiels ne sont pas textuellement identiques dans leur journal. Les assertions portent toujours sur l’état complet, avec une normalisation limitée aux espaces, à deux séparateurs et au signe de présentation du débit ; aucun extra ni statistique n’est masqué.
+
+Le générateur `scripts/prepare-historical-web-checks.cjs` vérifie 18 empreintes Git des entrées historiques et exige un dossier de sortie neuf hors du dépôt Web. Utiliser `node scripts/prepare-historical-web-checks.cjs <dossier-prive-tests-active> <dossier-temporaire-hors-depot>`. Avec Playwright 1.65.1 et Chromium 158.0.8127.0, servir la racine Web en HTTP local à l’URL `QA_BASE_URL` (par défaut `http://127.0.0.1:8765/`), pointer le projet historique Chromium sur le dossier généré et ajouter les dépendances Playwright du dépôt Web à la résolution de modules (par exemple `NODE_PATH`). La campagne locale a agrégé les configurations Web fonctionnelle et smoke et le projet historique, avec 4 workers sans nouvelle tentative. Aucun fichier historique n’est inclus dans le dépôt Web.

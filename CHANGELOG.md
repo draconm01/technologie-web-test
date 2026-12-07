@@ -80,3 +80,6 @@ Firefox 159.0 démarre avec un dossier utilisateur isolé et accessible en écri
 
 ## Affichage Firefox en largeurs mobile et PC — 2026-12-07
 Mode de test « tailles de fenêtre uniquement » et deux contrôles d’un plateau chargé. Firefox 13/13 ciblés, Chromium 4/4 ciblés. Aucun changement de jeu ni campagne complète.
+
+## Bilan de la campagne finale locale — 2026-12-07
+Neuf tests d’interface sur les décisions de l’IA à information visible ; préparation reproductible des comparaisons historiques sans incorporer les sources privées. Campagne locale unique : **127/127** fonctionnels, **2/2** smoke, **664/664** historiques adaptés et 238 WebP. Jeu inchangé. Bilan : [QA_FINAL_SUMMARY.md](QA_FINAL_SUMMARY.md).

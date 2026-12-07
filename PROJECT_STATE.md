@@ -1,6 +1,6 @@
 # TECHNOLOGIE — état de référence
 
-Mise à jour : 2026-12-07. Version Web : v2.10.3, préversion, qualification non acquise (NO GO).
+Mise à jour : 2026-12-07. Version Web : v2.10.3, préversion. Verdict local : GO technique local pour le périmètre Web testé. Aucun feu vert de publication donné.
 
 - Dépôt Web : draconm01/technologie-web-test ; branche de qualification : qa/v2103-functional-qualification ; main à préserver.
 - Dépôt privé du HTML autonome et des suites approfondies : draconm01/jdc-technologie. Ne pas confondre les versions ni les résultats des deux dépôts.
@@ -8,6 +8,9 @@ Mise à jour : 2026-12-07. Version Web : v2.10.3, préversion, qualification non
 - Six factions ; format de 60 cartes retenu selon les décisions de conversation, à recouper avec le code si nécessaire.
 - 238 WebP externes et 238 références uniques selon QA_STATUS_2026-12-07.md.
 - Qualification fonctionnelle : voir [TEST_REPORT.md](TEST_REPORT.md). Priorité : approfondir la non-régression et les performances. Essai sur Android physique mis en pause à la demande de l’utilisateur.
+
+## Bilan de la campagne finale locale — 2026-12-07
+Seule campagne complète du cycle de fin : **127/127** fonctionnels Web, **2/2** smoke, **664/664** historiques adaptés, contrôle des 238 médias. L’essai réel Firefox Android reste indisponible. Voir [QA_FINAL_SUMMARY.md](QA_FINAL_SUMMARY.md) pour le périmètre, la comparaison historique et les limites.
 
 ## Affichage Firefox en largeurs mobile et PC — 2026-12-07
 **13/13 ciblés sous Firefox 159 PC** : six tailles, thèmes et fonds de faction, clavier et deux cas de plateau chargé. **4/4 ciblés sous Chromium** en complément. Le mode Firefox en largeur mobile ne simule ni le tactile ni Firefox Android. **118 tests fonctionnels recensés**, sans exécution complète ; jeu inchangé.
