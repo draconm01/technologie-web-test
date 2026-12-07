@@ -18,3 +18,6 @@ Correction de l’accès aux données des tests enregistrée au SHA 986f7d92272c
 
 ## Suite après validation des scripts
 Étape de fiabilisation terminée : 22/22. Aucun bug moteur confirmé nécessitant correction dans cette campagne. Priorité suivante : concevoir des scénarios reproductibles de parties complètes avec les six factions et les trois niveaux IA, assertions de victoire/défaite et limites de durée ; vérifier ensuite la non-régression. Ne pas fusionner main.
+
+## Priorité après ajout de la matrice
+Consulter les runs 47800825686 et 47800825718, ainsi que ceux du dernier SHA si disponibles ; vérifier les 40 tests attendus, analyser les traces des éventuels échecs (pilote, délai ou moteur), puis corriger et relancer sans réduire les assertions. Étendre ensuite les stratégies, graines et technologies, puis non-régression approfondie. Ne pas fusionner main.
