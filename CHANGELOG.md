@@ -9,3 +9,6 @@
 - Qualification fonctionnelle séparée ; résultats non encore validés (voir TEST_REPORT.md).
 
 Ne pas inventer les versions intermédiaires : consulter les commits et rapports historiques au besoin. Pour chaque évolution future, noter date, version, commit/PR, changements, impact et tests réellement exécutés.
+
+## 2026-12-07 — audit de reprise
+Vérification des six documents, comparaison main/branche au SHA c27c699f04bffd196b13f450c93a9eca2894ceab et recoupement des deux runs Actions. Bilan fonctionnel 1/22 ; médias et smoke réussis. Documentation uniquement, aucun nouveau test ni modification du jeu.
