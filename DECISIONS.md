@@ -1,5 +1,10 @@
 # Registre des décisions
 
+## 2026-12-07 — fusion de v2.10.3 validée (décision appliquée)
+L’utilisateur a choisi « Valider la fusion vers main » pour le candidat Web [`114b0d3`](https://github.com/draconm01/technologie-web-test/commit/114b0d305a6239bcb11fc76fac1aebd4cd4db0a0). [PR #1](https://github.com/draconm01/technologie-web-test/pull/1) fusionnée au commit [`4fd12b7f44aa824a7042e8bc9443bf2bbbf01a25`](https://github.com/draconm01/technologie-web-test/commit/4fd12b7f44aa824a7042e8bc9443bf2bbbf01a25). Cette validation ne vaut que pour cette fusion ; toute fusion ultérieure requiert un nouvel accord. La publication ne valide pas Firefox Android, Safari sur iPhone ni les performances sur appareils réels. L’essai sur Android physique reste en pause.
+
+Les décisions ci-dessous restent applicables dans leur périmètre ; les autorisations de correctifs et les anciennes cadences explicitement historiques ne sont pas de nouvelles consignes de travail.
+
 ## Décisions de projet rapportées dans les échanges
 - Stabiliser v2.10.3 avant de reprendre les évolutions.
 - Conserver le format de 60 cartes ; expérimentation 45 cartes abandonnée.
