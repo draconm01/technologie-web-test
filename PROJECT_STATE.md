@@ -17,3 +17,6 @@ Au SHA c27c699f04bffd196b13f450c93a9eca2894ceab : branche 12 commits devant main
 
 ## Fiabilisation des tests — 2026-12-07
 Commit de test 986f7d92272c723cfc402674108c57d45bb77a3d : seul tests/functional-qualification.spec.cjs modifié. PR #1 en brouillon. Relance CI déclenchée ; qualification NO GO jusqu’aux preuves. Voir TEST_REPORT.md.
+
+## Résultat vérifié de la campagne
+22/22 scénarios fonctionnels réussis au SHA 986f7d92272c723cfc402674108c57d45bb77a3d ; les deux jobs Actions réussis. NO GO global maintenu : parties complètes, non-régression approfondie, responsive/Android et performances restent à qualifier.
