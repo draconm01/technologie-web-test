@@ -62,3 +62,55 @@ test('malformed backup is rejected without replacing the active game',async({pag
  const after=await page.evaluate(()=>({faction:game.p.fid,turn:game.turn,phase:game.phase}));
  expect(after).toEqual(before);
 });
+
+
+test('valid portable backup restores the chosen faction and AI level',async({page})=>{
+ const errors=[];
+ page.on('pageerror',error=>errors.push(error.message));
+ await page.goto(base,{waitUntil:'domcontentloaded'});
+ await page.locator('.home-menu [data-act="new"]').click();
+ await page.locator('[data-act="faction"][data-id="nyx"]').click();
+ await page.locator('[data-act="aidifficulty"][data-id="expert"]').click();
+ await page.locator('[data-act="opponentmode"][data-mode="manual"]').click();
+ await page.locator('[data-act="opponentpicker"]').click();
+ await page.locator('[data-act="opponentpick"][data-id="helios"]').click();
+ await page.locator('[data-act="start"]').click();
+ const expected=await page.evaluate(()=>({faction:game.p.fid,opponent:game.a.fid,ai:game.aiDifficulty,turn:game.turn,phase:game.phase}));
+ await page.locator('[data-act="home"]').first().click();
+ await page.locator('.home-menu [data-act="backup"]').click();
+ const downloadPromise=page.waitForEvent('download');
+ await page.locator('[data-act="backup-export"]').click();
+ const download=await downloadPromise;
+ const bytes=require('node:fs').readFileSync(await download.path());
+ const payload=JSON.parse(bytes.toString('utf8'));
+ expect(payload.game).toBeTruthy();
+ expect(payload.game.p.fid).toBe('nyx');
+ await page.locator('#backupImportFile').setInputFiles({name:'portable.json',mimeType:'application/json',buffer:bytes});
+ await expect(page.locator('[data-act="backup-commit"]')).toBeVisible();
+ await page.locator('[data-act="backup-commit"]').click();
+ const actual=await page.evaluate(()=>({faction:game.p.fid,opponent:game.a.fid,ai:game.aiDifficulty,turn:game.turn,phase:game.phase}));
+ expect(actual).toEqual(expected);
+ await page.reload({waitUntil:'domcontentloaded'});
+ const restored=await page.evaluate(()=>({faction:game?.p?.fid,opponent:game?.a?.fid,ai:game?.aiDifficulty,turn:game?.turn,phase:game?.phase}));
+ expect(restored).toEqual(expected);
+ expect(errors).toEqual([]);
+});
+
+test('import cancellation preserves the current game',async({page})=>{
+ await page.goto(base,{waitUntil:'domcontentloaded'});
+ await page.locator('.home-menu [data-act="new"]').click();
+ await page.locator('[data-act="start"]').click();
+ const before=await page.evaluate(()=>({faction:game.p.fid,turn:game.turn,phase:game.phase}));
+ await page.locator('[data-act="home"]').first().click();
+ await page.locator('.home-menu [data-act="backup"]').click();
+ const downloadPromise=page.waitForEvent('download');
+ await page.locator('[data-act="backup-export"]').click();
+ const download=await downloadPromise;
+ const bytes=require('node:fs').readFileSync(await download.path());
+ await page.locator('#backupImportFile').setInputFiles({name:'valid.json',mimeType:'application/json',buffer:bytes});
+ await expect(page.locator('[data-act="backup-cancel"]')).toBeVisible();
+ await page.locator('[data-act="backup-cancel"]').click();
+ await expect(page.locator('[data-act="backup-commit"]')).toHaveCount(0);
+ const after=await page.evaluate(()=>({faction:game.p.fid,turn:game.turn,phase:game.phase}));
+ expect(after).toEqual(before);
+});
