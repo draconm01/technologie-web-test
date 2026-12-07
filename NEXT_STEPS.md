@@ -27,3 +27,6 @@ Consulter les runs 47800825686 et 47800825718, ainsi que ceux du dernier SHA si 
 
 ## Priorité après extension — 2026-12-07
 Vérifier les runs 47812940981 et 47812940974 et le décompte de 76 tests ; analyser les traces et le nombre d'actions technologiques, distinguer défaut du pilote et bug moteur. Ensuite compléter les effets/cibles/réactions insuffisamment couverts, examiner la compatibilité des 664 tests historiques et la non-régression. Ne pas fusionner main.
+
+## Audit de reprise — 2026-12-07 (matrice étendue)
+Priorité immédiate : reproduire les deux échecs technology (graines 20263212 et 20263310), inspecter le ciblage UI, la séquence persistée et les traces ; distinguer pilote et moteur avant correction. Relancer les deux scénarios puis les 76 tests et smoke. Ne pas réduire les assertions ni fusionner main.
