@@ -53,3 +53,6 @@ Aucun changement des règles, cartes, factions, IA ni moteur dans cette campagne
 
 ## Actualisation des preuves — 2026-12-07
 Le statut historique NON EXÉCUTÉS ci-dessus est désormais dépassé : run 47792850252 au SHA c27c699f04bffd196b13f450c93a9eca2894ceab, 1 réussi (export JSON), 21 échoués. Voir TEST_REPORT.md pour les preuves et NEXT_STEPS.md pour la priorité. NO GO.
+
+## Campagne de fiabilisation — 2026-12-07
+Tests corrigés au SHA 986f7d92272c723cfc402674108c57d45bb77a3d ; 22 scénarios conservés. Deux runs CI déclenchés, résultats en attente au premier contrôle. Références et prochaines étapes dans TEST_REPORT.md et NEXT_STEPS.md.
