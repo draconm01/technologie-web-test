@@ -28,6 +28,8 @@ jobs:
           curl --fail --silent --show-error http://127.0.0.1:8765/ -o /dev/null
       - name: Chromium smoke and image decoding
         run: npx playwright test --project=chromium
+      - name: Functional qualification (factions, AI, backup)
+        run: npx playwright test --config=playwright.functional.config.cjs
       - name: Upload evidence
         if: always()
         uses: actions/upload-artifact@v4
