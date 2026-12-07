@@ -71,3 +71,6 @@ Tests ciblés uniquement pendant les lots intermédiaires ; une campagne complè
 
 ## Cible disparue pendant la résolution — 2026-12-07
 Trois scénarios d’interface ajoutés : élimination de la cible pendant l’un des deux ordres de résolution et témoin où elle survit aux deux effets. Cas existant renommé pour employer « technologie ». 4/4 ciblés ; aucune campagne complète, aucun changement de jeu.
+
+## Lots Web : réactions, reprise portable et ergonomie — 2026-12-07
+Onze cas ajoutés sur le bouclier après contre, l’export-import d’une réaction et les parcours au clavier et après rotation tactile. 11/11 ciblés en local sous Chromium, 116 recensés, aucune campagne complète ni changement de jeu. Premiers relevés de performance et état des essais d’autres moteurs dans le rapport.

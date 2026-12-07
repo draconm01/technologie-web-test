@@ -9,6 +9,9 @@ Mise à jour : 2026-12-07. Version Web : v2.10.3, préversion, qualification non
 - 238 WebP externes et 238 références uniques selon QA_STATUS_2026-12-07.md.
 - Qualification fonctionnelle : voir [TEST_REPORT.md](TEST_REPORT.md). Priorité : approfondir la non-régression et les performances. Essai sur Android physique mis en pause à la demande de l’utilisateur.
 
+## Lots Web : réactions, reprise portable et ergonomie — 2026-12-07
+**11/11 ciblés** sous Chromium : bouclier après contre (joueur et IA), sauvegarde portable d’une réaction, rotation et clavier. **116 tests fonctionnels recensés**, pas exécutés ensemble. Premières mesures locales consignées ; **4/4 ciblés sous WebKit**, Firefox non exécuté dans le jeu (démarrage bloqué). Jeu inchangé. Dernier bilan complet : **102/102** sur le lot fin de tour précédent.
+
 ## Cible disparue pendant la résolution — 2026-12-07
 Dernier lot : trois nouveaux cas sur deux technologies visant la même unité ; **4/4 ciblés** avec le cas existant. L’ordre de résolution, l’absence d’effet si la cible disparaît, le témoin et l’absence de remboursement sont vérifiés en local. Playwright recense **105 tests fonctionnels** ; la dernière campagne complète reste **102/102 sur le lot précédent**. Aucun changement de jeu. Qualification globale ouverte.
 

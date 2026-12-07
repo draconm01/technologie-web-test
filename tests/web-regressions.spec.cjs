@@ -365,3 +365,183 @@ for (const scenario of [
     expect(errors).toEqual([]);
   });
 }
+
+function openChainedReaction(page, options) {
+  return openReactionFixture(page, ({key, mode, energy, attack, level}) => {
+    const save = JSON.parse(localStorage.getItem(key));
+    const game = save.game;
+    const uid = game.uid + 1;
+    const unit = {id: mode === 'no-combat' ? 'tk_astra' : 'n2', hp: 3, dmg: 0, exhaust: false, entered: 0, bonus: 0};
+    const humanAttacks = mode === 'ai-shield';
+    const combat = mode !== 'no-combat';
+    const friendly = {...unit, uid, atk: humanAttacks ? attack : 2};
+    const enemy = {...unit, uid: uid + 1, atk: humanAttacks ? 2 : attack};
+    const attackers = [humanAttacks ? uid : uid + 1];
+    const stack = combat
+      ? [{kind: 'tech', sid: 1, owner: 'a', id: 't4', target: {team: 'a', uid: enemy.uid}, countered: false}]
+      : [{kind: 'tech', sid: 1, owner: 'p', id: 't4', target: {team: 'p', uid}, countered: false},
+         {kind: 'tech', sid: 2, owner: 'a', id: 't7', target: {stackId: 1}, countered: false}];
+    const reaction = !combat ? {after: 'player_main', phase: 'main1'} :
+      {after: humanAttacks ? 'player_attack' : 'ai_combat', attackers, blocks: {}};
+    Object.assign(game, {uid: enemy.uid, seq: stack.length, phase: 'reaction', reaction, stack,
+      aiDifficulty: level || 'expert', pendingAttack: combat ? attackers : [],
+      aiStage: mode === 'defense' ? 'defense' : null});
+    Object.assign(game.p, {hand: humanAttacks ? ['t7'] : ['t7', 't8'], gold: humanAttacks ? 2 : energy,
+      units: [friendly], mods: [], shield: 0, hp: 20});
+    Object.assign(game.a, {hand: humanAttacks ? ['t8'] : [], gold: humanAttacks ? energy : 0,
+      units: [enemy], mods: [], shield: 0, hp: 20});
+    localStorage.setItem(key, JSON.stringify(save));
+  }, options);
+}
+
+async function playFrontReaction(page) {
+  await page.locator('#handSection [data-act="hand"][data-i="0"]').click({timeout: 8000});
+  await page.locator('[data-act="playselected"]').click({timeout: 8000});
+  return storedGame(page);
+}
+
+for (const s of [
+  {name: 'accepts a paid shield during defense', mode: 'defense', energy: 3, accepted: true},
+  {name: 'disables the shield when the counter consumes the last energy', mode: 'defense', energy: 2, accepted: false},
+  {name: 'rejects a shield outside combat even when affordable', mode: 'no-combat', energy: 3, accepted: false},
+]) {
+  test('human shield after counter: ' + s.name, async ({page}) => {
+    const errors = [];
+    page.on('pageerror', e => errors.push(e.message));
+    await openChainedReaction(page, {...s, attack: 4});
+    const before = await storedGame(page);
+    const counter = await playFrontReaction(page);
+    expect(counter.stack.at(-1)).toMatchObject({id: 't7', owner: 'p', target: {stackId: before.stack.at(-1).sid}});
+    expect(counter.p.gold).toBe(s.energy - 2);
+    expect(counter.p.hand).toEqual(['t8']);
+    if (s.accepted) {
+      const queued = await playFrontReaction(page);
+      expect(queued.stack.slice(0, -1)).toEqual(counter.stack);
+      expect(queued.stack.at(-1)).toMatchObject({id: 't8', owner: 'p'});
+      expect(queued.p.gold).toBe(counter.p.gold - 1);
+      expect(queued.p.hand).toEqual([]);
+    } else if (s.energy === 2) {
+      await expect(page.locator('#handSection [data-act="hand"][data-i="0"]')).toBeDisabled();
+      await expect(page.locator('.reaction-panel [data-act="hand"][data-i="0"]')).toBeDisabled();
+      expect(await storedGame(page)).toEqual(counter);
+    } else {
+      await playFrontReaction(page);
+      await expect(page.locator('#toast')).toContainText('condition de réaction non remplie');
+      const rejected = await storedGame(page);
+      expect(rejected.stack).toEqual(counter.stack);
+      expect(rejected.p.hand).toEqual(counter.p.hand);
+      expect(rejected.p.gold).toBe(counter.p.gold);
+    }
+    await page.locator('[data-act="resolveReact"]').click({timeout: 8000});
+    const after = await storedGame(page);
+    expect(after.phase).toBe('main1');
+    expect(after.reaction).toBeNull();
+    expect(after.stack).toEqual([]);
+    expect(after.p.shield).toBe(0);
+    expect(after.p.hp).toBe(20 - (s.mode === 'no-combat' ? 0 : s.accepted ? 1 : 4));
+    expect(errors).toEqual([]);
+  });
+}
+
+for (const s of [
+  ...['discovery', 'strategic', 'expert'].map(level => ({name: level, level, attack: 4, energy: 1, shield: true})),
+  {name: 'expert with zero energy', level: 'expert', attack: 4, energy: 0, shield: false},
+  {name: 'expert with only one direct damage', level: 'expert', attack: 1, energy: 1, shield: false},
+]) {
+  test('AI shield after counter: ' + s.name, async ({page}) => {
+    const errors = [];
+    page.on('pageerror', e => errors.push(e.message));
+    await openChainedReaction(page, {...s, mode: 'ai-shield'});
+    const before = await storedGame(page);
+    expect(before.aiDifficulty).toBe(s.level);
+    const staged = await playFrontReaction(page);
+    expect(staged.stack.map(e => e.id)).toEqual(s.shield ? ['t4', 't7', 't8'] : ['t4', 't7']);
+    expect(staged.stack[1]).toMatchObject({owner: 'p', target: {stackId: before.stack[0].sid}});
+    if (s.shield) expect(staged.stack[2]).toMatchObject({owner: 'a'});
+    expect(staged.a.gold).toBe(s.energy - Number(s.shield));
+    expect(staged.a.hand).toEqual(s.shield ? [] : ['t8']);
+    expect(Boolean(staged.reaction.aiShieldUsed)).toBe(s.shield);
+    await page.locator('[data-act="resolveReact"]').click({timeout: 8000});
+    const after = await storedGame(page);
+    expect(after.phase).toBe('main2');
+    expect(after.stack).toEqual([]);
+    expect(after.a.shield).toBe(0);
+    expect(after.a.hp).toBe(20 - (s.attack - (s.shield ? 3 : 0)));
+    expect(after.a.units[0].bonus).toBe(0);
+    expect(errors).toEqual([]);
+  });
+}
+
+test('portable reaction restores a paid counter in a fresh browser context', async ({page, browser}) => {
+  await openChainedReaction(page, {mode: 'no-combat', energy: 3, attack: 4});
+  const pending = await playFrontReaction(page);
+  expect(pending.stack.map(entry => entry.id)).toEqual(['t4', 't7', 't7']);
+  expect(pending.p.gold).toBe(1);
+  await page.locator('header [data-act="home"]').click({timeout: 8000});
+  await page.locator('.home-menu [data-act="backup"]').click({timeout: 8000});
+  const downloadPromise = page.waitForEvent('download', {timeout: 8000});
+  await page.locator('[data-act="backup-export"]').click({timeout: 8000});
+  const file = await (await downloadPromise).path();
+  const bytes = require('node:fs').readFileSync(file);
+  expect(JSON.parse(bytes).game.stack).toEqual(pending.stack);
+  const target = await browser.newContext({acceptDownloads: true});
+  try {
+    const other = await target.newPage();
+    const errors = [];
+    other.on('pageerror', e => errors.push(e.message));
+    await other.goto(base);
+    expect(await storedGame(other)).toBeUndefined();
+    await other.locator('.home-menu [data-act="backup"]').click({timeout: 8000});
+    await other.locator('#backupImportFile').setInputFiles({name: 'reaction.json', mimeType: 'application/json', buffer: bytes});
+    const approval = other.locator('[data-act="backup-commit"]');
+    const toast = other.locator('#toast:not(.hidden)');
+    await expect(approval.or(toast).first()).toBeVisible({timeout: 8000});
+    expect(await approval.isVisible(), 'Portable import: ' + (await toast.allTextContents()).join(' ')).toBe(true);
+    await other.locator('[data-act="backup-commit"]').click({timeout: 8000});
+    await other.locator('.home-modal [data-act="resume"]').click({timeout: 8000});
+    await expect(other.locator('.reaction-panel')).toBeVisible({timeout: 8000});
+    const restored = await storedGame(other);
+    expect(restored).toMatchObject({phase: 'reaction', reaction: pending.reaction, seq: pending.seq});
+    expect(restored.stack).toEqual(pending.stack);
+    expect(restored.p.gold).toBe(pending.p.gold);
+    expect(restored.p.hand).toEqual(pending.p.hand);
+    await other.locator('[data-act="resolveReact"]').click({timeout: 8000});
+    const after = await storedGame(other);
+    expect(after.phase).toBe('main1');
+    expect(after.stack).toEqual([]);
+    expect(after.p.gold).toBe(pending.p.gold);
+    expect(after.p.units[0].bonus).toBe(pending.p.units[0].bonus + 3);
+    expect(errors).toEqual([]);
+  } finally {
+    await target.close();
+  }
+});
+
+test.describe('mobile rotation', () => {
+  test.use({viewport: {width: 412, height: 839}, isMobile: true, hasTouch: true, deviceScaleFactor: 1});
+  test('mobile rotation retains a live reaction stack and its touch controls', async ({page}) => {
+    const errors = [];
+    page.on('pageerror', e => errors.push(e.message));
+    await openChainedReaction(page, {mode: 'defense', energy: 3, attack: 4});
+    await page.locator('#handSection [data-act="hand"][data-i="0"]').tap({timeout: 8000});
+    await page.locator('[data-act="playselected"]').tap({timeout: 8000});
+    const pending = await storedGame(page);
+    expect(pending.stack.map(e => e.id)).toEqual(['t4', 't7']);
+    for (const viewport of [{width: 839, height: 412}, {width: 412, height: 839}]) {
+      await page.setViewportSize(viewport);
+      await expect(page.locator('.reaction-panel')).toBeVisible({timeout: 8000});
+      await expect(page.locator('[data-act="resolveReact"]')).toBeEnabled({timeout: 8000});
+      const dims = await page.evaluate(() => [document.documentElement.scrollWidth, document.documentElement.clientWidth]);
+      expect(dims[0]).toBeLessThanOrEqual(dims[1] + 1);
+      expect(await storedGame(page)).toEqual(pending);
+    }
+    await page.locator('#handSection [data-act="hand"][data-i="0"]').tap({timeout: 8000});
+    await page.locator('[data-act="playselected"]').tap({timeout: 8000});
+    expect((await storedGame(page)).stack.at(-1)).toMatchObject({id: 't8', owner: 'p'});
+    await page.locator('[data-act="resolveReact"]').tap({timeout: 8000});
+    const after = await storedGame(page);
+    expect(after.stack).toEqual([]);
+    expect(after.p.hp).toBe(19);
+    expect(errors).toEqual([]);
+  });
+});

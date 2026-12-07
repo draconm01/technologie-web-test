@@ -22,7 +22,7 @@ Date : 2026-12-07. Source : `draconm01/jdc-technologie`, branche `qa/v310-functi
 2. Exécuter le jeu Web réel (HTTP) ; pas de substitution du HTML autonome, du moteur ni d'un simulateur comme cible.
 3. Décrire le niveau de couverture : interface réelle, sauvegarde synthétique + interface, comparaison moteur, ou simulateur seulement.
 4. Préserver les assertions métier, graines, factions et niveaux IA ; documenter toute adaptation nécessaire.
-5. Exécuter les tests ciblés, puis la suite Web entière, médias et smoke sur le **même SHA** ; enregistrer commande, environnement, réussis/échoués/ignorés.
+5. Pendant les travaux, exécuter uniquement les tests ciblés. À la fin de l’ensemble des travaux, exécuter la suite Web entière, médias et smoke sur le **même candidat final** ; enregistrer commande, environnement, réussis/échoués/ignorés.
 6. Ne compter un test historique comme transféré que si son équivalence est démontrée ; ne pas additionner les 93 tests Web aux 664 comme s'ils étaient disjoints.
 7. Ne modifier ni gameplay, ni cartes, ni équilibrage, ni `main`.
 
@@ -50,11 +50,11 @@ Les lignes ci-dessous concernent des invariants vérifiés ou à vérifier, pas 
 
 | Cas historique dans `advanced.spec.cjs` | Couverture côté Web | Écart à combler |
 |---|---|---|
-| `counter seed …` (3 graines) | Les nouveaux cas comparent, par clic réel, le même sort létal avec et sans contre et vérifient le sort de l’unité et la pile. | Invariant couvert, mais pas les trois états complets de référence ni la décision de l’IA ; aucun de ces trois scénarios historiques n’est compté comme entièrement transféré. |
+| `counter seed …` (3 graines) | Les nouveaux cas comparent, par clic réel, la même technologie létale avec et sans contre et vérifient si l’unité survit et la pile. | Invariant couvert, mais pas les trois états complets de référence ni la décision de l’IA ; aucun de ces trois scénarios historiques n’est compté comme entièrement transféré. |
 | `double-counter seed …` (3) | Contre sur contre déjà vérifié avec un bonus appliqué une seule fois. | Effet comparé différent et pas d’oracle d’état complet ; ne pas dupliquer simplement les tests. |
 | `missing-target seed …` (3) | Cible absente au départ et séquence de deux technologies offensives sur une cible commune, avec les deux ordres et un témoin. | Invariant couvert, mais pas de comparaison des états historiques complets sur les trois graines. |
 | `cleanup seed …` (3) | Cas dédié via la fin du tour : bonus et dégâts temporaires remis à zéro sur une unité survivante, avant le prochain tour du joueur. | Invariant couvert, comparaison d’état complet non établie. |
-| `resume seed …` (3) | Retour à la phase d’origine après résolution vérifié ; redémarrage du navigateur vérifié séparément en profil mobile émulé. | Comparaison d’état historique non établie. |
+| `resume seed …` (3) | Retour à la phase d’origine après résolution vérifié ; redémarrage du navigateur vérifié séparément en profil mobile émulé. | Un aller-retour via fichier portable pendant une réaction est aussi couvert ; comparaison d’état historique non établie. |
 | `energy seed …` (3) | Recharge du joueur après le bouclier et trois cas Web du second joueur : bonus initial, report unique et absence de report à solde nul. | Invariants couverts, comparaison des états historiques complets non établie. |
 | `counter policy …` (6) | Les parties Web couvrent des réactions de l’IA, mais le nouveau test ne met pas à l’épreuve sa décision. | Comparaison des deux camps et trois niveaux, avec oracle adapté. |
 
@@ -65,3 +65,6 @@ Quatre nouveaux cas d’interface passent ; 102/102 fonctionnels, 2/2 smoke et 2
 
 ## Validation Web du lot de cible disparue — 2026-12-07
 **4/4 ciblés**, dont trois nouveaux cas et le cas existant renommé. 105 tests recensés, pas de campagne complète. Le rapprochement du comportement est établi sans réexécution des trois cas historiques ni oracle d’état complet. Voir [TEST_REPORT.md](TEST_REPORT.md).
+
+## Bouclier après contre, reprise et ergonomie — 2026-12-07
+11/11 ciblés sous Chromium. Le comportement « bouclier après contre » est vérifié sur l’interface pour le joueur et via la décision du jeu côté IA sur les trois niveaux. Cette preuve ne compare pas l’IA à un simulateur historique et ne transfère pas les six cas `counter policy …`. Le parcours de reprise portable d’une pile payée complète les contrôles de reprise. Les 664 tests historiques restent distincts ; aucune relance de leur campagne.

@@ -62,3 +62,32 @@ for (const {name, width, height, mobile} of screens) {
     });
   });
 }
+
+async function keyboardActivate(page, selector) {
+  const button = page.locator(selector);
+  await expect(button).toBeVisible({timeout: 8000});
+  for (let i = 0; i < 80; i++) {
+    if (await button.evaluate(el => el === document.activeElement)) {
+      await page.keyboard.press('Enter');
+      return;
+    }
+    await page.keyboard.press('Tab');
+  }
+  throw Error('Could not reach an essential control using Tab: ' + selector);
+}
+
+test('desktop keyboard completes the essential journey without pointer or forced focus', async ({page}) => {
+  const errors = [];
+  page.on('pageerror', e => errors.push(e.message));
+  await page.goto(base);
+  await keyboardActivate(page, '.home-menu [data-act="new"]');
+  await keyboardActivate(page, '[data-act="faction"][data-id="nexus"]');
+  await keyboardActivate(page, '[data-act="start"]');
+  await expect(page.locator('#fieldSection')).toBeVisible();
+  await keyboardActivate(page, '[data-act="combat"]');
+  await keyboardActivate(page, '[data-act="backattack"]');
+  await keyboardActivate(page, 'header [data-act="home"]');
+  await keyboardActivate(page, '.home-modal [data-act="resume"]');
+  await expect(page.locator('[data-act="combat"]')).toBeVisible();
+  expect(errors).toEqual([]);
+});
