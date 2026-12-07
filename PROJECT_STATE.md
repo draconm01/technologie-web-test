@@ -12,6 +12,9 @@ Mise à jour : 2026-12-07. Version Web : v2.10.3, préversion, qualification non
 ## Correctif du passage en réaction — 2026-12-07
 Sur la branche QA, un ciblage réussi qui ouvre une nouvelle réaction affiche désormais la fenêtre et sauvegarde la partie. Les règles et l’équilibrage ne changent pas. Validation locale : 2/2 cas ciblés, 76/76 tests fonctionnels, 2/2 smoke et 238 WebP. Qualification globale encore ouverte ; `main` reste inchangée.
 
+## Adaptation navigateur mobile et PC — 2026-12-07
+Le parcours principal est un critère de qualification sur écrans tactiles et PC. Six formats Chromium vérifiés (320 à 1920 px, dont mobile paysage) : accueil, réglages en grands caractères, choix de faction, plateau, combat et reprise sans débordement horizontal de la page. Ces contrôles ne remplacent pas un essai sur appareil physique ou sur d’autres moteurs de navigateur.
+
 ## Premier lot de non-régression Web — 2026-12-07
 Deux contrôles d’interface historiques ont été réécrits pour le Web et deux cas de bouclier ont été ajoutés ; le cas de contre Nexus vérifie aussi le refus d’une cible avant le clic valide. Jeu inchangé. Campagne Web locale : **80/80**. Ces preuves ne requalifient pas les 664 tests sur le Web.
 

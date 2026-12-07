@@ -41,3 +41,6 @@ Rafraîchissement et sauvegarde si un clic valide sur une unité ouvre une nouve
 
 ## 2026-12-07 — premier lot de non-régression transféré au Web
 Quatre nouveaux tests Web (deux parcours d’interface et deux cas de bouclier) ; ciblage Nexus renforcé dans le scénario de contre existant. Campagne locale 80/80. Code et règles du jeu inchangés.
+
+## 2026-12-07 — couverture mobile et PC
+Ajout de six contrôles Chromium du parcours principal pour des tailles d’écran mobiles et PC. 6/6 en local ; le jeu et les médias sont inchangés.

@@ -1,5 +1,8 @@
 # Prochaines étapes
 
+## Adaptation mobile et PC
+Les six formats Chromium émulés passent sur le parcours principal. Compléter lors de la qualification avec tests des écrans denses en cours de partie, rotation à chaud, navigation clavier complète et autres moteurs de navigateur. Les essais physiques restent en pause. Conserver les vérifications responsive dans les campagnes Web suivantes.
+
 ## Priorité après le premier lot de non-régression
 Continuer par **contre sur contre**, disparition de la cible avant résolution, et absorption totale du bouclier. Préférer des tests du jeu Web à travers l’interface, avec scénario et assertions métier identifiés. Ne pas substituer un HTML Web à la référence autonome figée pour revendiquer les anciens résultats. Conserver les tests de parité du moteur en référence tant qu’il n’existe pas d’oracle de comparaison adapté au Web. Android physique en pause. Pas de GitHub Actions ni de fusion vers `main`.
 

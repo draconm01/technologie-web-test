@@ -11,3 +11,6 @@ Ces décisions de conversation ne constituent pas une preuve d’implémentation
 
 ## 2026-12-07 — correctif autorisé sur la branche QA
 L’utilisateur a approuvé dans le fil de travail le correctif ciblé de l’affichage et de la sauvegarde lors de l’ouverture d’une réaction (option « Appliquer et tester »). Autorisation limitée à la branche QA et aux tests locaux ; pas de GitHub Actions ni de fusion vers `main`.
+
+## 2026-12-07 — critère de validation mobile et PC
+La version Web doit rester jouable et lisible dans un navigateur mobile tactile comme sur PC au clavier et à la souris. Tester les mêmes parcours essentiels sur mobile portrait et paysage et sur PC, sans débordement horizontal de la page ; autoriser le défilement interne prévu (par exemple une rangée de cartes). L’essai Android physique reste en pause.
