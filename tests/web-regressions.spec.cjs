@@ -158,3 +158,29 @@ test('a phase shield fully absorbs a direct attack worth three damage', async ({
   expect(after.p.shield).toBe(0);
   expect(after.log.some(entry => /3\s*dégât\(s\) direct\(s\) absorbé/.test(entry.t))).toBe(true);
 });
+
+ 
+// Ported coverage from historical advanced shield-residual/total scenarios.
+// These use the actual Web UI; no historical engine bridge or production change.
+for (const attack of [1, 2, 5]) {
+  test(`phase shield absorbs at most three damage from an attack of ${attack}`, async ({page}) => {
+    await openShieldFixture(page, 1, attack);
+    const before = await storedGame(page);
+    const errors = [];
+    page.on('pageerror', error => errors.push(error.message));
+    await page.locator('#handSection [data-act="hand"][data-i="0"]').click();
+    await page.locator('[data-act="playselected"]').click();
+    const staged = await storedGame(page);
+    expect(staged.p.gold).toBe(before.p.gold - 1);
+    expect(staged.p.hand).toEqual([]);
+    expect(staged.stack).toMatchObject([{owner: 'p', id: 't8'}]);
+    await page.locator('[data-act="resolveReact"]').click();
+    const after = await storedGame(page);
+    expect(after.phase).not.toBe('reaction');
+    expect(after.stack).toEqual([]);
+    expect(after.p.hp).toBe(before.p.hp - Math.max(0, attack - 3));
+    expect(after.p.shield).toBe(0);
+    expect(after.p.gold).toBe(staged.p.gold);
+    expect(errors).toEqual([]);
+  });
+}
