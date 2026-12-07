@@ -8820,12 +8820,14 @@ function clearDefenseAssignments(){
 }
 function chooseUnit(team,uid){if(!game)return;const unit=side(team).units.find(u=>u.uid===uid);if(!unit)return;
  if(['main1','main2','reaction'].includes(game.phase)&&ui.pick!==null&&ui.cardReady===true){const c=C[game.p.hand[ui.pick]];
-  const ok=game.phase==='reaction'?(legalTech('p',c,{team,uid})?(playReactionCard(ui.pick,{team,uid}),true):false):useCard('p',ui.pick,{team,uid});
+  const wasReacting=game.phase==='reaction';
+  const ok=wasReacting?(legalTech('p',c,{team,uid})?(playReactionCard(ui.pick,{team,uid}),true):false):useCard('p',ui.pick,{team,uid});
   if(game.phase!=='reaction'){
    if(ok){ui.pick=null;ui.cardReady=false;ui.unitPick=null}
    else toast(c?.effect==='heal'?'Cette unité est intacte ou ne peut être réparée.':'Cible incompatible avec cette technologie.');
    show();
   }else if(!ok)toast('Cible incompatible avec cette réaction.');
+  else if(!wasReacting)show(); // Render and persist the newly opened reaction window.
   return;
  }
  if(game.phase==='select_attack'&&team==='p'){if(!canAttack(unit,game.p)){toast('Cette unité ne peut pas attaquer maintenant.');return}if(ui.attackers.includes(uid))ui.attackers=ui.attackers.filter(n=>n!==uid);else ui.attackers.push(uid);showPreserveCombatView();return}

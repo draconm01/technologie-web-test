@@ -35,3 +35,6 @@ Les deux runs de ce SHA confirment 74/76, avec les mêmes deux échecs de ciblag
 
 ## 2026-12-07 — diagnostic local du ciblage
 Deux échecs reproduits sur `3375c0e` ; absence d’affichage et de sauvegarde au passage en réaction confirmée après clic réel. Un prototype local valide les deux scénarios ciblés. Ce commit ne contient que la documentation.
+
+## 2026-12-07 — correctif ciblé de l’ouverture de la réaction
+Rafraîchissement et sauvegarde si un clic valide sur une unité ouvre une nouvelle fenêtre de réaction. Aucun changement de règles, cartes ou équilibre. Vérification du bouton, de la pile sauvegardée et de la résolution du contre dans les deux scénarios de régression. 76/76 tests fonctionnels et 2/2 smoke sous Chromium local ; aucune fusion.

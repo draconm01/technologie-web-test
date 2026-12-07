@@ -8,3 +8,6 @@
 - Utiliser des documents légers comme point de reprise plutôt que l’historique complet des chats.
 
 Ces décisions de conversation ne constituent pas une preuve d’implémentation. En cas de divergence avec le dépôt, documenter l’écart et demander arbitrage avant modification fonctionnelle. Toute nouvelle décision doit être datée, motivée et associée à sa source.
+
+## 2026-12-07 — correctif autorisé sur la branche QA
+L’utilisateur a approuvé dans le fil de travail le correctif ciblé de l’affichage et de la sauvegarde lors de l’ouverture d’une réaction (option « Appliquer et tester »). Autorisation limitée à la branche QA et aux tests locaux ; pas de GitHub Actions ni de fusion vers `main`.

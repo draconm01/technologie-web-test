@@ -1,6 +1,9 @@
 # Prochaines étapes
 
-## Étape suivante après diagnostic — 2026-12-07
+## Priorité après correction — 2026-12-07
+Vérifier sur un vrai téléphone Android, sur cet état exact du jeu : affichage de la réaction après un ciblage, bouton utilisable, sauvegarde et reprise à cet instant, puis résolution et retour à la phase d’origine. Le smoke à largeur mobile sous Chromium n’est pas un essai sur appareil. Ensuite, établir les mesures de performance et vérifier la compatibilité des suites historiques avant toute qualification finale. Pas de GitHub Actions ni de fusion vers `main`.
+
+## Historique : étape suivant le diagnostic — 2026-12-07
 Si la correction est approuvée, rafraîchir l’interface et sauvegarder lorsqu’un ciblage valide fait passer d’une phase principale à une nouvelle réaction. Préserver les règles de ciblage, le contre de l’IA et les réactions déjà ouvertes. Ajouter un scénario à clic réel qui vérifie la présence du bouton, la pile sauvegardée et la résolution du contre, puis relancer localement les tests ciblés, la matrice complète et les smoke tests sur le même état du code. Pas de GitHub Actions ni de fusion vers `main`.
 
 ## Historique : priorité avant diagnostic — 2026-12-07

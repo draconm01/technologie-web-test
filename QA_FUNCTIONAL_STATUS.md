@@ -1,5 +1,7 @@
 # Qualification fonctionnelle TECHNOLOGIE v2.10.3 — état vérifiable
 
+> Historique : les preuves actuelles sont dans [TEST_REPORT.md](TEST_REPORT.md), section « Correction approuvée et matrice locale ». Les constats ci-dessous décrivent des étapes antérieures.
+
 Base stable : `main` au commit `9a2f268eae37fc1c49dc30e7ae1a6dfeb1ece9e2`.
 Branche de travail : `qa/v2103-functional-qualification`.
 
