@@ -3,6 +3,29 @@ const {test,expect}=require('@playwright/test');
 const base=process.env.QA_BASE_URL||'http://127.0.0.1:8765/';
 const factions=['helios','nyx','synode','spectre','biosyn','nexus'];
 const levels=['discovery','strategic','expert'];
+const STORE='technologie_v05_state';
+async function storedGame(page){
+ const state=await page.evaluate(key=>JSON.parse(localStorage.getItem(key)),STORE);
+ expect(state?.game?.p?.fid,'persisted player faction').toBeTruthy();
+ expect(state?.game?.a?.fid,'persisted opponent faction').toBeTruthy();
+ return state.game;
+}
+async function activeGame(page){
+ await expect(page.locator('#fieldSection')).toBeVisible();
+ await expect(page.locator('#handSection')).toBeVisible();
+ await expect.poll(()=>page.evaluate(key=>!!JSON.parse(localStorage.getItem(key))?.game?.p?.fid,STORE)).toBe(true);
+ return storedGame(page);
+}
+async function exportedGame(page){
+ const pending=page.waitForEvent('download');
+ await page.locator('[data-act="backup-export"]').click();
+ const download=await pending;
+ const payload=JSON.parse(require('node:fs').readFileSync(await download.path(),'utf8'));
+ expect(payload.kind).toBe('TECHNOLOGIE_SAUVEGARDE');
+ expect(payload.game?.p?.fid).toBeTruthy();
+ return payload.game;
+}
+const summary=g=>({faction:g.p.fid,opponent:g.a.fid,ai:g.aiDifficulty,turn:g.turn,phase:g.phase});
 test.use({viewport:{width:1280,height:800}});
 test.describe('Functional qualification: new game (no game logic modifications)',()=>{
  for(const level of levels){
@@ -20,17 +43,8 @@ test.describe('Functional qualification: new game (no game logic modifications)'
     const opponent=faction==='helios'?'nyx':'helios';
     await page.locator(`[data-act="opponentpick"][data-id="${opponent}"]`).click();
     await page.locator('[data-act="start"]').click();
-    const state=await page.evaluate(()=>({
-     faction:game?.p?.fid,
-     opponent:game?.a?.fid,
-     level:game?.aiDifficulty,
-     turn:game?.turn,
-     phase:game?.phase,
-     playerHp:game?.p?.hp,
-     opponentHp:game?.a?.hp,
-     playerHand:game?.p?.hand?.length,
-     opponentHand:game?.a?.hand?.length
-    }));
+    const g=await activeGame(page);
+    const state={faction:g.p.fid,opponent:g.a.fid,level:g.aiDifficulty,turn:g.turn,phase:g.phase,playerHp:g.p.hp,opponentHp:g.a.hp,playerHand:g.p.hand.length,opponentHand:g.a.hand.length};
     expect(state).toMatchObject({faction,opponent,level,turn:1,phase:'main1',playerHp:20,opponentHp:20,playerHand:7,opponentHand:8});
     expect(errors).toEqual([]);
    });
@@ -54,12 +68,14 @@ test('malformed backup is rejected without replacing the active game',async({pag
  await page.goto(base,{waitUntil:'domcontentloaded'});
  await page.locator('.home-menu [data-act="new"]').click();
  await page.locator('[data-act="start"]').click();
- const before=await page.evaluate(()=>({faction:game.p.fid,turn:game.turn,phase:game.phase}));
+ const before=await activeGame(page);
  await page.locator('[data-act="home"]').first().click();
  await page.locator('.home-menu [data-act="backup"]').click();
  await page.locator('#backupImportFile').setInputFiles({name:'invalid.json',mimeType:'application/json',buffer:Buffer.from('{"kind":"INVALID","format":1}')});
+ await expect(page.locator('#toast')).toContainText('Import refusé');
  await expect(page.locator('[data-act="backup-commit"]')).toHaveCount(0);
- const after=await page.evaluate(()=>({faction:game.p.fid,turn:game.turn,phase:game.phase}));
+ const after=await exportedGame(page);
+ expect(await storedGame(page)).toEqual(before);
  expect(after).toEqual(before);
 });
 
@@ -75,7 +91,8 @@ test('valid portable backup restores the chosen faction and AI level',async({pag
  await page.locator('[data-act="opponentpicker"]').click();
  await page.locator('[data-act="opponentpick"][data-id="helios"]').click();
  await page.locator('[data-act="start"]').click();
- const expected=await page.evaluate(()=>({faction:game.p.fid,opponent:game.a.fid,ai:game.aiDifficulty,turn:game.turn,phase:game.phase}));
+ const expected=summary(await activeGame(page));
+ expect(expected).toEqual({faction:'nyx',opponent:'helios',ai:'expert',turn:1,phase:'main1'});
  await page.locator('[data-act="home"]').first().click();
  await page.locator('.home-menu [data-act="backup"]').click();
  const downloadPromise=page.waitForEvent('download');
@@ -85,13 +102,30 @@ test('valid portable backup restores the chosen faction and AI level',async({pag
  const payload=JSON.parse(bytes.toString('utf8'));
  expect(payload.game).toBeTruthy();
  expect(payload.game.p.fid).toBe('nyx');
+ // Establish a different active game before restoring the original file.
+ await page.reload({waitUntil:'domcontentloaded'});
+ await page.locator('.home-menu [data-act="new"]').click();
+ await page.locator('[data-act="faction"][data-id="helios"]').click();
+ await page.locator('[data-act="opponentmode"][data-mode="manual"]').click();
+ await page.locator('[data-act="opponentpicker"]').click();
+ await page.locator('[data-act="opponentpick"][data-id="nyx"]').click();
+ await page.locator('[data-act="start"]').click();
+ await page.locator('[data-act="startconfirm"]').click();
+ expect((await activeGame(page)).p.fid).toBe('helios');
+ await page.locator('[data-act="home"]').first().click();
+ await page.locator('.home-menu [data-act="backup"]').click();
  await page.locator('#backupImportFile').setInputFiles({name:'portable.json',mimeType:'application/json',buffer:bytes});
  await expect(page.locator('[data-act="backup-commit"]')).toBeVisible();
  await page.locator('[data-act="backup-commit"]').click();
- const actual=await page.evaluate(()=>({faction:game.p.fid,opponent:game.a.fid,ai:game.aiDifficulty,turn:game.turn,phase:game.phase}));
+ await expect(page.locator('[data-act="resume"]')).toBeVisible();
+ const actual=summary(await storedGame(page));
  expect(actual).toEqual(expected);
  await page.reload({waitUntil:'domcontentloaded'});
- const restored=await page.evaluate(()=>({faction:game?.p?.fid,opponent:game?.a?.fid,ai:game?.aiDifficulty,turn:game?.turn,phase:game?.phase}));
+ await page.locator('[data-act="resume"]').click();
+ await expect(page.locator('#fieldSection')).toBeVisible();
+ await page.locator('[data-act="home"]').first().click();
+ await page.locator('.home-menu [data-act="backup"]').click();
+ const restored=summary(await exportedGame(page));
  expect(restored).toEqual(expected);
  expect(errors).toEqual([]);
 });
@@ -100,17 +134,20 @@ test('import cancellation preserves the current game',async({page})=>{
  await page.goto(base,{waitUntil:'domcontentloaded'});
  await page.locator('.home-menu [data-act="new"]').click();
  await page.locator('[data-act="start"]').click();
- const before=await page.evaluate(()=>({faction:game.p.fid,turn:game.turn,phase:game.phase}));
+ const before=await activeGame(page);
  await page.locator('[data-act="home"]').first().click();
  await page.locator('.home-menu [data-act="backup"]').click();
  const downloadPromise=page.waitForEvent('download');
  await page.locator('[data-act="backup-export"]').click();
  const download=await downloadPromise;
  const bytes=require('node:fs').readFileSync(await download.path());
- await page.locator('#backupImportFile').setInputFiles({name:'valid.json',mimeType:'application/json',buffer:bytes});
+ const candidate=JSON.parse(bytes.toString('utf8'));
+ candidate.game.aiDifficulty=before.aiDifficulty==='expert'?'discovery':'expert';
+ await page.locator('#backupImportFile').setInputFiles({name:'valid.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(candidate))});
  await expect(page.locator('[data-act="backup-cancel"]')).toBeVisible();
  await page.locator('[data-act="backup-cancel"]').click();
  await expect(page.locator('[data-act="backup-commit"]')).toHaveCount(0);
- const after=await page.evaluate(()=>({faction:game.p.fid,turn:game.turn,phase:game.phase}));
+ const after=await exportedGame(page);
+ expect(await storedGame(page)).toEqual(before);
  expect(after).toEqual(before);
 });
