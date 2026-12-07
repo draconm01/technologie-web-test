@@ -1,5 +1,8 @@
 # Prochaines étapes
 
+## Priorité après le premier lot de non-régression
+Continuer par **contre sur contre**, disparition de la cible avant résolution, et absorption totale du bouclier. Préférer des tests du jeu Web à travers l’interface, avec scénario et assertions métier identifiés. Ne pas substituer un HTML Web à la référence autonome figée pour revendiquer les anciens résultats. Conserver les tests de parité du moteur en référence tant qu’il n’existe pas d’oracle de comparaison adapté au Web. Android physique en pause. Pas de GitHub Actions ni de fusion vers `main`.
+
 ## Priorité actuelle — après l’audit de réutilisation
 Test sur Android physique en pause selon la demande du 7 décembre. Étendre par petits lots la couverture du jeu Web à partir des cas historiques, sans reprendre leurs références figées : en priorité les réactions par l’interface (contre, bouclier, énergie insuffisante et cible non admissible). Tester les deux camps lorsque pertinent. En parallèle du futur bilan, mesurer les performances du Web séparément. Ne pas modifier le gameplay sans demande, lancer GitHub Actions ni fusionner vers `main`.
 

@@ -31,7 +31,7 @@ for(const profile of profiles) for(const [li,level] of levels.entries()) for(con
   await page.locator(`[data-act="opponentpick"][data-id="${opponent}"]`).click();
   await page.locator('[data-act="start"]').click();
   await expect(page.locator('#fieldSection')).toBeVisible();
-  let verifiedTargetedCounter=false;
+  let verifiedTargetedCounter=false, verifiedInvalidTarget=false;
   let final,previousTurn=0,stalled=0,previousSignature='';
   try{
    for(let step=0;step<650;step++){
@@ -93,8 +93,23 @@ for(const profile of profiles) for(const [li,level] of levels.entries()) for(con
     if(result.target){
      const {team,uid}=result.target;
      const target=page.locator(`[data-act="unit"].tech-target-valid[data-team="${team}"][data-uid="${uid}"]`);
-     await target.click({timeout:8000});
      const saved=()=>page.evaluate(key=>JSON.parse(localStorage.getItem(key))?.game,STORE);
+     if(seed===20263212&&team==='p'&&!verifiedInvalidTarget){
+      const invalid=page.locator('[data-act="unit"][data-team="a"]:not(.tech-target-valid):not([disabled])').first();
+      if(await invalid.isVisible()){
+       const before=await saved();
+       await invalid.click({timeout:8000});
+       await expect(page.locator('#toast')).toContainText('Cible incompatible');
+       const after=await saved();
+       expect(after.phase).toBe(before.phase);
+       expect(after.seq).toBe(before.seq);
+       expect(after.p.gold).toBe(before.p.gold);
+       expect(after.p.hand).toEqual(before.p.hand);
+       expect(after.stack).toEqual(before.stack);
+       verifiedInvalidTarget=true;
+      }
+     }
+     await target.click({timeout:8000});
      const pending=await saved();
      expect(pending.seq,'Valid technology target must be saved after a real click').toBeGreaterThan(result.beforeSeq);
      expect(pending.p.hand).toHaveLength(result.summary.hands[0]-1);
@@ -132,6 +147,7 @@ for(const profile of profiles) for(const [li,level] of levels.entries()) for(con
    expect(Math.min(...final.hp)).toBeLessThanOrEqual(0);
    expect(final.counted).toBe(true);
    expect(errors).toEqual([]);
+   if(seed===20263212)expect(verifiedInvalidTarget,'Nexus must exercise a rejected target through the UI').toBe(true);
    if(verifyTargetedCounter)expect(verifiedTargetedCounter,'Deterministic game must exercise and resolve a targeted counter').toBe(true);
   }finally{
    await info.attach('match-trace',{body:JSON.stringify({seed,faction,opponent,level,policy:profile.name,final,errors,trace},null,2),contentType:'application/json'});

@@ -62,3 +62,12 @@ Jeu du commit `f4d89050170002465f127f2742a02b3c9b15bff4` inchangé, Chromium 158
 Candidat Web servi par HTTP local : commit `a4c5147548b482a509b6630aee07b245f649a7c3`, même fichier de jeu que le correctif publié. Les suites historiques en Chromium chargent un HTML autonome dont l’empreinte est imposée, et les tests moteur utilisent un adaptateur et une copie de moteur spécifiques. Les exécuter inchangées ne vérifierait donc pas ce candidat. Les contrôles purement simulateur ne valident pas le jeu Web non plus.
 
 Essai de transfert ciblé, sur copie locale : deux contrôles d’interface sans injection moteur, seule la navigation est redirigée vers le véritable site Web servi localement. Menu de neuf actions et conservation du thème clair et de la taille du texte après rechargement : **2/2** (4,8 s ; Chromium 158, Playwright 1.65.1). Ni code de jeu ni scripts historiques publiés. Aucun GitHub Actions. Aucun résultat extrapolé aux 664 tests historiques.
+
+## Non-régression Web, premier lot — 2026-12-07
+Base `4ebfa98518946c717d835909cc8a09f286252fa1`, HTML du jeu identique au correctif précédent (blob `f14357f2cf0f43b419a948c949002fddcfcf2cd6`). Chromium 158.0.8127.0 / Playwright 1.65.1 ; serveur HTTP local. **6/6 contrôles ciblés** (21,6 s) ; **80/80** fonctionnels sur la campagne complète (3,8 min).
+
+- Deux contrôles d’interface réécrits pour servir directement l’application Web : menu et persistance thème/taille du texte.
+- Deux nouveaux cas avec sauvegarde synthétique de départ et actions d’interface réelles : bouclier à 1 énergie, qui absorbe 3 dégâts sur une attaque de 4 ; et bouclier non sélectionnable à 0 énergie, qui ne réduit pas les dégâts. La sauvegarde est préparée par le test, pas par l’utilisateur.
+- Cas existant de ciblage Nexus renforcé : clic sur une unité adverse invalide, message de refus et aucune carte, énergie ou entrée de pile consommée ; ensuite ciblage valide et résolution du contre. Le scénario de contre Spectre reste vérifié.
+
+Les 664 scénarios historiques constituent un inventaire de référence : 2 parcours d’interface, 50 cas avancés, 18 tactiques, 36 de décisions à information cachée et 558 de parité/audit/différentiel. Les deux parcours ont un équivalent directement vérifié sur le Web. Les nouveaux cas de réaction couvrent des comportements issus de la référence, mais ne sont pas un transfert à l’identique des tests historiques. Aucun workflow lancé ni modification du jeu.

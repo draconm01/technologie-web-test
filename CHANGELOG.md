@@ -38,3 +38,6 @@ Deux échecs reproduits sur `3375c0e` ; absence d’affichage et de sauvegarde a
 
 ## 2026-12-07 — correctif ciblé de l’ouverture de la réaction
 Rafraîchissement et sauvegarde si un clic valide sur une unité ouvre une nouvelle fenêtre de réaction. Aucun changement de règles, cartes ou équilibre. Vérification du bouton, de la pile sauvegardée et de la résolution du contre dans les deux scénarios de régression. 76/76 tests fonctionnels et 2/2 smoke sous Chromium local ; aucune fusion.
+
+## 2026-12-07 — premier lot de non-régression transféré au Web
+Quatre nouveaux tests Web (deux parcours d’interface et deux cas de bouclier) ; ciblage Nexus renforcé dans le scénario de contre existant. Campagne locale 80/80. Code et règles du jeu inchangés.
