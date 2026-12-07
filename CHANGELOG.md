@@ -20,3 +20,6 @@ Vérification des six documents, comparaison main/branche au SHA c27c699f04bffd1
 
 ## 2026-12-07 — extension qualification parties complètes
 1893e4c8212c829561060252435401f72cfc28e3 : 18 scénarios. 0b79b242406f12d63562132921f24ae42d62e6ef : inclusion dans la config existante. 1900489fbca58909b6c742c8dd1a36bf80b1a603 : déclenchement CI sur modification du nouveau test et plafond job 40 min. Aucun changement du moteur ni des 22 tests précédents.
+
+## 2026-12-07 — audit et confirmation de la matrice
+Lecture des six documents, comparaison main/branche au SHA 584bc59, vérification ciblée des journaux des runs 47800825686 et 47800825718 : 40/40 chacun, 2/2 smoke et 238 WebP contrôlés. Mise à jour documentaire uniquement ; aucun nouveau test exécuté, aucun changement de gameplay.
