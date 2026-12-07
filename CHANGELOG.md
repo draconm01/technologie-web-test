@@ -17,3 +17,6 @@ Vérification des six documents, comparaison main/branche au SHA c27c699f04bffd1
 986f7d92272c723cfc402674108c57d45bb77a3d : remplacer les lectures ambiguës de game par l’état persisté et les exports réels ; attendre le plateau et la main ; renforcer refus, restauration et annulation. Aucun changement de gameplay. Diff vérifié : un seul fichier de test, +56/-19. Résultats CI à recouper.
 
 - Validation de la correction des scripts : 22/22 en 18,2 s, jobs fonctionnel et Web réussis. Aucun changement du moteur requis pour ces échecs.
+
+## 2026-12-07 — extension qualification parties complètes
+1893e4c8212c829561060252435401f72cfc28e3 : 18 scénarios. 0b79b242406f12d63562132921f24ae42d62e6ef : inclusion dans la config existante. 1900489fbca58909b6c742c8dd1a36bf80b1a603 : déclenchement CI sur modification du nouveau test et plafond job 40 min. Aucun changement du moteur ni des 22 tests précédents.
