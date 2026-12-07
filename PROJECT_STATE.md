@@ -11,3 +11,6 @@ Mise à jour : 2026-12-07. Version Web : v2.10.3, préversion, qualification non
 
 ## Reprise rapide
 Lire ce fichier puis [NEXT_STEPS.md](NEXT_STEPS.md), [CONVENTIONS.md](CONVENTIONS.md), [DECISIONS.md](DECISIONS.md), [TEST_REPORT.md](TEST_REPORT.md) et [CHANGELOG.md](CHANGELOG.md). Vérifier la branche et le dernier commit avant toute action. Lire uniquement les portions de code nécessaires. Ne pas relire les anciens chats ou les logs complets par défaut.
+
+## Vérification de reprise — 2026-12-07
+Au SHA c27c699f04bffd196b13f450c93a9eca2894ceab : branche 12 commits devant main, 0 derrière ; diff limité aux tests, workflows et documentation. Actions : médias et smoke Chromium réussis, qualification fonctionnelle échouée. NO GO maintenu.
