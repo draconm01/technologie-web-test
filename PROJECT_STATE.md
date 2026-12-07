@@ -20,3 +20,6 @@ Commit de test 986f7d92272c723cfc402674108c57d45bb77a3d : seul tests/functional-
 
 ## Résultat vérifié de la campagne
 22/22 scénarios fonctionnels réussis au SHA 986f7d92272c723cfc402674108c57d45bb77a3d ; les deux jobs Actions réussis. NO GO global maintenu : parties complètes, non-régression approfondie, responsive/Android et performances restent à qualifier.
+
+## Campagne de parties complètes — 2026-12-07
+18 scénarios ajoutés (6 factions × 3 IA), tirages déterministes, commandes UI réelles. Config CI étendue à 40 tests au commit 0b79b242406f12d63562132921f24ae42d62e6ef ; résultats non encore confirmés. NO GO maintenu.
