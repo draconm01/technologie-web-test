@@ -1,6 +1,12 @@
 # Rapport synthétique de qualification
 
-Date : 2026-12-07. Verdict actuel : GO technique local pour le périmètre Web testé. Voir la [synthèse finale](QA_FINAL_SUMMARY.md).
+Date : 2026-12-08. État dépôt : `main` à `4fd12b7f44aa824a7042e8bc9443bf2bbbf01a25`, après fusion de la PR #1. Verdict : GO technique local pour le périmètre couvert, pas une validation universelle ni une autorisation de publication. Voir la [synthèse finale](QA_FINAL_SUMMARY.md).
+
+## État après fusion
+Les résultats finaux sont ceux du candidat QA `9f5476bf81acd755dc255e622d1357d03795efd2` : 127/127 fonctionnels Web, 2/2 smoke, 664/664 vérifications historiques adaptées et 238 WebP contrôlés. Ils ont été exécutés localement avec Chromium 158, Playwright 1.65.1 et Node 24.22.3 ; voir le bilan détaillé ci-dessous. Aucun test n’a été relancé sur le commit de fusion `4fd12b7f44aa824a7042e8bc9443bf2bbbf01a25`. Le commit de fusion porte `[skip ci]` ; aucun statut Actions n’y est attaché. Ce constat est distinct des preuves locales réussies et ne les remplace pas.
+
+**Limites ouvertes :** pas d’essai Firefox Android ni Safari iOS sur appareil réel. Les essais PC, largeurs mobiles émulées, Firefox PC et WebKit Linux ne prouvent pas le comportement tactile ni les performances sur ces appareils. Ne pas annoncer leur compatibilité sans contrôle ciblé sur ces supports.
+
 
 ## Preuves documentaires du dépôt Web
 QA_STATUS_2026-12-07.md : audit du commit 14d33c1d927916e729fd8c9bc1b359ab9addbc87 ; 238 WebP et 238 références HTML uniques, aucune correspondance manquante. Déploiement de départ successful. Ce résultat ne prouve pas le chargement effectif ni la jouabilité.
