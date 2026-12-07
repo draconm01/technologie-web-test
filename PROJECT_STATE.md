@@ -14,3 +14,6 @@ Lire ce fichier puis [NEXT_STEPS.md](NEXT_STEPS.md), [CONVENTIONS.md](CONVENTION
 
 ## Vérification de reprise — 2026-12-07
 Au SHA c27c699f04bffd196b13f450c93a9eca2894ceab : branche 12 commits devant main, 0 derrière ; diff limité aux tests, workflows et documentation. Actions : médias et smoke Chromium réussis, qualification fonctionnelle échouée. NO GO maintenu.
+
+## Fiabilisation des tests — 2026-12-07
+Commit de test 986f7d92272c723cfc402674108c57d45bb77a3d : seul tests/functional-qualification.spec.cjs modifié. PR #1 en brouillon. Relance CI déclenchée ; qualification NO GO jusqu’aux preuves. Voir TEST_REPORT.md.
