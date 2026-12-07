@@ -7,7 +7,7 @@ Date : 2026-12-07. Source : `draconm01/jdc-technologie`, branche `qa/v310-functi
 | Suite source | Décompte Playwright | Source de vérité | Adaptation attendue | État |
 |---|---:|---|---|---|
 | `user-journey.spec.cjs` | 2 | Actions de menu, préférences | Parcours sur URL Web | 2 équivalents Web documentés, pas une réexécution des originaux |
-| `advanced.spec.cjs` | 50 | 8 cas × 3 graines, 6 politiques de contre, 18 duels reproductibles, 1 bouclier après contre, 1 groupe de 72 cas | Séparer tests d'interface, invariants moteur et oracle IA ; préserver les assertions | Partiel : plusieurs équivalents Web, 3 cas limites exécutés sur le Web, en échec sur l'assertion d'énergie |
+| `advanced.spec.cjs` | 50 | 8 cas × 3 graines, 6 politiques de contre, 18 duels reproductibles, 1 bouclier après contre, 1 groupe de 72 cas | Séparer tests d'interface, invariants moteur et oracle IA ; préserver les assertions | Partiel : plusieurs équivalents Web, 3 cas limites validés sur le Web après correction du contrôle d’énergie ; correspondance historique à établir par identifiant |
 | `tactical.spec.cjs` | 18 | 6 factions × 3 IA ; 6 sous-cas chacun | Conserver 108 assertions tactiques dans les 18 tests ou les individualiser | Non transféré |
 | `hidden.spec.cjs` | 36 | 6 factions × 3 IA × 2 camps | Contrôle d'indépendance vis-à-vis des informations cachées, oracle isolé | Non transféré |
 | `audit.spec.cjs` | 90 | 6 factions × 5 adversaires × 3 IA | Comparaison d'états et traces avec oracle compatible Web | Non transféré |
@@ -32,7 +32,7 @@ Les suites sources et leur logique de génération ont été inspectées par lec
 
 ## Ordre de travail
 
-1. Diagnostiquer les trois échecs d'énergie des tests limites du bouclier, puis valider le candidat Web (96 tests, smoke et médias).
+1. Étape faite : diagnostiquer et valider les trois cas limites du bouclier sur le candidat Web (96/96, smoke et médias).
 2. Établir la correspondance individuelle des 24 cas avancés paramétrés, sans doublons ; transférer les invariants manquants.
 3. Transférer les 18 tests tactiques (108 sous-cas) et les 36 tests d'information cachée avec oracle.
 4. Porter les 90 tests de parties complètes et les 108 différentiels.
@@ -41,3 +41,6 @@ Les suites sources et leur logique de génération ont été inspectées par lec
 
 ## Vérification ultérieure — 2026-12-07
 Deux campagnes Web existantes sur `7da7b7e` : 93 réussites et 3 échecs, tous sur le solde d'énergie après résolution des trois nouveaux cas limites. Voir [TEST_REPORT.md](TEST_REPORT.md). Aucun de ces trois cas n'est compté comme transféré et validé par ces résultats. Aucun changement dans le décompte historique de 664.
+
+## Validation Web des trois cas limites — 2026-12-07
+Les trois cas passent en local après distinction entre paiement et recharge, puis 96/96 fonctionnels, 2/2 smoke et 238 WebP. Voir [TEST_REPORT.md](TEST_REPORT.md). Ces preuves concernent le Web ; elles ne constituent pas une réexécution des scénarios sources, et le rapprochement exact de leurs identifiants reste à faire.

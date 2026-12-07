@@ -99,3 +99,14 @@ Commit `6c5de939e9bf8a4d5dea3beaca42d930b9cf4b0a` : trois scénarios supplément
 SHA source QA `7da7b7e2bc9f2c4de9a287452e8b5431f9fd0181`. [Campagne fonctionnelle 47836996585](https://github.com/draconm01/technologie-web-test/actions/runs/47836996585) : **93 réussites, 3 échecs sur 96** (4,0 min). [Campagne Web 47836996548](https://github.com/draconm01/technologie-web-test/actions/runs/47836996548) : même bilan (3,2 min) ; contrôle médias et smoke Chromium réussis. Les deux campagnes sont antérieures à cet audit ; aucune relance.
 
 Les trois nouveaux tests (attaques de 1, 2 et 5) franchissent les assertions de paiement initial, retrait de la carte, pile, PV et disparition du bouclier. Tous échouent à la ligne 183 sur `after.p.gold === staged.p.gold` : 2 au lieu de 0. Le contrôle final des erreurs JS, placé après cette assertion, n'a pas été atteint dans ces trois tests. Le résultat ne permet pas de trancher entre gain de début de tour et effet indésirable. **NO GO**, aucun changement du jeu.
+
+## Bouclier après le combat adverse : contrôle d’énergie corrigé — 2026-12-07
+Les trois écarts sur des attaques de 1, 2 et 5 ont été reproduits sur `458bd1e` (0/3 avec les assertions d’origine). La carte est débitée une seule fois (1 → 0). La résolution du combat adverse enchaîne avec le début du tour du joueur : le compteur de tours du joueur avance de 1, la capacité passe de 1 à 2 et la réserve se recharge à 2. Les dégâts reçus sont respectivement 0, 0 et 2. Le test vérifie séparément le coût, le début de tour et la recharge, en conservant les contrôles de dégâts, de pile, de fin du bouclier et d’erreurs JavaScript. Le jeu reste inchangé.
+
+Candidat : base `458bd1e432a58483815f0534b0057ad4616e0ccc`, seul `tests/web-regressions.spec.cjs` modifié (SHA-256 `0b5d19808fda045525e0fbf77ad2a1cf44f4f1fb732e3f0cd388efb2f88725c8`). Jeu inchangé (SHA-256 `68240ef58728aebd28fce0d8aa4e3b1977fab7e385d295a5274736e705ad9d90`). Node 24.22.3, Playwright 1.65.1, Chromium 158.0.8127.0, serveur HTTP local. Configurations Playwright du dépôt avec ajout local du chemin du navigateur et rapporteur `line`.
+
+- `playwright test -c local.functional.cjs --workers=1 --grep 'shield absorbs at most'` : **3/3** (6,6 s).
+- `playwright test -c local.functional.cjs --workers=3 --fully-parallel` : **96/96** (3,7 min).
+- `playwright test -c local.smoke.cjs --workers=1` : **2/2** (6,2 s) ; `node scripts/verify-media.cjs` : **238 WebP**.
+
+Aucun workflow relancé ; pas d’Android physique ni de validation globale des performances ou des 664 cas historiques. **NO GO global maintenu.**

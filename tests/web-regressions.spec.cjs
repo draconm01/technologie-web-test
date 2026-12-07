@@ -180,7 +180,17 @@ for (const attack of [1, 2, 5]) {
     expect(after.stack).toEqual([]);
     expect(after.p.hp).toBe(before.p.hp - Math.max(0, attack - 3));
     expect(after.p.shield).toBe(0);
-    expect(after.p.gold).toBe(staged.p.gold);
+    // Resolving the last reaction in the AI's combat also starts the player's next turn.
+    expect(staged.p.turns).toBe(before.p.turns);
+    expect(staged.p.goldMax).toBe(before.p.goldMax);
+    expect(after.phase).toBe('main1');
+    expect(after.p.turns).toBe(staged.p.turns + 1);
+    expect(after.p.goldMax).toBe(staged.p.goldMax + 1);
+    expect(after.p.gold).toBe(after.p.goldMax);
+    const countPayments = g => g.log.filter(entry => entry.who === 'p' && /^⚡ Coût:/.test(entry.t)).length;
+    expect(countPayments(staged)).toBe(countPayments(before) + 1);
+    expect(countPayments(after)).toBe(countPayments(staged));
+    expect(after.log[0]).toMatchObject({who: 'p', t: /Réserve rechargée/});
     expect(errors).toEqual([]);
   });
 }

@@ -53,3 +53,6 @@ Trois cas de réaction ajoutés : double contre, cible disparue et absorption to
 
 ## Reprise vérifiée : trois cas limites du bouclier — 2026-12-07
 Les deux campagnes existantes sur `7da7b7e` confirment 93/96. L'écart des trois nouveaux tests porte sur l'énergie après résolution du bouclier. Actualisation documentaire uniquement, sans test relancé ni changement du jeu.
+
+## Bouclier après le combat adverse : contrôle d’énergie corrigé — 2026-12-07
+Correction des trois tests de limites du bouclier : vérification distincte du paiement unique et du rechargement au début du nouveau tour. Aucun changement de jeu. En local : 3/3 ciblés, 96/96 fonctionnels, 2/2 smoke et 238 WebP vérifiés.

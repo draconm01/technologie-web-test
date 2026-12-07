@@ -9,7 +9,10 @@ Mise à jour : 2026-12-07. Version Web : v2.10.3, préversion, qualification non
 - 238 WebP externes et 238 références uniques selon QA_STATUS_2026-12-07.md.
 - Qualification fonctionnelle : voir [TEST_REPORT.md](TEST_REPORT.md). Priorité : approfondir la non-régression et les performances. Essai sur Android physique mis en pause à la demande de l’utilisateur.
 
-## État vérifié de la qualification — 2026-12-07
+## Bouclier après le combat adverse : contrôle d’énergie corrigé — 2026-12-07
+Candidat local (base `458bd1e`) : **96/96** fonctionnels, **2/2** smoke Chromium et **238 WebP** vérifiés. Les trois échecs précédents supposaient à tort que la résolution ne changeait pas de tour : le paiement et la recharge sont désormais vérifiés séparément. Jeu et médias inchangés. **NO GO global** : couverture approfondie et performances non qualifiées, Android physique en pause.
+
+## Historique : état vérifié de la qualification — 2026-12-07
 Au commit QA `7da7b7e2bc9f2c4de9a287452e8b5431f9fd0181`, la branche est 62 commits devant `main` (`9a2f268e`), 0 derrière. Le jeu et les médias sont identiques au dernier lot local à 93/93 (`85f5233`) ; seuls des tests et documents ont changé depuis ce lot. Les deux campagnes existantes de la PR comptent **93 réussites et 3 échecs sur 96**. Les trois échecs concernent l'énergie relevée après la résolution du bouclier, pas l'assertion de dégâts. Qualification **NO GO** ; voir [TEST_REPORT.md](TEST_REPORT.md) et [NEXT_STEPS.md](NEXT_STEPS.md).
 
 ## Correctif du passage en réaction — 2026-12-07

@@ -1,6 +1,9 @@
 # Prochaines étapes
 
-## Priorité actuelle : isoler le coût du bouclier de la transition de tour
+## Priorité actuelle : rapprocher les cas avancés historiques des tests Web
+Les limites du bouclier sont validées dans la suite locale. Pour le prochain petit lot, identifier par scénario les cas avancés historiques sur le contre, le nettoyage des effets, la reprise et l’énergie, puis les comparer aux tests Web déjà présents. Commencer par un cas de condition de jeu qui change entre la mise en pile et la résolution, seulement si le registre montre qu'il n'est pas déjà couvert. Conserver les assertions métier et distinguer l'équivalence vérifiée de la simple inspiration. Les 664 tests ne sont pas requalifiés. Android physique en pause ; pas de GitHub Actions ni de fusion vers `main`.
+
+## Historique : isoler le coût du bouclier de la transition de tour
 Rejouer les trois scénarios (attaques de 1, 2 et 5) sous Chromium local sur le candidat QA. Lire uniquement les états avant paiement, après paiement, après résolution et au changement de tour (camp, phase, numéro de tour, énergie et traces pertinentes). Les campagnes existantes donnent 93/96, les trois divergences étant 2 énergies observées pour 0 attendu à la fin de la résolution. Déterminer si la transition crédite normalement l'énergie ; si oui, corriger la mesure du test en conservant la preuve d'un paiement unique et du gain attendu. Si le jeu est en cause, documenter la reproduction et obtenir l'accord avant toute modification. Ensuite, relancer les trois cas, la suite complète, les smoke et l'intégrité médias sur le même candidat. Android physique en pause ; pas de GitHub Actions ni de fusion vers `main`.
 
 ## Historique : priorité après le deuxième lot fonctionnel
