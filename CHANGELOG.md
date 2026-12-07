@@ -15,3 +15,5 @@ Vérification des six documents, comparaison main/branche au SHA c27c699f04bffd1
 
 ## 2026-12-07 — correction des scripts de qualification
 986f7d92272c723cfc402674108c57d45bb77a3d : remplacer les lectures ambiguës de game par l’état persisté et les exports réels ; attendre le plateau et la main ; renforcer refus, restauration et annulation. Aucun changement de gameplay. Diff vérifié : un seul fichier de test, +56/-19. Résultats CI à recouper.
+
+- Validation de la correction des scripts : 22/22 en 18,2 s, jobs fonctionnel et Web réussis. Aucun changement du moteur requis pour ces échecs.
