@@ -1,6 +1,9 @@
 # Prochaines étapes
 
-## Priorité après le deuxième lot fonctionnel
+## Priorité actuelle : isoler le coût du bouclier de la transition de tour
+Rejouer les trois scénarios (attaques de 1, 2 et 5) sous Chromium local sur le candidat QA. Lire uniquement les états avant paiement, après paiement, après résolution et au changement de tour (camp, phase, numéro de tour, énergie et traces pertinentes). Les campagnes existantes donnent 93/96, les trois divergences étant 2 énergies observées pour 0 attendu à la fin de la résolution. Déterminer si la transition crédite normalement l'énergie ; si oui, corriger la mesure du test en conservant la preuve d'un paiement unique et du gain attendu. Si le jeu est en cause, documenter la reproduction et obtenir l'accord avant toute modification. Ensuite, relancer les trois cas, la suite complète, les smoke et l'intégrité médias sur le même candidat. Android physique en pause ; pas de GitHub Actions ni de fusion vers `main`.
+
+## Historique : priorité après le deuxième lot fonctionnel
 Compléter la couverture des réactions pour les deux camps et vérifier les cas où un contre ou un bouclier est proposé alors que sa condition de jeu n’est plus remplie. Côté historique, séparer les cas réécrits via l’interface des scénarios qui nécessitent un oracle de parité adapté au moteur Web. Ne pas revendiquer l’exécution des 664 sur le Web. Android physique en pause ; pas de GitHub Actions ni de fusion vers `main`.
 
 ## Contrôles de thème après harmonisation
@@ -12,7 +15,7 @@ Les six formats Chromium émulés passent sur le parcours principal. Compléter 
 ## Priorité après le premier lot de non-régression
 Continuer par **contre sur contre**, disparition de la cible avant résolution, et absorption totale du bouclier. Préférer des tests du jeu Web à travers l’interface, avec scénario et assertions métier identifiés. Ne pas substituer un HTML Web à la référence autonome figée pour revendiquer les anciens résultats. Conserver les tests de parité du moteur en référence tant qu’il n’existe pas d’oracle de comparaison adapté au Web. Android physique en pause. Pas de GitHub Actions ni de fusion vers `main`.
 
-## Priorité actuelle — après l’audit de réutilisation
+## Historique : priorité après l’audit de réutilisation
 Test sur Android physique en pause selon la demande du 7 décembre. Étendre par petits lots la couverture du jeu Web à partir des cas historiques, sans reprendre leurs références figées : en priorité les réactions par l’interface (contre, bouclier, énergie insuffisante et cible non admissible). Tester les deux camps lorsque pertinent. En parallèle du futur bilan, mesurer les performances du Web séparément. Ne pas modifier le gameplay sans demande, lancer GitHub Actions ni fusionner vers `main`.
 
 ## Priorité après correction — 2026-12-07
@@ -63,5 +66,5 @@ Priorité immédiate : reproduire les deux échecs technology (graines 20263212 
 ## Reprise ciblée — 2026-12-07 : dédoublonnage du troisième lot
 Lecture du seul fichier `tests/web-regressions.spec.cjs` : le contre sur contre, le bouclier à énergie nulle et la cible disparue disposent déjà de scénarios Web. Ne pas les dupliquer pour atteindre un total arbitraire. Priorité : inventorier les lacunes sur les réactions des deux camps, les conditions d'éligibilité qui changent et les coûts à la résolution ; ajouter uniquement des assertions métier inédites. Les nouveaux tests doivent être exécutés sur le candidat exact avant toute déclaration de réussite. Environnement de reprise actuel sans copie locale du dépôt ni accès réseau Git depuis le conteneur : aucune campagne Chromium exécutée. Ne pas déclencher GitHub Actions ni fusionner `main`.
 
-## Premier transfert historique vers Web — 2026-12-07
+## Historique : ajout des trois tests de bouclier — 2026-12-07
 Trois cas de limites du bouclier (attaques de 1, 2 et 5) ajoutés à `tests/web-regressions.spec.cjs` au commit `6c5de939e9bf8a4d5dea3beaca42d930b9cf4b0a`, sans changement de gameplay. Priorité : exécuter ces trois cas, puis les 96 tests fonctionnels attendus et les smoke sur le même SHA. Examiner ensuite les cas historiques `counter`, `cleanup`, `resume` et `energy` non équivalents, sans dédoubler les tests Web existants. Aucun résultat de test nouveau n'est confirmé ; pas de fusion.

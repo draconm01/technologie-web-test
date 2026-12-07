@@ -50,3 +50,6 @@ La palette sombre du Guide est étendue aux sélecteurs Nouvelle partie/Adversai
 
 ## 2026-12-07 — deuxième lot de non-régression Web
 Trois cas de réaction ajoutés : double contre, cible disparue et absorption totale par bouclier. 93/93 sous Chromium local ; aucune modification des règles ou du jeu.
+
+## Reprise vérifiée : trois cas limites du bouclier — 2026-12-07
+Les deux campagnes existantes sur `7da7b7e` confirment 93/96. L'écart des trois nouveaux tests porte sur l'énergie après résolution du bouclier. Actualisation documentaire uniquement, sans test relancé ni changement du jeu.

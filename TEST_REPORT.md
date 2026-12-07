@@ -92,5 +92,10 @@ Trois nouveaux cas avec sauvegarde de départ synthétique et commandes réelles
 
 Ce sont des cas Web nouveaux inspirés des anciens scénarios, pas une exécution de la suite historique. Aucun fichier du jeu, workflow ni branche principale modifié.
 
-## Premier lot transféré depuis les cas avancés historiques — 2026-12-07
+## Historique : ajout des trois cas avancés (avant les campagnes suivantes) — 2026-12-07
 Commit `6c5de939e9bf8a4d5dea3beaca42d930b9cf4b0a` : trois scénarios supplémentaires du bouclier Web pour des attaques de 1, 2 et 5 dégâts, avec clics réels et vérification de l'énergie, de la main, de la pile, des PV et de l'absence d'erreur JS. Le total attendu passe de 93 à **96 tests fonctionnels**, sous réserve de collecte Playwright. **Aucune exécution Chromium ni preuve de réussite pour ces trois nouveaux cas** à cette étape. Les 664 tests historiques restent un inventaire distinct ; ne pas annoncer leur transfert complet. Verdict global : NO GO.
+
+## Reprise vérifiée : trois cas limites du bouclier — 2026-12-07
+SHA source QA `7da7b7e2bc9f2c4de9a287452e8b5431f9fd0181`. [Campagne fonctionnelle 47836996585](https://github.com/draconm01/technologie-web-test/actions/runs/47836996585) : **93 réussites, 3 échecs sur 96** (4,0 min). [Campagne Web 47836996548](https://github.com/draconm01/technologie-web-test/actions/runs/47836996548) : même bilan (3,2 min) ; contrôle médias et smoke Chromium réussis. Les deux campagnes sont antérieures à cet audit ; aucune relance.
+
+Les trois nouveaux tests (attaques de 1, 2 et 5) franchissent les assertions de paiement initial, retrait de la carte, pile, PV et disparition du bouclier. Tous échouent à la ligne 183 sur `after.p.gold === staged.p.gold` : 2 au lieu de 0. Le contrôle final des erreurs JS, placé après cette assertion, n'a pas été atteint dans ces trois tests. Le résultat ne permet pas de trancher entre gain de début de tour et effet indésirable. **NO GO**, aucun changement du jeu.

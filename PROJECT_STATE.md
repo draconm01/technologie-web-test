@@ -9,6 +9,9 @@ Mise à jour : 2026-12-07. Version Web : v2.10.3, préversion, qualification non
 - 238 WebP externes et 238 références uniques selon QA_STATUS_2026-12-07.md.
 - Qualification fonctionnelle : voir [TEST_REPORT.md](TEST_REPORT.md). Priorité : approfondir la non-régression et les performances. Essai sur Android physique mis en pause à la demande de l’utilisateur.
 
+## État vérifié de la qualification — 2026-12-07
+Au commit QA `7da7b7e2bc9f2c4de9a287452e8b5431f9fd0181`, la branche est 62 commits devant `main` (`9a2f268e`), 0 derrière. Le jeu et les médias sont identiques au dernier lot local à 93/93 (`85f5233`) ; seuls des tests et documents ont changé depuis ce lot. Les deux campagnes existantes de la PR comptent **93 réussites et 3 échecs sur 96**. Les trois échecs concernent l'énergie relevée après la résolution du bouclier, pas l'assertion de dégâts. Qualification **NO GO** ; voir [TEST_REPORT.md](TEST_REPORT.md) et [NEXT_STEPS.md](NEXT_STEPS.md).
+
 ## Correctif du passage en réaction — 2026-12-07
 Sur la branche QA, un ciblage réussi qui ouvre une nouvelle réaction affiche désormais la fenêtre et sauvegarde la partie. Les règles et l’équilibrage ne changent pas. Validation locale : 2/2 cas ciblés, 76/76 tests fonctionnels, 2/2 smoke et 238 WebP. Qualification globale encore ouverte ; `main` reste inchangée.
 
@@ -33,7 +36,7 @@ Deux scénarios ont réussi sur Chromium avec profil tactile Pixel 7 émulé : f
 ## Historique : blocage reproduit localement
 Sur `3375c0e`, les deux échecs de ciblage sont confirmés : le jeu reçoit bien le clic et l’IA contre, mais la phase de réaction n’est ni affichée ni sauvegardée. Une correction essayée en copie temporaire passe les deux cas, sans modification du jeu dans le dépôt. **NO GO** jusqu’à correction approuvée et qualification.
 
-## État vérifié au 7 décembre, après la matrice étendue
+## Historique : état après la matrice étendue
 - Dernier état audité : `8b85cb551d08013d042025c70556222d7a09b811`, 48 commits devant `main` (`9a2f268e`), 0 derrière. Les 12 chemins modifiés sont limités à la QA, la configuration et la documentation ; aucun fichier du jeu ou média ne diffère de `main`.
 - Derniers runs : 74/76 dans les deux campagnes ; 2/2 smoke Chromium et 238 WebP contrôlés dans le run Web. Les deux échecs de ciblage technologique sont reproductibles entre runs ; leur cause n’est pas établie. Verdict : **NO GO**. Voir [TEST_REPORT.md](TEST_REPORT.md) et [NEXT_STEPS.md](NEXT_STEPS.md).
 
