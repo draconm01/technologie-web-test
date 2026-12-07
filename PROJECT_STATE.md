@@ -12,6 +12,9 @@ Mise à jour : 2026-12-07. Version Web : v2.10.3, préversion, qualification non
 ## Correctif du passage en réaction — 2026-12-07
 Sur la branche QA, un ciblage réussi qui ouvre une nouvelle réaction affiche désormais la fenêtre et sauvegarde la partie. Les règles et l’équilibrage ne changent pas. Validation locale : 2/2 cas ciblés, 76/76 tests fonctionnels, 2/2 smoke et 238 WebP. Qualification globale encore ouverte ; `main` reste inchangée.
 
+## Fonds de faction en thème sombre — 2026-12-07
+Nouvelle partie, choix d’adversaire et Encyclopédie utilisent les teintes sombres du Guide, au repos et en sélection. Guide, thème clair, texte, bordures et logique du jeu inchangés. Validation sur Chromium mobile émulé et PC : 4/4 contrôles de couleur ; 90/90 sur la campagne complète.
+
 ## Adaptation navigateur mobile et PC — 2026-12-07
 Le parcours principal est un critère de qualification sur écrans tactiles et PC. Six formats Chromium vérifiés (320 à 1920 px, dont mobile paysage) : accueil, réglages en grands caractères, choix de faction, plateau, combat et reprise sans débordement horizontal de la page. Ces contrôles ne remplacent pas un essai sur appareil physique ou sur d’autres moteurs de navigateur.
 

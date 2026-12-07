@@ -4890,7 +4890,16 @@ html[data-theme-effective="light"] #modal .codex-categories .codex-filter{--ui-s
 html[data-theme-effective="light"] #modal .codex-factions .codex-faction{--ui-selected-rest-bg:#edf5fa;}
 html[data-theme-effective="light"] #modal .opponent-select-menu .opponent-option{--ui-selected-rest-bg:#ecf5f9;}
 /* Nouvelle partie : au repos, fond plus soutenu ; sélection avec fond éclairci. */
-html[data-theme-effective="dark"] #modal .faction{--ui-selected-faction-bg:linear-gradient(150deg,#173245,#102334);}
+/* Fonds sombres de faction : reprendre la teinte du Guide sans modifier les contours. */
+html[data-theme-effective="dark"] #modal .factions .faction{--faction-panel-tone:var(--accent);}
+html[data-theme-effective="dark"] #modal .codex-factions .codex-faction{--faction-panel-tone:var(--faction);}
+html[data-theme-effective="dark"] #modal .opponent-manual .opponent-option[data-id]{--faction-panel-tone:var(--opp-faction-color);}
+html[data-theme-effective="dark"] #modal :is(.factions .faction,.codex-factions .codex-faction,.opponent-manual .opponent-option[data-id]){
+  --faction-panel-rest:linear-gradient(145deg,color-mix(in srgb,var(--faction-panel-tone) 15%,#132334),color-mix(in srgb,var(--faction-panel-tone) 7%,#0d1823));
+  --faction-panel-selected:linear-gradient(145deg,color-mix(in srgb,var(--faction-panel-tone) 26%,#1d3345),color-mix(in srgb,var(--faction-panel-tone) 13%,#142639));
+}
+html[data-theme-effective="dark"] #modal .factions .faction{--ui-selected-faction-bg:var(--faction-panel-selected);}
+html[data-theme-effective="dark"] #modal .factions .faction:not(.active){background:var(--faction-panel-rest)!important;}
 html[data-theme-effective="light"] #modal .faction{--ui-selected-faction-bg:linear-gradient(145deg,color-mix(in srgb,var(--accent) 16%,#ffffff),color-mix(in srgb,var(--accent) 6%,#f8fbfd));}
 
 /* La couleur de faction reste la même ; seule sa luminosité change selon l’état. */
@@ -5055,12 +5064,12 @@ html[data-theme-effective="light"] #modal .codex-factions .codex-faction {
   }
 }
 html[data-theme-effective="dark"] #modal .codex-factions .codex-faction {
-  background:linear-gradient(145deg,#13283a,#0b1a2b)!important;
+  background:var(--faction-panel-rest)!important;
   border-color:#48697d!important;
   border-left:4px solid var(--faction)!important;
   color:#f0f8ff!important;
   &:is(.active,[aria-pressed="true"]){
-    background:linear-gradient(145deg,color-mix(in srgb,var(--faction) 16%,#254158),color-mix(in srgb,var(--faction) 7%,#182f43))!important;
+    background:var(--faction-panel-selected)!important;
   }
 }
 html[data-theme-effective] #modal .codex-factions .codex-faction:is(.active,[aria-pressed="true"]) {
@@ -5281,7 +5290,7 @@ html[data-theme-effective="light"] #modal .opponent-manual .opponent-option[data
   color:var(--opp-ink)!important;box-shadow:none!important;
 }
 html[data-theme-effective="dark"] #modal .opponent-manual .opponent-option[data-id] {
-  background:linear-gradient(145deg,#13283a,#0b1a2b)!important;
+  background:var(--faction-panel-rest)!important;
   border:1px solid #48697d!important;
   border-left:3px solid var(--opp-faction-color)!important;
   color:var(--opp-ink)!important;box-shadow:none!important;
@@ -5295,7 +5304,7 @@ html[data-theme-effective="light"] #modal .opponent-manual .opponent-option[data
 }
 html[data-theme-effective="dark"] #modal .opponent-manual .opponent-option[data-id].selected,
 html[data-theme-effective="dark"] #modal .opponent-manual .opponent-option[data-id][aria-selected="true"] {
-  background:linear-gradient(145deg,#173245,#102334)!important;
+  background:var(--faction-panel-selected)!important;
   border-color:var(--opp-faction-color)!important;
   border-left-width:4px!important;
   box-shadow:inset 0 0 0 1px color-mix(in srgb, transparent 70%, var(--opp-faction-color))!important;

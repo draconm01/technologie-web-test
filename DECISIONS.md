@@ -14,3 +14,6 @@ L’utilisateur a approuvé dans le fil de travail le correctif ciblé de l’af
 
 ## 2026-12-07 — critère de validation mobile et PC
 La version Web doit rester jouable et lisible dans un navigateur mobile tactile comme sur PC au clavier et à la souris. Tester les mêmes parcours essentiels sur mobile portrait et paysage et sur PC, sans débordement horizontal de la page ; autoriser le défilement interne prévu (par exemple une rangée de cartes). L’essai Android physique reste en pause.
+
+## 2026-12-07 — fonds de faction sombres
+Avec l’accord de l’utilisateur, harmoniser les fonds des factions de Nouvelle partie, Choisir son adversaire et Encyclopédie avec les teintes sombres du Guide. Préserver le Guide, le thème clair, les emblèmes, la géométrie et les contours de sélection.

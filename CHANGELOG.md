@@ -44,3 +44,6 @@ Quatre nouveaux tests Web (deux parcours d’interface et deux cas de bouclier) 
 
 ## 2026-12-07 — couverture mobile et PC
 Ajout de six contrôles Chromium du parcours principal pour des tailles d’écran mobiles et PC. 6/6 en local ; le jeu et les médias sont inchangés.
+
+## 2026-12-07 — fonds des factions, thème sombre
+La palette sombre du Guide est étendue aux sélecteurs Nouvelle partie/Adversaire et à l’Encyclopédie. Correction strictement CSS. 4/4 vérifications ciblées et 90/90 en local.

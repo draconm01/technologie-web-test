@@ -1,5 +1,8 @@
 # Prochaines étapes
 
+## Contrôles de thème après harmonisation
+Conserver le contrôle des fonds distincts sur les quatre écrans, dans les deux thèmes et en largeur mobile et PC. Le correctif est validé en Chromium local ; aucune fusion ni validation des navigateurs supplémentaires. Reprendre ensuite le deuxième lot fonctionnel (double contre et cible disparue).
+
 ## Adaptation mobile et PC
 Les six formats Chromium émulés passent sur le parcours principal. Compléter lors de la qualification avec tests des écrans denses en cours de partie, rotation à chaud, navigation clavier complète et autres moteurs de navigateur. Les essais physiques restent en pause. Conserver les vérifications responsive dans les campagnes Web suivantes.
 
