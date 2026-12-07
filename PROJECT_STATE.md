@@ -9,6 +9,9 @@ Mise à jour : 2026-12-07. Version Web : v2.10.3, préversion, qualification non
 - 238 WebP externes et 238 références uniques selon QA_STATUS_2026-12-07.md.
 - Qualification fonctionnelle : voir [TEST_REPORT.md](TEST_REPORT.md). Priorité : approfondir la non-régression et les performances. Essai sur Android physique mis en pause à la demande de l’utilisateur.
 
+## Affichage Firefox en largeurs mobile et PC — 2026-12-07
+**13/13 ciblés sous Firefox 159 PC** : six tailles, thèmes et fonds de faction, clavier et deux cas de plateau chargé. **4/4 ciblés sous Chromium** en complément. Le mode Firefox en largeur mobile ne simule ni le tactile ni Firefox Android. **118 tests fonctionnels recensés**, sans exécution complète ; jeu inchangé.
+
 ## Lots Web : réactions, reprise portable et ergonomie — 2026-12-07
 **11/11 ciblés** sous Chromium : bouclier après contre (joueur et IA), sauvegarde portable d’une réaction, rotation et clavier. **116 tests fonctionnels recensés**, pas exécutés ensemble. Premières mesures locales consignées ; **4/4 ciblés sous WebKit**, **8/8 ciblés sous Firefox 159.0** après résolution du blocage de démarrage (voir [TEST_REPORT.md](TEST_REPORT.md)). Jeu inchangé. Dernier bilan complet : **102/102** sur le lot fin de tour précédent.
 

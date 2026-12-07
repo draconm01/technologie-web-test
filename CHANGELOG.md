@@ -77,3 +77,6 @@ Onze cas ajoutés sur le bouclier après contre, l’export-import d’une réac
 
 ## Firefox : reprise des contrôles ciblés — 2026-12-07
 Firefox 159.0 démarre avec un dossier utilisateur isolé et accessible en écriture. 8/8 contrôles PC ciblés sur le candidat QA, sans changement du jeu, des tests ou des workflows.
+
+## Affichage Firefox en largeurs mobile et PC — 2026-12-07
+Mode de test « tailles de fenêtre uniquement » et deux contrôles d’un plateau chargé. Firefox 13/13 ciblés, Chromium 4/4 ciblés. Aucun changement de jeu ni campagne complète.

@@ -3,16 +3,18 @@
 const {test, expect} = require('@playwright/test');
 const base = process.env.QA_BASE_URL || 'http://127.0.0.1:8765/';
 
+const viewportOnly = process.env.QA_VIEWPORT_ONLY === '1';
 for (const theme of ['dark', 'light']) {
   for (const mobile of [false, true]) {
+    const touch = mobile && !viewportOnly;
     test.describe(`${theme} ${mobile ? 'mobile' : 'PC'}`, () => {
       test.use({
         viewport:mobile ? {width:412,height:839} : {width:1280,height:800},
-        colorScheme:theme, hasTouch:mobile, isMobile:mobile
+        colorScheme:theme, hasTouch:touch, isMobile:touch
       });
 
       test('faction backgrounds remain distinct on all four screens', async ({page}) => {
-        const act = locator => mobile ? locator.tap({timeout:8000}) : locator.click({timeout:8000});
+        const act = locator => touch ? locator.tap({timeout:8000}) : locator.click({timeout:8000});
         const navigate = async id => {
           await page.goto(base);
           await expect(page.locator('html')).toHaveAttribute('data-theme-effective',theme);
