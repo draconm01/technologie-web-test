@@ -30,15 +30,19 @@ test('theme and readable text size remain selected after reload', async ({page})
   await expect(large).toHaveAttribute('aria-pressed', 'true');
 });
 
-async function openReactionFixture(page, setup, options) {
+async function openSyntheticSave(page, setup, options) {
   await page.goto(base);
   await page.locator('.home-menu [data-act="new"]').click();
   await page.locator('[data-act="start"]').click();
   await expect(page.locator('#fieldSection')).toBeVisible();
-  // Set up a fresh, synthetic reaction save. The game retains control of all subsequent actions.
+  // Set up a fresh, synthetic save. The game retains control of all subsequent actions.
   await page.evaluate(setup, {key: saveKey, ...options});
   await page.reload();
   await page.locator('.home-modal [data-act="resume"]').click();
+}
+
+async function openReactionFixture(page, setup, options) {
+  await openSyntheticSave(page, setup, options);
   await expect(page.locator('.reaction-panel')).toBeVisible();
 }
 
@@ -228,6 +232,83 @@ for (const opposed of [true, false]) {
     expect(after.p.gold).toBe(before.p.gold);
     expect(after.a.gold).toBe(before.a.gold);
     expect(after.log.some(entry => /a été contrée:\s*aucun effet/.test(entry.t))).toBe(opposed);
+    expect(errors).toEqual([]);
+  });
+}
+
+async function openTurnFixture(page, options) {
+  await openSyntheticSave(page, ({key, cleanup, remaining}) => {
+    const save = JSON.parse(localStorage.getItem(key));
+    const game = save.game;
+    // Leave only reactive cards for the AI: no spending can obscure the start-of-turn reserve.
+    Object.assign(game.a, {hand: [], deck: ['t7', 't7', 't7', 't7'], units: [], mods: [],
+      turns: remaining === null ? 0 : 1, goldMax: remaining === null ? 0 : 1, gold: remaining ?? 0});
+    game.p.units = [];
+    if (cleanup) {
+      const first = game.uid + 1;
+      const unit = {id: 'n2', atk: 2, hp: 3, entered: 0};
+      Object.assign(game, {uid: first + 1, phase: 'main2'});
+      game.p.units.push({...unit, uid: first, dmg: 1, bonus: 3, exhaust: true});
+      game.a.units.push({...unit, uid: first + 1, dmg: 0, bonus: 0, exhaust: false});
+    }
+    localStorage.setItem(key, JSON.stringify(save));
+  }, options);
+  await expect(page.locator('#fieldSection')).toBeVisible();
+}
+
+async function endTurnThroughUi(page, action = 'quickend') {
+  await page.locator('[data-act="' + action + '"]').click();
+  await page.locator('#modal [data-act="confirmquickend"]').click();
+  return storedGame(page);
+}
+
+test('turn cleanup clears temporary attack and damage before the player starts another turn', async ({page}) => {
+  const errors = [];
+  page.on('pageerror', error => errors.push(error.message));
+  await openTurnFixture(page, {cleanup: true, remaining: null});
+  const before = await storedGame(page);
+  const [unit] = before.p.units;
+  expect(unit).toMatchObject({bonus: 3, dmg: 1, exhaust: true});
+  const after = await endTurnThroughUi(page, 'end');
+  expect(after.phase).toBe('block');
+  expect(after.p.turns).toBe(before.p.turns);
+  expect(after.a.turns).toBe(before.a.turns + 1);
+  expect(after.p.units).toEqual([{...unit, bonus: 0, dmg: 0}]);
+  expect(after.p.hp).toBe(before.p.hp);
+  expect(errors).toEqual([]);
+});
+
+test('second-seat energy adds one temporary point without raising the first-turn capacity', async ({page}) => {
+  const errors = [];
+  page.on('pageerror', error => errors.push(error.message));
+  await openTurnFixture(page, {cleanup: false, remaining: null});
+  const before = await storedGame(page);
+  expect(before.secondSeatBonusV2527).toBe(true);
+  expect(before.a).toMatchObject({turns: 0, goldMax: 0, gold: 0});
+  const after = await endTurnThroughUi(page);
+  expect(after.phase).toBe('main1');
+  expect(after.a).toMatchObject({turns: 1, goldMax: 1, gold: 2, hand: ['t7']});
+  expect(after.log.filter(entry => entry.who === 'a' && /ponctuelle/.test(entry.t))).toHaveLength(1);
+  expect(errors).toEqual([]);
+});
+
+for (const remaining of [1, 0]) {
+  test('second-seat energy ' + (remaining ? 'carries unused energy once' : 'does not carry spent energy'), async ({page}) => {
+    const errors = [];
+    page.on('pageerror', error => errors.push(error.message));
+    await openTurnFixture(page, {cleanup: false, remaining});
+    const before = await storedGame(page);
+    expect(before.secondSeatBonusV2527).toBe(true);
+    expect(before.a).toMatchObject({turns: 1, goldMax: 1, gold: remaining});
+    const second = await endTurnThroughUi(page);
+    expect(second.phase).toBe('main1');
+    expect(second.a).toMatchObject({turns: 2, goldMax: 2, gold: 2 + remaining, hand: ['t7']});
+    expect(second.secondSeatCarryActiveV2D).toBe(Boolean(remaining));
+    const third = await endTurnThroughUi(page);
+    expect(third.phase).toBe('main1');
+    expect(third.a).toMatchObject({turns: 3, goldMax: 3, gold: 3, hand: ['t7', 't7']});
+    expect(third.secondSeatCarryActiveV2D).toBe(false);
+    expect(third.log.filter(entry => entry.who === 'a' && /reportée une seule fois/.test(entry.t))).toHaveLength(remaining);
     expect(errors).toEqual([]);
   });
 }

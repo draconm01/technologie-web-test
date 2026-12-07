@@ -121,3 +121,19 @@ Candidat local : base `b1d115a7484862cd539a5f78570223a208212eaf`, seul `tests/we
 - `playwright test -c local.smoke.cjs --workers=1` : **2/2** (4,7 s) ; `node scripts/verify-media.cjs` : **238 WebP**.
 
 Le témoin sans contre vérifie que l’effet est effectivement létal. La sauvegarde prépare le contre ; sa sélection par l’IA n’est pas évaluée dans ces deux tests. Aucun résultat n’est extrapolé aux 664 historiques. **NO GO global maintenu.**
+
+## Fin de tour et énergie du second joueur — 2026-12-07
+Quatre cas via les commandes de fin de tour et leur confirmation, à partir de sauvegardes synthétiques :
+
+- Une unité survivante perd son bonus d’attaque (+3) et son dégât temporaire dès le passage en défense ; elle reste épuisée et le prochain tour du joueur n’a pas encore commencé.
+- Le premier tour du second joueur donne 2 points pour une capacité permanente de 1.
+- Avec 1 point restant après le premier tour, le second donne 3 points pour une capacité de 2 ; le troisième reste à 3 pour une capacité de 3.
+- Avec un solde nul, le second ne donne que 2 points pour une capacité de 2 ; le troisième reste à 3. La pioche reste réactive dans les cas d’énergie pour que l’IA ne dépense pas le montant contrôlé.
+
+Base `0ee5628821cd394aef82d81ee3db4729dfd7a688`. Seul fichier de test modifié : `tests/web-regressions.spec.cjs` (SHA-256 `66c014dbc0cac52c75757e9a94e97710b4743046033089d9837abb99fa8a62a5`). HTML de jeu inchangé (blob `d04adbcf64a1779d8033b7de36de45e48b4d0e8b`). Node 24.22.3, Playwright 1.65.1 et Chromium 158.0.8127.0 ; serveur HTTP local. Seuls le chemin du binaire Chromium et le rapporteur sont adaptés dans les copies locales des configurations.
+
+- `playwright test -c local.functional.cjs --workers=2 --fully-parallel --grep 'turn cleanup|second-seat energy'` : **4/4** (13,7 s).
+- Une campagne complète, `playwright test -c local.functional.cjs --workers=3 --fully-parallel` : **102/102** (4,0 min).
+- `playwright test -c local.smoke.cjs --workers=1` : **2/2** (4,3 s) ; `node scripts/verify-media.cjs` : **238 WebP**.
+
+Aucune relance GitHub Actions, aucun essai Android physique. Ces scénarios ciblent les invariants Web ; ils ne requalifient pas les 664 tests historiques. **NO GO global maintenu.**

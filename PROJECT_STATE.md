@@ -9,6 +9,9 @@ Mise à jour : 2026-12-07. Version Web : v2.10.3, préversion, qualification non
 - 238 WebP externes et 238 références uniques selon QA_STATUS_2026-12-07.md.
 - Qualification fonctionnelle : voir [TEST_REPORT.md](TEST_REPORT.md). Priorité : approfondir la non-régression et les performances. Essai sur Android physique mis en pause à la demande de l’utilisateur.
 
+## Fin de tour et énergie du second joueur — 2026-12-07
+Candidat local (base `0ee5628`) : **102/102** fonctionnels, **2/2** smoke Chromium et **238 WebP** vérifiés. Quatre nouveaux cas couvrent le nettoyage des effets temporaires et la compensation énergétique du second joueur. Jeu inchangé. Qualification globale encore ouverte ; Android physique en pause.
+
 ## Contre simple : sort de l’unité ciblée — 2026-12-07
 Candidat local (base `b1d115a`) : **98/98** fonctionnels, **2/2** smoke Chromium et **238 WebP** vérifiés. Le rapprochement avec les cas avancés historiques distingue le comportement couvert des vérifications d’état et de décision IA encore manquantes. Jeu inchangé. **NO GO global**, Android physique en pause.
 

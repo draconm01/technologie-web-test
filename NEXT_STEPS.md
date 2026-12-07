@@ -1,6 +1,9 @@
 # Prochaines étapes
 
-## Priorité actuelle : lot fin de tour et énergie du second joueur
+## Priorité actuelle : cible qui disparaît pendant la résolution
+Repérer dans le registre les cas Web déjà couverts avant de choisir le prochain lot. Priorité au sort qui perd sa cible entre deux résolutions de la même pile ; le test Web existant ne vérifie que le cas où elle manque dès le départ. Préparer un lot cohérent sans dupliquer les contrôles de reprise ou de ciblage déjà validés. Pour la parité des 664 cas historiques, l’oracle d’état complet reste à traiter séparément. Tests ciblés pendant la préparation, puis une campagne complète locale avant publication ; pas de GitHub Actions, d’Android physique ni de fusion vers `main`.
+
+## Historique : lot fin de tour et énergie du second joueur
 Regrouper la remise à zéro des effets temporaires, la première compensation d’énergie et son report unique. Exécuter les tests ciblés pendant la préparation, puis la suite locale complète, les smoke et les médias avant publication ; voir [CONVENTIONS.md](CONVENTIONS.md).
 
 ### Critères pour les effets temporaires

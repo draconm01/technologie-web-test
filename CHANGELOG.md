@@ -62,3 +62,6 @@ Deux cas Web appariés avec/sans contre sur la même technologie létale ; regis
 
 ## 2026-12-07 — cadence de qualification
 Documentation de la méthode par lots validée. Aucun test ni fichier du jeu modifié dans ce commit.
+
+## Fin de tour et énergie du second joueur — 2026-12-07
+Quatre scénarios Web couvrent le nettoyage des effets, le bonus ponctuel initial, son report unique et le refus du report à solde nul. En local : 4/4 ciblés, 102/102 fonctionnels, 2/2 smoke et 238 WebP. Jeu inchangé.
