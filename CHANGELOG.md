@@ -1,5 +1,13 @@
 # Journal des modifications
 
+## 2026-12-07 — fusion et publication de v2.10.3
+[PR #1](https://github.com/draconm01/technologie-web-test/pull/1) fusionnée après validation explicite de l’utilisateur : [`4fd12b7f44aa824a7042e8bc9443bf2bbbf01a25`](https://github.com/draconm01/technologie-web-test/commit/4fd12b7f44aa824a7042e8bc9443bf2bbbf01a25). Candidat QA [`114b0d3`](https://github.com/draconm01/technologie-web-test/commit/114b0d305a6239bcb11fc76fac1aebd4cd4db0a0). [déploiement GitHub Pages n° 47921127042](https://github.com/draconm01/technologie-web-test/actions/runs/47921127042) réussi ; HTML et 238 WebP servis contrôlés. Pas de nouvelle campagne fonctionnelle au déploiement. Firefox Android et Safari sur iPhone restent non validés.
+
+## Après la publication — alignement documentaire
+État de référence, décisions, preuves, limites et prochaines étapes réconciliés avec le commit de fusion. Aucun changement de jeu, médias, tests ou workflow ; aucun test fonctionnel relancé par cette mise à jour.
+
+Les entrées suivantes retracent le cycle de qualification **avant** la fusion. Leurs statuts de préversion, de blocage et de « main inchangée » ne décrivent pas l’état publié.
+
 ## 2026-12-07 — documentation de continuité
 - Mise en place de six documents légers sur la branche de qualification, sans modification intentionnelle du jeu.
 
