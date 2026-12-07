@@ -1,6 +1,9 @@
 # Registre des décisions
 
 ## Décisions de projet rapportées dans les échanges
+
+## 2026-12-07 — fusion autorisée après qualification
+La PR [#1](https://github.com/draconm01/technologie-web-test/pull/1) a été fusionnée vers `main` après validation de l’utilisateur. Commit de fusion : `4fd12b7f44aa824a7042e8bc9443bf2bbbf01a25`. Cette décision ne vaut pas validation d’une publication ni de supports réels non testés.
 - Stabiliser v2.10.3 avant de reprendre les évolutions.
 - Conserver le format de 60 cartes ; expérimentation 45 cartes abandonnée.
 - Préserver les six factions, les règles, les cartes, les illustrations et l’équilibrage pendant la qualification ; toute évolution volontaire requiert validation.
