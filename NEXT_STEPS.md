@@ -9,3 +9,6 @@
 7. Soumettre à validation avant fusion vers main. Ne pas reprendre les évolutions avant qualification.
 
 À chaque session : limiter le périmètre, lire les fichiers de suivi, actualiser les documents concernés et indiquer les actions réellement effectuées. Ne pas déclarer un test réussi sans preuve.
+
+## Reprise vérifiée — 2026-12-07
+Étape 1 effectuée : SHA et runs identifiés, bilan 1/22 confirmé. Priorité : étape 2, inspecter uniquement la structure d’état réelle et les chemins game utilisés par les assertions ; distinguer accès erroné, synchronisation et anomalie réelle. Corriger les tests sans réduire la couverture, puis relancer Chromium. Ne pas modifier le moteur sans diagnostic.
