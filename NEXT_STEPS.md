@@ -1,6 +1,9 @@
 # Prochaines étapes
 
-## Priorité immédiate — 2026-12-07
+## Étape suivante après diagnostic — 2026-12-07
+Si la correction est approuvée, rafraîchir l’interface et sauvegarder lorsqu’un ciblage valide fait passer d’une phase principale à une nouvelle réaction. Préserver les règles de ciblage, le contre de l’IA et les réactions déjà ouvertes. Ajouter un scénario à clic réel qui vérifie la présence du bouton, la pile sauvegardée et la résolution du contre, puis relancer localement les tests ciblés, la matrice complète et les smoke tests sur le même état du code. Pas de GitHub Actions ni de fusion vers `main`.
+
+## Historique : priorité avant diagnostic — 2026-12-07
 Rejouer **uniquement** les deux scénarios de ciblage technologique (graines `20263212` et `20263310`) sous Chromium sur une copie de la branche, sans GitHub Actions. Comparer un clic Playwright réel au clic du pilote : cible affichée, phase avant/après, traces et état sauvegardé après la résolution. Un passage en réaction peut différer d’un rejet ; ne pas corriger le jeu ni assouplir l’assertion avant d’avoir distingué les deux.
 
 Si le pilote est en cause, corriger uniquement le test et rejouer les deux cas, puis les 76 scénarios et les smoke tests sur le même SHA. Si un défaut de jeu est confirmé, documenter sa reproduction et demander validation avant de modifier un comportement déjà validé. Qualification globale encore ouverte : non-régression approfondie, responsive/Android et performances.

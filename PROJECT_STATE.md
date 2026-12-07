@@ -9,6 +9,9 @@ Mise à jour : 2026-12-07. Version Web : v2.10.3, préversion, qualification non
 - 238 WebP externes et 238 références uniques selon QA_STATUS_2026-12-07.md.
 - Qualification fonctionnelle : voir [TEST_REPORT.md](TEST_REPORT.md). Priorité : fiabiliser les tests.
 
+## Blocage reproduit localement
+Sur `3375c0e`, les deux échecs de ciblage sont confirmés : le jeu reçoit bien le clic et l’IA contre, mais la phase de réaction n’est ni affichée ni sauvegardée. Une correction essayée en copie temporaire passe les deux cas, sans modification du jeu dans le dépôt. **NO GO** jusqu’à correction approuvée et qualification.
+
 ## État vérifié au 7 décembre, après la matrice étendue
 - Dernier état audité : `8b85cb551d08013d042025c70556222d7a09b811`, 48 commits devant `main` (`9a2f268e`), 0 derrière. Les 12 chemins modifiés sont limités à la QA, la configuration et la documentation ; aucun fichier du jeu ou média ne diffère de `main`.
 - Derniers runs : 74/76 dans les deux campagnes ; 2/2 smoke Chromium et 238 WebP contrôlés dans le run Web. Les deux échecs de ciblage technologique sont reproductibles entre runs ; leur cause n’est pas établie. Verdict : **NO GO**. Voir [TEST_REPORT.md](TEST_REPORT.md) et [NEXT_STEPS.md](NEXT_STEPS.md).
