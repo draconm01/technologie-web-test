@@ -1,13 +1,16 @@
 # TECHNOLOGIE — état de référence
 
-Mise à jour : 2026-12-07. Version Web : v2.10.3, préversion. Verdict local : GO technique local pour le périmètre Web testé. Aucun feu vert de publication donné.
+Mise à jour : 2026-12-08. Version Web : v2.10.3, préversion. État de référence : `main` à `4fd12b7f44aa824a7042e8bc9443bf2bbbf01a25`. Verdict : GO technique local pour le périmètre testé ; cela ne vaut pas feu vert de publication.
 
-- Dépôt Web : draconm01/technologie-web-test ; branche de qualification : qa/v2103-functional-qualification ; main à préserver.
+- Dépôt Web : draconm01/technologie-web-test ; qualification intégrée dans `main` par la PR [#1](https://github.com/draconm01/technologie-web-test/pull/1). Les futurs changements restent sur branche dédiée et ne sont pas fusionnés sans validation.
 - Dépôt privé du HTML autonome et des suites approfondies : draconm01/jdc-technologie. Ne pas confondre les versions ni les résultats des deux dépôts.
 - Site : https://draconm01.github.io/technologie-web-test/
 - Six factions ; format de 60 cartes retenu selon les décisions de conversation, à recouper avec le code si nécessaire.
 - 238 WebP externes et 238 références uniques selon QA_STATUS_2026-12-07.md.
 - Qualification fonctionnelle : voir [TEST_REPORT.md](TEST_REPORT.md). Priorité : approfondir la non-régression et les performances. Essai sur Android physique mis en pause à la demande de l’utilisateur.
+
+## État courant après fusion — 2026-12-08
+`main` est au commit `4fd12b7f44aa824a7042e8bc9443bf2bbbf01a25` (fusion de la PR #1, le 7 décembre 2026). Les preuves finales ont été obtenues localement sur le candidat QA `9f5476bf81acd755dc255e622d1357d03795efd2` : 127/127 tests Web, 2/2 smoke, 664/664 vérifications historiques adaptées et 238 médias contrôlés. Aucun test n’a été relancé sur le commit de fusion ; celui-ci porte `[skip ci]` et aucun statut Actions n’y est attaché. Les limites restantes sont Firefox Android et Safari iOS sur appareil réel ; voir [NEXT_STEPS.md](NEXT_STEPS.md). Le journal et les règles du jeu n’ont pas été modifiés par la qualification.
 
 ## Bilan de la campagne finale locale — 2026-12-07
 Seule campagne complète du cycle de fin : **127/127** fonctionnels Web, **2/2** smoke, **664/664** historiques adaptés, contrôle des 238 médias. L’essai réel Firefox Android reste indisponible. Voir [QA_FINAL_SUMMARY.md](QA_FINAL_SUMMARY.md) pour le périmètre, la comparaison historique et les limites.
