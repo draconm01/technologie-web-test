@@ -13,3 +13,6 @@ QA_STATUS_2026-12-07.md : audit du commit 14d33c1d927916e729fd8c9bc1b359ab9addbc
 
 ## À vérifier
 Médias, six factions, parties complètes, IA Découverte et Expert, sauvegardes, interactions, responsive, Android, performances et non-régression. Pour chaque exécution noter SHA, environnement, commande, lien du run, réussis/échoués/ignorés, anomalies et verdict. Aucun test de jeu relancé pour cette documentation.
+
+## Résultats Actions vérifiés — 2026-12-07
+SHA de branche : c27c699f04bffd196b13f450c93a9eca2894ceab. [Run fonctionnel 47792850252](https://github.com/draconm01/technologie-web-test/actions/runs/47792850252), job 146539163944 : 22 tests Chromium, 1 réussi (export JSON), 21 échoués, 29,2 s. Node 22, ubuntu-latest, Playwright 1.65.1 selon workflow. Assertions avec propriétés undefined et TypeError sur fid ; accès à game suspect, cause racine à confirmer. [Run Web 47792850269](https://github.com/draconm01/technologie-web-test/actions/runs/47792850269) : manifeste/médias et smoke/décodage réussis, qualification fonctionnelle échouée. Archives 16047072192 et 16048122252 disponibles. Aucun nouveau test lancé ni bug moteur confirmé durant la reprise.
