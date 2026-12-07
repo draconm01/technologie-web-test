@@ -91,3 +91,6 @@ Trois nouveaux cas avec sauvegarde de départ synthétique et commandes réelles
 - Le bouclier de phase absorbe une attaque directe de trois dégâts ; les PV restent identiques et le bouclier ne se reporte pas après le combat.
 
 Ce sont des cas Web nouveaux inspirés des anciens scénarios, pas une exécution de la suite historique. Aucun fichier du jeu, workflow ni branche principale modifié.
+
+## Premier lot transféré depuis les cas avancés historiques — 2026-12-07
+Commit `6c5de939e9bf8a4d5dea3beaca42d930b9cf4b0a` : trois scénarios supplémentaires du bouclier Web pour des attaques de 1, 2 et 5 dégâts, avec clics réels et vérification de l'énergie, de la main, de la pile, des PV et de l'absence d'erreur JS. Le total attendu passe de 93 à **96 tests fonctionnels**, sous réserve de collecte Playwright. **Aucune exécution Chromium ni preuve de réussite pour ces trois nouveaux cas** à cette étape. Les 664 tests historiques restent un inventaire distinct ; ne pas annoncer leur transfert complet. Verdict global : NO GO.
