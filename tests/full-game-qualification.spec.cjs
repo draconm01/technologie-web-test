@@ -5,9 +5,11 @@ const factions=['helios','nyx','synode','spectre','biosyn','nexus'];
 const levels=['discovery','strategic','expert'];
 const STORE='technologie_v05_state';
 test.use({viewport:{width:1280,height:800}});
-for(const [li,level] of levels.entries()) for(const [fi,faction] of factions.entries()){
- const opponent=factions[(fi+li+1)%factions.length],seed=20261207+li*100+fi;
- test(`full game: ${faction} vs ${opponent} / ${level} / seed ${seed}`,async({page},info)=>{
+const profiles=[{name:'baseline',offset:0,seedOffset:0},{name:'economical',offset:1,seedOffset:1000},{name:'technology',offset:2,seedOffset:2000}];
+for(const profile of profiles) for(const [li,level] of levels.entries()) for(const [fi,faction] of factions.entries()){
+ const opponent=factions[(fi+(li+profile.offset)%5+1)%factions.length],seed=20261207+profile.seedOffset+li*100+fi;
+ const suffix=profile.name==='baseline'?'':` / ${profile.name}`;
+ test(`full game: ${faction} vs ${opponent} / ${level} / seed ${seed}${suffix}`,async({page},info)=>{
   test.setTimeout(90000);
   const errors=[],trace=[];
   page.on('pageerror',e=>errors.push(e.message));
@@ -27,7 +29,7 @@ for(const [li,level] of levels.entries()) for(const [fi,faction] of factions.ent
   let final,previousTurn=0,stalled=0,previousSignature='';
   try{
    for(let step=0;step<650;step++){
-    const result=await page.evaluate(key=>{
+    const result=await page.evaluate(({key,policy})=>{
      const read=()=>JSON.parse(localStorage.getItem(key))?.game;
      const g=read();
      if(!g)throw Error('Missing persisted game');
@@ -41,8 +43,29 @@ for(const [li,level] of levels.entries()) for(const [fi,faction] of factions.ent
      const act=id=>click('[data-act="'+id+'"]');
      let action;
      if(['main1','main2'].includes(g.phase)){
+      if(policy==='technology'){
+       // Use the rendered controls, not engine internals or edited save data.
+       const techIndices=[...document.querySelectorAll('#handSection [data-act="hand"][data-card-kind="tech"]:not([disabled])')].map(el=>el.dataset.i);
+       for(const index of techIndices){
+        const card=document.querySelector('#handSection [data-act="hand"][data-i="'+index+'"]');
+        if(!card||card.disabled)continue;
+        const seq=read().seq||0;
+        card.click();
+        if(click('[data-act="playselected"]',true)){
+         if((read().seq||0)>seq)return {summary,action:'technology'};
+         const target=document.querySelector('[data-act="unit"].tech-target-valid:not([disabled])');
+         if(target){
+          target.click();
+          if((read().seq||0)<=seq)throw Error('Valid technology target did not commit');
+          return {summary,action:'technology targeted'};
+         }
+        }
+        click('[data-act="cancelselected"]',true);
+       }
+      }
       const candidates=[...document.querySelectorAll('#handSection [data-act="hand"]:not([disabled])')].filter(el=>['unit','module'].includes(el.dataset.cardKind));
-      candidates.sort((a,b)=>Number(b.querySelector('.cost')?.textContent.match(/\d+/)?.[0]||0)-Number(a.querySelector('.cost')?.textContent.match(/\d+/)?.[0]||0));
+      const cost=el=>Number(el.querySelector('.cost')?.textContent.match(/\d+/)?.[0]||0);
+      candidates.sort((a,b)=>policy==='economical'?cost(a)-cost(b):cost(b)-cost(a));
       if(candidates.length){
        const before=g.p.hand.length;
        candidates[0].click();act('playselected');
@@ -57,7 +80,7 @@ for(const [li,level] of levels.entries()) for(const [fi,faction] of factions.ent
      }else if(g.phase==='reaction'){act('resolveReact');action='resolve reaction'}
      else throw Error('Unexpected phase: '+g.phase);
      return {summary,action};
-    },STORE);
+    },{key:STORE,policy:profile.name});
     const s=result.summary;final=s;trace.push(result);
     expect(s.fids).toEqual([faction,opponent]);expect(s.ai).toBe(level);
     expect(s.turn).toBeGreaterThanOrEqual(previousTurn);previousTurn=s.turn;
@@ -77,8 +100,8 @@ for(const [li,level] of levels.entries()) for(const [fi,faction] of factions.ent
    expect(final.counted).toBe(true);
    expect(errors).toEqual([]);
   }finally{
-   await info.attach('match-trace',{body:JSON.stringify({seed,faction,opponent,level,final,errors,trace},null,2),contentType:'application/json'});
-   console.log(JSON.stringify({seed,faction,opponent,level,final,errors,actions:trace.length}));
+   await info.attach('match-trace',{body:JSON.stringify({seed,faction,opponent,level,policy:profile.name,final,errors,trace},null,2),contentType:'application/json'});
+   console.log(JSON.stringify({seed,faction,opponent,level,policy:profile.name,final,errors,technologyActions:trace.filter(x=>x.action.startsWith('technology')).length,actions:trace.length}));
   }
  });
 }
