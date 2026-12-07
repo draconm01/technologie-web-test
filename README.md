@@ -1,18 +1,31 @@
-# TECHNOLOGIE v2.10.3 — version de test GitHub Pages
+# TECHNOLOGIE v2.10.3 — préversion Web
 
-Cette distribution découple **229 des 238 illustrations WebP** du fichier `index.html` pour le chargement à la demande. Le gameplay et le catalogue ne sont pas modifiés.
+Le dépôt public contient la préversion Web avec 238 images WebP externes. Le jeu HTML autonome et les suites de qualification approfondies sont dans le dépôt privé draconm01/jdc-technologie.
 
-- Source : `TECHNOLOGIE_v2.10.3_guide_factions_fiches_compactes.html`.
-- `assets/art/*.webp` : 229 images originales extraites à l’identique, sans recompression. Neuf blocs Base64 irréguliers ont été conservés à l’identique dans `index.html` afin de ne pas altérer les visuels de référence.
-- `index.html` : mêmes règles et mêmes données de gameplay ; les liens vers les 229 images remplacent leurs données Base64.
-- Les sauvegardes d’un autre domaine ou d’un fichier local ne sont pas automatiquement reprises : l’origine HTTPS a un stockage distinct.
+## Organisation
+- index.html : jeu Web.
+- assets/art/ : 238 fichiers WebP.
+- assets/art-manifest.json : identifiants, tailles et empreintes SHA-256.
+- scripts/verify-media.cjs : vérification des 238 images et des références HTML.
+- tests/site-smoke.spec.cjs : contrôles Chromium d'accueil, de choix de faction et de décodage de toutes les images.
+- QA_REPORT.md et QA_REPORT.json : rapports historiques initiaux, non représentatifs de tous les correctifs ultérieurs.
+- QA_STATUS_2026-12-07.md : synthèse de l'état actuel.
 
-## Publication
+## Exécuter les contrôles
+Depuis la racine :
+    node scripts/verify-media.cjs
+    npm install --no-save --package-lock=false @playwright/test@1.65.1
+    npx playwright install chromium
+Dans un terminal :
+    python3 -m http.server 8765 --bind 127.0.0.1
+Dans un autre :
+    npx playwright test --project=chromium
 
-Copier `index.html`, `.nojekyll`, `assets/` et `README.md` à la racine du dépôt `draconm01/technologie-web-test`. Puis **Settings → Pages → Deploy from a branch → main / (root)**.
+Le workflow Validate TECHNOLOGIE web media and browser exécute ces vérifications sur push et pull request.
 
-Adresse attendue après activation : `https://draconm01.github.io/technologie-web-test/`.
+Ces contrôles ne prouvent pas à eux seuls l'équilibrage des factions, les parties complètes, le bon fonctionnement de toutes les IA ou les performances Android.
 
-## QA
+## Sauvegardes
+Une sauvegarde locale ou issue d'une autre origine HTTPS n'est pas automatiquement récupérée sur GitHub Pages. Exporter sa sauvegarde avant de changer d'origine.
 
-Ne pas diffuser publiquement avant la recette navigateur sur l’URL publiée : chargement réseau, images, parties, sauvegardes et mesures mobile. Les tests locaux ne prouvent pas les performances Internet.
+Site de test : https://draconm01.github.io/technologie-web-test/

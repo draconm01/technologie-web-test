@@ -1,0 +1,1 @@
+module.exports={testDir:'./tests',testMatch:['site-smoke.spec.cjs'],timeout:120000,expect:{timeout:15000},workers:1,retries:0,projects:[{name:'chromium',use:{browserName:'chromium',viewport:{width:412,height:915}}}],reporter:[['list'],['html',{open:'never'}]]};
