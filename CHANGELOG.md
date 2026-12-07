@@ -74,3 +74,6 @@ Trois scénarios d’interface ajoutés : élimination de la cible pendant l’u
 
 ## Lots Web : réactions, reprise portable et ergonomie — 2026-12-07
 Onze cas ajoutés sur le bouclier après contre, l’export-import d’une réaction et les parcours au clavier et après rotation tactile. 11/11 ciblés en local sous Chromium, 116 recensés, aucune campagne complète ni changement de jeu. Premiers relevés de performance et état des essais d’autres moteurs dans le rapport.
+
+## Firefox : reprise des contrôles ciblés — 2026-12-07
+Firefox 159.0 démarre avec un dossier utilisateur isolé et accessible en écriture. 8/8 contrôles PC ciblés sur le candidat QA, sans changement du jeu, des tests ou des workflows.
