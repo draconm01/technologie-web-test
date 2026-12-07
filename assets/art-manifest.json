@@ -2,18 +2,7 @@
   "source": "TECHNOLOGIE_v2.10.3_guide_factions_fiches_compactes.html",
   "sha256_source": "4c529ce833ada935148b9deeb4d0eefbe14adc8707b72375399db9447d2ae9f9",
   "total_blocks": 238,
-  "externalized_count": 229,
-  "invalid_embedded": [
-    "full-t5",
-    "thumb-t6",
-    "full-s14",
-    "full-n5",
-    "full-h16",
-    "full-b7",
-    "thumb-n11",
-    "thumb-nx10",
-    "thumb-nx16"
-  ],
+  "externalized_count": 238,
   "files": [
     {
       "id": "base-helios",
@@ -173,8 +162,8 @@
     },
     {
       "id": "full-s1",
-      "bytes": 121711,
-      "sha256": "0a4ba052fd13656b3a98a566dec767ad9254850276b7a24e2dcfdbb65a6c65f7",
+      "bytes": 121714,
+      "sha256": "9ad329a66eb26890b0ebbeb076845647024d0a309c807bf82a18efc749533715",
       "path": "assets/art/full-s1.webp"
     },
     {
@@ -485,8 +474,8 @@
     },
     {
       "id": "full-h7",
-      "bytes": 222955,
-      "sha256": "cf1d7e7d29001684d42f63885f0ace7f488c47160ba252fde854dcdaaba453a6",
+      "bytes": 222958,
+      "sha256": "572e87860d0573f201123af48d1e6922f2505662329f6c2586e5352bb00871a2",
       "path": "assets/art/full-h7.webp"
     },
     {
@@ -551,8 +540,8 @@
     },
     {
       "id": "full-b3",
-      "bytes": 312983,
-      "sha256": "d5a21107673a2e5744d9b479e37ec1fe9a3e3826414257f92807e33dcc1b1204",
+      "bytes": 312986,
+      "sha256": "84dc4f87e6759125a2088c6ffa5acee284fff0b4282d74059ae6fdc3ba36f5ba",
       "path": "assets/art/full-b3.webp"
     },
     {
@@ -569,8 +558,8 @@
     },
     {
       "id": "full-b6",
-      "bytes": 390761,
-      "sha256": "02a96cbdf59ab6102032f4274b0beaafd1a153eb7100258023d88e630ccb94b1",
+      "bytes": 390764,
+      "sha256": "516327d7f61ce6ffe76e3149f6aa7c0eb19ce4088392ae1c7791a7b2d2bc5169",
       "path": "assets/art/full-b6.webp"
     },
     {
@@ -1241,8 +1230,8 @@
     },
     {
       "id": "full-nx13",
-      "bytes": 275303,
-      "sha256": "3ffdf2df009d6e36e780f7328f5c7f9a5a52e097f451b28261cf042131a5db1a",
+      "bytes": 275306,
+      "sha256": "3d7be4fdc67c7c64e7b43543eb2d991f98950cd94c41d71e1f01da7baab14202",
       "path": "assets/art/full-nx13.webp"
     },
     {
@@ -1388,9 +1377,76 @@
       "bytes": 30218,
       "sha256": "c3607979966971bbf5f01585a366343d25b38df935fe5cf4eba73904156c685a",
       "path": "assets/art/thumb-tk_nyx.webp"
+    },
+    {
+      "id": "full-b7",
+      "bytes": 329838,
+      "sha256": "bb350f430dcef2d5975f98030a82652caa9898d6920e8861739fb465fd4f7427",
+      "path": "assets/art/full-b7.webp"
+    },
+    {
+      "id": "full-h16",
+      "bytes": 233050,
+      "sha256": "9fa121e3bd8afee2b6c271469e8c595303bad48cc96d094887f3df3332c366a3",
+      "path": "assets/art/full-h16.webp"
+    },
+    {
+      "id": "full-n5",
+      "bytes": 165708,
+      "sha256": "f58e59211c038e19c29fe4332eedde3fe3f7ff5383fee49a8e5ed47f31c656d5",
+      "path": "assets/art/full-n5.webp"
+    },
+    {
+      "id": "full-s14",
+      "bytes": 151152,
+      "sha256": "35dae3b8b6113552521a2f22a8a1fa2be63f71847e9588b8bf2046871d83446e",
+      "path": "assets/art/full-s14.webp"
+    },
+    {
+      "id": "full-t5",
+      "bytes": 468232,
+      "sha256": "fac4815ddd33d2b28ae939dc42a1f2baa6400dc0d426148a21cb73136bb49139",
+      "path": "assets/art/full-t5.webp"
+    },
+    {
+      "id": "thumb-n11",
+      "bytes": 152156,
+      "sha256": "57381d14f29a2be32f27d87684301c486f70a4f5e0f9fcb589799b3fff6d61cc",
+      "path": "assets/art/thumb-n11.webp"
+    },
+    {
+      "id": "thumb-nx10",
+      "bytes": 127884,
+      "sha256": "4d81da826879e851be12b1615ec0266b7a9e1064c94125fa32a2d9b52f07849c",
+      "path": "assets/art/thumb-nx10.webp"
+    },
+    {
+      "id": "thumb-nx16",
+      "bytes": 149480,
+      "sha256": "e94e4ee73f59a755af20deed5290d6a5fd6b8a6741d0b53c98af4761b8a455e7",
+      "path": "assets/art/thumb-nx16.webp"
+    },
+    {
+      "id": "thumb-t6",
+      "bytes": 151600,
+      "sha256": "61f7e8860fe384474641c2ab8770b590acea591ca1af783849026a0798e81a93",
+      "path": "assets/art/thumb-t6.webp"
     }
   ],
   "size_source_bytes": 55873735,
   "size_index_bytes": 5471733,
-  "art_bytes": 37807683
+  "art_bytes": 37807683,
+  "invalid_embedded_original": [
+    "full-t5",
+    "thumb-t6",
+    "full-s14",
+    "full-n5",
+    "full-h16",
+    "full-b7",
+    "thumb-n11",
+    "thumb-nx10",
+    "thumb-nx16"
+  ],
+  "inventory_updated_at": "2026-12-07",
+  "inventory_note": "All 238 WebP files now exist as external assets; legacy invalid Base64 references may still be present in index.html. File presence and SHA-256 do not demonstrate browser usage."
 }
