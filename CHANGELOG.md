@@ -23,3 +23,6 @@ Vérification des six documents, comparaison main/branche au SHA c27c699f04bffd1
 
 ## 2026-12-07 — audit et confirmation de la matrice
 Lecture des six documents, comparaison main/branche au SHA 584bc59, vérification ciblée des journaux des runs 47800825686 et 47800825718 : 40/40 chacun, 2/2 smoke et 238 WebP contrôlés. Mise à jour documentaire uniquement ; aucun nouveau test exécuté, aucun changement de gameplay.
+
+## 2026-12-07 — diversification des parties complètes
+54c2d78 : 36 scénarios supplémentaires, profils économique et technologique, graines/adversaires variés, trace enrichie. Diff contrôlé : un seul script de test (+31/-8), aucune modification du moteur. CI déclenchée ; résultats à confirmer.
