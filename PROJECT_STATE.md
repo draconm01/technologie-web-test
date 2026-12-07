@@ -26,3 +26,6 @@ Commit de test 986f7d92272c723cfc402674108c57d45bb77a3d : seul tests/functional-
 
 ## Audit de reprise — 2026-12-07
 Au SHA 584bc59ba90d9ee5425a0049ad1c66325d3b7fc1 : 35 commits devant main, 0 derrière, 12 fichiers limités aux tests, workflows, configuration et documentation. Campagne 40/40 confirmée sur 0b79b242 (merge de test 8d2add9). NO GO global maintenu. Priorité : couverture approfondie des parties et non-régression, voir NEXT_STEPS.md.
+
+## Extension de la qualification — 2026-12-07
+SHA 54c2d78b300f13be8c81947d29a6854d9e4b6e13 : 54 parties complètes, 76 tests fonctionnels attendus. Diff vérifié : seul le script de parties complètes change. Les 40/40 précédents restent la dernière preuve acquise tant que la nouvelle CI n'est pas confirmée. NO GO global.
