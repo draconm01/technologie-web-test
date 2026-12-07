@@ -1,5 +1,12 @@
 # Prochaines étapes
 
+## Priorité immédiate — 2026-12-07
+Rejouer **uniquement** les deux scénarios de ciblage technologique (graines `20263212` et `20263310`) sous Chromium sur une copie de la branche, sans GitHub Actions. Comparer un clic Playwright réel au clic du pilote : cible affichée, phase avant/après, traces et état sauvegardé après la résolution. Un passage en réaction peut différer d’un rejet ; ne pas corriger le jeu ni assouplir l’assertion avant d’avoir distingué les deux.
+
+Si le pilote est en cause, corriger uniquement le test et rejouer les deux cas, puis les 76 scénarios et les smoke tests sur le même SHA. Si un défaut de jeu est confirmé, documenter sa reproduction et demander validation avant de modifier un comportement déjà validé. Qualification globale encore ouverte : non-régression approfondie, responsive/Android et performances.
+
+## Plan général et historique
+
 1. Vérifier la branche et le dernier run Actions ; retrouver le rapport exact des 22 scénarios et le SHA testé.
 2. Reproduire et classer les échecs : script, environnement ou bug confirmé. Corriger les scripts sans masquer les assertions.
 3. Corriger uniquement les anomalies du jeu confirmées, sur branche de qualification.

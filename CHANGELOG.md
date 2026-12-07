@@ -29,3 +29,6 @@ Lecture des six documents, comparaison main/branche au SHA 584bc59, vérificatio
 
 ## Audit de reprise — 2026-12-07 (matrice étendue)
 Audit documentaire : confirmation 74/76 sur les deux runs de la matrice étendue, 2/2 smoke ; comparaison main/branche au HEAD d95963fb. Aucun changement de gameplay ni nouveau test exécuté.
+
+## 2026-12-07 — relecture des preuves sur `8b85cb55`
+Les deux runs de ce SHA confirment 74/76, avec les mêmes deux échecs de ciblage. Actualisation documentaire uniquement ; aucun nouveau test lancé ni changement du jeu.

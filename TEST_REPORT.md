@@ -34,3 +34,8 @@ SHA 54c2d78b300f13be8c81947d29a6854d9e4b6e13 : 18 parties de référence conserv
 
 ## Audit de reprise — 2026-12-07 (matrice étendue)
 Résultats vérifiés : SHA source 54c2d78b300f13be8c81947d29a6854d9e4b6e13, merge de test 470abe6. Runs 47812940981 (job 146607771723) et 47812940974 (job 146607771837) : 74 réussis, 2 échoués, respectivement 2,9 et 2,5 min ; smoke 2/2. Échecs : nexus vs synode / discovery / seed 20263212 et spectre vs nyx / strategic / seed 20263310, profil technology. Erreur commune : Valid technology target did not commit. Cause non confirmée ; aucune nouvelle exécution. NO GO.
+
+## Confirmation sur le dernier état audité — 2026-12-07
+SHA source `8b85cb551d08013d042025c70556222d7a09b811`, merge de test `9f820e3` sur `main` `9a2f268e`. Runs terminés : [qualification fonctionnelle 47814343800](https://github.com/draconm01/technologie-web-test/actions/runs/47814343800) et [validation Web 47814343841](https://github.com/draconm01/technologie-web-test/actions/runs/47814343841). Bilan : **74 réussis, 2 échoués** dans chaque campagne (3,6 min et 2,8 min). Le run Web confirme 2/2 smoke (2,9 s) et 238 WebP contrôlés.
+
+Mêmes scénarios déterministes : Nexus/Synode (Découverte, graine `20263212`) et Spectre/Nyx (Stratégique, graine `20263310`). Message commun : `Valid technology target did not commit`. Les deux états finaux remontés sont en phase `reaction` au tour 5. Le pilote lit le compteur persisté immédiatement après le clic sur la cible ; le résultat à ce point ne démontre ni l’absence d’effet ni un bug moteur. Aucun nouveau test lancé pour cet audit. **NO GO.**
