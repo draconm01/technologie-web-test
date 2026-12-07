@@ -21,3 +21,6 @@ Correction de l’accès aux données des tests enregistrée au SHA 986f7d92272c
 
 ## Priorité après ajout de la matrice
 Consulter les runs 47800825686 et 47800825718, ainsi que ceux du dernier SHA si disponibles ; vérifier les 40 tests attendus, analyser les traces des éventuels échecs (pilote, délai ou moteur), puis corriger et relancer sans réduire les assertions. Étendre ensuite les stratégies, graines et technologies, puis non-régression approfondie. Ne pas fusionner main.
+
+## Priorité actualisée — 2026-12-07
+40/40 confirmés dans les deux runs de la matrice. Prochaine étape : étendre la couverture des parties complètes (graines déterministes supplémentaires, stratégies diversifiées, technologies du joueur, adversaires), puis vérifier la compatibilité des suites historiques et effectuer les non-régressions. Vérifier également la CI sur le dernier état de branche ; ne pas extrapoler les preuves d'un SHA précédent. Responsive, Android et performances restent à qualifier. Aucun changement de gameplay ni fusion main.
