@@ -2,7 +2,7 @@
 
 Branche : `qa/v2103-functional-qualification`. Base du candidat : `9f5476bf81acd755dc255e622d1357d03795efd2`. `index.html` SHA-256 `68240ef58728aebd28fce0d8aa4e3b1977fab7e385d295a5274736e705ad9d90`.
 
-**Verdict : GO technique local pour le périmètre Web testé.** Aucun déploiement ni fusion vers `main`.
+**Verdict : GO technique local pour le périmètre Web testé.** La PR #1 a depuis été fusionnée dans `main` au commit `4fd12b7f44aa824a7042e8bc9443bf2bbbf01a25`. Cette synthèse rapporte les preuves exécutées sur le candidat QA `9f5476bf81acd755dc255e622d1357d03795efd2` ; les tests n’ont pas été relancés sur le commit de fusion. Aucun déploiement n’est attesté ici.
 
 | Vérification | Résultat et portée |
 |---|---|
