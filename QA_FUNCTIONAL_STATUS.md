@@ -50,3 +50,6 @@ Le serveur local doit rester actif pendant l'exécution. En cas d'échec, conser
 
 ## Protection de la version stable
 Aucun changement des règles, cartes, factions, IA ni moteur dans cette campagne de tests. `main` reste inchangé.
+
+## Actualisation des preuves — 2026-12-07
+Le statut historique NON EXÉCUTÉS ci-dessus est désormais dépassé : run 47792850252 au SHA c27c699f04bffd196b13f450c93a9eca2894ceab, 1 réussi (export JSON), 21 échoués. Voir TEST_REPORT.md pour les preuves et NEXT_STEPS.md pour la priorité. NO GO.
