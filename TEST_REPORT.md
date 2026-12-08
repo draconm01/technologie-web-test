@@ -3,6 +3,9 @@
 ## 2026-12-08 — campagne du candidat final à 45 cartes
 Candidat `57d3e6e856c74e1dd15af6fd08df3e1c797a5cec`, SHA-256 HTML `851f765c396e55b5f8985e5068a1a7820164311fd4014902d11576a8ba9637b7`. **820/820** contrôles Chromium : 154 fonctionnels, 2 de démarrage et 664 historiques. **238/238** WebP vérifiés séparément. 34 560 simulations de confirmation du candidat, distinctes de la qualification Chromium. Les comparaisons historiques alignent les mêmes listes d’entrée à 45 dans la copie privée de l’ancien moteur ; leurs résultats restent calculés indépendamment. Deux vérifications de contre ont été conservées dans des scénarios dédiés, indépendants du hasard des nouveaux starters. [Rapport complet](BALANCE_45_FINAL.md). Pas de validation humaine, Android réel ou Safari iPhone, ni de publication.
 
+## 2026-12-08 — intégration sur la branche de revue
+Reconstitution du correctif sur `aa6ac21`, contrôle du diff et des 238 WebP, vérification de l’identité de l’arbre Git (`3c839b1363c89a3709b73d6f11f42675617cbba0`) entre le candidat reconstitué et le commit d’intégration `ff58de611b17dc0ecb40969a6e0025d68a9e43ed`. Les 820 contrôles Chromium proviennent de la campagne locale finale ci-dessus ; cette intégration sans changement de code ne les relance pas. Aucune fusion ni publication.
+
 ## 2026-12-08 — duel ciblé Nexus–Spectre en Découverte
 **24/24** parties automatisées sous Chromium : 12 sur le 45 initial et 12 sur le 45 rééquilibré. Deux styles de pilotage et factions inversées, essai humain non réalisé. Aucun blocage ni partie à pioche vide ; aucune nouvelle modification du jeu, ni campagne complète. [Résultats et méthode](QA_DUEL_45_NEXUS_SPECTRE.md).
 
