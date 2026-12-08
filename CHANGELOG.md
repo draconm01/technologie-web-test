@@ -1,5 +1,17 @@
 # Journal des modifications
 
+## 2026-12-08 — réglage final des decks à 45 cartes (non publié)
+Quatre substitutions à coût égal supplémentaires chez Hélios, NYX, Spectre et Nexus. Sur 34 560 simulations de confirmation de cette version, la faction la plus favorisée dans un duel atteint 58,6 % au pire. Campagne locale du candidat : 820/820 contrôles, plus 238 WebP. Pas de publication. [Résultats](BALANCE_45_FINAL.md).
+
+## 2026-12-08 — qualification ciblée Nexus–Spectre
+Douze scénarios d’interface ajoutés ; les 54 cas précédents restent disponibles. Comparaison des deux candidats à 45 cartes, sans modifier l’HTML, les règles ni les decks. [Vérifications](QA_DUEL_45_NEXUS_SPECTRE.md).
+
+## 2026-12-08 — équilibrage 45 cartes (candidat local)
+Dix substitutions d’un exemplaire à coût égal dans les starters Hélios, Biosyn et Spectre. Courbes de coûts, variété, taille et types préservés. Aucun changement des cartes, des règles, de l’IA ou de la compatibilité des sauvegardes. [Mesures et limites](BALANCE_45_REPORT.md).
+
+## 2026-12-08 — 45 cartes (candidat local)
+Nouvelles parties : 45 cartes pour le joueur et l’IA ; decks de départ à 24 unités, 16 technologies et 5 installations. L’atelier et les textes actifs reflètent cette taille. Anciens decks : retrait choisi ou réinitialisation confirmée ; partie en cours : reprise sans réduction de la pioche. Cartes, règles de combat et médias inchangés. Voir [TEST_REPORT.md](TEST_REPORT.md) pour les vérifications, distinctes de la version publiée.
+
 ## 2026-12-07 — fusion et publication de v2.10.3
 [PR #1](https://github.com/draconm01/technologie-web-test/pull/1) fusionnée après validation explicite de l’utilisateur : [`4fd12b7f44aa824a7042e8bc9443bf2bbbf01a25`](https://github.com/draconm01/technologie-web-test/commit/4fd12b7f44aa824a7042e8bc9443bf2bbbf01a25). Candidat QA [`114b0d3`](https://github.com/draconm01/technologie-web-test/commit/114b0d305a6239bcb11fc76fac1aebd4cd4db0a0). [déploiement GitHub Pages n° 47921127042](https://github.com/draconm01/technologie-web-test/actions/runs/47921127042) réussi ; HTML et 238 WebP servis contrôlés. Pas de nouvelle campagne fonctionnelle au déploiement. Firefox Android et Safari sur iPhone restent non validés.
 

@@ -6,10 +6,18 @@ const levels=['discovery','strategic','expert'];
 const STORE='technologie_v05_state';
 test.use({viewport:{width:1280,height:800}});
 const profiles=[{name:'baseline',offset:0,seedOffset:0},{name:'economical',offset:1,seedOffset:1000},{name:'technology',offset:2,seedOffset:2000}];
+const matrix=[];
 for(const profile of profiles) for(const [li,level] of levels.entries()) for(const [fi,faction] of factions.entries()){
  const opponent=factions[(fi+(li+profile.offset)%5+1)%factions.length],seed=20261207+profile.seedOffset+li*100+fi;
+ matrix.push({profile,level,faction,opponent,seed});
+}
+// Garder la même stratégie et la même graine dans chaque paire, en inversant les factions.
+for(const [i,seed] of [451201,451202,451203,451204,451205,451206].entries())for(const faction of ['nexus','spectre']){
+ matrix.push({profile:profiles[i<3?1:2],level:'discovery',faction,opponent:faction==='nexus'?'spectre':'nexus',seed,focused:true});
+}
+for(const {profile,level,faction,opponent,seed,focused=false} of matrix){
  const suffix=profile.name==='baseline'?'':` / ${profile.name}`;
- test(`full game: ${faction} vs ${opponent} / ${level} / seed ${seed}${suffix}`,async({page},info)=>{
+ test(`${focused?'duel Nexus–Spectre':'full game'}: ${faction} vs ${opponent} / ${level} / seed ${seed}${suffix}`,async({page},info)=>{
   test.setTimeout(90000);
   const errors=[],trace=[];
   page.on('pageerror',e=>errors.push(e.message));
@@ -17,9 +25,9 @@ for(const profile of profiles) for(const [li,level] of levels.entries()) for(con
    let n=seed>>>0;
    Math.random=()=>{n=(Math.imul(n,1664525)+1013904223)>>>0;return n/4294967296};
   },seed);
-  const verifyTargetedCounter=profile.name==='technology'&&[20263212,20263310].includes(seed);
+  if(focused)await page.emulateMedia({reducedMotion:'reduce'});
   await page.goto(base,{waitUntil:'domcontentloaded'});
-  if(verifyTargetedCounter){
+  if(profile.name==='technology'){
    // Remove only the continuous movement; keep the real pointer hit test.
    await page.addStyleTag({content:'.battlefield.targeting-mode .terrain-card.tech-target-valid{animation:none!important}'});
   }
@@ -31,11 +39,11 @@ for(const profile of profiles) for(const [li,level] of levels.entries()) for(con
   await page.locator(`[data-act="opponentpick"][data-id="${opponent}"]`).click();
   await page.locator('[data-act="start"]').click();
   await expect(page.locator('#fieldSection')).toBeVisible();
-  let verifiedTargetedCounter=false, verifiedInvalidTarget=false;
+
   let final,previousTurn=0,stalled=0,previousSignature='';
   try{
    for(let step=0;step<650;step++){
-    const result=await page.evaluate(({key,policy,verifyTargetedCounter})=>{
+    const result=await page.evaluate(({key,policy,focused})=>{
      const read=()=>JSON.parse(localStorage.getItem(key))?.game;
      const g=read();
      if(!g)throw Error('Missing persisted game');
@@ -49,6 +57,11 @@ for(const profile of profiles) for(const [li,level] of levels.entries()) for(con
      const act=id=>click('[data-act="'+id+'"]');
      let action;
      if(['main1','main2'].includes(g.phase)){
+      // Le clic sur une carte déjà sélectionnée la désélectionne.
+      // Repartir d’une sélection vide avec les contrôles visibles (pas de mutation d’état).
+      if(!click('[data-act="cancelselected"]',true)){
+       document.querySelector('#handSection [data-act="hand"].selected:not([disabled])')?.click();
+      }
       if(policy==='technology'){
        // Use the rendered controls, not engine internals or edited save data.
        const techIndices=[...document.querySelectorAll('#handSection [data-act="hand"][data-card-kind="tech"]:not([disabled])')].map(el=>el.dataset.i);
@@ -61,7 +74,7 @@ for(const profile of profiles) for(const [li,level] of levels.entries()) for(con
          if((read().seq||0)>seq)return {summary,action:'technology'};
          const target=document.querySelector('[data-act="unit"].tech-target-valid:not([disabled])');
          if(target){
-          if(verifyTargetedCounter){
+          if(focused){
            return {summary,action:'technology targeted',target:{team:target.dataset.team,uid:Number(target.dataset.uid)},beforeSeq:seq};
           }
           target.click();
@@ -86,48 +99,23 @@ for(const profile of profiles) for(const [li,level] of levels.entries()) for(con
       act('allattack');act('attack');click('#modal [data-act="confirmattack"]',true);action='attack';
      }else if(g.phase==='block'){
       act('autoblock');act('resolve');click('#modal [data-act="confirmdefense"]',true);action='block';
-     }else if(g.phase==='reaction'){act('resolveReact');action='resolve reaction'}
+     }else if(g.phase==='reaction'){
+      if(focused)return {summary,action:'resolve reaction',pointer:'resolveReact'};
+      act('resolveReact');action='resolve reaction';
+     }
      else throw Error('Unexpected phase: '+g.phase);
      return {summary,action};
-    },{key:STORE,policy:profile.name,verifyTargetedCounter});
+    },{key:STORE,policy:profile.name,focused});
+    if(result.pointer)await page.locator(`[data-act="${result.pointer}"]`).click({timeout:8000});
     if(result.target){
      const {team,uid}=result.target;
      const target=page.locator(`[data-act="unit"].tech-target-valid[data-team="${team}"][data-uid="${uid}"]`);
      const saved=()=>page.evaluate(key=>JSON.parse(localStorage.getItem(key))?.game,STORE);
-     if(seed===20263212&&team==='p'&&!verifiedInvalidTarget){
-      const invalid=page.locator('[data-act="unit"][data-team="a"]:not(.tech-target-valid):not([disabled])').first();
-      if(await invalid.isVisible()){
-       const before=await saved();
-       await invalid.click({timeout:8000});
-       await expect(page.locator('#toast')).toContainText('Cible incompatible');
-       const after=await saved();
-       expect(after.phase).toBe(before.phase);
-       expect(after.seq).toBe(before.seq);
-       expect(after.p.gold).toBe(before.p.gold);
-       expect(after.p.hand).toEqual(before.p.hand);
-       expect(after.stack).toEqual(before.stack);
-       verifiedInvalidTarget=true;
-      }
-     }
      await target.click({timeout:8000});
      const pending=await saved();
      expect(pending.seq,'Valid technology target must be saved after a real click').toBeGreaterThan(result.beforeSeq);
      expect(pending.p.hand).toHaveLength(result.summary.hands[0]-1);
-     if(pending.phase==='reaction'){
-      expect(pending.reaction).toMatchObject({after:'player_main',phase:result.summary.phase});
-      const [technology,counter]=pending.stack;
-      expect(pending.stack).toHaveLength(2);
-      expect(technology).toMatchObject({kind:'tech',owner:'p',target:{team,uid}});
-      expect(counter).toMatchObject({kind:'tech',owner:'a',target:{stackId:technology.sid}});
-      const resolve=page.locator('[data-act="resolveReact"]');
-      await expect(resolve).toBeVisible();
-      await resolve.click({timeout:8000});
-      const resolved=await saved();
-      expect(resolved.phase).toBe(result.summary.phase);
-      expect(resolved.reaction).toBeNull();
-      expect(resolved.stack).toHaveLength(0);
-      verifiedTargetedCounter=true;
-     }
+
     }
     const s=result.summary;final=s;trace.push(result);
     expect(s.fids).toEqual([faction,opponent]);expect(s.ai).toBe(level);
@@ -147,8 +135,11 @@ for(const profile of profiles) for(const [li,level] of levels.entries()) for(con
    expect(Math.min(...final.hp)).toBeLessThanOrEqual(0);
    expect(final.counted).toBe(true);
    expect(errors).toEqual([]);
-   if(seed===20263212)expect(verifiedInvalidTarget,'Nexus must exercise a rejected target through the UI').toBe(true);
-   if(verifyTargetedCounter)expect(verifiedTargetedCounter,'Deterministic game must exercise and resolve a targeted counter').toBe(true);
+   if(focused){
+    expect(trace[0].summary.decks.slice().sort((a,b)=>a-b)).toEqual([37,38]);
+    expect(trace.filter(x=>x.action==='attack').length).toBeGreaterThan(0);
+    expect(trace.filter(x=>x.action==='deploy').length).toBeGreaterThan(0);
+   }
   }finally{
    await info.attach('match-trace',{body:JSON.stringify({seed,faction,opponent,level,policy:profile.name,final,errors,trace},null,2),contentType:'application/json'});
    console.log(JSON.stringify({seed,faction,opponent,level,policy:profile.name,final,errors,technologyActions:trace.filter(x=>x.action.startsWith('technology')).length,actions:trace.length}));

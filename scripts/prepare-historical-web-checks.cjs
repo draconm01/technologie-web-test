@@ -3,7 +3,8 @@ const path=require('node:path');
 const assert=require('node:assert/strict');
 const crypto=require('node:crypto');
 // Generates a private working copy. Never add generated sources to the Web repository.
-if (process.argv.length!==4) throw Error('Usage: node scripts/prepare-historical-web-checks.cjs HISTORICAL_TESTS_DIR NEW_OUTPUT_DIR');
+const alignStarters=process.argv[4]==='--align-45-starters';
+if(process.argv.length!==(alignStarters?5:4)) throw Error('Usage: node scripts/prepare-historical-web-checks.cjs HISTORICAL_TESTS_DIR NEW_OUTPUT_DIR [--align-45-starters]');
 const sourceDir=path.resolve(process.argv[2]);
 const webFile=path.resolve(__dirname,'..','index.html');
 const base=process.env.QA_BASE_URL||'http://127.0.0.1:8765/';
@@ -70,7 +71,20 @@ function project(s) {
 }
 module.exports={project};
 `);
-put(output,'engine_source.js',legacyEngine);
+let oracle=String(legacyEngine);
+if(alignStarters){
+ // Identical 45-card input in both engines, not identical expected outputs.
+ // Only the pinned oracle's starter list and its old construction size are projected.
+ const starters=require('./compare-starter-decks.cjs').engine(webFile).describe();
+ const ids=Object.fromEntries(Object.entries(starters).map(([fid,cards])=>{
+  assert.equal(cards.length,45,'Expected a 45-card candidate');
+  return [fid,cards.map(c=>c.id)];
+ }));
+ assert.equal(Object.keys(ids).length,6);
+ oracle=once(oracle,'d.length<=60&&(!complete||d.length===60)','d.length<=45&&(!complete||d.length===45)');
+ oracle=once(oracle,marker,`const qaStarterInput=${JSON.stringify(ids)};defaultDeck=fid=>qaStarterInput[fid].slice();`+marker);
+}
+put(output,'engine_source.js',oracle);
 put(target,'engine_source.js',scripts[0]);
 for(const k of suites){
  const f=k+'.spec.cjs';let s=String(load(f));
@@ -93,4 +107,4 @@ for(const k of suites){
  }
  put(output,f,s);
 }
-console.log(JSON.stringify({webHtmlSha256:digest,historicalEngineBlob:legacyBlob,suites:suites.length}));
+console.log(JSON.stringify({webHtmlSha256:digest,historicalEngineBlob:legacyBlob,alignedStarterSize:alignStarters?45:null,suites:suites.length}));

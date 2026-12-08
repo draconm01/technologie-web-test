@@ -1,5 +1,14 @@
 # Registre des décisions
 
+## 2026-12-08 — rééquilibrage global demandé
+L’utilisateur demande de poursuivre jusqu’au rééquilibrage de l’ensemble des factions. Les quinze duels non miroirs sont mesurés dans les deux sens et sur chacun des trois profils. Le lot ne touche qu’aux quantités des decks de départ (cartes, IA, règles et sauvegardes préservées). Astra ne nécessite pas de modification. La qualification locale ne vaut ni validation humaine ni autorisation de publier.
+
+## 2026-12-08 — équilibrage des starters à 45
+L’utilisateur demande l’équilibrage. Ce lot limite le changement aux quantités de cartes existantes dans les decks de départ. La composition 24/16/5, les cartes, l’IA, les règles et les sauvegardes ne sont pas modifiées. La simulation guide le choix, sans remplacer le jeu humain ni autoriser la mise en ligne.
+
+## 2026-12-08 — format 45 cartes demandé
+La demande « pour le jeu technologie je veux que les deck passent de 60 cartes à 45 cartes » remplace la décision historique de conserver 60 cartes. La taille de 45 s’applique aux nouvelles parties (joueur et IA). La proposition de répartition du lot est de 24 unités, 16 technologies et 5 installations dans les decks de départ ; ce n’est pas une contrainte pour les decks personnalisés ni une preuve d’équilibrage. Les anciens decks et parties sont conservés sans coupe automatique. Aucune fusion ou publication n’est autorisée par cette décision.
+
 ## 2026-12-07 — fusion de v2.10.3 validée (décision appliquée)
 L’utilisateur a choisi « Valider la fusion vers main » pour le candidat Web [`114b0d3`](https://github.com/draconm01/technologie-web-test/commit/114b0d305a6239bcb11fc76fac1aebd4cd4db0a0). [PR #1](https://github.com/draconm01/technologie-web-test/pull/1) fusionnée au commit [`4fd12b7f44aa824a7042e8bc9443bf2bbbf01a25`](https://github.com/draconm01/technologie-web-test/commit/4fd12b7f44aa824a7042e8bc9443bf2bbbf01a25). Cette validation ne vaut que pour cette fusion ; toute fusion ultérieure requiert un nouvel accord. La publication ne valide pas Firefox Android, Safari sur iPhone ni les performances sur appareils réels. L’essai sur Android physique reste en pause.
 
@@ -7,7 +16,7 @@ Les décisions ci-dessous restent applicables dans leur périmètre ; les autori
 
 ## Décisions de projet rapportées dans les échanges
 - Stabiliser v2.10.3 avant de reprendre les évolutions.
-- Conserver le format de 60 cartes ; expérimentation 45 cartes abandonnée.
+- Ancienne décision : conserver 60 cartes ; remplacée le 8 décembre par la demande de passage à 45 cartes.
 - Préserver les six factions, les règles, les cartes, les illustrations et l’équilibrage pendant la qualification ; toute évolution volontaire requiert validation.
 - Maintenir une branche de qualification distincte et ne pas fusionner avant validation.
 - Utiliser des documents légers comme point de reprise plutôt que l’historique complet des chats.

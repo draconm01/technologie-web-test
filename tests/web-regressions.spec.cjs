@@ -630,3 +630,53 @@ for (const level of ['discovery','strategic','expert']) {
     });
   }
 }
+
+// Les contres observés autrefois sur deux tirages fixes ne doivent pas dépendre
+// du starter, dont l’ordre et la taille évoluent. Continuer à vérifier les vrais clics.
+for(const [faction,opponent,level,ally,enemy,testInvalid] of [
+  ['nexus','synode','discovery','nx9','s2',true],
+  ['spectre','nyx','strategic','sp8','n2',false]
+]){
+  test(`ciblage et contre réels : ${faction} contre ${opponent}`,async({page})=>{
+    await page.goto(base);
+    await page.locator('.home-menu [data-act="new"]').click();
+    await page.locator(`[data-act="faction"][data-id="${faction}"]`).click();
+    await page.locator('[data-act="opponentmode"][data-mode="manual"]').click();
+    await page.locator('[data-act="opponentpicker"]').click();
+    await page.locator(`[data-act="opponentpick"][data-id="${opponent}"]`).click();
+    await page.locator('[data-act="start"]').click();
+    await expect(page.locator('#fieldSection')).toBeVisible();
+    await page.evaluate(({key,level,ally,enemy})=>{
+      const save=JSON.parse(localStorage.getItem(key)),g=save.game;
+      const unit=(id,uid)=>({uid,id,atk:3,hp:3,dmg:0,exhaust:false,entered:0,bonus:0});
+      Object.assign(g,{uid:2,aiDifficulty:level,phase:'main1',stack:[],reaction:null});
+      Object.assign(g.p,{gold:2,hand:['t4'],units:[unit(ally,1)]});
+      Object.assign(g.a,{gold:2,hand:['t7'],units:[unit(enemy,2)]});
+      localStorage.setItem(key,JSON.stringify(save));
+    },{key:saveKey,level,ally,enemy});
+    await page.reload();
+    await page.locator('.home-modal [data-act="resume"]').click();
+    await page.addStyleTag({content:'.battlefield.targeting-mode .terrain-card.tech-target-valid{animation:none!important}'});
+    await page.locator('#handSection [data-act="hand"][data-i="0"]').click();
+    await page.locator('[data-act="playselected"]').click();
+    const before=await storedGame(page);
+    if(testInvalid){
+      await page.locator('[data-act="unit"][data-team="a"][data-uid="2"]').click();
+      await expect(page.locator('#toast')).toContainText('Cible incompatible');
+      expect(await storedGame(page)).toEqual(before);
+    }
+    await page.locator('[data-act="unit"].tech-target-valid[data-team="p"][data-uid="1"]').click();
+    const pending=await storedGame(page);
+    expect(pending.p.hand).toEqual([]);
+    expect(pending.p.gold).toBe(0);
+    expect(pending.a.gold).toBe(0);
+    expect(pending.reaction).toMatchObject({after:'player_main',phase:'main1'});
+    expect(pending.stack).toMatchObject([{id:'t4',owner:'p',target:{team:'p',uid:1}},{id:'t7',owner:'a',target:{stackId:pending.stack[0].sid}}]);
+    await page.locator('[data-act="resolveReact"]').click();
+    const resolved=await storedGame(page);
+    expect(resolved.phase).toBe('main1');
+    expect(resolved.reaction).toBeNull();
+    expect(resolved.stack).toEqual([]);
+    expect(resolved.p.units[0].bonus).toBe(0);
+  });
+}
