@@ -1,4 +1,4 @@
-<!doctype html><html lang="fr"><head><meta name="color-scheme" content="dark light"><meta name="theme-color" media="(prefers-color-scheme: dark)" content="#081824"><meta name="theme-color" media="(prefers-color-scheme: light)" content="#eaf4fb"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#08121c"><title>TECHNOLOGIE · WEB45 RC01 · Recette</title>
+<!doctype html><html lang="fr"><head><meta name="color-scheme" content="dark light"><meta name="theme-color" media="(prefers-color-scheme: dark)" content="#081824"><meta name="theme-color" media="(prefers-color-scheme: light)" content="#eaf4fb"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#08121c"><title>TECHNOLOGIE · Jeu de cartes</title>
 <style id="technologie-css-consolidated-v2103">
 /* TECHNOLOGIE — refactoring CSS conservateur - feuille unique conservée ; - suppression des règles strictement identiques dominées par une copie ultérieure ; - ordre de cascade de toutes les règles restantes conservé ; - aucun !important retiré sans preuve de non-régression dynamique.
 */
@@ -8830,7 +8830,7 @@ const WEB45 = (()=>{'use strict';
  function halt(msg){
   if(dead)return;
   dead=true;running=false;stopLock();resolveReady(false);
-  const p=panel('TECHNOLOGIE — RC01 · Accès bloqué',msg+' Aucun rejeu, effacement ou remplacement automatique.');
+  const p=panel('TECHNOLOGIE — Accès interrompu',msg+' Aucun rejeu, effacement ou remplacement automatique.');
   button(p,'Recharger pour relire',()=>location.reload());
  }
  function guarded(fn){return function(...args){if(active())return fn.apply(this,args);};}
@@ -8845,7 +8845,7 @@ const WEB45 = (()=>{'use strict';
  window.addEventListener('pagehide',()=>{dead=true;running=false;stopLock();resolveReady(false);});
  window.addEventListener('pageshow',e=>{if(e.persisted)location.reload();});
  async function enter(validate){
-  panel('TECHNOLOGIE — RC01 · Copie fictive','Lecture du stockage IndexedDB isolé.');
+  panel('TECHNOLOGIE','Vérification de votre progression…');
   if(!window.isSecureContext||!navigator.locks?.request||!window.indexedDB||typeof crypto.randomUUID!=='function'){
    halt('IndexedDB, Web Locks ou contexte sécurisé indisponible.');return false;
   }
@@ -8855,8 +8855,8 @@ const WEB45 = (()=>{'use strict';
     const opened=await WEB45Victory.open(window.indexedDB,provision,WEB45Settings.initial(PREFS));
     if(!owns()){opened?.close();return;}
     if(!opened){
-     const p=panel('TECHNOLOGIE — RC01 · Espace fictif absent','Aucune progression lisible dans cet espace de test. Ne l’initialisez pas pour récupérer une partie qui devrait déjà exister.');
-     button(p,'Créer un espace de test vide',()=>enterDB(true));return;
+     const p=panel('Bienvenue dans TECHNOLOGIE','Première utilisation de la version 45 cartes sur ce navigateur. Accédez à l’accueil pour commencer une partie ou importer manuellement une sauvegarde. Les anciennes sauvegardes à 60 cartes ne sont ni converties ni effacées. Si vous attendiez une progression déjà enregistrée dans cette version, vérifiez le navigateur et le profil avant de continuer.');
+     button(p,'Accéder à l’accueil',()=>enterDB(true));return;
     }
     db=opened;
     db.onversionchange=()=>halt('Version du stockage modifiée.');
@@ -8881,7 +8881,7 @@ const WEB45 = (()=>{'use strict';
     confirmedPrefs=pref.row;head=found.head;settledBoot=found.receipt;running=true;resolve(true);
    };
    navigator.locks.request(LOCK,{mode:'exclusive',ifAvailable:true},lock=>{
-    if(!lock||dead){halt('Une autre copie RC01 détient le verrou, ou la page est inactive.');return;}
+    if(!lock||dead){halt('Le jeu est déjà ouvert dans un autre onglet, ou cette page est inactive.');return;}
     held=true;const hold=new Promise(r=>release=r);
     enterDB(false).catch(e=>halt(String(e.message||e)));
     return hold;
