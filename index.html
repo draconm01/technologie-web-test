@@ -8390,7 +8390,17 @@ html body.ux1-immersive #ux1Title .turn-compact span{padding-inline:3px}
 
 
 
-<style id="web45-access-style">body.web45-gated > :not(#web45gate):not(script):not(style){display:none!important}#web45gate{position:fixed;inset:0;z-index:2147483647;overflow:auto;box-sizing:border-box;max-width:760px;margin:0 auto;padding:1.25rem;background:#12243a;color:#f5f8fc;border:1px solid #6f91b2;border-radius:12px;line-height:1.5}#web45gate h1{font-size:1.45rem}#web45gate button{display:block;width:100%;margin:.6rem 0;white-space:normal;min-height:44px}#web45gate button:focus-visible{outline:3px solid #f7c95d;outline-offset:3px}</style>
+<style id="web45-access-style">body.web45-gated > :not(#web45gate):not(script):not(style){display:none!important}#web45gate{position:fixed;inset:0;z-index:2147483647;overflow:auto;box-sizing:border-box;max-width:760px;margin:0 auto;padding:1.25rem;background:#12243a;color:#f5f8fc;border:1px solid #6f91b2;border-radius:12px;line-height:1.5}#web45gate h1{font-size:1.45rem}#web45gate button{display:block;width:100%;margin:.6rem 0;white-space:normal;min-height:44px}#web45gate button:focus-visible{outline:3px solid #f7c95d;outline-offset:3px}
+#web45gate.web45-loading{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(.65rem,2.5vh,1.3rem);max-width:none;margin:0;padding:max(1.25rem,env(safe-area-inset-top)) max(1.25rem,env(safe-area-inset-right)) max(1.25rem,env(safe-area-inset-bottom)) max(1.25rem,env(safe-area-inset-left));border:0;border-radius:0;text-align:center;background:radial-gradient(ellipse at 50% 40%,#214a62 0%,#102b3e 42%,#081925 78%);color:#eff9ff}
+#web45gate.web45-loading .web45-loading-emblem{display:block;width:clamp(2rem,7vw,3.8rem);aspect-ratio:1;border:3px solid #84dcea;transform:rotate(45deg);box-sizing:border-box;box-shadow:0 0 1.35rem #62cad64d,inset 0 0 .65rem #62cad632;position:relative}
+#web45gate.web45-loading .web45-loading-emblem::before{content:'';position:absolute;inset:23%;border:2px solid #b4f1f3}
+#web45gate.web45-loading h1{font-size:clamp(1.45rem,6.6vw,3.2rem);font-weight:900;letter-spacing:.07em;margin:0;line-height:1.15;color:#f0fbff;outline:0}
+#web45gate.web45-loading p{margin:0;color:#d0ebf4;font-size:clamp(.93rem,2.2vw,1.15rem)}
+#web45gate.web45-loading .web45-loading-spinner{width:2.1rem;height:2.1rem;flex:none;border-radius:50%;border:3px solid #a9e3ed45;border-top-color:#a1eff6;box-sizing:border-box;animation:web45LoadingSpin .9s linear infinite}
+@keyframes web45LoadingSpin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){#web45gate.web45-loading .web45-loading-spinner{animation:none}}
+@media (forced-colors:active){#web45gate.web45-loading .web45-loading-spinner{border-color:CanvasText;border-top-color:Highlight}#web45gate.web45-loading .web45-loading-emblem{border-color:CanvasText;box-shadow:none}}
+</style>
 <script id="web45-rc01-settings">
 /* WEB45 RC01-PREF · autorité IndexedDB pour les préférences, sans accès à head. */
 const WEB45Settings=(()=>{
@@ -8819,7 +8829,7 @@ const WEB45 = (()=>{'use strict';
   document.body.classList.add('web45-gated');
   let p=document.getElementById('web45gate');
   if(!p){p=document.createElement('main');p.id='web45gate';document.body.appendChild(p);}
-  p.replaceChildren();const h=document.createElement('h1');h.textContent=title;
+  p.classList.remove('web45-loading');p.replaceChildren();const h=document.createElement('h1');h.textContent=title;
   h.tabIndex=-1;p.appendChild(h);h.focus({preventScroll:true});
   const m=document.createElement('p');m.textContent=message;p.appendChild(m);return p;
  }
@@ -8845,7 +8855,11 @@ const WEB45 = (()=>{'use strict';
  window.addEventListener('pagehide',()=>{dead=true;running=false;stopLock();resolveReady(false);});
  window.addEventListener('pageshow',e=>{if(e.persisted)location.reload();});
  async function enter(validate){
-  panel('TECHNOLOGIE','Vérification de votre progression…');
+  const loading=panel('TECHNOLOGIE','Chargement du jeu…');
+  loading.classList.add('web45-loading');
+  const emblem=document.createElement('span');emblem.className='web45-loading-emblem';emblem.setAttribute('aria-hidden','true');loading.prepend(emblem);
+  const status=loading.querySelector('p');status.setAttribute('role','status');
+  const spinner=document.createElement('span');spinner.className='web45-loading-spinner';spinner.setAttribute('aria-hidden','true');loading.appendChild(spinner);
   if(!window.isSecureContext||!navigator.locks?.request||!window.indexedDB||typeof crypto.randomUUID!=='function'){
    halt('IndexedDB, Web Locks ou contexte sécurisé indisponible.');return false;
   }
