@@ -1,15 +1,9 @@
-# TECHNOLOGIE — état de référence
+# TECHNOLOGIE — état de référence au 22 décembre 2026
 
-## Version publiée
-- Dépôt Web : `draconm01/technologie-web-test`. Version **v2.10.3 publiée le 7 décembre 2026** sur [le site du jeu](https://draconm01.github.io/technologie-web-test/).
-- Fusion validée par l’utilisateur : [PR #1](https://github.com/draconm01/technologie-web-test/pull/1), commit de fusion sur `main` [`4fd12b7f44aa824a7042e8bc9443bf2bbbf01a25`](https://github.com/draconm01/technologie-web-test/commit/4fd12b7f44aa824a7042e8bc9443bf2bbbf01a25). La branche `qa/v2103-functional-qualification` et son dernier commit [`114b0d3`](https://github.com/draconm01/technologie-web-test/commit/114b0d305a6239bcb11fc76fac1aebd4cd4db0a0) servent de référence historique. Ne pas repartir de l’ancienne branche QA pour un nouveau lot.
-- [déploiement GitHub Pages n° 47921127042](https://github.com/draconm01/technologie-web-test/actions/runs/47921127042) réussi. Après mise en ligne, l’intégrité du HTML et des **238 WebP** servis a été vérifiée. Ce contrôle n’est pas une campagne fonctionnelle sur le site.
-- Dépôt du HTML autonome et des suites historiques : `draconm01/jdc-technologie`. Ne pas confondre les versions ni les preuves des deux dépôts.
+RC01-CHARGEMENT (45 cartes), publiée le 19 décembre 2026 à la même adresse. Commit produit `a2bb6bd15c9fc6034580ede00f96e5fa253b1721` ; SHA-256 du HTML `34e29415af0400321cbb453ff4cc74bc8e22980e3a13af08a3097fe598ef0136`. Ce commit désigne les octets du produit, non le dernier commit documentaire.
 
-## Ce qui est qualifié
-- Campagne locale du candidat Web : **793/793 sous Chromium**, dont 127 fonctionnels (54 parties complètes), 2 tests de démarrage et 664 cas historiques adaptés (principalement du moteur, pas 664 parcours d’interface). Les mesures locales ne qualifient pas les performances sur un téléphone réel ni sur Internet.
-- Firefox PC : **8/8** contrôles de jeu et **13/13** d’affichage, dont des fenêtres aux dimensions mobiles sans tactile ni Firefox Android. WebKit sous Linux : **4/4** contrôles ciblés, pas Safari sur iPhone.
-- **Non validés sur appareils réels : Firefox Android et Safari sur iPhone.** L’essai réel Android reste en pause à la demande de l’utilisateur. Voir [TEST_REPORT.md](TEST_REPORT.md) pour le périmètre et les limites.
+- Dépôt public : branche main uniquement. Ancienne branche 45 cartes archivée et retirée le 20 décembre, sans changement du jeu.
+- QA44 : 155/155 contrôles Web applicables réussis ; 664/664 identifiants moteur évalués avec preuves adaptées (modèles, trajectoires et contrôles natifs ciblés). Le catalogue historique de 820 identifiants inclut un Web hors périmètre et ne constitue pas un 820/820 natif intégral sur RC01. QA52 : 240/240 fichiers servis conformes et 5/5 observations Chromium de diffusion. QA53 : 32/32 observations ciblées Firefox/Chromium et 2/2 imports fictifs. Ces bilans sont datés, pas de nouveaux tests.
+- Garanties locales standard retenues le 19 décembre ; migration automatique des anciennes sauvegardes annulée, import manuel conservé. Ne pas promettre la détection d'un recul complet du poste. D02-A2 est distincte de la version locale. Aucune nouvelle publication, modification de règles, fusion produit, test GitHub Actions ou manipulation de sauvegardes réelles sans mandat adapté.
 
-## Reprendre les travaux
-Vérifier le HEAD de `main` avant tout nouveau lot. Lire [NEXT_STEPS.md](NEXT_STEPS.md), [CONVENTIONS.md](CONVENTIONS.md), [DECISIONS.md](DECISIONS.md), [TEST_REPORT.md](TEST_REPORT.md) et [CHANGELOG.md](CHANGELOG.md). Limiter ensuite la lecture aux fichiers nécessaires. Les bilans intermédiaires sont conservés dans l’[état pré-fusion archivé](https://github.com/draconm01/technologie-web-test/blob/4fd12b7f44aa824a7042e8bc9443bf2bbbf01a25/PROJECT_STATE.md).
+Consulter [TEST_REPORT.md](TEST_REPORT.md) et [NEXT_STEPS.md](NEXT_STEPS.md). Le bilan du 7 décembre reste historique.

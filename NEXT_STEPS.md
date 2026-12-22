@@ -1,11 +1,5 @@
-# Prochaines étapes
+# Prochaines étapes — 22 décembre 2026
 
-## Cycle de qualification v2.10.3 : terminé
-Le candidat Web a été qualifié localement, fusionné et publié. Référence : [`4fd12b7f44aa824a7042e8bc9443bf2bbbf01a25`](https://github.com/draconm01/technologie-web-test/commit/4fd12b7f44aa824a7042e8bc9443bf2bbbf01a25), [PR #1](https://github.com/draconm01/technologie-web-test/pull/1). Aucun correctif fonctionnel exigé par les contrôles exécutés. Ne pas relancer la campagne complète inchangée.
+RC01-CHARGEMENT est publiée. Ne pas relancer les contrôles acquis sans modification justifiant la reprise. Avant une évolution, identifier le commit produit exact, définir le périmètre, travailler sur copie ou branche autorisée, vérifier les écarts, puis qualifier le candidat stabilisé.
 
-## Points ouverts, selon le prochain objectif
-1. **Si une compatibilité sur appareils réels doit être annoncée**, tester sur les appareils visés d’abord. Firefox Android n’a pas exécuté le jeu ; l’essai sur Android physique reste en pause et ne reprend qu’après accord. Safari sur iPhone reste également sans preuve. Sur chaque appareil retenu, relever le modèle, le système, le navigateur et la version du jeu ; vérifier l’accueil et la lisibilité portrait/paysage, le démarrage tactile, une réaction et sa reprise après rechargement. Un test en émulateur accéléré est utile pour préparer l’essai Android mais ne remplace pas l’essai physique.
-2. **Si le prochain objectif est une évolution du jeu**, vérifier le HEAD actuel de `main`, définir le lot et son critère de réussite, puis partir d’une branche dédiée. Tests ciblés pendant les travaux ; une seule campagne complète sur le candidat final. Ne pas modifier le journal du jeu au titre des normalisations réservées aux tests historiques. Pas de lancement GitHub Actions ni de fusion sans accord.
-3. **Si un engagement de performance est nécessaire**, définir d’abord les appareils, les conditions réseau et les seuils à mesurer. Les mesures locales existantes ne suffisent pas.
-
-Les anciennes tâches, relances et verdicts NO GO sont conservés dans le [plan pré-fusion archivé](https://github.com/draconm01/technologie-web-test/blob/4fd12b7f44aa824a7042e8bc9443bf2bbbf01a25/NEXT_STEPS.md) comme historique, pas comme instructions actives.
+Migration automatique annulée ; maintien de l'import manuel. Les travaux expérimentaux de durabilité ne sont pas intégrés à RC01. D02-A2 est un chantier distinct. Une nouvelle diffusion nécessite un accord explicite. Les résultats anciens ne prouvent pas la compatibilité générale avec chaque navigateur et téléphone.

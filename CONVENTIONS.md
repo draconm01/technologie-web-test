@@ -1,4 +1,10 @@
-# Conventions de travail
+# Conventions de travail — actualisation 22 décembre 2026
+
+Garanties locales standard retenues le 19 décembre ; migration automatique des anciennes sauvegardes annulée, import manuel conservé. Ne pas promettre la détection d'un recul complet du poste. D02-A2 est distincte de la version locale. Aucune nouvelle publication, modification de règles, fusion produit, test GitHub Actions ou manipulation de sauvegardes réelles sans mandat adapté.
+
+Identifier le dépôt, la branche, le candidat et les empreintes exactes ; ne pas assimiler modèle et preuve native. Les campagnes navigateur sont regroupées avant livraison sauf mandat spécifique. Les rapports de qualification historiques restent associés à leur version. Toute nouvelle diffusion nécessite un GO explicite.
+
+## Historique des conventions du 7 décembre (non prescriptif en cas d'écart)
 
 - Identifier explicitement dépôt, branche, version et SHA ; ne pas confondre Web et HTML autonome.
 - Vérifier le HEAD de `main` et partir d’une branche dédiée pour chaque nouveau lot. La branche QA v2.10.3 est une référence historique. Limiter les commits, contrôler le diff et soumettre à revue avant toute fusion explicitement validée.

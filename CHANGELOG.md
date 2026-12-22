@@ -1,5 +1,10 @@
 # Journal des modifications
 
+## 19–22 décembre 2026
+- 19/12 : RC01 à 45 cartes, accueil direct puis écran de chargement. RC01-CHARGEMENT (45 cartes), publiée le 19 décembre 2026 à la même adresse. Commit produit `a2bb6bd15c9fc6034580ede00f96e5fa253b1721` ; SHA-256 du HTML `34e29415af0400321cbb453ff4cc74bc8e22980e3a13af08a3097fe598ef0136`. Ce commit désigne les octets du produit, non le dernier commit documentaire.
+- 20/12 : branche publique historique deck-45 retirée après archivage, produit inchangé.
+- 22/12 : documentation alignée sur la version réellement publiée ; aucun changement produit.
+
 ## 2026-12-07 — fusion et publication de v2.10.3
 [PR #1](https://github.com/draconm01/technologie-web-test/pull/1) fusionnée après validation explicite de l’utilisateur : [`4fd12b7f44aa824a7042e8bc9443bf2bbbf01a25`](https://github.com/draconm01/technologie-web-test/commit/4fd12b7f44aa824a7042e8bc9443bf2bbbf01a25). Candidat QA [`114b0d3`](https://github.com/draconm01/technologie-web-test/commit/114b0d305a6239bcb11fc76fac1aebd4cd4db0a0). [déploiement GitHub Pages n° 47921127042](https://github.com/draconm01/technologie-web-test/actions/runs/47921127042) réussi ; HTML et 238 WebP servis contrôlés. Pas de nouvelle campagne fonctionnelle au déploiement. Firefox Android et Safari sur iPhone restent non validés.
 
