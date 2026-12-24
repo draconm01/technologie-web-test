@@ -1,8 +1,10 @@
-# Registre des décisions — état applicable au 22 décembre 2026
+# Registre des décisions — état applicable au 24 décembre 2026
 
 - 19/12 : livraison WEB45 locale dissociée de D02-A2 ; garanties locales standard ; migration automatique annulée.
 - 19/12 : autorisation Pages natif seulement, trois workflows de tests désactivés.
 - 19/12 : GO diffusion RC01, puis accueil direct et écran de chargement ; RC01-CHARGEMENT (45 cartes), publiée le 19 décembre 2026 à la même adresse. Commit produit `a2bb6bd15c9fc6034580ede00f96e5fa253b1721` ; SHA-256 du HTML `34e29415af0400321cbb453ff4cc74bc8e22980e3a13af08a3097fe598ef0136`. Ce commit désigne les octets du produit, non le dernier commit documentaire.
 - 20/12 : ancienne branche publique deck-45 retirée après archivage.
+- 24/12 : évolution UX/interface du produit, sans modification des règles : audio globalement muet (échantillons conservés), capacités via badges intégrés, fenêtre standard, bande de combat allégée, outils réordonnés, pastilles d'énergie, flèches de repli, textes de base sur une ligne, compteurs sous les PV, trois modes d'affichage des cartes avec marges de 12 px, multi-sélection limitée aux unités, défilement du bouton Main, et plein écran avec vrai format des cartes lorsque l'écran et le mode choisi le permettent (repli mini-cartes sinon).
+- 24/12 : livraison publique autorisée et effectuée sur `main` — commit produit `ffae6f65c3d478c1fc7579b9c5c8c2da7da5891e`, SHA-256 du HTML publié `bce184544533a7ae5a2720bc6a6b9f36eba364cbeeeeb7945cab560c31602899`, avec les 127 tests publics adaptés WEB45 (commit `cfd4b06`). Qualification du jour : campagne ciblée 28/28, suite publique 127/127, smoke 2/2, médias 238/238, parité moteur 270/270. La suite historique 664 reste non concluante avec son oracle V3.9.6 et n'est pas comptée comme réussie.
 
 Garanties locales standard retenues le 19 décembre ; migration automatique des anciennes sauvegardes annulée, import manuel conservé. Ne pas promettre la détection d'un recul complet du poste. D02-A2 est distincte de la version locale. Aucune nouvelle publication, modification de règles, fusion produit, test GitHub Actions ou manipulation de sauvegardes réelles sans mandat adapté.
