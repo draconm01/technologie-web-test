@@ -6242,11 +6242,11 @@ html[data-theme-effective="dark"] #modal .ai-difficulty{
 
 /* ===== Source consolidée : technologie-test-catalog-style-v2103 ===== */
 .qa-catalog-overlay{position:fixed;inset:0;z-index:2147483000;background:rgba(2,8,23,.72);display:grid;place-items:center;padding:24px}
-.qa-catalog-modal{width:min(1120px,96vw);max-height:92vh;background:var(--panel,#fff);color:var(--text,#111827);border:1px solid var(--border,#cbd5e1);border-radius:18px;box-shadow:0 24px 80px rgba(0,0,0,.35);overflow:hidden}
-.qa-catalog-modal>header{display:flex;justify-content:space-between;gap:20px;align-items:flex-start;padding:20px 22px;border-bottom:1px solid var(--border,#dbe2ea)}
+.qa-catalog-modal{display:flex;flex-direction:column;width:min(1120px,96vw);max-height:92vh;background:var(--panel,#fff);color:var(--text,#111827);border:1px solid var(--border,#cbd5e1);border-radius:18px;box-shadow:0 24px 80px rgba(0,0,0,.35);overflow:hidden}
+.qa-catalog-modal>header{flex:0 0 auto;display:flex;justify-content:space-between;gap:20px;align-items:flex-start;padding:20px 22px;border-bottom:1px solid var(--border,#dbe2ea)}
 .qa-catalog-modal h2{margin:0 0 4px;font-size:1.15rem}.qa-catalog-modal header p{margin:0;opacity:.72}
 .qa-close{font:700 28px/1 system-ui;width:40px;height:40px;border-radius:10px;border:1px solid var(--border,#cbd5e1);background:transparent;color:inherit;cursor:pointer}
-.qa-catalog-scroll{overflow:auto;max-height:calc(92vh - 82px);padding:20px}
+.qa-catalog-scroll{flex:1 1 auto;min-height:0;overflow:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:20px;padding-bottom:max(20px,env(safe-area-inset-bottom,0px))}
 .qa-summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-bottom:16px}
 .qa-summary>div{border:1px solid var(--border,#dbe2ea);border-radius:12px;padding:12px;background:color-mix(in srgb,var(--panel,#fff) 92%,#64748b 8%)}
 .qa-summary span{display:block;font-size:.76rem;opacity:.68;margin-bottom:4px}.qa-summary strong{font-size:.92rem;overflow-wrap:anywhere}
@@ -6257,7 +6257,7 @@ html[data-theme-effective="dark"] #modal .ai-difficulty{
 .qa-status{font-size:.72rem;font-weight:800;border-radius:999px;padding:3px 8px;white-space:nowrap}.qa-pass{background:#dcfce7;color:#166534}.qa-fail{background:#fee2e2;color:#991b1b}.qa-skip{background:#fef3c7;color:#92400e}.qa-notrun{background:#e2e8f0;color:#334155}
 .qa-code-head{font-weight:800;margin:12px 0 6px}.qa-test pre{max-height:360px;overflow:auto;background:#0b1220;color:#e5e7eb;border-radius:10px;padding:14px;font-size:.78rem;white-space:pre-wrap;overflow-wrap:anywhere}
 html[data-theme-effective="dark"] .qa-catalog-modal{--panel:#111827;--text:#f8fafc;--border:#334155}
-@media(max-width:700px){.qa-catalog-overlay{padding:8px}.qa-catalog-modal{width:100%;max-height:96vh}.qa-catalog-scroll{max-height:calc(96vh - 90px);padding:12px}.qa-test-body dl{grid-template-columns:1fr}.qa-file>summary,.qa-test>summary{align-items:flex-start}}
+@media(max-width:700px){.qa-catalog-overlay{padding:8px;padding-bottom:max(8px,env(safe-area-inset-bottom,0px))}.qa-catalog-modal{width:100%;max-height:calc(100vh - 16px);max-height:calc(100dvh - 16px)}.qa-catalog-modal>header{padding:14px 16px;gap:12px}.qa-catalog-scroll{max-height:none;min-height:0;padding:12px;padding-bottom:max(18px,env(safe-area-inset-bottom,0px))}.qa-test-body dl{grid-template-columns:1fr}.qa-file>summary,.qa-test>summary{align-items:flex-start}}
 
 /* ===== Source consolidée : technologie-light-interactions-harmonized-v2103 ===== */
 /* — thème clair : hiérarchie interactive harmonisée. Repos #EAF3F8 → Survol #C9DEE8 → Sélection/actif #A9CBD9. Exceptions volontaires : factions, CTA dorés, cartes indisponibles et thème sombre. */
