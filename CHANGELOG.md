@@ -1,5 +1,10 @@
 # Journal des modifications
 
+## 24 décembre 2026 — catalogue Qualité & développement : 129 tests adaptés v4.5 + 31 nouveaux tests
+- Commit produit `ff8006d4ed3f1189b221860a1086ec45c94bdf6d` ; SHA-256 du HTML publié `cb4b7b6c239c0bf6c33982b207ad3001485f46414c2e6baf9db093a821cac331` (3 277 682 octets Git LF ; fichier de travail Windows CRLF SHA-256 `1f442fe7b21451aad61fd1e2d8af737a687c4c79a7bc68a90f01304baa8ec7a1`, 3 290 706 octets). Aucune règle de jeu modifiée.
+- `window.TECHNOLOGIE_TEST_CATALOG` contient désormais **160 tests dans 37 fichiers** : les **129 tests adaptés v4.5** (127 fonctionnels + 2 smoke dans 6 fichiers `.spec.cjs`) et les **31 nouveaux tests v4.5** de la campagne candidat (`candidat-v4.5/test_…`, `audit_candidate_samples`, `smoke_candidate`, `verify_close_raised` inclus), libellé de synthèse « Fichiers de tests ». Source : validation du 24/12/2026 (127/127 + 2/2 smoke, campagne ciblée 29/29, version/catalogue 14/14, défilement Qualité 5/5).
+- Validation finale : `test_version_catalog.cjs` **16/16** (bout-en-bout et live), `test_quality_scroll.cjs` **5/5**, smoke public **2/2** (4,2 s), médias **238/238**, aucune erreur JS.
+
 ## 24 décembre 2026 — défilement de « Qualité & développement » sur mobile
 - Commit produit `3f1ea544f3b2f665aa05a2805005d4a69945dd4d` ; SHA-256 du HTML publié `5bb56860df04935e36187b29d4bf5210c4955559e6e61a784d54714d6e6e9b8a` (3 270 772 octets Git LF ; fichier de travail Windows CRLF SHA-256 `532018b51c59758e15e98ea9c50ea8f002e47061be2c273b9a2f91a15dfe591d`, 3 283 796 octets). Aucune règle de jeu modifiée.
 - Fenêtre « Qualité & développement » : panneau en colonnes flex (`display:flex;flex-direction:column`), en-tête non rétractable, zone `.qa-catalog-scroll` en `flex:1 1 auto;min-height:0;overflow:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain` avec marge basse `env(safe-area-inset-bottom)` ; sur mobile, hauteur `calc(100dvh - 16px)` (repli `100vh`) et en-tête moins haut. Le bas de la liste, la dernière entrée `site-smoke.spec.cjs` et le dernier test développé sont atteignables sur mobile portrait, paysage et PC.
