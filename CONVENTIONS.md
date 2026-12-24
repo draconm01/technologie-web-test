@@ -12,7 +12,7 @@ Identifier le dépôt, la branche, le candidat et les empreintes exactes ; ne pa
 - Distinguer faits vérifiés, résultats historiques, hypothèses et propositions. Ne jamais inventer un résultat ou masquer un test échoué.
 - Tester les corrections et les non-régressions ; conserver les preuves (run, SHA, environnement). Ne pas supprimer de tests sans justification et validation.
 - Conserver les rapports historiques avec des liens vers leur commit. Après chaque étape significative, actualiser les documents de suivi concernés en séparant état publié, éléments historiques et tâches ouvertes. Ne pas recopier les logs volumineux.
-- Reprise ChatGPT : lire les six documents, puis uniquement les extraits nécessaires ; résumer les résultats des outils, éviter les dumps de HTML et logs. Si une information manque, consulter sa source ciblée.
+- Reprise IA : lire les six documents, puis uniquement les extraits nécessaires ; résumer les résultats des outils, éviter les dumps de HTML et logs. Si une information manque, consulter sa source ciblée.
 - Ne pas publier de secrets, jetons, données personnelles ou contenus privés dans le dépôt Web public.
 
 ## Cadence de qualification Web par lots
