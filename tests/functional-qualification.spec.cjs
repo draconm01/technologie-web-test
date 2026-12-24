@@ -1,19 +1,19 @@
 'use strict';
 const {test,expect}=require('@playwright/test');
+const {readGame, storedGame: readStoredGame}=require('./web45-helpers.cjs');
 const base=process.env.QA_BASE_URL||'http://127.0.0.1:8765/';
 const factions=['helios','nyx','synode','spectre','biosyn','nexus'];
 const levels=['discovery','strategic','expert'];
-const STORE='technologie_v05_state';
 async function storedGame(page){
- const state=await page.evaluate(key=>JSON.parse(localStorage.getItem(key)),STORE);
- expect(state?.game?.p?.fid,'persisted player faction').toBeTruthy();
- expect(state?.game?.a?.fid,'persisted opponent faction').toBeTruthy();
- return state.game;
+ const game=await readStoredGame(page);
+ expect(game?.p?.fid,'persisted player faction').toBeTruthy();
+ expect(game?.a?.fid,'persisted opponent faction').toBeTruthy();
+ return game;
 }
 async function activeGame(page){
  await expect(page.locator('#fieldSection')).toBeVisible();
  await expect(page.locator('#handSection')).toBeVisible();
- await expect.poll(()=>page.evaluate(key=>!!JSON.parse(localStorage.getItem(key))?.game?.p?.fid,STORE)).toBe(true);
+ await expect.poll(async()=>!!(await readGame(page))?.p?.fid).toBe(true);
  return storedGame(page);
 }
 async function exportedGame(page){
@@ -118,6 +118,7 @@ test('valid portable backup restores the chosen faction and AI level',async({pag
  await expect(page.locator('[data-act="backup-commit"]')).toBeVisible();
  await page.locator('[data-act="backup-commit"]').click();
  await expect(page.locator('[data-act="resume"]')).toBeVisible();
+ await expect.poll(async()=>summary(await storedGame(page))).toEqual(expected);
  const actual=summary(await storedGame(page));
  expect(actual).toEqual(expected);
  await page.reload({waitUntil:'domcontentloaded'});

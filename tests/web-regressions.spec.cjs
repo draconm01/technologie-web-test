@@ -1,9 +1,8 @@
 'use strict';
 
 const {test, expect} = require('@playwright/test');
+const {storedGame, openSyntheticSave: openWeb45SyntheticSave, waitSettingsSaved} = require('./web45-helpers.cjs');
 const base = process.env.QA_BASE_URL || 'http://127.0.0.1:8765/';
-const saveKey = 'technologie_v05_state';
-const storedGame = page => page.evaluate(key => JSON.parse(localStorage.getItem(key))?.game, saveKey);
 
 test('the web home presents the expected nine navigation actions', async ({page}) => {
   await page.goto(base);
@@ -21,7 +20,9 @@ test('theme and readable text size remain selected after reload', async ({page})
   const large = page.locator('[data-key="text"][data-value="xlarge"]');
   await settings.click();
   await light.click();
+  await waitSettingsSaved(page);
   await large.click();
+  await waitSettingsSaved(page);
   await page.reload();
   await expect(page.locator('html')).toHaveAttribute('data-theme-effective', 'light');
   await expect(page.locator('body')).toHaveClass(/\bui-text-xlarge\b/);
@@ -31,14 +32,8 @@ test('theme and readable text size remain selected after reload', async ({page})
 });
 
 async function openSyntheticSave(page, setup, options) {
-  await page.goto(base);
-  await page.locator('.home-menu [data-act="new"]').click();
-  await page.locator('[data-act="start"]').click();
-  await expect(page.locator('#fieldSection')).toBeVisible();
-  // Set up a fresh, synthetic save. The game retains control of all subsequent actions.
-  await page.evaluate(setup, {key: saveKey, ...options});
-  await page.reload();
-  await page.locator('.home-modal [data-act="resume"]').click();
+  // Set up a fresh, synthetic save through the official WEB45 export/import path.
+  return openWeb45SyntheticSave(page, base, setup, options);
 }
 
 async function openReactionFixture(page, setup, options) {
@@ -384,7 +379,7 @@ function openChainedReaction(page, options) {
     const reaction = !combat ? {after: 'player_main', phase: 'main1'} :
       {after: humanAttacks ? 'player_attack' : 'ai_combat', attackers, blocks: {}};
     Object.assign(game, {uid: enemy.uid, seq: stack.length, phase: 'reaction', reaction, stack,
-      aiDifficulty: level || 'expert', pendingAttack: combat ? attackers : [],
+      aiDifficulty: level || 'expert', pendingAttack: combat && !humanAttacks ? attackers : [],
       aiStage: mode === 'defense' ? 'defense' : null});
     Object.assign(game.p, {hand: humanAttacks ? ['t7'] : ['t7', 't8'], gold: humanAttacks ? 2 : energy,
       units: [friendly], mods: [], shield: 0, hp: 20});
@@ -425,8 +420,8 @@ for (const s of [
       await expect(page.locator('.reaction-panel [data-act="hand"][data-i="0"]')).toBeDisabled();
       expect(await storedGame(page)).toEqual(counter);
     } else {
-      await playFrontReaction(page);
-      await expect(page.locator('#toast')).toContainText('condition de réaction non remplie');
+      await expect(page.locator('#handSection [data-act="hand"][data-i="0"]')).toBeDisabled();
+      await expect(page.locator('.reaction-panel [data-act="hand"][data-i="0"]')).toBeDisabled();
       const rejected = await storedGame(page);
       expect(rejected.stack).toEqual(counter.stack);
       expect(rejected.p.hand).toEqual(counter.p.hand);

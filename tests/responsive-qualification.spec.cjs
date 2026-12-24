@@ -1,6 +1,7 @@
 'use strict';
 
 const {test, expect} = require('@playwright/test');
+const {readGame, storedGame, installSyntheticFixture, startFixtureGame, waitForSavedGame, waitSettingsSaved} = require('./web45-helpers.cjs');
 const base = process.env.QA_BASE_URL || 'http://127.0.0.1:8765/';
 // Narrow desktop Firefox checks viewport geometry without mobile context or touch emulation.
 const viewportOnly = process.env.QA_VIEWPORT_ONLY === '1';
@@ -37,7 +38,9 @@ for (const {name, width, height, mobile} of screens) {
         await act(page.locator('.home-menu [data-act="settings"]'));
         await expect(page.getByRole('heading', {name:'Réglages',exact:true})).toBeVisible();
         await act(page.locator('[data-key="theme"][data-value="light"]'));
+        await waitSettingsSaved(page);
         await act(page.locator('[data-key="text"][data-value="xlarge"]'));
+        await waitSettingsSaved(page);
         await expect(page.locator('html')).toHaveAttribute('data-theme-effective','light');
         await screen('settings-large-text');
         await page.goto(base);
@@ -108,13 +111,10 @@ for (const {label, viewport, rotate} of denseProfiles) {
       await page.goto(base);
       await page.locator('.home-menu [data-act="settings"]').click({timeout:8000});
       await page.locator('[data-key="text"][data-value="xlarge"]').click({timeout:8000});
-      await page.goto(base);
-      await page.locator('.home-menu [data-act="new"]').click({timeout:8000});
-      await page.locator('[data-act="start"]').click({timeout:8000});
-      await expect(page.locator('#fieldSection')).toBeVisible();
+      await waitSettingsSaved(page);
+      await startFixtureGame(page, base);
       await expect(page.locator('body')).toHaveClass(/\bui-text-xlarge\b/);
-      const key = 'technologie_v05_state';
-      await page.evaluate(key => {
+      await installSyntheticFixture(page, ({key}) => {
         const save = JSON.parse(localStorage.getItem(key));
         const game = save.game;
         const make = i => ({uid:game.uid+i+1, id:'n2', atk:2, hp:3, dmg:0, exhaust:false, entered:0, bonus:0});
@@ -127,10 +127,8 @@ for (const {label, viewport, rotate} of denseProfiles) {
         Object.assign(game,{uid:game.uid+16,seq:stack.length,phase:'reaction',
           reaction:{after:'player_main',phase:'main1'},stack});
         localStorage.setItem(key,JSON.stringify(save));
-      },key);
-      await page.reload();
-      await page.locator('.home-modal [data-act="resume"]').click({timeout:8000});
-      const read = () => page.evaluate(key => JSON.parse(localStorage.getItem(key)).game,key);
+      });
+      const read = () => storedGame(page);
       const state = await read();
       expect(state.p.hand).toHaveLength(10);
       expect(state.p.units).toHaveLength(8);
@@ -146,7 +144,7 @@ for (const {label, viewport, rotate} of denseProfiles) {
         console.log('DENSE ' + JSON.stringify({label,screen,dims}));
       }
       await page.locator('[data-act="resolveReact"]').click({timeout:8000});
-      const after = await read();
+      const after = await waitForSavedGame(page, game => game.phase === 'main1');
       expect(after.phase).toBe('main1');
       expect(after.stack).toEqual([]);
       expect(after.p.units.slice(0,3).map(u=>u.bonus)).toEqual([3,3,3]);
