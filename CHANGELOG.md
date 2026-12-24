@@ -1,5 +1,10 @@
 # Journal des modifications
 
+## 24 décembre 2026 — défilement de « Qualité & développement » sur mobile
+- Commit produit `3f1ea544f3b2f665aa05a2805005d4a69945dd4d` ; SHA-256 du HTML publié `5bb56860df04935e36187b29d4bf5210c4955559e6e61a784d54714d6e6e9b8a` (3 270 772 octets Git LF ; fichier de travail Windows CRLF SHA-256 `532018b51c59758e15e98ea9c50ea8f002e47061be2c273b9a2f91a15dfe591d`, 3 283 796 octets). Aucune règle de jeu modifiée.
+- Fenêtre « Qualité & développement » : panneau en colonnes flex (`display:flex;flex-direction:column`), en-tête non rétractable, zone `.qa-catalog-scroll` en `flex:1 1 auto;min-height:0;overflow:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain` avec marge basse `env(safe-area-inset-bottom)` ; sur mobile, hauteur `calc(100dvh - 16px)` (repli `100vh`) et en-tête moins haut. Le bas de la liste, la dernière entrée `site-smoke.spec.cjs` et le dernier test développé sont atteignables sur mobile portrait, paysage et PC.
+- Validation : `test_quality_scroll.cjs` **5/5** (390×844, 360×800, 320×640, paysage 844×390, desktop 1400×1000), `test_version_catalog.cjs` **14/14**, smoke public **2/2** (4,7 s), médias **238/238**, aucune erreur JS.
+
 ## 24 décembre 2026 — version TECHNOLOGIE v4.5 et catalogue Qualité & développement à jour
 - Commit produit `97ddb309151463e60a4994445d6a886311ad30b3` ; SHA-256 du HTML publié `b3d8f907fbca12c0f5621e3bcafc4115ec6005eaf54aca22835bd82feb6357d3` (3 270 397 octets Git LF ; fichier de travail Windows CRLF SHA-256 `499a4036a82c8db15f792655c5b88df9220359da053eb5e2431da95e8b116fca`, 3 283 421 octets). Aucune règle de jeu modifiée.
 - Version affichée : `GAME_VERSION='4.5'`, `GAME_VERSION_LABEL='TECHNOLOGIE v4.5'` ; pied de page de l'accueil et titre de l'onglet (`TECHNOLOGIE v4.5 — Conquête de l'Énergie`).
