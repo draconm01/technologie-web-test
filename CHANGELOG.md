@@ -1,5 +1,12 @@
 # Journal des modifications
 
+## 24 décembre 2026 — version TECHNOLOGIE v4.5 et catalogue Qualité & développement à jour
+- Commit produit `97ddb309151463e60a4994445d6a886311ad30b3` ; SHA-256 du HTML publié `b3d8f907fbca12c0f5621e3bcafc4115ec6005eaf54aca22835bd82feb6357d3` (3 270 397 octets Git LF ; fichier de travail Windows CRLF SHA-256 `499a4036a82c8db15f792655c5b88df9220359da053eb5e2431da95e8b116fca`, 3 283 421 octets). Aucune règle de jeu modifiée.
+- Version affichée : `GAME_VERSION='4.5'`, `GAME_VERSION_LABEL='TECHNOLOGIE v4.5'` ; pied de page de l'accueil et titre de l'onglet (`TECHNOLOGIE v4.5 — Conquête de l'Énergie`).
+- Catalogue « Qualité & développement » : `window.TECHNOLOGIE_TEST_CATALOG` passe à `TECHNOLOGIE v4.5`, **129 tests** dans **6 fichiers** `.spec.cjs` (faction-thème 4, parties complètes 54, fonctionnel 22, responsive 9, régressions web 38, smoke 2), référence `index.html (dépôt public technologie-web-test)`, généré le 24/12/2026, statuts issus de la validation publique (127/127 + 2/2 smoke). Les anciens fichiers fantômes `v2103-regression.spec.cjs` / `v2103-visual-regression.spec.cjs` (33 tests, v2.10.3) sont retirés du catalogue.
+- Correction au passage : la recherche du catalogue utilisait `.toLowerCase` sans parenthèses (elle comparait le texte de la fonction et ne trouvait jamais aucun test) ; remplacée par `.toLowerCase()`.
+- Validation du build final : suite publique **127/127** (12,6 min), smoke **2/2** (9,3 s), test version/catalogue **14/14**, médias **238/238**, parité moteur **270/270** (19 961 étapes), smoke candidat OK, campagne ciblée 29/29 sur l'UI du 24/12.
+
 ## 24 décembre 2026 — main sans énergie : grisage partiel 40 % sans « INDISP. »
 - Commit produit `ca59d873eb7bd04f7b482bbe6dbadf1ce9d12d36` ; SHA-256 du HTML publié `ace945498372cac2452e9768971c133df1311e9dec31139d7cc060509f93d195` (3 270 424 octets Git LF ; fichier de travail Windows CRLF SHA-256 `a362da0eee7be79971e75e49256b7f3291893ae1eb0c24e044148bad6452a564`, 3 283 448 octets). Aucune règle de jeu modifiée.
 - Le libellé « INDISP. » est retiré du pied des cartes de la main. Les cartes dont l'énergie disponible est insuffisante sont désormais grisées partiellement : `grayscale(0.4) brightness(0.86) contrast(0.95)`, luminosité/opacité 78 %, illustration à 92 % ; le niveau 40 % a été retenu après démonstrations comparatives 72/60/50/40 %. Elles conservent une part notable de couleur et restent désactivées. Les cartes jouables restent en couleur ; le libellé accessible « Énergie insuffisante » est conservé.
