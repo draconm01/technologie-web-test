@@ -623,7 +623,7 @@ function aiMayRespond(){
  }
  return false;
 }
-function beginReaction(after,extras={}){game.reaction={after,...extras};game.phase='reaction';ui.pick=null;log('Fenêtre de réaction: jouez une technologie ⚡ instantanée ou passez.');if(after==='player_attack')aiMayRespond();show();if(!fieldAttackTraining)requestAnimationFrame(()=>document.querySelector('.phase')?.scrollIntoView({block:'start',behavior:'smooth'}))}
+function beginReaction(after,extras={}){game.reaction={after,...extras};game.phase='reaction';ui.pick=null;log('Fenêtre de réaction: jouez une technologie ⚡ instantanée ou passez.');if(after==='player_attack')aiMayRespond();show();if(!document.getElementById('tech37-training'))requestAnimationFrame(()=>document.querySelector('.phase')?.scrollIntoView({block:'start',behavior:'smooth'}))}
 function canReturnToAttackersFromReaction(){
  return !!(game&&game.phase==='reaction'&&game.reaction?.after==='player_attack'
    &&Array.isArray(game.reaction.attackers)&&game.reaction.attackers.length
@@ -2378,6 +2378,18 @@ let practiceStep=0,practicePassed=new Set();
 
 /* — initiation sur le vrai plateau, étapes 1–3. */
 let fieldTraining=null;
+function trainingScroller(el){const wrap=el?.closest?.('.wrap');return wrap&&wrap.scrollHeight>wrap.clientHeight+1&&['auto','scroll'].includes(getComputedStyle(wrap).overflowY)?wrap:null}
+function trainingScrollBy(el,delta){if(!delta)return;const sc=trainingScroller(el);if(sc)sc.scrollTop+=delta;else window.scrollBy({top:delta,behavior:'instant'})}
+function trainingFitDelta(target,panelBottom){
+  const safeTop=8,topLimit=Math.min(window.innerHeight*.48,Math.max(safeTop,panelBottom||0)+42);
+  const navBox=document.querySelector('.quicknav')?.getBoundingClientRect();
+  const bottomLimit=navBox&&navBox.height>0&&navBox.top>0?navBox.top-10:window.innerHeight-Math.max(64,Math.min(120,window.innerHeight*.14));
+  const rect=target.getBoundingClientRect(),avail=Math.max(1,bottomLimit-topLimit);let delta=0;
+  if(rect.height>avail){const minTop=Math.max(safeTop,panelBottom||0)+8;if(rect.top<minTop)delta=rect.top-minTop;else if(rect.bottom>bottomLimit)delta=rect.bottom-bottomLimit;}
+  else if(rect.top<topLimit)delta=rect.top-topLimit;
+  else if(rect.bottom>bottomLimit)delta=rect.bottom-bottomLimit;
+  return {delta,topLimit,bottomLimit};
+}
 function trainingFocus(){
   document.querySelectorAll('.tech37c-focus').forEach(el=>el.classList.remove('tech37c-focus'));
   if(!fieldTraining||fieldTraining.step>=3)return;
@@ -2392,17 +2404,19 @@ function trainingFocus(){
   const panelRect=panel?.getBoundingClientRect();
   const safeTop=Math.max(8,Number.parseFloat(getComputedStyle(document.documentElement).getPropertyValue('-sat'))||8);
   const panelBottom=panelRect ? Math.max(safeTop,panelRect.bottom) : 85;
-  const topLimit=Math.min(window.innerHeight*.48,panelBottom+42);
-  const bottomLimit=window.innerHeight-Math.max(64,Math.min(120,window.innerHeight*.14));
+  const firstFit=trainingFitDelta(target,panelBottom);
+  const topLimit=firstFit.topLimit,bottomLimit=firstFit.bottomLimit;
   document.documentElement.style.setProperty('-tech37-training-offset',`${Math.ceil(topLimit)}px`);
-
+  const settle=(round=0)=>{
+    if(!fieldTraining||!target.isConnected)return;
+    const p=document.getElementById('tech37-training')?.getBoundingClientRect();
+    const fit=trainingFitDelta(target,p?Math.max(safeTop,p.bottom):0);
+    if(Math.abs(fit.delta)>1&&round<5){trainingScrollBy(target,fit.delta);requestAnimationFrame(()=>settle(round+1));}
+  };
   const r=target.getBoundingClientRect();
   if(r.top<topLimit||r.bottom>bottomLimit){
     target.scrollIntoView({block:'center',inline:'nearest',behavior:'instant'});
-    // Après le scroll, corriger si la cible ou son indicateur passe encore sous le panneau sticky.
-    const after=target.getBoundingClientRect();
-    if(after.top<topLimit){window.scrollBy({top:after.top-topLimit,behavior:'instant'});}
-    else if(after.bottom>bottomLimit){window.scrollBy({top:after.bottom-bottomLimit,behavior:'instant'});}
+    requestAnimationFrame(()=>settle(0));
   }
 }
 function trainingPanel(){
@@ -2709,12 +2723,10 @@ function defenseTrainingFocus(){
   document.documentElement.style.setProperty('-tech37-training-offset',`${Math.ceil(topLimit)}px`);
   const settle=(round=0)=>{
     if(!fieldDefenseTraining||!target.isConnected)return;
-    const r=target.getBoundingClientRect();
-    let delta=0;
-    if(r.top<topLimit)delta=r.top-topLimit;
-    else if(r.bottom>bottomLimit)delta=r.bottom-bottomLimit;
-    if(Math.abs(delta)>1&&round<4){
-      window.scrollBy({top:delta,behavior:'instant'});
+    const p=document.getElementById('tech37-training')?.getBoundingClientRect();
+    const fit=trainingFitDelta(target,p?Math.max(safeTop,p.bottom):0);
+    if(Math.abs(fit.delta)>1&&round<5){
+      trainingScrollBy(target,fit.delta);
       requestAnimationFrame(()=>settle(round+1));
       return;
     }
@@ -2752,6 +2764,7 @@ function defenseTrainingPanel(){
     const hint=$('modal')?.querySelector('.attack-dialog.hint');if(hint)hint.hidden=true;
   }
   requestAnimationFrame(defenseTrainingFocus);
+  if(n===0)setTimeout(()=>{if(fieldDefenseTraining?.step===0)defenseTrainingFocus()},300);
 }
 function defenseTrainingExit(){
   if(!fieldDefenseTraining)return;
@@ -2859,8 +2872,13 @@ function abilitiesTrainingPlaceCue(control){
  const safeTop=Math.max(8,Number.parseFloat(getComputedStyle(document.documentElement).getPropertyValue('-sat'))||8);
  const panelBottom=panelRect?Math.max(safeTop,panelRect.bottom):safeTop;
  const cr=cue.getBoundingClientRect();
- const left=Math.max(8,Math.min(window.innerWidth-cr.width-8,r.left+r.width/2-cr.width/2));
- const top=Math.max(panelBottom+6,r.top-cr.height-7);
+ let left=Math.max(8,Math.min(window.innerWidth-cr.width-8,r.left+r.width/2-cr.width/2));
+ let top=r.top+(r.height-cr.height)/2;
+ const rightLeft=r.right+8,leftLeft=r.left-8-cr.width;
+ if(rightLeft+cr.width<=window.innerWidth-8)left=rightLeft;
+ else if(leftLeft>=8)left=leftLeft;
+ else top=Math.max(panelBottom+6,r.top-cr.height-7);
+ top=Math.max(panelBottom+6,Math.min(window.innerHeight-cr.height-8,top));
  cue.style.left=`${Math.round(left)}px`;cue.style.top=`${Math.round(top)}px`;
 }
 function abilitiesTrainingScheduleCue(){
@@ -2888,8 +2906,8 @@ function abilitiesTrainingFocus(){
  if(r.top<topLimit||r.bottom>bottomLimit||r.left<8||r.right>window.innerWidth-8){
    marker.scrollIntoView({block:'center',inline:'center',behavior:'instant'});
    const after=marker.getBoundingClientRect();
-   if(after.top<topLimit)window.scrollBy({top:after.top-topLimit,behavior:'instant'});
-   else if(after.bottom>bottomLimit)window.scrollBy({top:after.bottom-bottomLimit,behavior:'instant'});
+   if(after.top<topLimit){trainingScrollBy(marker,after.top-topLimit);}
+   else if(after.bottom>bottomLimit){trainingScrollBy(marker,after.bottom-bottomLimit);}
  }
  control.classList.add('tech37-ability-control-focus');
  requestAnimationFrame(()=>abilitiesTrainingPlaceCue(control));
@@ -2976,8 +2994,11 @@ function technologyTrainingPlaceCue(control){
   const safeTop=Math.max(8,Number.parseFloat(getComputedStyle(document.documentElement).getPropertyValue('-sat'))||8);
   const panelBottom=panelRect?Math.max(safeTop,panelRect.bottom):safeTop;
   const cr=cue.getBoundingClientRect();
-  const left=Math.max(8,Math.min(window.innerWidth-cr.width-8,r.left+r.width/2-cr.width/2));
-  const top=Math.max(panelBottom+6,r.top-cr.height-7);
+  const isCard=control.matches('.card'),isTreasury=control.matches('.treasury');
+  let left=Math.max(8,Math.min(window.innerWidth-cr.width-8,r.left+r.width/2-cr.width/2)),top;
+  if(isCard){top=Math.max(panelBottom+6,r.top+10);}
+  else if(isTreasury){top=r.bottom+4;if(top+cr.height>window.innerHeight-72)top=Math.max(panelBottom+6,r.top+10);}
+  else{left=Math.max(8,Math.min(window.innerWidth-cr.width-8,r.right-cr.width-4));top=Math.max(panelBottom+6,r.top-13);}
   cue.style.left=`${Math.round(left)}px`;cue.style.top=`${Math.round(top)}px`;
 }
 function technologyTrainingScheduleCue(){
@@ -3003,9 +3024,9 @@ function technologyTrainingFocus(){
   document.documentElement.style.setProperty('-tech37-training-offset',`${Math.ceil(topLimit)}px`);
   const settle=(round=0)=>{
     if(!fieldTechnologyTraining||!target.isConnected)return;
-    const r=target.getBoundingClientRect();let delta=0;
-    if(r.top<topLimit)delta=r.top-topLimit;else if(r.bottom>bottomLimit)delta=r.bottom-bottomLimit;
-    if(Math.abs(delta)>1&&round<4){window.scrollBy({top:delta,behavior:'instant'});requestAnimationFrame(()=>settle(round+1));return}
+    const p=document.getElementById('tech37-training')?.getBoundingClientRect();
+    const fit=trainingFitDelta(target,p?Math.max(safeTop,p.bottom):0);
+    if(Math.abs(fit.delta)>1&&round<5){trainingScrollBy(target,fit.delta);requestAnimationFrame(()=>settle(round+1));return}
     target.classList.add('tech37-technology-focus');requestAnimationFrame(()=>technologyTrainingPlaceCue(target));
   };
   const r=target.getBoundingClientRect();
@@ -3170,20 +3191,9 @@ function fullGameTrainingFocus(){
   }
   const settle=(round=0)=>{
     if(!fieldFullGameTraining||!target.isConnected)return;
-    const r=target.getBoundingClientRect();
-    const available=Math.max(1,bottomLimit-topLimit);
-    let desiredTop=topLimit;
-    if(r.height<available)desiredTop=topLimit+Math.max(0,(available-r.height)/2);
-    const delta=r.top-desiredTop;
-    if(Math.abs(delta)>1&&round<5){
-      window.scrollTo({top:Math.max(0,window.scrollY+delta),behavior:'auto'});
-      requestAnimationFrame(()=>settle(round+1));return;
-    }
-    const finalRect=target.getBoundingClientRect();
-    if(finalRect.bottom>bottomLimit+1&&round<5){
-      window.scrollTo({top:Math.max(0,window.scrollY+(finalRect.bottom-bottomLimit)),behavior:'auto'});
-      requestAnimationFrame(()=>settle(round+1));return;
-    }
+    const p=document.getElementById('tech37-training')?.getBoundingClientRect();
+    const fit=trainingFitDelta(target,p?Math.max(safeTop,p.bottom):0);
+    if(Math.abs(fit.delta)>1&&round<5){trainingScrollBy(target,fit.delta);requestAnimationFrame(()=>settle(round+1));return;}
     if(cardTarget)requestAnimationFrame(()=>fullGameTrainingPlaceCue(target));
   };
   requestAnimationFrame(()=>settle(0));
