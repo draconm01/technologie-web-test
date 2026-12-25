@@ -8449,6 +8449,40 @@ html[data-theme-effective="light"] .online-sep{border-color:#c4d8e4}
   .online-unit{min-width:92px;max-width:150px}
 }
 
+/* Phases C/D : partie rapide, repli IA, défis ouverts */
+.online-pseudo{display:block;font-size:20px;line-height:1.15;margin:2px 0 3px}
+.online-profile-box{border-color:#4a7891}
+.online-check{display:flex;align-items:center;gap:9px;font-size:13px;font-weight:750;line-height:1.35;margin:8px 0 2px;cursor:pointer;min-height:36px}
+.online-check input{width:20px;height:20px;accent-color:#45c6ee;flex:0 0 20px;margin:0}
+.online-btn-sm{min-height:38px;padding:7px 11px;font-size:12px}
+.online-challenge-list{display:grid;gap:7px;margin-top:6px}
+.online-challenge-item{display:flex;align-items:center;justify-content:space-between;gap:10px;border:1px solid #3b6278;border-radius:12px;padding:8px 10px;background:rgba(8,28,40,.35);flex-wrap:wrap}
+html[data-theme-effective="light"] .online-challenge-item{background:#f4f9fd;border-color:#b9cfdd}
+.online-challenge-main{display:flex;align-items:center;gap:10px;min-width:0;flex:1 1 220px}
+.online-challenge-icon{width:40px;height:40px;flex:0 0 40px;border-radius:10px;border:1px solid color-mix(in srgb,var(--faction-accent,#7fe3f7) 55%,#3b6278);display:grid;place-items:center;background:color-mix(in srgb,var(--faction-accent,#7fe3f7) 10%,transparent)}
+.online-challenge-main strong{display:block;font-size:13px;line-height:1.2}
+.online-challenge-main small{display:flex;align-items:center;gap:5px;flex-wrap:wrap;font-size:11px;opacity:.85;margin-top:2px}
+.online-challenge-main .online-faction-icon{width:15px!important;height:15px!important;flex-basis:15px}
+.online-queue{border:1px solid #3b6278;border-radius:14px;padding:18px 14px;display:grid;gap:12px;justify-items:center;text-align:center;background:rgba(8,28,40,.35)}
+html[data-theme-effective="light"] .online-queue{background:#f4f9fd;border-color:#b9cfdd}
+.online-queue-title{margin:2px 0 12px;font-size:clamp(20px,4vw,26px)}
+.online-queue .online-loading{justify-content:center;font-size:16px;padding:4px 0}
+.online-queue-meta{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.online-queue-prompt{border-color:#d1a04d;background:linear-gradient(140deg,rgba(107,83,32,.45),rgba(12,33,50,.45))}
+html[data-theme-effective="light"] .online-queue-prompt{background:linear-gradient(140deg,#fff3d2,#f6fbff);border-color:#d1a04d}
+.online-queue-prompt h3{margin:0;font-size:22px}
+.online-queue-prompt p{margin:0;font-size:13px;line-height:1.5;max-width:680px}
+.online-big-count{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;font-size:30px;font-weight:950;border:2px solid #d1a04d;color:#ffe0a1;background:rgba(8,28,40,.5)}
+html[data-theme-effective="light"] .online-big-count{color:#7a4a06;background:#fff}
+.online-home-entry{width:100%;box-sizing:border-box;margin-top:11px;border:1px solid #3b708a}
+@media(max-width:700px){
+  .online-card-box h3{font-size:15px}
+  .online-challenge-item{align-items:stretch}
+  .online-challenge-item .online-btn{width:100%}
+  .online-check{font-size:12.5px}
+  .online-big-count{width:56px;height:56px;font-size:26px}
+}
+
 </style></head><body><div class="wrap"><header class="mast"><div><div class="brand">◈ TECHNO<b>LOGIE</b></div><div class="tiny">CONQUÊTE DE L’ÉNERGIE · SIX FACTIONS · NEXUS EN ESSAI · ILLUSTRATIONS 4:3</div></div><div class="row"><button class="btn sm" data-act="home" type="button" aria-label="Retour à l’accueil">⌂ Accueil</button><button class="btn sm" data-act="new">↻ Nouvelle partie</button>
 <button class="btn sm" type="button" data-act="codex">📚 Encyclopédie</button><button id="rulesBtn" class="btn sm" data-act="rules">📖 Règles</button><button class="btn sm" data-act="builder">🛠️ Deck</button><button class="btn sm" type="button" id="effectsBtn" title="Animations : cartes jouées, déploiement, technologies, tirs, blocages et destruction — désactivables" data-act="togglefx" aria-label="Activer ou désactiver les effets visuels de combat">✨ Effets ON</button><button class="btn sm settings-shortcut" type="button" data-act="settings" aria-label="Ouvrir les réglages">⚙ Réglages</button></div></header><nav class="quicknav" aria-label="Navigation rapide du jeu"><button type="button" data-act="jump" data-target="phaseSection">◉ Tour</button><button type="button" data-act="jump" data-target="fieldSection">⚔ Terrain</button><button type="button" data-act="jump" data-target="handSection">▣ Main</button><button type="button" data-act="jump" data-target="logSection">☰ Journal</button><button type="button" data-act="codex">📚 Cartes</button></nav><main id="game"><section class="glass" id="startupFallback"><strong>TECHNOLOGIE — Chargement du jeu…</strong><p class="startup-fallback-note">Si ce message reste affiché et que les boutons sont inactifs, le navigateur n’exécute pas le JavaScript de ce fichier local. Ouvre le fichier HTML dans Chrome ou dans un navigateur compatible avec JavaScript.</p></section></main><div class="footer">TECHNOLOGIE · jouable hors ligne · sauvegarde locale sur cet appareil
 <div class="legal-links" aria-label="Informations légales"><button type="button" data-act="legal">⚖ Centre juridique</button><button type="button" data-act="privacy">Confidentialité</button><button type="button" data-act="terms">CGU</button><button type="button" data-act="credits">Crédits & licences</button><button type="button" data-act="sales">CGV / Vente</button></div></div></div><div id="modal" class="overlay hidden"></div><div id="longpressZoom" class="longpress-zoom hidden" aria-hidden="true"></div><div id="toast" class="toast hidden" role="status" aria-live="polite" aria-atomic="true"></div><div id="turnNotice" class="turn-notice hidden" role="status" aria-live="polite" aria-atomic="true"><div class="turn-notice-skip"><span class="turn-notice-symbol" aria-hidden="true">◈</span><span class="turn-notice-copy"><span class="turn-notice-eyebrow" id="turnNoticeRound"></span><span class="turn-notice-title" id="turnNoticeTitle"></span><span class="turn-notice-description" id="turnNoticeSubtitle"></span></span></div></div><div id="aiPassNotice" class="ai-pass-notice hidden" role="status" aria-live="assertive" aria-atomic="true"><span class="ai-pass-icon" aria-hidden="true">🛡</span><strong>AUCUNE ATTAQUE</strong><span>L’adversaire n’attaque pas ce tour.<br>La phase de défense est passée automatiquement.</span></div>
@@ -9702,6 +9736,17 @@ function mkUnit(id,x){let c=C[id];return{uid:++game.uid,id,atk:c.atk,hp:c.hp,dmg
 function draw(x,n=1){for(let j=0;j<n;j++){if(!x.deck.length){x.hp=0;log((x===game.p?'Vous':'Le Robot ')+'ne peut plus piocher: paquet épuisé.');return}x.hand.push(x.deck.pop())}}
 function log(t,who='sys'){game.log.unshift({t,who});game.log=game.log.slice(0,55)}
 function endCheck(){if(game.p.hp<=0||game.a.hp<=0){game.phase='finished';setTimeout(()=>window.TechnologieAudio?.syncMusic?.(),0);game.winner=game.p.hp<=0&&game.a.hp<=0?'draw':game.p.hp<=0?'a':'p';setTimeout(()=>{if(game.winner==='p')window.TechnologieAudio?.play?.('victory');else if(game.winner==='a')window.TechnologieAudio?.play?.('defeat')},0);if(v02Training())game.counted=true;return true}return false}
+window.__technologieSoloStatus=function(){try{return {active:!!(game&&game.phase!=='finished'),turn:game?.turn||0,phase:game?.phase||null};}catch(e){return {active:false};}};
+window.__technologieStartSolo=function(faction,allowReplace){
+ const active=!!(game&&game.phase!=='finished');
+ if(active&&!allowReplace)return {started:false,active:true};
+ chosen=FA[faction]?faction:'helios';
+ opponentMode='random';
+ if(!AI_DIFFICULTIES[aiDifficulty])aiDifficulty='strategic';
+ openGame();
+ try{toast('Aucun joueur trouvé — partie contre l’IA.');}catch(e){}
+ return {started:true,active:false};
+};
 function openGame(){chosen=chosen||'helios';if(!deckValid(deckFor(chosen),chosen)){toast(`Deck non conforme : ajustez-le à ${DECK_SIZE} cartes.`);return builder()}const choices=Object.keys(FA).filter(f=>f!==chosen),ef=opponentMode==='manual'&&FA[opponentChosen]?opponentChosen:rnd(choices);function player(fid){return{fid,hp:20,deck:shuffle(deckValid(deckFor(fid),fid)?deckFor(fid):defaultDeck(fid)),hand:[],units:[],mods:[],gold:0,goldMax:0,turns:0,shield:0}}game={p:player(chosen),a:player(ef),aiDifficulty:AI_DIFFICULTIES[aiDifficulty]?aiDifficulty:'strategic',turn:1,phase:'main1',uid:0,log:[],winner:null,counted:false,emptyAttackConfirmed:false,stack:[],reaction:null,seq:0,aiStage:null};v02Ids.set(game,crypto.randomUUID());draw(game.p,7);draw(game.a,8);game.secondSeatBonusV2527=true;game.p.turns=1;refillTurnGold(game.p);ui={pick:null,cardReady:false,attackers:[],blockUnit:null,blocks:{},blockHistory:[],inspect:null,unitPick:null};log('Conflit interstellaire:'+FA[chosen].name+'contre'+FA[ef].name+'.');log('Difficulté du Robot : '+AI_DIFFICULTIES[game.aiDifficulty].label+'.','a');log('Tour 1 — joueur : réserve rechargée à 1/1 ⚡ (capacité +1).','p');window.__turnOwner='p';hideModal();fxSnapshot=null;pendingCombatFx=null;show();showTurnNotice('p');window.TechnologieAudio?.play?.('tour_joueur');window.TechnologieAudio?.syncMusic?.();}
 function kw(u){return C[u.id].ability?C[u.id].ability.split(','):[]}
 function has(u,name){return kw(u).includes(name)}
@@ -13348,7 +13393,7 @@ WEB45.ready.then(ok=>{if(!ok||!WEB45.active())return;
 
 <script id="candidat-online-config">window.TECHNOLOGIE_ONLINE_CONFIG={apiBase:"https://technologie-online.draconm01.workers.dev"};</script>
 <script id="candidat-online-client">
-/* TECHNOLOGIE — client multijoueur en ligne (phase B : salon privé par code). */
+﻿/* TECHNOLOGIE — client multijoueur en ligne (phase B : salon privé par code). */
 (function () {
   'use strict';
   const CONFIG = window.TECHNOLOGIE_ONLINE_CONFIG || {};
@@ -13357,6 +13402,8 @@ WEB45.ready.then(ok=>{if(!ok||!WEB45.active())return;
   );
   const SESSION_KEY = 'technologie_online_session_v1';
   const FACTION_KEY = 'technologie_online_faction';
+  const GUEST_KEY = 'technologie_online_guest_v1';
+  const ALLOW_AI_KEY = 'technologie_online_allow_ai_v1';
   const FACTIONS = {
     helios: { name: 'EMPIRE HÉLIOS', color: '#70defb' },
     nyx: { name: 'FAUNE FERRIQUE', color: '#d4a1ff' },
@@ -13401,18 +13448,45 @@ WEB45.ready.then(ok=>{if(!ok||!WEB45.active())return;
   let attempts = 0;
   let view = null;
   let session = loadSession();
+  let lobbyWs = null;
+  let lobbyIntentional = false;
+  let lobbyReconnectTimer = null;
+  let lobbyAttempts = 0;
+  let lobby = { connected: false, connecting: false, pseudo: null, challenges: [], fallbackMs: 30000 };
+  let queue = null;
+  let queueTimer = null;
   let lastFaction = 'helios';
   try { if (FACTIONS[localStorage.getItem(FACTION_KEY)]) lastFaction = localStorage.getItem(FACTION_KEY); } catch {}
   const local = {
     screen: 'home',
     loading: false,
     error: '',
-    createFaction: lastFaction,
-    joinFaction: lastFaction,
+    homeFaction: lastFaction,
+    allowAi: true,
+    codeInput: '',
     selectedHand: null,
     attackSel: new Set(),
     blocks: {},
   };
+  try { local.allowAi = localStorage.getItem(ALLOW_AI_KEY) !== '0'; } catch {}
+  const guestToken = loadOrCreateGuestToken();
+
+  function loadOrCreateGuestToken() {
+    function make() {
+      const bytes = new Uint8Array(24);
+      crypto.getRandomValues(bytes);
+      let binary = '';
+      for (const b of bytes) binary += String.fromCharCode(b);
+      return btoa(binary).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+    }
+    try {
+      let token = localStorage.getItem(GUEST_KEY);
+      if (token && token.length >= 16) return token;
+      token = make();
+      localStorage.setItem(GUEST_KEY, token);
+      return token;
+    } catch { return make(); }
+  }
 
   function loadSession() {
     try {
@@ -13458,7 +13532,7 @@ WEB45.ready.then(ok=>{if(!ok||!WEB45.active())return;
         '<div class="online-head">' +
           '<div class="online-kicker">MULTIJOUEUR</div>' +
           '<h2 class="online-title" id="onlineTitle">Jouer en ligne</h2>' +
-          '<p>Salon privé par code — prototype de la phase B. Aucune règle de jeu modifiée.</p>' +
+          '<p>Partie rapide, salon privé par code et défis ouverts. Aucune règle de jeu modifiée.</p>' +
         '</div>' +
         '<div class="online-flash" id="onlineFlash" role="status" aria-live="polite"></div>' +
         '<div class="online-body" id="onlineBody"></div>' +
@@ -13473,6 +13547,7 @@ WEB45.ready.then(ok=>{if(!ok||!WEB45.active())return;
     overlay.addEventListener('input', (e) => {
       if (e.target && e.target.id === 'onlineCodeInput') {
         e.target.value = e.target.value.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 6);
+        local.codeInput = e.target.value;
       }
     });
     overlay.addEventListener('keydown', (e) => {
@@ -13501,20 +13576,17 @@ WEB45.ready.then(ok=>{if(!ok||!WEB45.active())return;
       render();
       return;
     }
-    if (session && !ws) connectSocket(session);
-    else render();
+    if (session && !ws) { connectSocket(session); return; }
+    local.screen = 'home';
+    render();
+    ensureLobby();
   }
 
   function closePanel() {
     if (!open) return;
-    if (view && view.status === 'playing') {
-      if (!window.confirm('Quitter la partie en ligne ? Votre adversaire gagnera par abandon.')) return;
-      sendMsg({ type: 'leave' });
-      cleanupSocket();
-      clearSession();
-    } else {
-      cleanupSocket();
-    }
+    if (queue) cancelQueue(false);
+    cleanupLobbySocket();
+    cleanupSocket();
     open = false;
     if (overlay) overlay.classList.add('hidden');
     renderHomeEntry();
@@ -13544,6 +13616,8 @@ WEB45.ready.then(ok=>{if(!ok||!WEB45.active())return;
 
   function connectSocket(sess) {
     if (!API || !sess) return;
+    cleanupLobbySocket();
+    clearQueueTimer();
     cleanupSocket();
     wsIntentional = false;
     local.screen = 'connecting';
@@ -13615,6 +13689,201 @@ WEB45.ready.then(ok=>{if(!ok||!WEB45.active())return;
     };
   }
 
+
+  // ---------- Lobby : partie rapide, défis ouverts, présence invité ----------
+  function ensureLobby() {
+    if (!API || !open || session) return;
+    if (lobbyWs && (lobbyWs.readyState === 0 || lobbyWs.readyState === 1)) return;
+    if (lobbyReconnectTimer) { clearTimeout(lobbyReconnectTimer); lobbyReconnectTimer = null; }
+    let sock;
+    try {
+      sock = new WebSocket(API.replace(/^http/i, 'ws') + '/api/lobby/ws?token=' + encodeURIComponent(guestToken));
+    } catch { return; }
+    lobbyWs = sock;
+    lobbyIntentional = false;
+    lobby.connecting = true;
+    sock.onopen = () => {
+      if (lobbyWs !== sock) return;
+      lobby.connected = true;
+      lobby.connecting = false;
+      lobbyAttempts = 0;
+      if (open && !session && local.screen === 'home') render();
+    };
+    sock.onmessage = (ev) => {
+      if (lobbyWs !== sock) return;
+      let msg;
+      try { msg = JSON.parse(String(ev.data)); } catch { return; }
+      handleLobbyMessage(msg);
+    };
+    sock.onerror = () => {};
+    sock.onclose = () => {
+      if (lobbyWs !== sock) return;
+      lobbyWs = null;
+      lobby.connected = false;
+      lobby.connecting = false;
+      if (lobbyIntentional) { lobbyIntentional = false; return; }
+      if (!open || session) return;
+      if (queue) {
+        clearQueueState();
+        local.screen = 'home';
+        flash('Connexion au serveur perdue : recherche annulée.', false);
+        render();
+      }
+      lobbyAttempts++;
+      if (lobbyAttempts <= 4 && open && !session) {
+        lobbyReconnectTimer = setTimeout(() => {
+          lobbyReconnectTimer = null;
+          if (open && !session) ensureLobby();
+        }, 1500);
+      }
+    };
+  }
+
+  function cleanupLobbySocket() {
+    if (lobbyReconnectTimer) { clearTimeout(lobbyReconnectTimer); lobbyReconnectTimer = null; }
+    if (lobbyWs) {
+      lobbyIntentional = true;
+      const old = lobbyWs;
+      lobbyWs = null;
+      try { old.close(); } catch {}
+    }
+    lobby.connected = false;
+    lobby.connecting = false;
+  }
+
+  function handleLobbyMessage(msg) {
+    if (msg.type === 'lobbyState') {
+      lobby.connected = true;
+      lobby.pseudo = msg.pseudo || lobby.pseudo;
+      lobby.challenges = Array.isArray(msg.challenges) ? msg.challenges : [];
+      lobby.fallbackMs = Number(msg.fallbackMs) || 30000;
+      if (open && !queue && !view && local.screen === 'home') render();
+      return;
+    }
+    if (msg.type === 'queueState') {
+      if (msg.queued) {
+        queue = {
+          active: true,
+          since: Number(msg.since) || Date.now(),
+          fallbackAt: Number(msg.fallbackAt) || (Date.now() + lobby.fallbackMs),
+          faction: msg.faction || local.homeFaction,
+          phase: 'searching',
+        };
+        local.screen = 'queue';
+        startQueueTimer();
+        if (open) render();
+      } else if (queue) {
+        clearQueueState();
+        local.screen = 'home';
+        if (open) { render(); ensureLobby(); }
+      }
+      return;
+    }
+    if (msg.type === 'matched' && msg.room) {
+      handleMatched(msg);
+      return;
+    }
+    if (msg.type === 'challengeCreated') {
+      flash('Défi ouvert créé : il attend un adversaire (7 jours maximum).', true);
+      return;
+    }
+    if (msg.type === 'error') {
+      flash(msg.message || 'Action refusée.', false);
+    }
+  }
+
+  function handleMatched(msg) {
+    const room = msg.room;
+    if (!room || typeof room.code !== 'string' || typeof room.token !== 'string') return;
+    clearQueueTimer();
+    queue = null;
+    view = null;
+    if (lobbyWs && lobbyWs.readyState === 1) {
+      try { lobbyWs.send(JSON.stringify({ type: 'pendingClear', code: room.code })); } catch {}
+    }
+    cleanupLobbySocket();
+    session = { code: room.code, token: room.token, seat: room.seat, pseudo: room.pseudo, faction: room.faction };
+    saveSession();
+    local.screen = 'state';
+    flash(room.opponentPseudo ? ('Adversaire trouvé : ' + room.opponentPseudo + ' — ouverture de la partie…') : 'Adversaire trouvé — ouverture de la partie…', true);
+    connectSocket(session);
+  }
+
+  function formatClock(seconds) {
+    const s = Math.max(0, Math.floor(seconds));
+    const m = Math.floor(s / 60);
+    return m + ':' + String(s % 60).padStart(2, '0');
+  }
+
+  function clearQueueTimer() {
+    if (queueTimer) { clearInterval(queueTimer); queueTimer = null; }
+  }
+  function clearQueueState() {
+    clearQueueTimer();
+    queue = null;
+  }
+  function startQueueTimer() {
+    clearQueueTimer();
+    queueTimer = setInterval(tickQueue, 200);
+  }
+  function tickQueue() {
+    if (!queue || !open) return;
+    const now = Date.now();
+    const elapsed = document.getElementById('queueElapsed');
+    if (elapsed) elapsed.textContent = formatClock((now - queue.since) / 1000);
+    if (queue.phase === 'searching' && local.allowAi && now >= queue.fallbackAt) {
+      queue.phase = 'fallbackPrompt';
+      queue.fallbackEndsAt = now + 5000;
+      render();
+      return;
+    }
+    if (queue.phase === 'fallbackPrompt') {
+      const remain = Math.max(0, Math.ceil((queue.fallbackEndsAt - now) / 1000));
+      const countdown = document.getElementById('queueCountdown');
+      if (countdown) countdown.textContent = String(remain);
+      if (now >= queue.fallbackEndsAt) startAiFallback(false);
+    }
+  }
+  function cancelQueue(renderAfter) {
+    if (lobbyWs && lobbyWs.readyState === 1) {
+      try { lobbyWs.send(JSON.stringify({ type: 'queueLeave' })); } catch {}
+    }
+    clearQueueState();
+    local.screen = 'home';
+    if (renderAfter !== false && open) { render(); ensureLobby(); }
+  }
+  function startAiFallback(allowReplace) {
+    const statusFn = window.__technologieSoloStatus;
+    const startFn = window.__technologieStartSolo;
+    if (typeof startFn !== 'function') {
+      flash('Lancement de la partie contre l’IA indisponible.', false);
+      return;
+    }
+    const active = typeof statusFn === 'function' ? !!statusFn().active : false;
+    if (active && !allowReplace) {
+      if (queue) queue.phase = 'aiConfirm';
+      render();
+      return;
+    }
+    if (lobbyWs && lobbyWs.readyState === 1) {
+      try { lobbyWs.send(JSON.stringify({ type: 'queueLeave' })); } catch {}
+    }
+    clearQueueTimer();
+    queue = null;
+    cleanupLobbySocket();
+    open = false;
+    if (overlay) overlay.classList.add('hidden');
+    const res = startFn(local.homeFaction, !!allowReplace);
+    if (res && res.active && !res.started) {
+      open = true;
+      if (overlay) overlay.classList.remove('hidden');
+      queue = { active: true, since: Date.now(), fallbackAt: Date.now(), phase: 'aiConfirm' };
+      render();
+      return;
+    }
+    renderHomeEntry();
+  }
+
   async function apiPost(path, payload) {
     if (!API) throw new Error('Serveur en ligne non configuré.');
     let res;
@@ -13635,13 +13904,15 @@ WEB45.ready.then(ok=>{if(!ok||!WEB45.active())return;
 
   async function createRoom() {
     if (local.loading) return;
-    const faction = FACTIONS[local.createFaction] ? local.createFaction : lastFaction;
+    const faction = FACTIONS[local.homeFaction] ? local.homeFaction : lastFaction;
     rememberFaction(faction);
+    if (!lobby.connected) { flash('Connexion au serveur en cours. Réessayez dans un instant.', false); return; }
     local.loading = true;
     local.error = '';
     render();
     try {
-      const data = await apiPost('/api/rooms', { faction });
+      const data = await apiPost('/api/rooms', { faction, pseudo: lobby.pseudo || undefined });
+      cleanupLobbySocket();
       session = { code: data.code, token: data.token, seat: data.seat, pseudo: data.pseudo, faction: data.faction };
       saveSession();
       local.loading = false;
@@ -13663,13 +13934,15 @@ WEB45.ready.then(ok=>{if(!ok||!WEB45.active())return;
       if (input) input.focus();
       return;
     }
-    const faction = FACTIONS[local.joinFaction] ? local.joinFaction : lastFaction;
+    const faction = FACTIONS[local.homeFaction] ? local.homeFaction : lastFaction;
     rememberFaction(faction);
+    if (!lobby.connected) { flash('Connexion au serveur en cours. Réessayez dans un instant.', false); return; }
     local.loading = true;
     local.error = '';
     render();
     try {
-      const data = await apiPost('/api/rooms/' + code + '/join', { faction });
+      const data = await apiPost('/api/rooms/' + code + '/join', { faction, pseudo: lobby.pseudo || undefined });
+      cleanupLobbySocket();
       session = { code: data.code, token: data.token, seat: data.seat, pseudo: data.pseudo, faction: data.faction };
       saveSession();
       local.loading = false;
@@ -13713,32 +13986,118 @@ WEB45.ready.then(ok=>{if(!ok||!WEB45.active())return;
         '</div>';
       return;
     }
-    if (!view) { renderHome(); return; }
+    if (!view) { if (queue) renderQueue(); else renderHome(); return; }
     if (view.status === 'lobby') renderLobby();
     else renderGame();
   }
 
+  function formatAge(ts) {
+    const seconds = Math.max(0, Math.floor((Date.now() - Number(ts || Date.now())) / 1000));
+    if (seconds < 60) return 'à l’instant';
+    if (seconds < 3600) return 'il y a ' + Math.floor(seconds / 60) + ' min';
+    if (seconds < 86400) return 'il y a ' + Math.floor(seconds / 3600) + ' h';
+    return 'il y a ' + Math.floor(seconds / 86400) + ' j';
+  }
+
   function renderHome() {
     if (!body) return;
+    const connected = !!(lobby.connected && lobby.pseudo);
+    const disabled = !connected || local.loading;
+    const challenges = Array.isArray(lobby.challenges) ? lobby.challenges : [];
+    const challengeHtml = challenges.length
+      ? challenges.map((c) => {
+          const f = FACTIONS[c.faction] || { color: '#7fe3f7' };
+          return '<div class="online-challenge-item">' +
+            '<div class="online-challenge-main">' +
+              '<div class="online-challenge-icon" style="--faction-accent:' + f.color + '">' + factionIcon(c.faction) + '</div>' +
+              '<div><strong>' + esc(c.pseudo) + '</strong><small>' + factionName(c.faction) + ' · ' + esc(formatAge(c.createdAt)) + '</small></div>' +
+            '</div>' +
+            (c.mine
+              ? '<span class="online-pill">Votre défi</span>'
+              : '<button type="button" class="online-btn online-btn-gold online-btn-sm" data-online-action="challenge-accept" data-id="' + esc(c.id) + '" ' + (disabled ? 'disabled' : '') + '>Relever</button>') +
+          '</div>';
+        }).join('')
+      : '<p class="online-hint">Aucun défi ouvert pour le moment. Créez-en un : un autre joueur pourra le relever plus tard.</p>';
     const hasSession = !!session;
     body.innerHTML =
+      '<div class="online-card-box online-profile-box">' +
+        '<div class="online-row-between">' +
+          '<div><div class="online-kicker">PROFIL INVITÉ</div><strong class="online-pseudo">' + (connected ? esc(lobby.pseudo) : 'Connexion au serveur…') + '</strong>' +
+            '<div class="online-hint">' + (connected ? 'Aucun compte : identité anonyme sur cet appareil.' : 'Connexion au lobby en cours…') + '</div></div>' +
+          '<span class="online-pill' + (connected ? ' ok' : '') + '"><span class="online-dot' + (connected ? ' on' : '') + '"></span>' + (connected ? 'Serveur en ligne' : 'Hors ligne') + '</span>' +
+        '</div>' +
+        '<div class="online-field" style="margin-top:10px"><span class="online-field-label">Votre faction</span>' + factionPicker(local.homeFaction, 'home', disabled) + '</div>' +
+      '</div>' +
       '<div class="online-mid">' +
         '<section class="online-card-box">' +
-          '<h3>Créer un salon privé</h3>' +
-          '<p>Un code à 6 caractères sera généré. Partagez-le à votre adversaire pour jouer en ligne.</p>' +
-          '<div class="online-field"><span class="online-field-label">Votre faction</span>' + factionPicker(local.createFaction, 'create', local.loading) + '</div>' +
-          '<div class="online-row" style="margin-top:10px"><button type="button" class="online-btn online-btn-gold" data-online-action="create" ' + (local.loading ? 'disabled' : '') + '>Créer le salon</button></div>' +
+          '<h3>⚡ Partie rapide</h3>' +
+          '<p>Recherche un adversaire humain aléatoire. Si personne ne répond après 30 s, l’IA peut prendre le relais de façon transparente.</p>' +
+          '<label class="online-check"><input type="checkbox" id="onlineAllowAi" ' + (local.allowAi ? 'checked' : '') + '> Autoriser l’IA après 30 s</label>' +
+          '<div class="online-row" style="margin-top:10px"><button type="button" class="online-btn online-btn-gold" data-online-action="queue-join" ' + (disabled ? 'disabled' : '') + '>Rechercher un adversaire</button></div>' +
+          '<p class="online-hint" style="margin-top:8px">Si vous décochez l’option, vous restez en recherche aussi longtemps que vous le souhaitez.</p>' +
         '</section>' +
         '<section class="online-card-box">' +
-          '<h3>Rejoindre avec un code</h3>' +
-          '<p>Entrez le code communiqué par l’hôte, puis choisissez votre faction.</p>' +
-          '<div class="online-field"><label for="onlineCodeInput">Code du salon</label><input id="onlineCodeInput" class="online-code-input" inputmode="text" autocomplete="off" maxlength="6" placeholder="ABC234" value="' + esc(local.codeInput || '') + '"></div>' +
-          '<div class="online-field" style="margin-top:8px"><span class="online-field-label">Votre faction</span>' + factionPicker(local.joinFaction, 'join', local.loading) + '</div>' +
-          '<div class="online-row" style="margin-top:10px"><button type="button" class="online-btn online-btn-gold" data-online-action="join" ' + (local.loading ? 'disabled' : '') + '>Rejoindre le salon</button></div>' +
+          '<h3>Salon privé par code</h3>' +
+          '<p>Créez un salon et partagez son code à 6 caractères, ou rejoignez un salon existant.</p>' +
+          '<div class="online-row"><button type="button" class="online-btn" data-online-action="create" ' + (disabled ? 'disabled' : '') + '>Créer un salon</button></div>' +
+          '<div class="online-field" style="margin-top:10px"><label for="onlineCodeInput">Code du salon</label><input id="onlineCodeInput" class="online-code-input" inputmode="text" autocomplete="off" maxlength="6" placeholder="ABC234" value="' + esc(local.codeInput || '') + '"></div>' +
+          '<div class="online-row" style="margin-top:8px"><button type="button" class="online-btn" data-online-action="join" ' + (disabled ? 'disabled' : '') + '>Rejoindre le salon</button></div>' +
         '</section>' +
       '</div>' +
-      (hasSession ? '<div class="online-card-box"><p>Une session est enregistrée sur cet appareil : salon <strong>' + esc(session.code) + '</strong>.</p><div class="online-row"><button type="button" class="online-btn" data-online-action="resume-session">Reprendre le salon ' + esc(session.code) + '</button><button type="button" class="online-btn online-btn-danger" data-online-action="abandon-session">Oublier cette session</button></div></div>' : '') +
-      '<div class="online-card-box"><p class="online-hint">Phase B : salon privé par code. La partie rapide avec repli IA à 30 s et les défis ouverts asynchrones seront ajoutés dans les phases suivantes. Aucun compte n’est requis : vous jouez avec un pseudo généré.</p></div>';
+      '<section class="online-card-box">' +
+        '<div class="online-row-between"><div><h3>🎯 Défis ouverts</h3><p style="margin:0 0 8px">Lancez un défi que n’importe quel autre joueur pourra relever, même plus tard. Partie asynchrone : chacun joue quand il revient. Expiration après 7 jours sans activité.</p></div>' +
+        '<button type="button" class="online-btn online-btn-gold" data-online-action="challenge-create" ' + (disabled ? 'disabled' : '') + '>Créer un défi</button></div>' +
+        '<div class="online-challenge-list">' + challengeHtml + '</div>' +
+      '</section>' +
+      (hasSession ? '<div class="online-card-box"><p>Une session enregistrée est disponible : salon <strong>' + esc(session.code) + '</strong>.</p><div class="online-row"><button type="button" class="online-btn" data-online-action="resume-session">Reprendre la partie ' + esc(session.code) + '</button><button type="button" class="online-btn online-btn-danger" data-online-action="abandon-session">Oublier cette session</button></div></div>' : '') +
+      '<div class="online-card-box"><p class="online-hint">Sans compte, avec un pseudo généré. Aucune main adverse n’est envoyée à votre navigateur. Les défis et parties asynchrones expirent après 7 jours sans activité.</p></div>';
+  }
+
+  function renderQueue() {
+    if (!body || !queue) return;
+    const factionLabel = factionName(queue.faction || local.homeFaction);
+    const elapsed = formatClock((Date.now() - queue.since) / 1000);
+    let inner = '';
+    if (queue.phase === 'fallbackPrompt') {
+      const remain = Math.max(0, Math.ceil((queue.fallbackEndsAt - Date.now()) / 1000));
+      inner =
+        '<div class="online-queue online-queue-prompt">' +
+          '<div class="online-big-count" id="queueCountdown">' + remain + '</div>' +
+          '<h3>Aucun joueur trouvé</h3>' +
+          '<p>Lancement d’une partie contre l’<strong>IA</strong> dans <strong><span id="queueCountdownInline">' + remain + '</span> s</strong>. Vous pouvez continuer à attendre un adversaire humain ou jouer immédiatement contre l’IA.</p>' +
+          '<div class="online-row" style="justify-content:center">' +
+            '<button type="button" class="online-btn online-btn-gold" data-online-action="play-ai-now">Jouer contre l’IA maintenant</button>' +
+            '<button type="button" class="online-btn" data-online-action="queue-continue">Continuer à attendre</button>' +
+            '<button type="button" class="online-btn online-btn-danger" data-online-action="queue-cancel">Annuler</button>' +
+          '</div>' +
+          '<p class="online-hint">Le match humain reste prioritaire : si un adversaire rejoint pendant le compte à rebours, vous jouez contre lui.</p>' +
+        '</div>';
+    } else if (queue.phase === 'aiConfirm') {
+      inner =
+        '<div class="online-queue online-queue-prompt">' +
+          '<h3>Une partie locale est en cours</h3>' +
+          '<p>Aucun joueur trouvé et l’option IA est active. Pour lancer la partie contre l’IA, votre partie locale en cours doit être remplacée.</p>' +
+          '<div class="online-row" style="justify-content:center">' +
+            '<button type="button" class="online-btn online-btn-gold" data-online-action="play-ai-replace">Remplacer ma partie locale et jouer contre l’IA</button>' +
+            '<button type="button" class="online-btn" data-online-action="queue-continue">Continuer à attendre</button>' +
+            '<button type="button" class="online-btn online-btn-danger" data-online-action="queue-cancel">Annuler</button>' +
+          '</div>' +
+        '</div>';
+    } else {
+      const waiting = queue.phase === 'waiting' || !local.allowAi;
+      inner =
+        '<div class="online-queue">' +
+          '<div class="online-loading"><span class="online-spinner" aria-hidden="true"></span><span id="queueTitle">Recherche d’un adversaire humain…</span></div>' +
+          '<div class="online-queue-meta"><span class="online-pill">' + factionLabel + '</span><span class="online-pill">Temps écoulé : <strong id="queueElapsed">' + elapsed + '</strong></span></div>' +
+          '<p class="online-hint" id="queueHint">' + (waiting ? 'Recherche prolongée : vous restez en file jusqu’à ce qu’un adversaire rejoigne ou que vous annuliez.' : 'Recherche en cours. Après 30 s sans adversaire, l’IA vous sera proposée avec un compte à rebours de 5 s.') + '</p>' +
+          '<div class="online-row" style="justify-content:center">' +
+            '<button type="button" class="online-btn" data-online-action="play-ai-now">Jouer contre l’IA maintenant</button>' +
+            '<button type="button" class="online-btn online-btn-danger" data-online-action="queue-cancel">Annuler la recherche</button>' +
+          '</div>' +
+          '<p class="online-hint">Un adversaire humain reste prioritaire jusqu’au lancement effectif de la partie IA.</p>' +
+        '</div>';
+    }
+    body.innerHTML = '<div class="online-card-box"><div class="online-kicker">PARTIE RAPIDE</div><h2 class="online-queue-title">Recherche d’un adversaire</h2>' + inner + '</div>';
   }
 
   function renderLobby() {
@@ -14003,7 +14362,9 @@ WEB45.ready.then(ok=>{if(!ok||!WEB45.active())return;
     if (action === 'abandon-session') {
       cleanupSocket();
       clearSession();
+      local.screen = 'home';
       render();
+      ensureLobby();
       return;
     }
     if (action === 'create') { createRoom(); return; }
@@ -14017,13 +14378,8 @@ WEB45.ready.then(ok=>{if(!ok||!WEB45.active())return;
       const where = target.dataset.target;
       if (!FACTIONS[faction] || target.disabled) return;
       rememberFaction(faction);
-      if (where === 'create') {
-        local.createFaction = faction;
-        local.joinFaction = faction;
-        render();
-      } else if (where === 'join') {
-        local.joinFaction = faction;
-        local.createFaction = faction;
+      if (where === 'home') {
+        local.homeFaction = faction;
         render();
       } else if (where === 'lobby') {
         if (view && view.status === 'lobby') {
@@ -14031,6 +14387,33 @@ WEB45.ready.then(ok=>{if(!ok||!WEB45.active())return;
           if (me && !me.ready) sendMsg({ type: 'setFaction', faction });
         }
       }
+      return;
+    }
+    if (action === 'queue-join') {
+      if (!lobby.connected || !lobbyWs || lobbyWs.readyState !== 1) { flash('Connexion au serveur en cours. Réessayez dans un instant.', false); return; }
+      rememberFaction(local.homeFaction);
+      lobbyWs.send(JSON.stringify({ type: 'queueJoin', faction: local.homeFaction }));
+      return;
+    }
+    if (action === 'queue-cancel') { cancelQueue(true); return; }
+    if (action === 'queue-continue') {
+      if (queue) { queue.phase = 'waiting'; render(); }
+      return;
+    }
+    if (action === 'play-ai-now') { startAiFallback(false); return; }
+    if (action === 'play-ai-replace') { startAiFallback(true); return; }
+    if (action === 'challenge-create') {
+      if (!lobby.connected || !lobbyWs || lobbyWs.readyState !== 1) { flash('Connexion au serveur en cours. Réessayez dans un instant.', false); return; }
+      rememberFaction(local.homeFaction);
+      lobbyWs.send(JSON.stringify({ type: 'challengeCreate', faction: local.homeFaction }));
+      return;
+    }
+    if (action === 'challenge-accept') {
+      if (!lobby.connected || !lobbyWs || lobbyWs.readyState !== 1) { flash('Connexion au serveur en cours. Réessayez dans un instant.', false); return; }
+      const id = target.dataset.id || '';
+      if (!id) return;
+      rememberFaction(local.homeFaction);
+      lobbyWs.send(JSON.stringify({ type: 'challengeAccept', id, faction: local.homeFaction }));
       return;
     }
     if (!view) return;
@@ -14053,14 +14436,16 @@ WEB45.ready.then(ok=>{if(!ok||!WEB45.active())return;
       sendMsg({ type: 'leave' });
       cleanupSocket();
       clearSession();
-      renderHome();
+      render();
+      ensureLobby();
       return;
     }
     if (action === 'lobby-close') {
       sendMsg({ type: 'closeRoom' });
       cleanupSocket();
       clearSession();
-      renderHome();
+      render();
+      ensureLobby();
       return;
     }
     if (!view.game) return;
@@ -14151,7 +14536,8 @@ WEB45.ready.then(ok=>{if(!ok||!WEB45.active())return;
       sendMsg({ type: 'leave' });
       cleanupSocket();
       clearSession();
-      renderHome();
+      render();
+      ensureLobby();
       return;
     }
     if (action === 'leave-current') {
@@ -14168,13 +14554,15 @@ WEB45.ready.then(ok=>{if(!ok||!WEB45.active())return;
         else sendMsg({ type: 'leave' });
         cleanupSocket();
         clearSession();
-        renderHome();
+        render();
+        ensureLobby();
         return;
       }
       sendMsg({ type: 'leave' });
       cleanupSocket();
       clearSession();
-      renderHome();
+      render();
+      ensureLobby();
       return;
     }
   }
@@ -14183,6 +14571,12 @@ WEB45.ready.then(ok=>{if(!ok||!WEB45.active())return;
     const id = e.target && e.target.id;
     if (!id) return;
     if (id === 'onlineCodeInput') { local.codeInput = e.target.value; return; }
+    if (id === 'onlineAllowAi') {
+      local.allowAi = !!e.target.checked;
+      try { localStorage.setItem(ALLOW_AI_KEY, local.allowAi ? '1' : '0'); } catch {}
+      if (queue) renderQueue();
+      return;
+    }
   }
 
   function closeOverlayImmediately() {
@@ -14226,10 +14620,11 @@ WEB45.ready.then(ok=>{if(!ok||!WEB45.active())return;
   window.TECHNOLOGIE_ONLINE = {
     open: openPanel,
     close: closePanel,
-    getState: () => ({ open, view, session, apiBase: API }),
+    getState: () => ({ open, view, session, apiBase: API, lobby: { connected: lobby.connected, pseudo: lobby.pseudo, challenges: lobby.challenges }, queue: queue ? { ...queue } : null, screen: local.screen }),
   };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
   else boot();
 })();
+
 
 </script></body></html>
