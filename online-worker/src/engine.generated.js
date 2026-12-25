@@ -3408,7 +3408,7 @@ function rules(){
 let builderQuery='',builderKind='all',builderSort='cost';
 function builderFiltered(list){const q=builderQuery.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();let out=list.filter(c=>builderKind==='all'||c.kind===builderKind);if(q)out=out.filter(c=>[c.name,c.text,c.branch||'',c.ability||''].join('').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().includes(q));return out.sort((a,b)=>builderSort==='name'?a.name.localeCompare(b.name,'fr'):builderSort==='type'?(a.kind.localeCompare(b.kind)||a.cost-b.cost):(a.cost-b.cost||a.name.localeCompare(b.name,'fr')))}
 
-function builderLiveSearch(value){builderQuery=value||'';const q=builderQuery.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();for(const row of document.querySelectorAll('#modal.catalog.catline')){const hay=(row.textContent||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();row.hidden=!!q&&!hay.includes(q)}}
+function builderLiveSearch(value){builderQuery=value||'';const q=builderQuery.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();for(const row of document.querySelectorAll('#modal .catalog .catline')){const hay=(row.textContent||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();row.hidden=!!q&&!hay.includes(q)}}
 
 function factionDisplayName(fid){
  const map={
