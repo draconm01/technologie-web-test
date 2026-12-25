@@ -8296,6 +8296,148 @@ html[data-theme-effective] body .modal-close-x:hover,html body .modal-close-x:ho
 @media(max-width:700px){:root{--tech-close-top:14px;--tech-close-right:16px;}}
 @media (hover:none){.modal-close-x:hover>span{border-color:var(--line,rgba(130,160,180,.65));background:transparent;}}
 @media (prefers-reduced-motion:reduce){.modal-close-x>span{transition:none;}}
+</style><style id="candidat-online">
+/* Entrée « Jouer en ligne » sous la grille du menu d'accueil (hors .home-menu pour ne pas modifier les tests existants). */
+.online-home-entry{width:100%;box-sizing:border-box;margin-top:11px;border:1px solid #3b708a;border-radius:12px;background:linear-gradient(130deg,#18374d,#102438);color:#eff9ff;display:flex;align-items:center;gap:12px;text-align:left;min-height:64px;padding:12px 13px;cursor:pointer;font:inherit;transition:border-color .15s,background .15s}
+.online-home-entry:hover{border-color:#89e6f2;background:#1c4860}
+.online-home-entry:active{transform:scale(.985)}
+.online-home-entry:focus-visible{outline:3px solid #9eefff;outline-offset:2px}
+.online-home-entry strong{display:block;font-size:12px;line-height:1.3}
+.online-home-entry small{display:block;color:#a8c5d5;font-size:10px;margin-top:4px;line-height:1.25}
+@media(max-width:520px){.online-home-entry{min-height:60px;padding:10px;gap:9px}.online-home-entry strong{font-size:11px}.online-home-entry small{font-size:9px}}
+/* MULTIJOUEUR EN LIGNE — panneau autonome, même langage visuel que le jeu. */
+.online-overlay{position:fixed;inset:0;z-index:2147483600;background:rgba(2,8,23,.72);display:flex;align-items:center;justify-content:center;padding:24px;box-sizing:border-box;overflow:hidden}
+.online-overlay.hidden{display:none!important}
+.online-panel{position:relative;width:min(1040px,96vw);max-height:92dvh;overflow:auto;box-sizing:border-box;border:1px solid #5384a1;border-radius:18px;padding:24px;background:linear-gradient(140deg,#173147,#0c1829);color:#eaf7ff;box-shadow:0 20px 80px #000a;overscroll-behavior:contain}
+html[data-theme-effective="light"] .online-panel{background:linear-gradient(145deg,#ffffff,#edf5fc);border-color:#9dbdd1;color:#183347;box-shadow:0 18px 70px #152c4052}
+html[data-theme-effective="light"] .online-panel .kicker{color:#087b94}
+.online-panel > .online-close-x{position:absolute!important;top:20px!important;right:22px!important;z-index:40!important}
+.online-head{padding-right:58px;margin-bottom:14px}
+.online-head .online-title{margin:2px 0 4px;font-size:clamp(22px,4vw,32px);line-height:1.1}
+.online-head p{margin:0;font-size:13px;opacity:.78;line-height:1.4}
+.online-body{display:grid;gap:14px}
+.online-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.online-row-between{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.online-card-box{border:1px solid #3b6278;border-radius:14px;padding:14px;background:rgba(8,28,40,.35)}
+html[data-theme-effective="light"] .online-card-box{border-color:#b9cfdd;background:#f4f9fd}
+.online-card-box h3{margin:0 0 6px;font-size:16px}
+.online-card-box p{margin:0 0 10px;font-size:13px;line-height:1.45;opacity:.85}
+.online-field{display:grid;gap:6px}
+.online-field label{font-size:12px;font-weight:800;letter-spacing:.04em;opacity:.85}
+.online-field input,.online-field select{width:100%;box-sizing:border-box;border-radius:10px;border:1px solid #4a7891;background:#0c2132;color:#eaf7ff;padding:10px 12px;font:inherit;min-height:44px}
+html[data-theme-effective="light"] .online-field input,html[data-theme-effective="light"] .online-field select{background:#fff;color:#173043;border-color:#9cbccc}
+.online-code-input{text-transform:uppercase;letter-spacing:.22em;font-weight:900;font-size:18px}
+.online-btn{border-radius:10px;padding:10px 14px;border:1px solid #4a7891;background:#123247;color:#eaf7ff;font:inherit;font-weight:750;cursor:pointer;min-height:44px}
+html[data-theme-effective="light"] .online-btn{background:#eaf3f8;color:#12394f;border-color:#9cbccc}
+.online-btn:hover:not(:disabled){border-color:#7fd8f0}
+.online-btn:disabled{opacity:.45;cursor:not-allowed}
+.online-btn-gold{background:linear-gradient(130deg,#6b5320,#463510);border-color:#d2a84e;color:#fff6d8}
+html[data-theme-effective="light"] .online-btn-gold{background:linear-gradient(130deg,#f3dd9e,#e7c46d);border-color:#b68b2f;color:#3a2a08}
+.online-btn-danger{border-color:#b25b5b;color:#ffd9d9}
+html[data-theme-effective="light"] .online-btn-danger{color:#8c2222;border-color:#d28b8b}
+.online-code{font-size:clamp(26px,7vw,38px);font-weight:950;letter-spacing:.22em;line-height:1;margin:2px 0 6px}
+.online-players{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.online-player{border:1px solid #3b6278;border-radius:12px;padding:10px 12px;background:rgba(8,28,40,.35)}
+html[data-theme-effective="light"] .online-player{border-color:#b9cfdd;background:#f4f9fd}
+.online-player.is-you{border-color:#5fc9dc}
+.online-player strong{display:block;font-size:15px}
+.online-player small{display:block;font-size:12px;opacity:.8;margin-top:2px}
+.online-dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#bd5a5a;margin-right:5px;vertical-align:middle}
+.online-dot.on{background:#55d68a;box-shadow:0 0 8px #55d68a88}
+.online-pill{display:inline-flex;align-items:center;gap:6px;border:1px solid #3f6a80;border-radius:999px;padding:5px 10px;font-size:12px;font-weight:750;background:rgba(8,28,40,.35)}
+html[data-theme-effective="light"] .online-pill{background:#eef7fb;border-color:#aac6d4}
+.online-pill.gold{border-color:#cfa44a;color:#ffe4a3}
+html[data-theme-effective="light"] .online-pill.gold{color:#7b5a12;background:#fff4d6}
+.online-pill.ok{border-color:#4fbb84;color:#b9f7d4}
+html[data-theme-effective="light"] .online-pill.ok{color:#17643e;background:#e4f8ee}
+.online-pill.warn{border-color:#d18a49;color:#ffe0b7}
+html[data-theme-effective="light"] .online-pill.warn{color:#7a430b;background:#fff1df}
+.online-status{font-size:13px;line-height:1.45;font-weight:750}
+.online-hint{font-size:12px;line-height:1.45;opacity:.8}
+.online-flash{min-height:18px;font-size:13px;font-weight:750;color:#ffd4d4}
+.online-flash.ok{color:#b9f7d4}
+html[data-theme-effective="light"] .online-flash{color:#a12626}
+html[data-theme-effective="light"] .online-flash.ok{color:#17643e}
+.online-lobby-head{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:flex-start}
+.online-board{display:grid;gap:12px}
+.online-side{border:1px solid #3b6278;border-radius:14px;padding:12px;background:rgba(8,28,40,.28);display:grid;gap:8px}
+html[data-theme-effective="light"] .online-side{border-color:#b9cfdd;background:#f4f9fd}
+.online-side.is-you{border-color:#5fc9dc}
+.online-side-head{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;flex-wrap:wrap}
+.online-side-name{font-weight:900;font-size:15px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.online-stats{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.online-units{display:flex;gap:8px;flex-wrap:wrap;min-height:20px}
+.online-unit{position:relative;border:1px solid #4a7891;border-radius:10px;background:#0e283a;color:#eaf7ff;padding:8px 9px;font:inherit;text-align:left;min-width:104px;max-width:180px;cursor:default}
+html[data-theme-effective="light"] .online-unit{background:#fff;color:#173043;border-color:#9cbccc}
+.online-unit strong{display:block;font-size:12px;line-height:1.2}
+.online-unit small{display:block;font-size:11px;opacity:.82;margin-top:3px}
+.online-unit.exhaust{opacity:.55}
+.online-unit.targetable{border-color:#ffd166;box-shadow:0 0 0 2px #ffd16655;cursor:pointer}
+.online-unit.selectable{cursor:pointer}
+.online-unit.selected{border-color:#5fe0ff;box-shadow:0 0 0 2px #5fe0ff66}
+.online-unit.attacker{border-color:#ff9a6b}
+.online-unit .online-unit-act{margin-top:5px;display:block;width:100%;font-size:11px;padding:4px 6px;border-radius:7px;border:1px solid #5d8ca4;background:#153a50;color:inherit;cursor:pointer;min-height:30px}
+html[data-theme-effective="light"] .online-unit .online-unit-act{background:#eaf3f8}
+.online-unit .online-unit-act.on{border-color:#ffd166;background:#4a3b17;color:#ffe9ac}
+html[data-theme-effective="light"] .online-unit .online-unit-act.on{background:#fff0c2;color:#5a3f06}
+.online-base{display:flex;align-items:center;justify-content:space-between;gap:8px;border:1px dashed #467089;border-radius:10px;padding:8px 10px;font-size:12px;font-weight:800}
+.online-base.targetable{border-style:solid;border-color:#ffd166;box-shadow:0 0 0 2px #ffd16655;cursor:pointer}
+.online-mid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:12px}
+@media(max-width:760px){.online-mid{grid-template-columns:1fr}}
+.online-zone{border:1px solid #3b6278;border-radius:14px;padding:10px 12px;background:rgba(8,28,40,.28);display:grid;gap:7px;align-content:start}
+html[data-theme-effective="light"] .online-zone{border-color:#b9cfdd;background:#f4f9fd}
+.online-zone h4{margin:0;font-size:13px;letter-spacing:.04em}
+.online-log{display:grid;gap:4px;font-size:12px;line-height:1.35;max-height:150px;overflow:auto}
+.online-log-entry{opacity:.9}
+.online-log-entry.you{color:#9be9ff}
+.online-log-entry.opp{color:#ffd19b}
+html[data-theme-effective="light"] .online-log-entry.you{color:#0d6885}
+html[data-theme-effective="light"] .online-log-entry.opp{color:#8a4d08}
+.online-hand{display:grid;gap:8px}
+.online-cards{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 6px;scrollbar-width:thin}
+.online-card{flex:0 0 150px;width:150px;border:1px solid #4a7891;border-radius:12px;background:#0e283a;color:#eaf7ff;padding:0;overflow:hidden;text-align:left;font:inherit;cursor:pointer;display:flex;flex-direction:column;min-height:44px}
+html[data-theme-effective="light"] .online-card{background:#fff;color:#173043;border-color:#9cbccc}
+.online-card:hover:not(:disabled),.online-card.selected{border-color:#7fe3f7;box-shadow:0 0 0 2px #7fe3f755}
+.online-card:disabled{opacity:.48;cursor:not-allowed}
+.online-card.selected{border-color:#ffd166;box-shadow:0 0 0 2px #ffd16666}
+.online-card-art{display:block;width:100%;height:72px;object-fit:cover;background:#081a28}
+.online-card-body{padding:7px 8px 8px;display:grid;gap:4px}
+.online-card-head{display:flex;justify-content:space-between;gap:6px;align-items:center;font-size:11px;font-weight:800}
+.online-card-name{font-size:12px;font-weight:900;line-height:1.2}
+.online-card-meta{font-size:10px;opacity:.8;line-height:1.3}
+.online-card-text{font-size:10px;line-height:1.35;opacity:.88;margin:0;max-height:58px;overflow:hidden}
+.online-target-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;border:1px solid #ffd166;border-radius:10px;padding:8px 10px;background:#3b3013;color:#fff0c2;font-size:13px;font-weight:750}
+html[data-theme-effective="light"] .online-target-bar{background:#fff4d6;color:#5c4107}
+.online-block-row{border:1px solid #3b6278;border-radius:10px;padding:8px;display:grid;gap:6px}
+html[data-theme-effective="light"] .online-block-row{border-color:#b9cfdd}
+.online-block-options{display:flex;flex-wrap:wrap;gap:6px}
+.online-block-opt{font-size:11px;padding:6px 8px;min-height:32px;border-radius:8px;border:1px solid #4a7891;background:#123247;color:inherit;cursor:pointer}
+html[data-theme-effective="light"] .online-block-opt{background:#eaf3f8}
+.online-block-opt.on{border-color:#ffd166;background:#4a3b17;color:#ffe9ac}
+html[data-theme-effective="light"] .online-block-opt.on{background:#fff0c2;color:#5a3f06}
+.online-end-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:4px}
+.online-kicker{font-size:11px;letter-spacing:.2em;font-weight:950;color:#73deed}
+html[data-theme-effective="light"] .online-kicker{color:#087b94}
+.online-result{border:1px solid #cfa44a;border-radius:14px;padding:14px;display:grid;gap:8px;background:linear-gradient(130deg,rgba(107,83,32,.55),rgba(12,33,50,.4))}
+html[data-theme-effective="light"] .online-result{background:linear-gradient(130deg,#fff3d2,#f6fbff)}
+.online-result h3{margin:0;font-size:22px}
+.online-sep{border:0;border-top:1px solid #3b6278;margin:4px 0}
+html[data-theme-effective="light"] .online-sep{border-color:#c4d8e4}
+.online-loading{display:flex;align-items:center;gap:10px;font-weight:750;padding:12px 0}
+.online-spinner{width:18px;height:18px;border-radius:50%;border:2px solid #4a7891;border-top-color:#7fe3f7;animation:onlineSpin .8s linear infinite}
+@keyframes onlineSpin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.online-spinner{animation:none}}
+@media(max-width:700px){
+  .online-overlay{padding:8px;padding-bottom:max(8px,env(safe-area-inset-bottom,0px))}
+  .online-panel{width:100%;max-height:calc(100vh - 16px);max-height:calc(100dvh - 16px);padding:16px;border-radius:16px}
+  .online-panel > .online-close-x{top:14px!important;right:16px!important}
+  .online-head{padding-right:48px}
+  .online-players{grid-template-columns:1fr}
+  .online-card{flex-basis:136px;width:136px}
+  .online-card-art{height:64px}
+  .online-unit{min-width:92px;max-width:150px}
+}
+
 </style></head><body><div class="wrap"><header class="mast"><div><div class="brand">◈ TECHNO<b>LOGIE</b></div><div class="tiny">CONQUÊTE DE L’ÉNERGIE · SIX FACTIONS · NEXUS EN ESSAI · ILLUSTRATIONS 4:3</div></div><div class="row"><button class="btn sm" data-act="home" type="button" aria-label="Retour à l’accueil">⌂ Accueil</button><button class="btn sm" data-act="new">↻ Nouvelle partie</button>
 <button class="btn sm" type="button" data-act="codex">📚 Encyclopédie</button><button id="rulesBtn" class="btn sm" data-act="rules">📖 Règles</button><button class="btn sm" data-act="builder">🛠️ Deck</button><button class="btn sm" type="button" id="effectsBtn" title="Animations : cartes jouées, déploiement, technologies, tirs, blocages et destruction — désactivables" data-act="togglefx" aria-label="Activer ou désactiver les effets visuels de combat">✨ Effets ON</button><button class="btn sm settings-shortcut" type="button" data-act="settings" aria-label="Ouvrir les réglages">⚙ Réglages</button></div></header><nav class="quicknav" aria-label="Navigation rapide du jeu"><button type="button" data-act="jump" data-target="phaseSection">◉ Tour</button><button type="button" data-act="jump" data-target="fieldSection">⚔ Terrain</button><button type="button" data-act="jump" data-target="handSection">▣ Main</button><button type="button" data-act="jump" data-target="logSection">☰ Journal</button><button type="button" data-act="codex">📚 Cartes</button></nav><main id="game"><section class="glass" id="startupFallback"><strong>TECHNOLOGIE — Chargement du jeu…</strong><p class="startup-fallback-note">Si ce message reste affiché et que les boutons sont inactifs, le navigateur n’exécute pas le JavaScript de ce fichier local. Ouvre le fichier HTML dans Chrome ou dans un navigateur compatible avec JavaScript.</p></section></main><div class="footer">TECHNOLOGIE · jouable hors ligne · sauvegarde locale sur cet appareil
 <div class="legal-links" aria-label="Informations légales"><button type="button" data-act="legal">⚖ Centre juridique</button><button type="button" data-act="privacy">Confidentialité</button><button type="button" data-act="terms">CGU</button><button type="button" data-act="credits">Crédits & licences</button><button type="button" data-act="sales">CGV / Vente</button></div></div></div><div id="modal" class="overlay hidden"></div><div id="longpressZoom" class="longpress-zoom hidden" aria-hidden="true"></div><div id="toast" class="toast hidden" role="status" aria-live="polite" aria-atomic="true"></div><div id="turnNotice" class="turn-notice hidden" role="status" aria-live="polite" aria-atomic="true"><div class="turn-notice-skip"><span class="turn-notice-symbol" aria-hidden="true">◈</span><span class="turn-notice-copy"><span class="turn-notice-eyebrow" id="turnNoticeRound"></span><span class="turn-notice-title" id="turnNoticeTitle"></span><span class="turn-notice-description" id="turnNoticeSubtitle"></span></span></div></div><div id="aiPassNotice" class="ai-pass-notice hidden" role="status" aria-live="assertive" aria-atomic="true"><span class="ai-pass-icon" aria-hidden="true">🛡</span><strong>AUCUNE ATTAQUE</strong><span>L’adversaire n’attaque pas ce tour.<br>La phase de défense est passée automatiquement.</span></div>
@@ -13193,4 +13335,863 @@ WEB45.ready.then(ok=>{if(!ok||!WEB45.active())return;
 })();
 </script>
 
-</body></html>
+<script id="candidat-online-config">window.TECHNOLOGIE_ONLINE_CONFIG={apiBase:"https://technologie-online.draconm01.workers.dev"};</script>
+<script id="candidat-online-client">
+/* TECHNOLOGIE — client multijoueur en ligne (phase B : salon privé par code). */
+(function () {
+  'use strict';
+  const CONFIG = window.TECHNOLOGIE_ONLINE_CONFIG || {};
+  const API = String(CONFIG.apiBase || '').replace(/\/+$/, '') || (
+    ['localhost', '127.0.0.1'].includes(location.hostname) ? 'http://127.0.0.1:8787' : ''
+  );
+  const SESSION_KEY = 'technologie_online_session_v1';
+  const FACTION_KEY = 'technologie_online_faction';
+  const FACTIONS = {
+    helios: { name: 'Empire Hélios', icon: '☀' },
+    nyx: { name: 'Faune Ferrique', icon: '🐾' },
+    synode: { name: 'Synode Astra', icon: '✦' },
+    spectre: { name: 'Réseau Spectre', icon: '◉' },
+    biosyn: { name: 'Collectif Biosyn', icon: '🌿' },
+    nexus: { name: 'Nexus', icon: '⬡' },
+  };
+
+  const esc = (value) => String(value == null ? '' : value).replace(/[&<>"']/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+  const factionName = (fid) => (FACTIONS[fid] ? FACTIONS[fid].icon + ' ' + FACTIONS[fid].name : esc(fid));
+  const factionOptions = (selected) => Object.entries(FACTIONS).map(([id, f]) =>
+    '<option value="' + id + '"' + (id === selected ? ' selected' : '') + '>' + esc(f.icon + ' ' + f.name) + '</option>'
+  ).join('');
+
+  let overlay = null;
+  let panel = null;
+  let body = null;
+  let flashEl = null;
+  let flashTimer = null;
+  let open = false;
+  let ws = null;
+  let wsIntentional = false;
+  let reconnectTimer = null;
+  let attempts = 0;
+  let view = null;
+  let session = loadSession();
+  let lastFaction = 'helios';
+  try { if (FACTIONS[localStorage.getItem(FACTION_KEY)]) lastFaction = localStorage.getItem(FACTION_KEY); } catch {}
+  const local = {
+    screen: 'home',
+    loading: false,
+    error: '',
+    selectedHand: null,
+    attackSel: new Set(),
+    blocks: {},
+  };
+
+  function loadSession() {
+    try {
+      const raw = JSON.parse(localStorage.getItem(SESSION_KEY) || 'null');
+      if (raw && typeof raw.code === 'string' && typeof raw.token === 'string') return raw;
+    } catch {}
+    return null;
+  }
+  function saveSession() {
+    try {
+      if (session) localStorage.setItem(SESSION_KEY, JSON.stringify(session));
+      else localStorage.removeItem(SESSION_KEY);
+    } catch {}
+  }
+  function clearSession() {
+    session = null;
+    view = null;
+    local.screen = 'home';
+    local.loading = false;
+    local.error = '';
+    local.selectedHand = null;
+    local.attackSel = new Set();
+    local.blocks = {};
+    saveSession();
+  }
+  function rememberFaction(fid) {
+    if (!FACTIONS[fid]) return;
+    lastFaction = fid;
+    try { localStorage.setItem(FACTION_KEY, fid); } catch {}
+  }
+
+  function ensureDom() {
+    if (overlay) return;
+    overlay = document.createElement('div');
+    overlay.id = 'onlineOverlay';
+    overlay.className = 'online-overlay hidden';
+    overlay.setAttribute('role', 'dialog');
+    overlay.setAttribute('aria-modal', 'true');
+    overlay.setAttribute('aria-labelledby', 'onlineTitle');
+    overlay.innerHTML =
+      '<div class="online-panel">' +
+        '<button type="button" class="modal-close-x online-close-x" aria-label="Fermer le multijoueur" title="Fermer"><span aria-hidden="true">×</span></button>' +
+        '<div class="online-head">' +
+          '<div class="online-kicker">MULTIJOUEUR</div>' +
+          '<h2 class="online-title" id="onlineTitle">Jouer en ligne</h2>' +
+          '<p>Salon privé par code — prototype de la phase B. Aucune règle de jeu modifiée.</p>' +
+        '</div>' +
+        '<div class="online-flash" id="onlineFlash" role="status" aria-live="polite"></div>' +
+        '<div class="online-body" id="onlineBody"></div>' +
+      '</div>';
+    document.body.appendChild(overlay);
+    panel = overlay.querySelector('.online-panel');
+    body = overlay.querySelector('#onlineBody');
+    flashEl = overlay.querySelector('#onlineFlash');
+    overlay.querySelector('.online-close-x').addEventListener('click', closePanel);
+    overlay.addEventListener('click', onClick);
+    overlay.addEventListener('change', onChange);
+    overlay.addEventListener('input', (e) => {
+      if (e.target && e.target.id === 'onlineCodeInput') {
+        e.target.value = e.target.value.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 6);
+      }
+    });
+    overlay.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' && e.target && e.target.id === 'onlineCodeInput') {
+        e.preventDefault();
+        joinRoom();
+      }
+    });
+  }
+
+  function flash(message, ok) {
+    if (!flashEl) return;
+    flashEl.textContent = message || '';
+    flashEl.className = 'online-flash' + (ok ? ' ok' : '');
+    if (flashTimer) clearTimeout(flashTimer);
+    if (message) flashTimer = setTimeout(() => { if (flashEl) flashEl.textContent = ''; }, 4200);
+  }
+
+  function openPanel() {
+    ensureDom();
+    open = true;
+    overlay.classList.remove('hidden');
+    if (!API) {
+      local.error = 'Serveur en ligne non configuré. Le mode hors ligne reste disponible.';
+      local.screen = 'home';
+      render();
+      return;
+    }
+    if (session && !ws) connectSocket(session);
+    else render();
+  }
+
+  function closePanel() {
+    if (!open) return;
+    if (view && view.status === 'playing') {
+      if (!window.confirm('Quitter la partie en ligne ? Votre adversaire gagnera par abandon.')) return;
+      sendMsg({ type: 'leave' });
+      cleanupSocket();
+      clearSession();
+    } else {
+      cleanupSocket();
+    }
+    open = false;
+    if (overlay) overlay.classList.add('hidden');
+    renderHomeEntry();
+  }
+
+  function cleanupSocket() {
+    if (reconnectTimer) { clearTimeout(reconnectTimer); reconnectTimer = null; }
+    if (ws) {
+      wsIntentional = true;
+      const old = ws;
+      ws = null;
+      try { old.close(); } catch {}
+    }
+  }
+
+  function mergeSession(sess, v) {
+    if (!sess || !v) return sess;
+    const you = v.players ? v.players.find((p) => p.seat === v.yourSeat) : null;
+    return {
+      ...sess,
+      code: v.code || sess.code,
+      seat: typeof v.yourSeat === 'number' ? v.yourSeat : sess.seat,
+      pseudo: you ? you.pseudo : sess.pseudo,
+      faction: you ? you.faction : sess.faction,
+    };
+  }
+
+  function connectSocket(sess) {
+    if (!API || !sess) return;
+    cleanupSocket();
+    wsIntentional = false;
+    local.screen = 'connecting';
+    local.loading = true;
+    local.error = '';
+    render();
+    let sock;
+    try {
+      sock = new WebSocket(API.replace(/^http/i, 'ws') + '/api/ws?code=' + encodeURIComponent(sess.code) + '&token=' + encodeURIComponent(sess.token));
+    } catch (e) {
+      local.loading = false;
+      local.error = 'Connexion au serveur impossible.';
+      local.screen = 'home';
+      render();
+      return;
+    }
+    ws = sock;
+    sock.onopen = () => {
+      if (ws !== sock) return;
+      attempts = 0;
+      local.loading = false;
+    };
+    sock.onmessage = (ev) => {
+      if (ws !== sock) return;
+      let msg;
+      try { msg = JSON.parse(String(ev.data)); } catch { return; }
+      if (msg.type === 'state' && msg.view) {
+        view = msg.view;
+        session = mergeSession(session || sess, view);
+        saveSession();
+        local.screen = 'state';
+        local.loading = false;
+        local.error = '';
+        local.selectedHand = null;
+        local.attackSel = new Set();
+        local.blocks = {};
+        render();
+      } else if (msg.type === 'error') {
+        flash(msg.message || 'Action refusée.', false);
+      }
+    };
+    sock.onerror = () => {};
+    sock.onclose = (ev) => {
+      if (ws !== sock) return;
+      ws = null;
+      local.loading = false;
+      if (wsIntentional) { wsIntentional = false; return; }
+      if (!open) return;
+      if (ev && (ev.code === 4000 || ev.code === 4001)) {
+        flash('Session remplacée ou salon fermé.', false);
+        clearSession();
+        render();
+        return;
+      }
+      attempts++;
+      if (session && attempts <= 4) {
+        local.screen = 'reconnect';
+        local.error = 'Connexion perdue. Reconnexion automatique…';
+        render();
+        reconnectTimer = setTimeout(() => {
+          reconnectTimer = null;
+          if (open && session) connectSocket(session);
+        }, 1500);
+      } else {
+        flash('Impossible de rejoindre le salon (session expirée ou serveur indisponible).', false);
+        clearSession();
+        render();
+      }
+    };
+  }
+
+  async function apiPost(path, payload) {
+    if (!API) throw new Error('Serveur en ligne non configuré.');
+    let res;
+    try {
+      res = await fetch(API + path, {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify(payload || {}),
+      });
+    } catch {
+      throw new Error('Serveur en ligne indisponible. Vérifiez la connexion puis réessayez.');
+    }
+    let data = null;
+    try { data = await res.json(); } catch {}
+    if (!res.ok) throw new Error((data && data.error) || ('Erreur serveur (' + res.status + ').'));
+    return data;
+  }
+
+  function selectedFaction(id, fallback) {
+    const el = overlay.querySelector('#' + id);
+    return el && FACTIONS[el.value] ? el.value : fallback;
+  }
+
+  async function createRoom() {
+    if (local.loading) return;
+    const faction = selectedFaction('onlineCreateFaction', lastFaction);
+    rememberFaction(faction);
+    local.loading = true;
+    local.error = '';
+    render();
+    try {
+      const data = await apiPost('/api/rooms', { faction });
+      session = { code: data.code, token: data.token, seat: data.seat, pseudo: data.pseudo, faction: data.faction };
+      saveSession();
+      local.loading = false;
+      connectSocket(session);
+    } catch (e) {
+      local.loading = false;
+      local.error = e.message || 'Création du salon impossible.';
+      render();
+      flash(local.error, false);
+    }
+  }
+
+  async function joinRoom() {
+    if (local.loading) return;
+    const input = overlay.querySelector('#onlineCodeInput');
+    const code = String(input ? input.value : '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 6);
+    if (!/^[A-Z0-9]{6}$/.test(code)) {
+      flash('Saisissez un code de salon à 6 caractères.', false);
+      if (input) input.focus();
+      return;
+    }
+    const faction = selectedFaction('onlineJoinFaction', lastFaction);
+    rememberFaction(faction);
+    local.loading = true;
+    local.error = '';
+    render();
+    try {
+      const data = await apiPost('/api/rooms/' + code + '/join', { faction });
+      session = { code: data.code, token: data.token, seat: data.seat, pseudo: data.pseudo, faction: data.faction };
+      saveSession();
+      local.loading = false;
+      connectSocket(session);
+    } catch (e) {
+      local.loading = false;
+      local.error = e.message || 'Impossible de rejoindre ce salon.';
+      render();
+      flash(local.error, false);
+    }
+  }
+
+  function sendMsg(obj) {
+    if (!ws || ws.readyState !== 1) {
+      flash('Connexion au serveur interrompue.', false);
+      return false;
+    }
+    try { ws.send(JSON.stringify(obj)); return true; } catch { flash('Envoi impossible.', false); return false; }
+  }
+  function sendAction(action) {
+    return sendMsg({ type: 'action', action });
+  }
+
+  // ---------- Rendu ----------
+  function render() {
+    if (!overlay) return;
+    if (!open) return;
+    if (!body) return;
+    if (!API) {
+      body.innerHTML = '<div class="online-card-box"><p>' + esc(local.error) + '</p></div>';
+      return;
+    }
+    if (local.screen === 'connecting' || local.screen === 'reconnect') {
+      body.innerHTML =
+        '<div class="online-card-box">' +
+          '<div class="online-loading"><span class="online-spinner" aria-hidden="true"></span><span>' +
+            (local.screen === 'reconnect' ? 'Reconnexion au salon…' : 'Connexion au salon ' + (session ? esc(session.code) : '') + '…') +
+          '</span></div>' +
+          (local.error ? '<p class="online-hint">' + esc(local.error) + '</p>' : '') +
+          '<div class="online-row"><button type="button" class="online-btn" data-online-action="abandon-session">Abandonner la session</button></div>' +
+        '</div>';
+      return;
+    }
+    if (!view) { renderHome(); return; }
+    if (view.status === 'lobby') renderLobby();
+    else renderGame();
+  }
+
+  function renderHome() {
+    if (!body) return;
+    const hasSession = !!session;
+    body.innerHTML =
+      '<div class="online-mid">' +
+        '<section class="online-card-box">' +
+          '<h3>Créer un salon privé</h3>' +
+          '<p>Un code à 6 caractères sera généré. Partagez-le à votre adversaire pour jouer en ligne.</p>' +
+          '<div class="online-field"><label for="onlineCreateFaction">Votre faction</label><select id="onlineCreateFaction">' + factionOptions(lastFaction) + '</select></div>' +
+          '<div class="online-row" style="margin-top:10px"><button type="button" class="online-btn online-btn-gold" data-online-action="create" ' + (local.loading ? 'disabled' : '') + '>Créer le salon</button></div>' +
+        '</section>' +
+        '<section class="online-card-box">' +
+          '<h3>Rejoindre avec un code</h3>' +
+          '<p>Entrez le code communiqué par l’hôte, puis choisissez votre faction.</p>' +
+          '<div class="online-field"><label for="onlineCodeInput">Code du salon</label><input id="onlineCodeInput" class="online-code-input" inputmode="text" autocomplete="off" maxlength="6" placeholder="ABC234" value="' + esc(local.codeInput || '') + '"></div>' +
+          '<div class="online-field" style="margin-top:8px"><label for="onlineJoinFaction">Votre faction</label><select id="onlineJoinFaction">' + factionOptions(lastFaction) + '</select></div>' +
+          '<div class="online-row" style="margin-top:10px"><button type="button" class="online-btn online-btn-gold" data-online-action="join" ' + (local.loading ? 'disabled' : '') + '>Rejoindre le salon</button></div>' +
+        '</section>' +
+      '</div>' +
+      (hasSession ? '<div class="online-card-box"><p>Une session est enregistrée sur cet appareil : salon <strong>' + esc(session.code) + '</strong>.</p><div class="online-row"><button type="button" class="online-btn" data-online-action="resume-session">Reprendre le salon ' + esc(session.code) + '</button><button type="button" class="online-btn online-btn-danger" data-online-action="abandon-session">Oublier cette session</button></div></div>' : '') +
+      '<div class="online-card-box"><p class="online-hint">Phase B : salon privé par code. La partie rapide avec repli IA à 30 s et les défis ouverts asynchrones seront ajoutés dans les phases suivantes. Aucun compte n’est requis : vous jouez avec un pseudo généré.</p></div>';
+  }
+
+  function renderLobby() {
+    const v = view;
+    const me = v.players.find((p) => p.seat === v.yourSeat) || null;
+    const other = v.players.find((p) => p.seat !== v.yourSeat) || null;
+    const playerCard = (p, label) => {
+      if (!p) return '<div class="online-player"><strong>' + label + '</strong><small>En attente d’un joueur…</small></div>';
+      return '<div class="online-player' + (p.seat === v.yourSeat ? ' is-you' : '') + '">' +
+        '<strong><span class="online-dot' + (p.connected ? ' on' : '') + '"></span>' + esc(p.pseudo) + (p.seat === v.yourSeat ? ' (vous)' : '') + '</strong>' +
+        '<small>' + factionName(p.faction) + ' · ' + (p.ready ? 'Prêt' : 'Pas prêt') + '</small>' +
+      '</div>';
+    };
+    const canChangeFaction = !me.ready;
+    body.innerHTML =
+      '<div class="online-card-box">' +
+        '<div class="online-lobby-head">' +
+          '<div><div class="online-kicker">CODE DU SALON</div><div class="online-code">' + esc(v.code) + '</div>' +
+          '<p class="online-hint">Partagez ce code avec votre adversaire.</p></div>' +
+          '<button type="button" class="online-btn" data-online-action="copy-code">Copier le code</button>' +
+        '</div>' +
+      '</div>' +
+      '<div class="online-players">' + playerCard(v.players.find((p) => p.seat === v.hostSeat), 'Hôte') + playerCard(other, 'Adversaire') + '</div>' +
+      (me ? '<div class="online-card-box">' +
+        '<h3>Votre préparation</h3>' +
+        '<div class="online-field"><label for="onlineLobbyFaction">Votre faction</label><select id="onlineLobbyFaction" ' + (canChangeFaction ? '' : 'disabled') + '>' + factionOptions(me.faction) + '</select></div>' +
+        '<div class="online-row" style="margin-top:10px">' +
+          '<button type="button" class="online-btn' + (me.ready ? '' : ' online-btn-gold') + '" data-online-action="lobby-ready">' + (me.ready ? 'Annuler « Prêt »' : 'Je suis prêt') + '</button>' +
+          (v.yourSeat === v.hostSeat ? '<button type="button" class="online-btn online-btn-gold" data-online-action="lobby-start" ' + (v.canStart ? '' : 'disabled') + '>Lancer la partie</button>' : '') +
+        '</div>' +
+        '<p class="online-hint" style="margin-top:8px">' + (v.yourSeat === v.hostSeat ? (v.canStart ? 'Les deux joueurs sont prêts : lancez la partie.' : 'Attendez que les deux joueurs soient prêts pour lancer.') : (me.ready ? 'En attente du lancement par l’hôte.' : 'Choisissez votre faction puis déclarez-vous prêt.')) + '</p>' +
+      '</div>' : '') +
+      '<div class="online-row">' +
+        (v.yourSeat === v.hostSeat ? '<button type="button" class="online-btn online-btn-danger" data-online-action="lobby-close">Fermer le salon</button>' : '<button type="button" class="online-btn online-btn-danger" data-online-action="lobby-leave">Quitter le salon</button>') +
+      '</div>';
+  }
+
+  function cardArt(id) {
+    const node = document.getElementById('thumb-' + id) || document.getElementById('full-' + id);
+    const src = node && node.dataset ? node.dataset.src : '';
+    return src ? '<img class="online-card-art" src="' + esc(src) + '" alt="" loading="lazy">' : '';
+  }
+  function needsTarget(card) {
+    return card && ['strike', 'ping', 'boost', 'heal'].includes(card.effect);
+  }
+  function isCardPlayable(card, g) {
+    if (!card || !g) return false;
+    if (g.phase === 'finished') return false;
+    if (g.phase === 'reaction') {
+      return !!(g.reaction && g.reaction.isPriority && card.kind === 'tech' && card.instant && card.cost <= g.you.gold);
+    }
+    if (!g.canAct) return false;
+    if (card.cost > g.you.gold) return false;
+    if (card.effect === 'counter' || card.effect === 'shield') return false;
+    return true;
+  }
+  function validTargetFor(card, unit, side) {
+    if (!card) return false;
+    if (card.effect === 'strike' || card.effect === 'ping') return side === 'opp';
+    if (card.effect === 'boost') return side === 'self';
+    if (card.effect === 'heal') return side === 'self' && unit && unit.dmg > 0;
+    return false;
+  }
+  function sideLabel(seat, yourSeat) { return seat === yourSeat ? 'vous' : 'l’adversaire'; }
+
+  function unitHtml(unit, side, g, v, selectedCard) {
+    const targetable = selectedCard && validTargetFor(selectedCard, unit, side);
+    const canSelectAttack = side === 'self' && g.canAttack && unit.canAttack && !selectedCard;
+    const selectedAttack = side === 'self' && local.attackSel.has(unit.uid);
+    const isAttacker = g.attack && g.attack.attackerSeat === (side === 'self' ? v.yourSeat : 1 - v.yourSeat) && g.attack.attackers.includes(unit.uid);
+    const classes = 'online-unit' + (unit.exhaust ? ' exhaust' : '') + (targetable ? ' targetable' : '') + (canSelectAttack ? ' selectable' : '') + (selectedAttack ? ' selected' : '') + (isAttacker ? ' attacker' : '');
+    const meta = '⚔ ' + unit.atk + ' · ♥ ' + unit.hp + '/' + unit.hpMax + (unit.exhaust ? ' · engagée' : '');
+    const attrs = targetable ? ' data-online-action="target-unit" data-side="' + side + '" data-uid="' + unit.uid + '"' : '';
+    const actionBtn = canSelectAttack
+      ? '<button type="button" class="online-unit-act' + (selectedAttack ? ' on' : '') + '" data-online-action="toggle-attack" data-uid="' + unit.uid + '">' + (selectedAttack ? 'Attaquant ✓' : 'Attaquer') + '</button>'
+      : '';
+    return '<div class="' + classes + '"' + attrs + ' title="' + esc(unit.text || '') + '">' +
+      '<strong>' + esc(unit.name) + '</strong><small>' + meta + '</small>' +
+      (unit.ability ? '<small>' + esc(unit.ability.split(',').map((a) => a.trim()).filter(Boolean).join(' · ')) + '</small>' : '') +
+      actionBtn +
+    '</div>';
+  }
+
+  function baseHtml(side, player, selectedCard) {
+    const targetable = selectedCard && selectedCard.effect === 'heal' && side === 'self' && player.hp < 20;
+    return '<div class="online-base' + (targetable ? ' targetable' : '') + '"' +
+      (targetable ? ' data-online-action="target-base" data-side="self"' : '') + '>' +
+      '<span>🏰 Base</span><span>❤ ' + player.hp + ' / 20' + (player.shield ? ' · 🛡 ' + player.shield : '') + '</span></div>';
+  }
+
+  function playerChips(player, isYou) {
+    const chips = [
+      '<span class="online-pill">❤ ' + player.hp + '/20</span>',
+      '<span class="online-pill gold">⚡ ' + player.gold + '/' + player.goldMax + '</span>',
+      '<span class="online-pill">🂠 ' + (isYou ? player.handCount + ' en main' : player.handCount + ' en main') + ' · 📚 ' + player.deckCount + '</span>',
+    ];
+    if (player.shield) chips.push('<span class="online-pill">🛡 ' + player.shield + '</span>');
+    for (const mod of player.mods || []) chips.push('<span class="online-pill">' + esc(mod.name) + '</span>');
+    return '<div class="online-stats">' + chips.join('') + '</div>';
+  }
+
+  function renderBlockZone(g, v) {
+    if (g.phase !== 'block' || !g.blocking || v.yourSeat !== g.blocking.defenderSeat) return '';
+    const attackers = g.blocking.attackers.map((uid) => g.opp.units.find((u) => u.uid === uid)).filter(Boolean);
+    const blockers = g.you.units.filter((u) => !u.exhaust);
+    const rows = attackers.map((att) => {
+      const assigned = local.blocks[att.uid] || [];
+      const opts = blockers.map((b) => {
+        const on = assigned.includes(b.uid);
+        return '<button type="button" class="online-block-opt' + (on ? ' on' : '') + '" data-online-action="assign-block" data-attacker="' + att.uid + '" data-blocker="' + b.uid + '">' + esc(b.name) + ' (' + b.hp + ' PV)' + (on ? ' ✓' : '') + '</button>';
+      }).join('');
+      return '<div class="online-block-row"><div class="online-row-between"><strong>' + esc(att.name) + '</strong><span class="online-pill">⚔ ' + att.atk + '</span></div>' +
+        '<div class="online-block-options">' + (opts || '<span class="online-hint">Aucune unité disponible pour bloquer.</span>') + '</div></div>';
+    }).join('');
+    return '<div class="online-zone"><h4>🛡 Phase de défense — attribuez vos bloqueurs</h4>' + rows +
+      '<div class="online-row"><button type="button" class="online-btn online-btn-gold" data-online-action="submit-blocks">Valider la défense</button><button type="button" class="online-btn" data-online-action="submit-no-blocks">Ne pas bloquer</button></div>' +
+      '<p class="online-hint">Chaque unité ne peut bloquer qu’un seul attaquant ; une unité déjà engagée ne peut pas bloquer.</p></div>';
+  }
+
+  function renderHand(g, v) {
+    if (!g.you.hand || !g.you.hand.length) return '<div class="online-hint">Votre main est vide.</div>';
+    return '<div class="online-cards">' + g.you.hand.map((card, index) => {
+      const playable = isCardPlayable(card, g);
+      const selected = local.selectedHand === index;
+      const kindLabel = card.kind === 'unit' ? 'Unité' : card.kind === 'tech' ? (card.instant ? 'Réaction' : 'Technologie') : card.kind === 'module' ? 'Installation' : esc(card.kind);
+      const stat = card.kind === 'unit' ? '⚔ ' + card.atk + ' · ♥ ' + card.hp : (card.effect ? esc(card.effect) : '');
+      return '<button type="button" class="online-card' + (selected ? ' selected' : '') + '" data-online-action="play-card" data-index="' + index + '" ' + (playable ? '' : 'disabled') + ' title="' + esc(card.text || '') + '">' +
+        cardArt(card.id) +
+        '<div class="online-card-body">' +
+          '<div class="online-card-head"><span>⚡ ' + card.cost + '</span><span>' + kindLabel + '</span></div>' +
+          '<div class="online-card-name">' + esc(card.name) + '</div>' +
+          '<div class="online-card-meta">' + stat + '</div>' +
+          '<p class="online-card-text">' + esc(card.text || '') + '</p>' +
+        '</div>' +
+      '</button>';
+    }).join('') + '</div>';
+  }
+
+  function renderGame() {
+    const v = view;
+    const g = v.game;
+    if (!g) { body.innerHTML = '<div class="online-card-box"><p>État de partie indisponible.</p></div>'; return; }
+    const youMeta = v.players.find((p) => p.seat === v.yourSeat) || { pseudo: 'Vous', faction: v.you?.faction, connected: true };
+    const oppMeta = v.players.find((p) => p.seat !== v.yourSeat) || { pseudo: 'Adversaire', faction: g.opp.faction, connected: false };
+    let selectedCard = local.selectedHand != null ? g.you.hand[local.selectedHand] : null;
+    if (selectedCard && !isCardPlayable(selectedCard, g)) { local.selectedHand = null; selectedCard = null; }
+    const finished = g.phase === 'finished';
+    const status = (() => {
+      if (finished) return 'Partie terminée';
+      if (g.phase === 'reaction') {
+        const who = g.reaction && g.reaction.isPriority ? 'à vous de réagir' : 'en attente de la réaction adverse';
+        return 'Fenêtre de réaction — ' + who;
+      }
+      if (g.phase === 'block') return g.blocking && g.blocking.defenderSeat === v.yourSeat ? 'Phase de défense — à vous de bloquer' : 'Phase de défense — en attente des blocages adverses';
+      return (g.yourTurn ? 'À vous de jouer' : 'Au tour de ' + oppMeta.pseudo) + ' — Tour ' + g.turn + ' · ' + (g.phase === 'main1' ? 'phase principale I' : 'phase principale II');
+    })();
+    const disconnectNotice = (!finished && oppMeta && oppMeta.connected === false)
+      ? '<div class="online-pill warn">⚠ Adversaire déconnecté' + (oppMeta.disconnectedAt ? ' depuis ' + Math.max(0, Math.round((Date.now() - oppMeta.disconnectedAt) / 1000)) + ' s' : '') + ' — reconnexion possible</div>' +
+        (oppMeta.disconnectedAt ? '<button type="button" class="online-btn" data-online-action="claim-forfeit">Réclamer la victoire par abandon</button>' : '')
+      : '';
+
+    let targetBar = '';
+    if (selectedCard) {
+      const prompt = selectedCard.effect === 'heal'
+        ? 'Choisissez votre base blessée ou une unité alliée endommagée.'
+        : selectedCard.effect === 'boost'
+          ? 'Choisissez une unité alliée à renforcer.'
+          : 'Choisissez une unité ennemie à cibler.';
+      targetBar = '<div class="online-target-bar"><span>🎯 ' + esc(selectedCard.name) + ' — ' + prompt + '</span><button type="button" class="online-btn" data-online-action="cancel-target">Annuler</button></div>';
+    }
+
+    const reactionBar = g.phase === 'reaction' && g.reaction && g.reaction.isPriority
+      ? '<div class="online-row"><button type="button" class="online-btn online-btn-gold" data-online-action="pass-reaction">Passer la réaction</button></div>'
+      : '';
+
+    const stackHtml = (g.stack && g.stack.length)
+      ? '<div class="online-zone"><h4>⚡ Pile d’effets</h4>' + g.stack.slice().reverse().map((e) =>
+          '<div class="online-row-between"><span>' + (e.owner === 'you' ? 'Vous' : esc(oppMeta.pseudo)) + ' — <strong>' + esc(e.name) + '</strong></span>' +
+          (e.countered ? '<span class="online-pill warn">Neutralisée</span>' : '<span class="online-pill">En attente</span>') + '</div>'
+        ).join('') + '</div>'
+      : '';
+
+    const logHtml = '<div class="online-zone"><h4>📜 Journal</h4><div class="online-log">' +
+      (g.log && g.log.length ? g.log.slice(0, 14).map((entry) => '<div class="online-log-entry ' + (entry.who === 'you' ? 'you' : entry.who === 'opp' ? 'opp' : '') + '">' + esc(entry.text) + '</div>').join('') : '<div class="online-hint">Aucun événement.</div>') +
+      '</div></div>';
+
+    let endActions = '';
+    if (!finished) {
+      if (g.phase === 'reaction' && g.reaction && g.reaction.isPriority) {
+        // bouton déjà dans reactionBar
+      } else if (g.phase === 'main1' || g.phase === 'main2') {
+        if (g.canAct) {
+          const attackBtn = g.canAttack
+            ? '<button type="button" class="online-btn online-btn-gold" data-online-action="declare-attack" ' + (local.attackSel.size ? '' : 'disabled') + '>Déclarer l’attaque' + (local.attackSel.size ? ' (' + local.attackSel.size + ')' : '') + '</button>' +
+              '<button type="button" class="online-btn" data-online-action="pass-combat">Passer le combat</button>'
+            : '';
+          endActions = '<div class="online-end-actions">' + attackBtn +
+            '<button type="button" class="online-btn" data-online-action="end-turn">Fin de tour</button>' +
+            (g.canMulligan ? '<button type="button" class="online-btn" data-online-action="mulligan">Changer ma main</button>' : '') +
+            '</div>';
+        }
+      }
+    }
+
+    let resultHtml = '';
+    if (finished) {
+      const rem = v.rematch;
+      const title = g.winner === 'draw' ? 'Égalité' : g.winner === 'you' ? 'Victoire !' : 'Défaite';
+      const sub = g.winner === 'draw' ? 'Les deux bases sont tombées en même temps.' : (g.winner === 'you' ? 'Vous remportez la partie.' : esc(oppMeta.pseudo) + ' remporte la partie.');
+      const remBtn = rem
+        ? (!rem.you
+          ? '<button type="button" class="online-btn online-btn-gold" data-online-action="rematch">' + (rem.opp ? 'Accepter la revanche' : 'Proposer une revanche') + '</button>'
+          : '<button type="button" class="online-btn" disabled>Revanche demandée — en attente de l’adversaire</button>')
+        : '';
+      resultHtml = '<div class="online-result"><h3>' + title + '</h3><p class="online-hint">' + sub + '</p>' +
+        '<div class="online-row">' + remBtn + '<button type="button" class="online-btn online-btn-danger" data-online-action="leave-finished">Quitter le salon</button></div></div>';
+    }
+
+    body.innerHTML =
+      '<div class="online-card-box">' +
+        '<div class="online-row-between">' +
+          '<div class="online-row"><span class="online-pill">Salon ' + esc(v.code) + '</span><span class="online-pill">' + esc(youMeta.pseudo) + ' vs ' + esc(oppMeta.pseudo) + '</span></div>' +
+          '<button type="button" class="online-btn online-btn-danger" data-online-action="leave-current">Quitter</button>' +
+        '</div>' +
+        '<div class="online-status" style="margin-top:8px">' + esc(status) + '</div>' +
+        '<div class="online-row" style="margin-top:6px">' + disconnectNotice + '</div>' +
+      '</div>' +
+      (resultHtml || '') +
+      targetBar +
+      '<div class="online-board">' +
+        '<section class="online-side">' +
+          '<div class="online-side-head"><div class="online-side-name"><span class="online-dot' + (oppMeta.connected ? ' on' : '') + '"></span>' + esc(oppMeta.pseudo) + ' <small>' + factionName(g.opp.faction) + '</small></div>' + playerChips(g.opp, false) + '</div>' +
+          '<div class="online-units">' + g.opp.units.map((u) => unitHtml(u, 'opp', g, v, selectedCard)).join('') + '</div>' +
+          baseHtml('opp', g.opp, selectedCard) +
+        '</section>' +
+        '<div class="online-mid">' +
+          '<div class="online-zone">' +
+            '<h4>⚔ Vos unités' + (g.canAttack ? ' — sélectionnez vos attaquants' : '') + '</h4>' +
+            '<div class="online-units">' + (g.you.units.length ? g.you.units.map((u) => unitHtml(u, 'self', g, v, selectedCard)).join('') : '<span class="online-hint">Aucune unité déployée.</span>') + '</div>' +
+            baseHtml('self', g.you, selectedCard) +
+            renderBlockZone(g, v) +
+            reactionBar +
+            endActions +
+          '</div>' +
+          stackHtml +
+          logHtml +
+        '</div>' +
+        '<section class="online-side is-you">' +
+          '<div class="online-side-head"><div class="online-side-name"><span class="online-dot on"></span>' + esc(youMeta.pseudo) + ' (vous) <small>' + factionName(g.you.faction) + '</small></div>' + playerChips(g.you, true) + '</div>' +
+          '<div class="online-hand"><h4 style="margin:0;font-size:13px">Votre main' + (g.phase === 'reaction' ? ' — technologies de réaction uniquement' : '') + '</h4>' + renderHand(g, v) + '</div>' +
+        '</section>' +
+      '</div>' +
+      '<div class="online-card-box"><p class="online-hint">Partie en ligne autoritaire : votre main et celle de l’adversaire restent séparées côté serveur. Aucun chat libre.</p></div>';
+  }
+
+  // ---------- Événements ----------
+  function onClick(e) {
+    const target = e.target.closest ? e.target.closest('[data-online-action]') : null;
+    if (!target) return;
+    const action = target.dataset.onlineAction;
+    e.preventDefault();
+    if (action === 'abandon-session') {
+      cleanupSocket();
+      clearSession();
+      render();
+      return;
+    }
+    if (action === 'create') { createRoom(); return; }
+    if (action === 'join') { joinRoom(); return; }
+    if (action === 'resume-session') {
+      if (session) connectSocket(session);
+      return;
+    }
+    if (!view) return;
+    if (action === 'copy-code') {
+      const code = view.code || '';
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(code).then(() => flash('Code copié : ' + code, true)).catch(() => flash('Copiez le code : ' + code, true));
+      } else {
+        flash('Code du salon : ' + code, true);
+      }
+      return;
+    }
+    if (action === 'lobby-ready') {
+      const me = view.players.find((p) => p.seat === view.yourSeat);
+      if (me) sendMsg({ type: 'ready', ready: !me.ready });
+      return;
+    }
+    if (action === 'lobby-start') { sendMsg({ type: 'start' }); return; }
+    if (action === 'lobby-leave') {
+      sendMsg({ type: 'leave' });
+      cleanupSocket();
+      clearSession();
+      renderHome();
+      return;
+    }
+    if (action === 'lobby-close') {
+      sendMsg({ type: 'closeRoom' });
+      cleanupSocket();
+      clearSession();
+      renderHome();
+      return;
+    }
+    if (!view.game) return;
+    const g = view.game;
+    if (action === 'play-card') {
+      const index = Number(target.dataset.index);
+      const card = g.you.hand[index];
+      if (!card || !isCardPlayable(card, g)) return;
+      if (needsTarget(card)) {
+        local.selectedHand = local.selectedHand === index ? null : index;
+        local.attackSel = new Set();
+        render();
+      } else {
+        sendAction({ type: 'playCard', handIndex: index });
+      }
+      return;
+    }
+    if (action === 'cancel-target') { local.selectedHand = null; render(); return; }
+    if (action === 'target-unit') {
+      if (local.selectedHand == null) return;
+      const index = local.selectedHand;
+      const side = target.dataset.side;
+      const uid = Number(target.dataset.uid);
+      local.selectedHand = null;
+      sendAction({ type: 'playCard', handIndex: index, target: { kind: 'unit', side, uid } });
+      return;
+    }
+    if (action === 'target-base') {
+      if (local.selectedHand == null) return;
+      const index = local.selectedHand;
+      local.selectedHand = null;
+      sendAction({ type: 'playCard', handIndex: index, target: { kind: 'base', side: target.dataset.side || 'self' } });
+      return;
+    }
+    if (action === 'toggle-attack') {
+      const uid = Number(target.dataset.uid);
+      if (!Number.isSafeInteger(uid)) return;
+      if (local.attackSel.has(uid)) local.attackSel.delete(uid);
+      else local.attackSel.add(uid);
+      local.selectedHand = null;
+      render();
+      return;
+    }
+    if (action === 'declare-attack') {
+      if (!local.attackSel.size) return;
+      const attackers = [...local.attackSel];
+      local.attackSel = new Set();
+      sendAction({ type: 'declareAttack', attackers });
+      return;
+    }
+    if (action === 'pass-combat') { local.attackSel = new Set(); sendAction({ type: 'passCombat' }); return; }
+    if (action === 'end-turn') { local.selectedHand = null; local.attackSel = new Set(); sendAction({ type: 'endTurn' }); return; }
+    if (action === 'mulligan') { sendAction({ type: 'mulligan' }); return; }
+    if (action === 'pass-reaction') { local.selectedHand = null; sendAction({ type: 'passReaction' }); return; }
+    if (action === 'assign-block') {
+      const att = Number(target.dataset.attacker);
+      const blocker = Number(target.dataset.blocker);
+      if (!Number.isSafeInteger(att) || !Number.isSafeInteger(blocker)) return;
+      const blocks = {};
+      for (const [key, list] of Object.entries(local.blocks)) {
+        const filtered = list.filter((id) => id !== blocker);
+        if (filtered.length) blocks[key] = filtered;
+      }
+      const current = new Set(blocks[att] || []);
+      if (current.has(blocker)) current.delete(blocker);
+      else current.add(blocker);
+      if (current.size) blocks[att] = [...current];
+      else delete blocks[att];
+      local.blocks = blocks;
+      render();
+      return;
+    }
+    if (action === 'submit-blocks') {
+      const out = {};
+      for (const [key, list] of Object.entries(local.blocks)) if (list.length) out[key] = list;
+      local.blocks = {};
+      sendAction({ type: 'submitBlocks', blocks: out });
+      return;
+    }
+    if (action === 'submit-no-blocks') {
+      local.blocks = {};
+      sendAction({ type: 'submitBlocks', blocks: {} });
+      return;
+    }
+    if (action === 'claim-forfeit') { sendMsg({ type: 'claimForfeit' }); return; }
+    if (action === 'rematch') { sendMsg({ type: 'rematch' }); return; }
+    if (action === 'leave-finished') {
+      sendMsg({ type: 'leave' });
+      cleanupSocket();
+      clearSession();
+      renderHome();
+      return;
+    }
+    if (action === 'leave-current') {
+      if (view.status === 'playing') {
+        if (!window.confirm('Quitter la partie en ligne ? Votre adversaire gagnera par abandon.')) return;
+        sendMsg({ type: 'leave' });
+        cleanupSocket();
+        clearSession();
+        closeOverlayImmediately();
+        return;
+      }
+      if (view.status === 'lobby') {
+        if (view.yourSeat === view.hostSeat) sendMsg({ type: 'closeRoom' });
+        else sendMsg({ type: 'leave' });
+        cleanupSocket();
+        clearSession();
+        renderHome();
+        return;
+      }
+      sendMsg({ type: 'leave' });
+      cleanupSocket();
+      clearSession();
+      renderHome();
+      return;
+    }
+  }
+
+  function onChange(e) {
+    const id = e.target && e.target.id;
+    if (!id) return;
+    if (id === 'onlineCodeInput') { local.codeInput = e.target.value; return; }
+    if (id === 'onlineCreateFaction' || id === 'onlineJoinFaction') {
+      rememberFaction(e.target.value);
+      return;
+    }
+    if (id === 'onlineLobbyFaction') {
+      rememberFaction(e.target.value);
+      sendMsg({ type: 'setFaction', faction: e.target.value });
+    }
+  }
+
+  function closeOverlayImmediately() {
+    open = false;
+    if (overlay) overlay.classList.add('hidden');
+  }
+
+  // Entrée « Jouer en ligne » dans le menu d'accueil.
+  function renderHomeEntry() {
+    const menus = document.querySelectorAll('.home-menu');
+    for (const menu of menus) {
+      const parent = menu.parentElement;
+      if (!parent || parent.querySelector('[data-online-open]')) continue;
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.dataset.onlineOpen = '1';
+      btn.className = 'online-home-entry';
+      btn.innerHTML = '<span class="home-menu-ico">🌐</span><span><strong>Jouer en ligne</strong><small>Salon privé par code</small></span>';
+      btn.addEventListener('click', (ev) => { ev.preventDefault(); ev.stopPropagation(); openPanel(); });
+      menu.insertAdjacentElement('afterend', btn);
+    }
+  }
+
+  function boot() {
+    if (document.body) {
+      try {
+        const observer = new MutationObserver(() => renderHomeEntry());
+        observer.observe(document.body, { childList: true, subtree: true });
+      } catch {}
+      renderHomeEntry();
+    }
+    document.addEventListener('keydown', (e) => {
+      if (!open) return;
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        closePanel();
+      }
+    });
+    if (!document.getElementById('onlineOverlay')) ensureDom();
+  }
+  window.TECHNOLOGIE_ONLINE = {
+    open: openPanel,
+    close: closePanel,
+    getState: () => ({ open, view, session, apiBase: API }),
+  };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+  else boot();
+})();
+
+</script></body></html>
