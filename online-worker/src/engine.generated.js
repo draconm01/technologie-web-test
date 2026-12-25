@@ -623,7 +623,7 @@ function aiMayRespond(){
  }
  return false;
 }
-function beginReaction(after,extras={}){game.reaction={after,...extras};game.phase='reaction';ui.pick=null;log('Fenêtre de réaction: jouez une technologie ⚡ instantanée ou passez.');if(after==='player_attack')aiMayRespond();show();requestAnimationFrame(()=>document.querySelector('.phase')?.scrollIntoView({block:'start',behavior:'smooth'}))}
+function beginReaction(after,extras={}){game.reaction={after,...extras};game.phase='reaction';ui.pick=null;log('Fenêtre de réaction: jouez une technologie ⚡ instantanée ou passez.');if(after==='player_attack')aiMayRespond();show();if(!fieldAttackTraining)requestAnimationFrame(()=>document.querySelector('.phase')?.scrollIntoView({block:'start',behavior:'smooth'}))}
 function canReturnToAttackersFromReaction(){
  return !!(game&&game.phase==='reaction'&&game.reaction?.after==='player_attack'
    &&Array.isArray(game.reaction.attackers)&&game.reaction.attackers.length
@@ -2501,7 +2501,7 @@ function attackTrainingPlaceCue(target){
   const panelBottom=panelRect?Math.max(safeTop,panelRect.bottom):safeTop;
   const cr=cue.getBoundingClientRect();
   const left=Math.max(8,Math.min(window.innerWidth-cr.width-8,r.left+r.width/2-cr.width/2));
-  const top=Math.max(panelBottom+6,r.top-cr.height-7);
+  const top=Math.max(panelBottom+6,r.top+10);
   cue.style.left=`${Math.round(left)}px`;cue.style.top=`${Math.round(top)}px`;
 }
 function attackTrainingScheduleCue(){
@@ -2519,7 +2519,7 @@ function attackTrainingFocus(){
   if(!fieldAttackTraining||fieldAttackTraining.step>=5)return;
   const target=attackTrainingTarget();
   if(!target)return;
-  const cardTarget=fieldAttackTraining.step===1&&target.matches('.battlefield.terrain-card.attack-ready');
+  const cardTarget=fieldAttackTraining.step===1&&!!target.closest('.battlefield')&&target.matches('.terrain-card.attack-ready');
   if(cardTarget){
     target.classList.add('tech37c-focus-card');
     const ring=document.createElement('span');ring.className='tech37-attack-focus-ring';ring.setAttribute('aria-hidden','true');target.appendChild(ring);
@@ -2531,14 +2531,27 @@ function attackTrainingFocus(){
   const topLimit=Math.min(window.innerHeight*.48,panelBottom+42);
   const bottomLimit=window.innerHeight-Math.max(64,Math.min(120,window.innerHeight*.14));
   document.documentElement.style.setProperty('-tech37-training-offset',`${Math.ceil(topLimit)}px`);
+  const wrap=target.closest('.wrap');
+  const scroller=wrap&&wrap.scrollHeight>wrap.clientHeight+1&&getComputedStyle(wrap).overflowY!=='visible'?wrap:null;
+  const scrollByDelta=delta=>{if(!delta)return;if(scroller)scroller.scrollTop+=delta;else window.scrollBy({top:delta,behavior:'instant'})};
+  const settle=(round=0)=>{
+    if(!fieldAttackTraining||!target.isConnected)return;
+    const p=document.getElementById('tech37-training')?.getBoundingClientRect();
+    const pBottom=p?Math.max(safeTop,p.bottom):safeTop;
+    const curTop=Math.min(window.innerHeight*.48,pBottom+42);
+    const curBottom=window.innerHeight-Math.max(64,Math.min(120,window.innerHeight*.14));
+    const rect=target.getBoundingClientRect();
+    let delta=0;
+    if(rect.top<curTop)delta=rect.top-curTop;
+    else if(rect.bottom>curBottom)delta=rect.bottom-curBottom;
+    if(Math.abs(delta)>1&&round<5){scrollByDelta(delta);requestAnimationFrame(()=>settle(round+1));return;}
+    if(cardTarget&&fieldAttackTraining.step===1)requestAnimationFrame(()=>attackTrainingPlaceCue(target));
+  };
   const r=target.getBoundingClientRect();
   if(r.top<topLimit||r.bottom>bottomLimit){
     target.scrollIntoView({block:'center',inline:'nearest',behavior:'instant'});
-    const after=target.getBoundingClientRect();
-    if(after.top<topLimit)window.scrollBy({top:after.top-topLimit,behavior:'instant'});
-    else if(after.bottom>bottomLimit)window.scrollBy({top:after.bottom-bottomLimit,behavior:'instant'});
-  }
-  if(cardTarget)requestAnimationFrame(()=>attackTrainingPlaceCue(target));
+    requestAnimationFrame(()=>settle(0));
+  }else if(cardTarget)requestAnimationFrame(()=>attackTrainingPlaceCue(target));
 }
 function attackTrainingPanel(){
   if(!fieldAttackTraining)return;
@@ -2663,7 +2676,7 @@ function defenseTrainingPlaceCue(target){
   const panelBottom=panelRect?Math.max(safeTop,panelRect.bottom):safeTop;
   const cr=cue.getBoundingClientRect();
   const left=Math.max(8,Math.min(window.innerWidth-cr.width-8,r.left+r.width/2-cr.width/2));
-  const top=Math.max(panelBottom+6,r.top-cr.height-7);
+  const top=Math.max(panelBottom+6,r.top+10);
   cue.style.left=`${Math.round(left)}px`;cue.style.top=`${Math.round(top)}px`;
 }
 function defenseTrainingScheduleCue(){
@@ -2681,7 +2694,7 @@ function defenseTrainingFocus(){
   if(!fieldDefenseTraining||fieldDefenseTraining.step>=5)return;
   const target=defenseTrainingTarget();
   if(!target)return;
-  const cardTarget=fieldDefenseTraining.step<=1&&target.matches('.battlefield.terrain-card');
+  const cardTarget=fieldDefenseTraining.step<=1&&!!target.closest('.battlefield')&&target.matches('.terrain-card');
   if(cardTarget){
     target.classList.add('tech37-defense-focus-card');
     const ring=document.createElement('span');ring.className='tech37-defense-focus-ring';ring.setAttribute('aria-hidden','true');target.appendChild(ring);
@@ -3116,7 +3129,7 @@ function fullGameTrainingPlaceCue(target){
   const panelBottom=panelRect?Math.max(safeTop,panelRect.bottom):safeTop;
   const cr=cue.getBoundingClientRect();
   const left=Math.max(8,Math.min(window.innerWidth-cr.width-8,r.left+r.width/2-cr.width/2));
-  const top=Math.max(panelBottom+6,r.top-cr.height-7);
+  const top=Math.max(panelBottom+6,r.top+10);
   cue.style.left=`${Math.round(left)}px`;cue.style.top=`${Math.round(top)}px`;
 }
 function fullGameTrainingScheduleCue(){
@@ -3133,7 +3146,7 @@ function fullGameTrainingFocus(){
   fullGameTrainingClearFocus();
   if(!fieldFullGameTraining||fieldFullGameTraining.step>=12)return;
   const target=fullGameTrainingTarget();if(!target)return;
-  const cardTarget=fullGameTrainingCardStep()&&target.matches('.battlefield.terrain-card');
+  const cardTarget=fullGameTrainingCardStep()&&!!target.closest('.battlefield')&&target.matches('.terrain-card');
   if(cardTarget){
     target.classList.add('tech37-fullgame-focus-card');
     const ring=document.createElement('span');ring.className='tech37-fullgame-focus-ring';ring.setAttribute('aria-hidden','true');target.appendChild(ring);
