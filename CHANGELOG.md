@@ -1,5 +1,11 @@
 # Journal des modifications
 
+## 25 décembre 2026 — mode en ligne : icônes officielles des factions et cartes joueurs
+- Commit produit `9bb7c4ec220606c3f1a7a6521286ee3cc45121c0` ; SHA-256 du HTML publié `8b6d78feb8e6585d9ecef527661d917c0899ee80fa5547bf59048138f03b7f83` (3 339 775 octets Git LF ; fichier de travail Windows CRLF SHA-256 `666e75c969962005c7a7a4fdc8d594d37dfad64707c4a017f4d57e0e43ae63c9`, 3 352 799 octets). Aucune règle de jeu modifiée.
+- Les sélecteurs de faction du panneau « Jouer en ligne » n'utilisent plus d'émojis ni de listes natives : ils affichent les **icônes PNG officielles du jeu** (`TECHNO_FACTION_ICON_V2`, celles de « Choisir son adversaire »), avec les noms complets des factions, une grille tactile et l'état sélectionné. Les icônes sont reprises dans le salon, les cartes joueurs et l'en-tête de partie (adversaire et vous).
+- Correction au passage : dans le salon vu par l'invité, les deux cartes joueurs affichaient l'hôte deux fois ; l'invité voit désormais l'hôte et sa propre carte « (vous) ».
+- Validation : recette Playwright deux navigateurs (`ui.e2e.cjs`) avec contrôle que les 12 icônes des deux sélecteurs proviennent exactement de `TECHNO_FACTION_ICON_V2`, qu'aucun émoji de faction de substitution n'apparaît, et que les icônes de partie sont chargées ; jeu, attaque UI, reconnexion et abandon OK ; non-régression locale et live (fermeture 39/39, version/catalogue 16/16, défilement Qualité 5/5, smoke 2/2, médias 238/238).
+
 ## 25 décembre 2026 — multijoueur en ligne phase B : salon privé par code
 - Commit produit `09db9eb0c9a2bd3547ca87e6d1bdaa4e7afe26df` ; SHA-256 du HTML publié `733d8cd9fb091e8378ba359483a9307e3c99e6704655ced6783216843fde5d65` (3 336 825 octets Git LF ; fichier de travail Windows CRLF SHA-256 `54fd8ace1858d7cf9045f63d401d83435eafb28c645157c36125ca3dd0be3b85`, 3 349 849 octets). Aucune règle de jeu modifiée.
 - Backend Cloudflare déployé : Worker `https://technologie-online.draconm01.workers.dev` (version `fd03643f-2a7b-48f9-9102-4160e3e80c59`), Durable Object SQLite `Room` par salon. Code source dans `online-worker/` (`src/index.js`, `src/room.js`, `src/game.js`, moteur encapsulé `src/engine.generated.js` généré depuis `index.html` par `build-engine.cjs`).
