@@ -8323,7 +8323,18 @@ html[data-theme-effective="light"] .online-card-box{border-color:#b9cfdd;backgro
 .online-card-box h3{margin:0 0 6px;font-size:16px}
 .online-card-box p{margin:0 0 10px;font-size:13px;line-height:1.45;opacity:.85}
 .online-field{display:grid;gap:6px}
-.online-field label{font-size:12px;font-weight:800;letter-spacing:.04em;opacity:.85}
+.online-field label,.online-field .online-field-label{font-size:12px;font-weight:800;letter-spacing:.04em;opacity:.85}
+.online-faction-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(148px,1fr));gap:6px}
+.online-faction-choice{display:flex;align-items:center;gap:7px;min-height:44px;min-width:0;border:1px solid #3f6a80;border-radius:10px;padding:6px 8px;background:rgba(8,28,40,.35);color:inherit;font:inherit;font-size:11.5px;font-weight:800;line-height:1.2;text-align:left;cursor:pointer;box-sizing:border-box}
+html[data-theme-effective="light"] .online-faction-choice{background:#f4f9fd;border-color:#b9cfdd}
+.online-faction-choice:hover:not(:disabled){border-color:var(--faction-accent,#7fe3f7)}
+.online-faction-choice.active{border-color:var(--faction-accent,#7fe3f7);background:color-mix(in srgb,var(--faction-accent,#7fe3f7) 16%,transparent);box-shadow:0 0 0 2px color-mix(in srgb,var(--faction-accent,#7fe3f7) 35%,transparent)}
+html[data-theme-effective="light"] .online-faction-choice.active{background:color-mix(in srgb,var(--faction-accent,#7fe3f7) 18%,#fff);box-shadow:0 0 0 2px color-mix(in srgb,var(--faction-accent,#7fe3f7) 45%,transparent)}
+.online-faction-choice:disabled{opacity:.6;cursor:not-allowed}
+.online-faction-choice>span{min-width:0;overflow-wrap:anywhere}
+.online-faction-icon{width:26px!important;height:26px!important;object-fit:contain;flex:0 0 26px;display:inline-block;vertical-align:middle}
+.online-player small .online-faction-icon,.online-side-name .online-faction-icon{width:17px!important;height:17px!important;flex-basis:17px;vertical-align:-3px}
+.online-card-box .online-faction-grid{margin-top:2px}
 .online-field input,.online-field select{width:100%;box-sizing:border-box;border-radius:10px;border:1px solid #4a7891;background:#0c2132;color:#eaf7ff;padding:10px 12px;font:inherit;min-height:44px}
 html[data-theme-effective="light"] .online-field input,html[data-theme-effective="light"] .online-field select{background:#fff;color:#173043;border-color:#9cbccc}
 .online-code-input{text-transform:uppercase;letter-spacing:.22em;font-weight:900;font-size:18px}
@@ -13347,19 +13358,36 @@ WEB45.ready.then(ok=>{if(!ok||!WEB45.active())return;
   const SESSION_KEY = 'technologie_online_session_v1';
   const FACTION_KEY = 'technologie_online_faction';
   const FACTIONS = {
-    helios: { name: 'Empire Hélios', icon: '☀' },
-    nyx: { name: 'Faune Ferrique', icon: '🐾' },
-    synode: { name: 'Synode Astra', icon: '✦' },
-    spectre: { name: 'Réseau Spectre', icon: '◉' },
-    biosyn: { name: 'Collectif Biosyn', icon: '🌿' },
-    nexus: { name: 'Nexus', icon: '⬡' },
+    helios: { name: 'EMPIRE HÉLIOS', color: '#70defb' },
+    nyx: { name: 'FAUNE FERRIQUE', color: '#d4a1ff' },
+    synode: { name: 'SYNODE ASTRA', color: '#edd48b' },
+    spectre: { name: 'RÉSEAU SPECTRE', color: '#ff8b9c' },
+    biosyn: { name: 'COLLECTIF BIOSYN', color: '#77e7b4' },
+    nexus: { name: 'NEXUS LA CONSCIENCE MÉCANIQUE', color: '#76e7fd' },
   };
 
   const esc = (value) => String(value == null ? '' : value).replace(/[&<>"']/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
-  const factionName = (fid) => (FACTIONS[fid] ? FACTIONS[fid].icon + ' ' + FACTIONS[fid].name : esc(fid));
-  const factionOptions = (selected) => Object.entries(FACTIONS).map(([id, f]) =>
-    '<option value="' + id + '"' + (id === selected ? ' selected' : '') + '>' + esc(f.icon + ' ' + f.name) + '</option>'
-  ).join('');
+  // Icônes officielles du jeu (TECHNO_FACTION_ICON_V2), pas d'émojis de substitution.
+  function factionIcon(fid, extraClass) {
+    let src = '';
+    try {
+      if (typeof TECHNO_FACTION_ICON_V2 !== 'undefined' && TECHNO_FACTION_ICON_V2 && TECHNO_FACTION_ICON_V2[fid]) src = TECHNO_FACTION_ICON_V2[fid];
+    } catch {}
+    if (!src) return '';
+    return '<img class="tech-v2-faction-icon online-faction-icon' + (extraClass ? ' ' + extraClass : '') + '" src="' + esc(src) + '" alt="" aria-hidden="true" loading="lazy" decoding="async">';
+  }
+  const factionName = (fid) => (FACTIONS[fid] ? factionIcon(fid) + ' <span>' + esc(FACTIONS[fid].name) + '</span>' : esc(fid));
+  function factionPicker(selected, target, disabled) {
+    return '<div class="online-faction-grid" role="group" aria-label="Votre faction">' +
+      Object.entries(FACTIONS).map(([id, f]) =>
+        '<button type="button" class="online-faction-choice' + (id === selected ? ' active' : '') + '"' +
+        ' style="--faction-accent:' + f.color + '"' +
+        ' data-online-action="pick-faction" data-target="' + target + '" data-faction="' + id + '"' +
+        ' aria-pressed="' + String(id === selected) + '"' + (disabled ? ' disabled' : '') + '>' +
+        factionIcon(id) + '<span>' + esc(f.name) + '</span></button>'
+      ).join('') +
+    '</div>';
+  }
 
   let overlay = null;
   let panel = null;
@@ -13379,6 +13407,8 @@ WEB45.ready.then(ok=>{if(!ok||!WEB45.active())return;
     screen: 'home',
     loading: false,
     error: '',
+    createFaction: lastFaction,
+    joinFaction: lastFaction,
     selectedHand: null,
     attackSel: new Set(),
     blocks: {},
@@ -13603,14 +13633,9 @@ WEB45.ready.then(ok=>{if(!ok||!WEB45.active())return;
     return data;
   }
 
-  function selectedFaction(id, fallback) {
-    const el = overlay.querySelector('#' + id);
-    return el && FACTIONS[el.value] ? el.value : fallback;
-  }
-
   async function createRoom() {
     if (local.loading) return;
-    const faction = selectedFaction('onlineCreateFaction', lastFaction);
+    const faction = FACTIONS[local.createFaction] ? local.createFaction : lastFaction;
     rememberFaction(faction);
     local.loading = true;
     local.error = '';
@@ -13638,7 +13663,7 @@ WEB45.ready.then(ok=>{if(!ok||!WEB45.active())return;
       if (input) input.focus();
       return;
     }
-    const faction = selectedFaction('onlineJoinFaction', lastFaction);
+    const faction = FACTIONS[local.joinFaction] ? local.joinFaction : lastFaction;
     rememberFaction(faction);
     local.loading = true;
     local.error = '';
@@ -13701,14 +13726,14 @@ WEB45.ready.then(ok=>{if(!ok||!WEB45.active())return;
         '<section class="online-card-box">' +
           '<h3>Créer un salon privé</h3>' +
           '<p>Un code à 6 caractères sera généré. Partagez-le à votre adversaire pour jouer en ligne.</p>' +
-          '<div class="online-field"><label for="onlineCreateFaction">Votre faction</label><select id="onlineCreateFaction">' + factionOptions(lastFaction) + '</select></div>' +
+          '<div class="online-field"><span class="online-field-label">Votre faction</span>' + factionPicker(local.createFaction, 'create', local.loading) + '</div>' +
           '<div class="online-row" style="margin-top:10px"><button type="button" class="online-btn online-btn-gold" data-online-action="create" ' + (local.loading ? 'disabled' : '') + '>Créer le salon</button></div>' +
         '</section>' +
         '<section class="online-card-box">' +
           '<h3>Rejoindre avec un code</h3>' +
           '<p>Entrez le code communiqué par l’hôte, puis choisissez votre faction.</p>' +
           '<div class="online-field"><label for="onlineCodeInput">Code du salon</label><input id="onlineCodeInput" class="online-code-input" inputmode="text" autocomplete="off" maxlength="6" placeholder="ABC234" value="' + esc(local.codeInput || '') + '"></div>' +
-          '<div class="online-field" style="margin-top:8px"><label for="onlineJoinFaction">Votre faction</label><select id="onlineJoinFaction">' + factionOptions(lastFaction) + '</select></div>' +
+          '<div class="online-field" style="margin-top:8px"><span class="online-field-label">Votre faction</span>' + factionPicker(local.joinFaction, 'join', local.loading) + '</div>' +
           '<div class="online-row" style="margin-top:10px"><button type="button" class="online-btn online-btn-gold" data-online-action="join" ' + (local.loading ? 'disabled' : '') + '>Rejoindre le salon</button></div>' +
         '</section>' +
       '</div>' +
@@ -13719,7 +13744,7 @@ WEB45.ready.then(ok=>{if(!ok||!WEB45.active())return;
   function renderLobby() {
     const v = view;
     const me = v.players.find((p) => p.seat === v.yourSeat) || null;
-    const other = v.players.find((p) => p.seat !== v.yourSeat) || null;
+    const other = v.players.find((p) => p.seat !== v.hostSeat) || null;
     const playerCard = (p, label) => {
       if (!p) return '<div class="online-player"><strong>' + label + '</strong><small>En attente d’un joueur…</small></div>';
       return '<div class="online-player' + (p.seat === v.yourSeat ? ' is-you' : '') + '">' +
@@ -13739,7 +13764,7 @@ WEB45.ready.then(ok=>{if(!ok||!WEB45.active())return;
       '<div class="online-players">' + playerCard(v.players.find((p) => p.seat === v.hostSeat), 'Hôte') + playerCard(other, 'Adversaire') + '</div>' +
       (me ? '<div class="online-card-box">' +
         '<h3>Votre préparation</h3>' +
-        '<div class="online-field"><label for="onlineLobbyFaction">Votre faction</label><select id="onlineLobbyFaction" ' + (canChangeFaction ? '' : 'disabled') + '>' + factionOptions(me.faction) + '</select></div>' +
+        '<div class="online-field"><span class="online-field-label">Votre faction</span>' + factionPicker(me.faction, 'lobby', !canChangeFaction) + '</div>' +
         '<div class="online-row" style="margin-top:10px">' +
           '<button type="button" class="online-btn' + (me.ready ? '' : ' online-btn-gold') + '" data-online-action="lobby-ready">' + (me.ready ? 'Annuler « Prêt »' : 'Je suis prêt') + '</button>' +
           (v.yourSeat === v.hostSeat ? '<button type="button" class="online-btn online-btn-gold" data-online-action="lobby-start" ' + (v.canStart ? '' : 'disabled') + '>Lancer la partie</button>' : '') +
@@ -13987,6 +14012,27 @@ WEB45.ready.then(ok=>{if(!ok||!WEB45.active())return;
       if (session) connectSocket(session);
       return;
     }
+    if (action === 'pick-faction') {
+      const faction = target.dataset.faction;
+      const where = target.dataset.target;
+      if (!FACTIONS[faction] || target.disabled) return;
+      rememberFaction(faction);
+      if (where === 'create') {
+        local.createFaction = faction;
+        local.joinFaction = faction;
+        render();
+      } else if (where === 'join') {
+        local.joinFaction = faction;
+        local.createFaction = faction;
+        render();
+      } else if (where === 'lobby') {
+        if (view && view.status === 'lobby') {
+          const me = view.players.find((p) => p.seat === view.yourSeat);
+          if (me && !me.ready) sendMsg({ type: 'setFaction', faction });
+        }
+      }
+      return;
+    }
     if (!view) return;
     if (action === 'copy-code') {
       const code = view.code || '';
@@ -14137,14 +14183,6 @@ WEB45.ready.then(ok=>{if(!ok||!WEB45.active())return;
     const id = e.target && e.target.id;
     if (!id) return;
     if (id === 'onlineCodeInput') { local.codeInput = e.target.value; return; }
-    if (id === 'onlineCreateFaction' || id === 'onlineJoinFaction') {
-      rememberFaction(e.target.value);
-      return;
-    }
-    if (id === 'onlineLobbyFaction') {
-      rememberFaction(e.target.value);
-      sendMsg({ type: 'setFaction', faction: e.target.value });
-    }
   }
 
   function closeOverlayImmediately() {
