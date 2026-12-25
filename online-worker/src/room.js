@@ -11,6 +11,7 @@ import {
 const CODE_ALPHABET = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 const TOKEN_BYTES = 24;
 const MAX_MESSAGE_BYTES = 8192;
+const CHALLENGE_IDLE_MS = 7 * 24 * 60 * 60 * 1000;
 const PSEUDO_ADJECTIVES = ['Solaire', 'Polaire', 'Rapide', 'Nocturne', 'Stellaire', 'Furtif', 'Rouge', 'Bleu', 'Céleste', 'Farouche'];
 const PSEUDO_NAMES = ['Aigle', 'Loup', 'Renard', 'Tigre', 'Faucon', 'Ours', 'Corbeau', 'Lynx', 'Orque', 'Phénix'];
 
@@ -38,6 +39,11 @@ async function hashToken(token) {
   const data = new TextEncoder().encode(String(token));
   const digest = await crypto.subtle.digest('SHA-256', data);
   return [...new Uint8Array(digest)].map((b) => b.toString(16).padStart(2, '0')).join('');
+}
+
+function sanitizePseudo(value, fallback) {
+  const cleaned = String(value == null ? '' : value).replace(/[<>&"'\u0000-\u001f\u007f]/g, '').replace(/\s+/g, ' ').trim().slice(0, 32);
+  return cleaned || fallback;
 }
 
 function randomPseudo(existing = []) {
@@ -83,6 +89,30 @@ export class Room {
     if (this.room) {
       this.room.updatedAt = Date.now();
       await this.ctx.storage.put('room', JSON.stringify(this.room));
+      if (this.room.mode === 'challenge' && (this.room.stage === 'playing' || this.room.stage === 'lobby')) {
+        try { await this.ctx.storage.setAlarm(Date.now() + CHALLENGE_IDLE_MS); } catch {}
+      }
+    }
+  }
+
+  async alarm() {
+    await this.ready;
+    if (!this.room || this.room.mode !== 'challenge') return;
+    if (this.room.stage === 'playing') {
+      const idle = Date.now() - (this.room.updatedAt || 0);
+      if (idle >= CHALLENGE_IDLE_MS - 2000) {
+        const turnSeat = this.room.match?.flow?.turnSeat || 'p';
+        const winnerSeat = 1 - seatIndex(turnSeat);
+        try {
+          await this.finishGame(winnerSeat, 'expiration');
+          await this.broadcastState();
+        } catch {}
+      } else {
+        try { await this.ctx.storage.setAlarm(Date.now() + Math.max(1000, CHALLENGE_IDLE_MS - idle)); } catch {}
+      }
+    } else if (this.room.stage === 'lobby') {
+      await this.ctx.storage.delete('room');
+      this.room = null;
     }
   }
 
@@ -91,8 +121,18 @@ export class Room {
     const url = new URL(request.url);
     if (url.pathname === '/create' && request.method === 'POST') return this.handleCreate(request);
     if (url.pathname === '/join' && request.method === 'POST') return this.handleJoin(request);
+    if (url.pathname === '/auto-start' && request.method === 'POST') return this.handleAutoStart();
     if (url.pathname === '/ws') return this.handleWebSocket(request);
     return jsonResponse({ error: 'Route inconnue' }, 404);
+  }
+
+  async handleAutoStart() {
+    if (!this.room) return jsonResponse({ error: 'Salon introuvable.' }, 404);
+    if (this.room.stage !== 'lobby') return jsonResponse({ error: 'Partie déjà démarrée.' }, 409);
+    if (!this.room.players?.['0'] || !this.room.players?.['1']) return jsonResponse({ error: 'Deux joueurs sont nécessaires.' }, 409);
+    const res = await this.startMatch();
+    if (res && res.error) return jsonResponse({ error: res.error }, 409);
+    return jsonResponse({ ok: true, code: this.room.code });
   }
 
   async handleCreate(request) {
@@ -103,9 +143,12 @@ export class Room {
     const code = String(body.code || '').toUpperCase();
     const token = randomToken();
     const tokenHash = await hashToken(token);
-    const pseudo = randomPseudo();
+    const generated = randomPseudo();
+    const pseudo = sanitizePseudo(body.pseudo, generated);
+    const mode = body.mode === 'challenge' ? 'challenge' : 'private';
     this.room = {
       code,
+      mode,
       createdAt: Date.now(),
       updatedAt: Date.now(),
       stage: 'lobby',
@@ -138,7 +181,8 @@ export class Room {
     const faction = isKnownFaction(body.faction) ? body.faction : 'nyx';
     const token = randomToken();
     const tokenHash = await hashToken(token);
-    const pseudo = randomPseudo([this.room.players['0']?.pseudo]);
+    const generated = randomPseudo([this.room.players['0']?.pseudo]);
+    const pseudo = sanitizePseudo(body.pseudo, generated);
     this.room.players['1'] = {
       pseudo,
       tokenHash,

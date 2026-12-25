@@ -1,4 +1,4 @@
-# TECHNOLOGIE — multijoueur en ligne (phase B : salon privé par code)
+# TECHNOLOGIE — multijoueur en ligne (phases B, C et D)
 
 Backend **Cloudflare Workers + Durable Objects** pour le mode deux joueurs humains.
 Le front statique reste `index.html` sur GitHub Pages ; il appelle le Worker déployé sur :
@@ -7,22 +7,32 @@ Le front statique reste `index.html` sur GitHub Pages ; il appelle le Worker dé
 
 ## Fonctionnement
 
-- Un joueur crée un salon : le Worker génère un code lisible de 6 caractères.
-- L'autre joueur rejoint avec ce code, choisit sa faction, les deux se déclarent prêts, l'hôte lance.
-- Un Durable Object `Room` par salon conserve l'état autoritaire de la partie (SQLite), les sièges,
-  les jetons de reprise hachés (SHA-256), la présence et les WebSockets hibernables.
+- **Partie rapide** : file d'attente anonyme (Durable Object `Lobby`), appariement direct de deux joueurs.
+  Après **30 s** sans adversaire, si l'option est cochée (par défaut), l'interface affiche un compte à
+  rebours transparent de 5 s (Continuer à attendre / Jouer contre l'IA maintenant) ; un joueur humain
+  reste prioritaire. Le repli lance la partie IA locale existante. Si l'option est décochée, la
+  recherche continue sans repli automatique.
+- **Salon privé par code** : création d'un code lisible à 6 caractères, l'autre joueur rejoint, faction,
+  prêt, lancement par l'hôte.
+- **Défis ouverts asynchrones** : un joueur crée un défi avec sa faction, n'importe quel autre joueur
+  peut le relever plus tard, chacun joue à son rythme et reprend via son jeton local. Expiration des
+  défis non relevés et des parties inactives après **7 jours** (alarmes Durable Objects).
+- **Durable Objects** : `Room` par partie (état autoritaire, sièges, jetons hachés SHA-256, présence,
+  WebSockets hibernables, SQLite) et `Lobby` global (file d'attente, défis ouverts, pseudos invités,
+  livraison différée à l'hôte hors ligne avec acquittement).
 - Le moteur de règles est celui de `../index.html` : `build-engine.cjs` l'encapsule sans DOM dans
   `src/engine.generated.js`. Aucune règle n'est dupliquée ni modifiée.
 - Les vues envoyées à chaque joueur sont filtrées : jamais de main adverse, de pioche, de graine,
   de jeton ni de hash. Les actions sont validées côté serveur.
-- Repli IA, file d'attente « Partie rapide » et défis ouverts asynchrones : phases C/D ultérieures
-  (non incluses dans cette phase B).
+- Aucun compte : identité invitée anonyme (jeton local) et pseudo généré côté serveur.
 
 ## Fichiers
 
 - `src/index.js` — Worker : `/api/health`, `POST /api/rooms`, `POST /api/rooms/:code/join`,
-  `GET /api/ws`, CORS/origines (GitHub Pages + `localhost`/`127.0.0.1`), limitation de débit simple.
-- `src/room.js` — Durable Object `Room` (un par code de salon).
+  `GET /api/ws`, `GET /api/lobby/ws`, CORS/origines (GitHub Pages + `localhost`/`127.0.0.1`),
+  limitation de débit simple.
+- `src/lobby.js` — Durable Object `Lobby` (file d'attente, appariement, défis ouverts, pending).
+- `src/room.js` — Durable Object `Room` (un par partie, mode privé/rapide/défi, alarme 7 jours).
 - `src/game.js` — contrôleur de partie à deux humains au-dessus du moteur (tours, cartes, ciblage,
   réactions, attaque/blocage, fin de partie, vues filtrées).
 - `src/engine.generated.js` — moteur encapsulé généré depuis `../index.html`.
@@ -35,7 +45,7 @@ cd online-worker
 npm install
 npm run build:engine   # régénère src/engine.generated.js depuis ../index.html
 npm run dev            # http://127.0.0.1:8787 (wrangler dev --local)
-npm run deploy         # nécessaire après modification du Worker/Durable Object
+npm run deploy         # wrangler deploy (migrations Durable Objects incluses)
 ```
 
 L'URL du backend est configurée dans `index.html` :
@@ -46,10 +56,12 @@ window.TECHNOLOGIE_ONLINE_CONFIG={apiBase:"https://technologie-online.draconm01.
 
 Origines autorisées par défaut : `https://draconm01.github.io`, `http://localhost:*`, `http://127.0.0.1:*`.
 Pour en ajouter : variable d'environnement `ALLOWED_ORIGINS` (liste séparée par des virgules).
+`QUEUE_FALLBACK_MS` permet de surcharger le délai de repli IA (30000 ms par défaut).
 
 ## Limites du prototype
 
-- Un seul salon actif par onglet/contexte ; pas de liste publique de salons.
+- Un seul salon actif par onglet/contexte ; pas de liste publique de salons privés.
 - Decks de départ uniquement ; aucun compte, aucun chat, aucun classement.
-- Abandon par déconnexion : le bouton « Réclamer la victoire » n'est accepté qu'après 60 s.
-- Aucune notification hors ligne.
+- Abandon par déconnexion en partie rapide/privée : bouton « Réclamer la victoire » accepté après 60 s.
+- Défis et parties asynchrones : pas de notification hors ligne ; expiration après 7 jours sans activité.
+- La fermeture du panneau (croix) conserve la session ; seul le bouton Quitter / Quitter le salon abandonne.

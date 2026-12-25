@@ -1,7 +1,8 @@
 import { Room, randomRoomCode } from './room.js';
+import { Lobby } from './lobby.js';
 import { isKnownFaction } from './game.js';
 
-export { Room };
+export { Room, Lobby };
 
 const DEFAULT_ALLOWED_ORIGINS = ['https://draconm01.github.io'];
 const LOCAL_ORIGIN = /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/;
@@ -126,6 +127,15 @@ export default {
       if (request.headers.get('Upgrade') !== 'websocket') return withCors(json({ error: 'Upgrade WebSocket requis.' }, 426), origin);
       const stub = roomStub(env, code);
       const internal = new Request('https://room/ws?token=' + encodeURIComponent(token), request);
+      return await stub.fetch(internal);
+    }
+
+    if (url.pathname === '/api/lobby/ws' && request.method === 'GET') {
+      const token = url.searchParams.get('token') || '';
+      if (token.length < 16 || token.length > 256) return withCors(json({ error: 'Jeton invité invalide.' }, 400), origin);
+      if (request.headers.get('Upgrade') !== 'websocket') return withCors(json({ error: 'Upgrade WebSocket requis.' }, 426), origin);
+      const stub = env.LOBBY.get(env.LOBBY.idFromName('global'));
+      const internal = new Request('https://lobby/ws?token=' + encodeURIComponent(token), request);
       return await stub.fetch(internal);
     }
 

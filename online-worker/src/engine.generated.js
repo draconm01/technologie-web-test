@@ -462,6 +462,17 @@ function mkUnit(id,x){let c=C[id];return{uid:++game.uid,id,atk:c.atk,hp:c.hp,dmg
 function draw(x,n=1){for(let j=0;j<n;j++){if(!x.deck.length){x.hp=0;log((x===game.p?'Vous':'Le Robot ')+'ne peut plus piocher: paquet épuisé.');return}x.hand.push(x.deck.pop())}}
 function log(t,who='sys'){game.log.unshift({t,who});game.log=game.log.slice(0,55)}
 function endCheck(){if(game.p.hp<=0||game.a.hp<=0){game.phase='finished';setTimeout(()=>window.TechnologieAudio?.syncMusic?.(),0);game.winner=game.p.hp<=0&&game.a.hp<=0?'draw':game.p.hp<=0?'a':'p';setTimeout(()=>{if(game.winner==='p')window.TechnologieAudio?.play?.('victory');else if(game.winner==='a')window.TechnologieAudio?.play?.('defeat')},0);if(v02Training())game.counted=true;return true}return false}
+window.__technologieSoloStatus=function(){try{return {active:!!(game&&game.phase!=='finished'),turn:game?.turn||0,phase:game?.phase||null};}catch(e){return {active:false};}};
+window.__technologieStartSolo=function(faction,allowReplace){
+ const active=!!(game&&game.phase!=='finished');
+ if(active&&!allowReplace)return {started:false,active:true};
+ chosen=FA[faction]?faction:'helios';
+ opponentMode='random';
+ if(!AI_DIFFICULTIES[aiDifficulty])aiDifficulty='strategic';
+ openGame();
+ try{toast('Aucun joueur trouvé — partie contre l’IA.');}catch(e){}
+ return {started:true,active:false};
+};
 function openGame(){chosen=chosen||'helios';if(!deckValid(deckFor(chosen),chosen)){toast(`Deck non conforme : ajustez-le à ${DECK_SIZE} cartes.`);return builder()}const choices=Object.keys(FA).filter(f=>f!==chosen),ef=opponentMode==='manual'&&FA[opponentChosen]?opponentChosen:rnd(choices);function player(fid){return{fid,hp:20,deck:shuffle(deckValid(deckFor(fid),fid)?deckFor(fid):defaultDeck(fid)),hand:[],units:[],mods:[],gold:0,goldMax:0,turns:0,shield:0}}game={p:player(chosen),a:player(ef),aiDifficulty:AI_DIFFICULTIES[aiDifficulty]?aiDifficulty:'strategic',turn:1,phase:'main1',uid:0,log:[],winner:null,counted:false,emptyAttackConfirmed:false,stack:[],reaction:null,seq:0,aiStage:null};v02Ids.set(game,crypto.randomUUID());draw(game.p,7);draw(game.a,8);game.secondSeatBonusV2527=true;game.p.turns=1;refillTurnGold(game.p);ui={pick:null,cardReady:false,attackers:[],blockUnit:null,blocks:{},blockHistory:[],inspect:null,unitPick:null};log('Conflit interstellaire:'+FA[chosen].name+'contre'+FA[ef].name+'.');log('Difficulté du Robot : '+AI_DIFFICULTIES[game.aiDifficulty].label+'.','a');log('Tour 1 — joueur : réserve rechargée à 1/1 ⚡ (capacité +1).','p');window.__turnOwner='p';hideModal();fxSnapshot=null;pendingCombatFx=null;show();showTurnNotice('p');window.TechnologieAudio?.play?.('tour_joueur');window.TechnologieAudio?.syncMusic?.();}
 function kw(u){return C[u.id].ability?C[u.id].ability.split(','):[]}
 function has(u,name){return kw(u).includes(name)}
