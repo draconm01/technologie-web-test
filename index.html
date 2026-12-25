@@ -8268,7 +8268,8 @@ html[data-theme-effective] body .hand-slot > button.card.card-energy-unavailable
 html body .hand-slot > button.card.card-energy-unavailable .cost,
 html[data-theme-effective] body .hand-slot > button.card.card-energy-unavailable .cost{opacity:.95!important;}
 </style><style id="candidat-fermeture-croix">
-/* Croix de fermeture unique en haut a droite : cible 44x44, boite visuelle 40x40, theme clair/sombre. */
+/* Croix de fermeture uniforme : meme taille et meme emplacement que dans Qualite & developpement (cible 44x44, boite 40x40, coin haut droit du panneau). */
+:root{--tech-close-top:20px;--tech-close-right:22px;}
 html[data-theme-effective] body .modal-close-x,html body .modal-close-x{appearance:none!important;-webkit-appearance:none!important;display:grid!important;place-items:center!important;flex:0 0 auto!important;width:44px!important;height:44px!important;min-width:44px!important;min-height:44px!important;padding:0!important;margin:0!important;border:0!important;border-radius:11px!important;background:transparent!important;color:inherit!important;font:inherit!important;line-height:1!important;cursor:pointer!important;box-shadow:none!important;text-shadow:none!important;filter:none!important;transform:none!important;box-sizing:border-box!important;}
 .modal-close-x>span{display:grid!important;place-items:center!important;width:40px!important;height:40px!important;min-width:40px!important;min-height:40px!important;box-sizing:border-box!important;border:1px solid var(--line,rgba(130,160,180,.65));border-radius:10px;background:transparent;color:inherit;font:700 28px/1 system-ui,-apple-system,"Segoe UI",sans-serif!important;transition:background-color .12s ease,border-color .12s ease,color .12s ease;}
 .modal-close-x:hover>span{border-color:var(--cyan,#45c6ee);background:color-mix(in srgb,var(--cyan,#45c6ee) 12%,transparent);}
@@ -8276,15 +8277,25 @@ html[data-theme-effective] body .modal-close-x:hover,html body .modal-close-x:ho
 .modal-close-x:active>span{transform:scale(.96);}
 .modal-close-x:focus-visible{outline:2px solid var(--cyan,#45c6ee)!important;outline-offset:2px!important;border-radius:11px!important;}
 .qa-catalog-modal .modal-close-x>span{border-color:var(--border,#cbd5e1);}
-.modal-close-row{display:flex;justify-content:flex-end;align-items:center;height:44px;margin:-10px -10px -4px 0;flex:0 0 auto;}
+#modal .modal{position:relative;}
 #modal .modal:has(> .attack-dialog){width:min(515px,100%)!important;}
-.longpress-zoom-card .modal-close-row{margin:-6px -6px 0 0;height:40px;}
-.info-card-modal .info-card-close-row{min-height:44px;align-items:center;padding:4px 6px 4px 12px!important;}
-.secondary-page-title-row>.modal-close-x{align-self:flex-start;margin-top:-2px;}
-.codex-detail-nav .modal-close-x{margin:-2px -2px -2px 0;}
+.secondary-page-title-row{padding-right:56px!important;}
+.secondary-page-modal .secondary-page-top-kicker{padding-right:56px!important;}
+.secondary-page-modal .modal-close-x{position:absolute!important;top:var(--tech-close-top)!important;right:var(--tech-close-right)!important;z-index:40!important;}
+#modal .modal .ability-info-dialog .secondary-page-title-row > .modal-close-x{position:absolute!important;top:var(--tech-close-top)!important;right:var(--tech-close-right)!important;z-index:40!important;}
+#modal .modal > .modal-close-row,#modal .modal .attack-dialog > .modal-close-row{position:absolute!important;top:var(--tech-close-top)!important;right:var(--tech-close-right)!important;display:block!important;width:auto!important;height:auto!important;min-height:0!important;margin:0!important;padding:0!important;z-index:40!important;}
+#modal .modal .modal-close-row ~ .kicker,#modal .modal .modal-close-row ~ h1{padding-right:56px!important;}
+.longpress-zoom-card{position:relative!important;}
+.longpress-zoom-card .modal-close-row{position:absolute!important;top:var(--tech-close-top)!important;right:var(--tech-close-right)!important;display:block!important;width:auto!important;height:auto!important;margin:0!important;padding:0!important;z-index:40!important;}
+.longpress-zoom-card .zoom-art{margin-top:50px!important;}
+.info-card-modal{padding-top:var(--tech-close-top)!important;}
+.info-card-modal .info-card-close-row{position:sticky!important;top:0!important;z-index:30!important;display:block!important;height:0!important;min-height:0!important;overflow:visible!important;margin:0 -18px 0!important;padding:0!important;background:none!important;}
+.info-card-modal .info-card-close-row .modal-close-x{position:absolute!important;top:0!important;right:var(--tech-close-right)!important;z-index:40!important;}
+.info-card-modal > .kicker,.info-card-modal > h1{padding-right:56px!important;}
+@media(max-width:750px){.info-card-modal .info-card-close-row{margin:0 -14px 0!important;}}
+@media(max-width:700px){:root{--tech-close-top:14px;--tech-close-right:16px;}}
 @media (hover:none){.modal-close-x:hover>span{border-color:var(--line,rgba(130,160,180,.65));background:transparent;}}
 @media (prefers-reduced-motion:reduce){.modal-close-x>span{transition:none;}}
-@media(max-width:520px){.modal-close-row{margin:-6px -6px -2px 0;height:42px;}}
 </style></head><body><div class="wrap"><header class="mast"><div><div class="brand">◈ TECHNO<b>LOGIE</b></div><div class="tiny">CONQUÊTE DE L’ÉNERGIE · SIX FACTIONS · NEXUS EN ESSAI · ILLUSTRATIONS 4:3</div></div><div class="row"><button class="btn sm" data-act="home" type="button" aria-label="Retour à l’accueil">⌂ Accueil</button><button class="btn sm" data-act="new">↻ Nouvelle partie</button>
 <button class="btn sm" type="button" data-act="codex">📚 Encyclopédie</button><button id="rulesBtn" class="btn sm" data-act="rules">📖 Règles</button><button class="btn sm" data-act="builder">🛠️ Deck</button><button class="btn sm" type="button" id="effectsBtn" title="Animations : cartes jouées, déploiement, technologies, tirs, blocages et destruction — désactivables" data-act="togglefx" aria-label="Activer ou désactiver les effets visuels de combat">✨ Effets ON</button><button class="btn sm settings-shortcut" type="button" data-act="settings" aria-label="Ouvrir les réglages">⚙ Réglages</button></div></header><nav class="quicknav" aria-label="Navigation rapide du jeu"><button type="button" data-act="jump" data-target="phaseSection">◉ Tour</button><button type="button" data-act="jump" data-target="fieldSection">⚔ Terrain</button><button type="button" data-act="jump" data-target="handSection">▣ Main</button><button type="button" data-act="jump" data-target="logSection">☰ Journal</button><button type="button" data-act="codex">📚 Cartes</button></nav><main id="game"><section class="glass" id="startupFallback"><strong>TECHNOLOGIE — Chargement du jeu…</strong><p class="startup-fallback-note">Si ce message reste affiché et que les boutons sont inactifs, le navigateur n’exécute pas le JavaScript de ce fichier local. Ouvre le fichier HTML dans Chrome ou dans un navigateur compatible avec JavaScript.</p></section></main><div class="footer">TECHNOLOGIE · jouable hors ligne · sauvegarde locale sur cet appareil
 <div class="legal-links" aria-label="Informations légales"><button type="button" data-act="legal">⚖ Centre juridique</button><button type="button" data-act="privacy">Confidentialité</button><button type="button" data-act="terms">CGU</button><button type="button" data-act="credits">Crédits & licences</button><button type="button" data-act="sales">CGV / Vente</button></div></div></div><div id="modal" class="overlay hidden"></div><div id="longpressZoom" class="longpress-zoom hidden" aria-hidden="true"></div><div id="toast" class="toast hidden" role="status" aria-live="polite" aria-atomic="true"></div><div id="turnNotice" class="turn-notice hidden" role="status" aria-live="polite" aria-atomic="true"><div class="turn-notice-skip"><span class="turn-notice-symbol" aria-hidden="true">◈</span><span class="turn-notice-copy"><span class="turn-notice-eyebrow" id="turnNoticeRound"></span><span class="turn-notice-title" id="turnNoticeTitle"></span><span class="turn-notice-description" id="turnNoticeSubtitle"></span></span></div></div><div id="aiPassNotice" class="ai-pass-notice hidden" role="status" aria-live="assertive" aria-atomic="true"><span class="ai-pass-icon" aria-hidden="true">🛡</span><strong>AUCUNE ATTAQUE</strong><span>L’adversaire n’attaque pas ce tour.<br>La phase de défense est passée automatiquement.</span></div>
@@ -11026,6 +11037,7 @@ function decorateSecondaryPage(panel){
   if(label==='fermer'||(label==='reprendre la partie'&&btn.closest('.codex-detail-actions')))btn.remove();
  });
 
+ const pageKicker=panel.querySelector('.kicker');if(pageKicker)pageKicker.classList.add('secondary-page-top-kicker');
  const topButton=document.createElement('button');
  topButton.type='button';
  topButton.className='modal-close-x';
@@ -11041,7 +11053,7 @@ function decorateSecondaryPage(panel){
   row.className='secondary-page-title-row';
   title.parentNode.insertBefore(row,title);
   row.appendChild(title);
-  row.appendChild(topButton);
+  panel.insertBefore(topButton,panel.firstChild);
  }else{
   const fallback=document.createElement('div');
   fallback.className='secondary-page-close secondary-page-close-top';
@@ -12531,7 +12543,7 @@ function codexDetail(id){
  const kind=c.kind==='token'?cardKindLabel(c)+' · générée en jeu':c.kind==='unit'?cardKindLabel(c)+(c.branch?' · '+c.branch:''):cardKindLabel(c)+' commune';
  const caps=(c.ability||'').split(',').filter(Boolean).map(x=>CODEX_LABELS[x]||x);
  const f=(c.kind==='unit'||c.kind==='token')?FA[c.f]:null;
- openPageModal(`<div class="encyclopedia codex-detail"><div class="codex-detail-nav"><button type="button" class="btn sm" data-act="codexhome">⌂ Accueil</button>${modalCloseButtonHTML('Fermer la fiche et revenir aux cartes','codexback')}</div><div class="codex-detail-scroll" role="region" aria-label="Contenu de la fiche" tabindex="0"><div class="kicker" style="margin-top:12px">${escape(f?.name||'CARTES COMMUNES')} · FICHE COMPLÈTE</div><h1>${escape(c.name)}</h1><div class="codex-bigart ${(c.kind==='unit'||c.kind==='token')?'':'codex-wideart'}">${directArtwork(c)}</div><div class="row"><span class="pill">${escape(kind)}</span><span class="pill goldpill">⚡ ${c.cost} énergie</span>${(c.kind==='unit'||c.kind==='token')?`<span class="pill">⚔ ${c.atk} attaque</span><span class="pill">♥ ${c.hp} PV</span>`:''}</div><p class="codex-desc">${escape(c.text||'Aucune capacité spéciale.')}</p>${c.f==='biosyn'&&c.species?`<p class="codex-desc"><b>Espèce :</b> ${escape(c.species)} · <b>Rôle :</b> ${escape(c.role||'')}</p>`:''}${caps.length?`<p class="codex-desc"><b>Capacités :</b> ${escape(caps.join('·'))}</p>`:''}${cardAbilityExplanations(c)}<p class="codex-note">Cette fiche est consultative : ni énergie dépensée, ni carte jouée, ni modification du tour.</p></div><div class="codex-detail-actions"><button type="button" class="btn gold" data-act="codexback">← Retour aux cartes</button>${game?'<button type="button" class="btn" data-act="resume">Reprendre la partie</button>':''}</div></div>`);
+ openPageModal(`${modalCloseButtonHTML('Fermer la fiche et revenir aux cartes','codexback')}<div class="encyclopedia codex-detail"><div class="codex-detail-nav"><button type="button" class="btn sm" data-act="codexhome">⌂ Accueil</button></div><div class="codex-detail-scroll" role="region" aria-label="Contenu de la fiche" tabindex="0"><div class="kicker" style="margin-top:12px">${escape(f?.name||'CARTES COMMUNES')} · FICHE COMPLÈTE</div><h1>${escape(c.name)}</h1><div class="codex-bigart ${(c.kind==='unit'||c.kind==='token')?'':'codex-wideart'}">${directArtwork(c)}</div><div class="row"><span class="pill">${escape(kind)}</span><span class="pill goldpill">⚡ ${c.cost} énergie</span>${(c.kind==='unit'||c.kind==='token')?`<span class="pill">⚔ ${c.atk} attaque</span><span class="pill">♥ ${c.hp} PV</span>`:''}</div><p class="codex-desc">${escape(c.text||'Aucune capacité spéciale.')}</p>${c.f==='biosyn'&&c.species?`<p class="codex-desc"><b>Espèce :</b> ${escape(c.species)} · <b>Rôle :</b> ${escape(c.role||'')}</p>`:''}${caps.length?`<p class="codex-desc"><b>Capacités :</b> ${escape(caps.join('·'))}</p>`:''}${cardAbilityExplanations(c)}<p class="codex-note">Cette fiche est consultative : ni énergie dépensée, ni carte jouée, ni modification du tour.</p></div><div class="codex-detail-actions"><button type="button" class="btn gold" data-act="codexback">← Retour aux cartes</button>${game?'<button type="button" class="btn" data-act="resume">Reprendre la partie</button>':''}</div></div>`);
  $('modal').dataset.kind='encyclopediaDetail';modalPanel().classList.add('encyclopedia-modal','codex-modal-detail');
 }
 
