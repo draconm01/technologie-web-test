@@ -2764,7 +2764,7 @@ function defenseTrainingPanel(){
     const hint=$('modal')?.querySelector('.attack-dialog.hint');if(hint)hint.hidden=true;
   }
   requestAnimationFrame(defenseTrainingFocus);
-  if(n===0)setTimeout(()=>{if(fieldDefenseTraining?.step===0)defenseTrainingFocus()},300);
+  if(n===0)setTimeout(()=>{if(fieldDefenseTraining?.step===0)defenseTrainingFocus()},650);
 }
 function defenseTrainingExit(){
   if(!fieldDefenseTraining)return;
