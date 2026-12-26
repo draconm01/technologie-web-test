@@ -8526,166 +8526,640 @@ html[data-theme-effective="light"] .online-big-count{color:#7a4a06;background:#f
   .online-big-count{width:56px;height:56px;font-size:26px}
 }
 
-/* Mode plein écran / immersif en ligne : actif après choix explicite du bouton « Plein écran ».
-   Sur mobile, le client demande en plus le plein écran natif et le verrouillage paysage. */
-html.online-immersive,html.online-immersive body{overflow:hidden!important;height:100%;}
-html.online-immersive #onlineOverlay{overflow:hidden!important;}
-html.online-immersive #onlineOverlay .online-panel{height:100vh;height:100dvh;min-height:0!important;max-width:none!important;margin:0!important;padding:4px 8px;padding-top:max(4px,env(safe-area-inset-top));padding-right:max(8px,env(safe-area-inset-right));padding-bottom:max(4px,env(safe-area-inset-bottom));padding-left:max(8px,env(safe-area-inset-left));display:flex;flex-direction:column;gap:4px;overflow:hidden;box-sizing:border-box;}
-html.online-immersive #onlineOverlay .online-page-head{display:none!important;}
-html.online-immersive #onlineOverlay .online-flash{flex:none;min-height:0!important;font-size:12px;line-height:1.3;padding:0 4px;}
-html.online-immersive #onlineOverlay .online-flash:empty{display:none!important;}
-html.online-immersive #onlineOverlay .online-body{flex:1 1 0;min-height:0;display:flex;flex-direction:column;gap:4px;}
-html.online-immersive #onlineOverlay .online-game-meta{flex:none;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:4px 8px;padding:4px 8px;margin:0;box-sizing:border-box;}
-html.online-immersive #onlineOverlay .online-game-meta-top{display:contents;}
-html.online-immersive #onlineOverlay .online-players-line{display:none!important;}
-html.online-immersive #onlineOverlay .online-meta-actions{grid-column:2;grid-row:1;display:flex;align-items:center;gap:6px;flex-wrap:nowrap;}
-html.online-immersive #onlineOverlay .online-meta-actions .btn{min-height:44px!important;padding:4px 8px;font-size:12px;line-height:1.15;white-space:nowrap;flex:0 0 auto;}
-html.online-immersive #onlineOverlay .online-game-meta .online-status{grid-column:1;grid-row:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:12px;line-height:1.2;}
-html.online-immersive #onlineOverlay .online-game-meta > .online-row{grid-column:1/-1;grid-row:2;}
-html.online-immersive #onlineOverlay .online-result{display:none!important;}
-html.online-immersive #onlineOverlay .online-terrain{flex:1 1 0;min-height:0;display:flex;flex-direction:column;gap:4px;overflow:hidden;}
-html.online-immersive #onlineOverlay .online-stats,
-html.online-immersive #onlineOverlay .online-game-lower,
-html.online-immersive #onlineOverlay .online-card-box{display:none!important;}
-html.online-immersive #onlineOverlay .online-phase{flex:none;display:flex;align-items:center;gap:6px;flex-wrap:nowrap;padding:4px 8px;min-height:0;}
-html.online-immersive #onlineOverlay .online-phase .phase-title{flex:1 1 140px;min-width:0;font-size:12px;line-height:1.2;max-height:44px;overflow:auto;}
-html.online-immersive #onlineOverlay .online-phase-actions{flex:0 1 auto;display:flex;flex-wrap:nowrap;gap:4px;overflow-x:auto;max-width:74%;scrollbar-width:thin;padding:1px;}
-html.online-immersive #onlineOverlay .online-phase .btn{min-height:44px!important;padding:4px 8px;font-size:12px;line-height:1.15;white-space:nowrap;flex:0 0 auto;}
-html.online-immersive #onlineOverlay .online-target-bar{flex:none;padding:4px 8px;font-size:12px;}
-html.online-immersive #onlineOverlay .online-target-bar .online-btn{min-height:44px!important;padding:4px 8px;font-size:12px;}
-html.online-immersive #onlineOverlay .online-terrain > .online-zone{flex:0 1 auto;max-height:32%;overflow:auto;padding:6px 8px;}
-html.online-immersive #onlineOverlay .online-terrain > .battlefield{
-  flex:1 1 0;min-height:0;display:grid!important;
-  grid-template-columns:108px minmax(0,1fr)!important;
-  grid-template-rows:minmax(0,1fr) minmax(16px,auto) minmax(0,1fr)!important;
-  gap:2px!important;padding:2px!important;margin:0!important;overflow:hidden!important;box-sizing:border-box!important;
+/* ==========================================================================
+   MODE PLEIN ÉCRAN PARTAGÉ — parties simples (body.ux1-immersive) et
+   multijoueur en ligne (html.online-immersive).
+   Même grille, mêmes commandes, mêmes cartes miniatures proportionnelles :
+   le design normal des cartes est conservé, avec tous les éléments intérieurs
+   (illustration, coût, statut, titre, type, description, capacités, pied et
+   bouton ⓘ) dimensionnés en unités de conteneur (cqw) pour suivre la taille
+   réelle de chaque carte.
+   ========================================================================== */
+
+/* ----- Grille commune : mode B (paysage large) et mode A (repli) ----- */
+html body.ux1-immersive #game,
+html.online-immersive #onlineOverlay .online-body {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) !important;
+  grid-template-rows: 44px minmax(0, 1fr) minmax(112px, .84fr) 48px !important;
+  gap: 4px !important;
+  min-height: 0 !important;
+  height: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+  box-sizing: border-box !important;
 }
-html.online-immersive #onlineOverlay .online-battlefield > .base-station{
-  grid-column:1;grid-row:1;min-width:0!important;width:100%!important;height:100%!important;min-height:0!important;max-height:none!important;max-width:none!important;
-  margin:0!important;padding:2px!important;display:flex!important;flex-direction:column!important;justify-content:center!important;align-items:center!important;
-  gap:0!important;overflow:auto!important;box-sizing:border-box!important;
+html body.ux1-immersive.ux1-b #game,
+html.online-immersive #onlineOverlay .online-body.online-fs-b {
+  grid-template-columns: minmax(0, 1fr) clamp(176px, 24vw, 240px) !important;
+  grid-template-rows: 44px minmax(0, 1fr) minmax(120px, .84fr) !important;
 }
-html.online-immersive #onlineOverlay .online-battlefield > .base-station.friendly{grid-row:3;}
+
+/* ----- Conteneur de page en ligne en plein écran ----- */
+html.online-immersive #onlineOverlay { overflow: hidden !important; }
+html.online-immersive #onlineOverlay .online-panel {
+  display: block !important;
+  height: 100vh !important;
+  height: 100dvh !important;
+  min-height: 0 !important;
+  max-width: none !important;
+  margin: 0 !important;
+  padding: 4px !important;
+  padding-top: max(4px, env(safe-area-inset-top));
+  padding-right: max(4px, env(safe-area-inset-right));
+  padding-bottom: max(4px, env(safe-area-inset-bottom));
+  padding-left: max(4px, env(safe-area-inset-left));
+  overflow: hidden !important;
+  box-sizing: border-box !important;
+}
+html.online-immersive #onlineOverlay .online-page-head,
+html.online-immersive #onlineOverlay .online-card-box,
+html.online-immersive #onlineOverlay .online-result,
+html.online-immersive #onlineOverlay .online-stats { display: none !important; }
+html.online-immersive #onlineOverlay .online-terrain { display: contents !important; }
+html.online-immersive #onlineOverlay .online-flash {
+  position: fixed !important; left: 50% !important; bottom: 8px !important; transform: translateX(-50%) !important;
+  z-index: 60 !important; min-height: 0 !important; max-width: calc(100vw - 16px) !important;
+  padding: 6px 12px !important; border-radius: 8px !important; border: 1px solid #4a7891 !important;
+  background: #0c2132f2 !important; box-shadow: 0 4px 16px #0006 !important; box-sizing: border-box !important;
+  font-size: 12px !important; line-height: 1.3 !important; white-space: normal !important;
+}
+html.online-immersive #onlineOverlay .online-flash:empty { display: none !important; }
+html.online-immersive[data-theme-effective="light"] #onlineOverlay .online-flash { background: #f4f9fdf2 !important; border-color: #9cbccc !important; }
+
+/* ----- Barre supérieure en ligne : miroir de #ux1Top du solo ----- */
+html.online-immersive #onlineOverlay .online-body .online-game-meta {
+  grid-column: 1 / -1 !important;
+  grid-row: 1 !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  min-width: 0 !important;
+  height: 44px !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  position: relative !important;
+  z-index: 15 !important;
+  box-sizing: border-box !important;
+}
+html.online-immersive .online-fs-title {
+  min-width: 0; flex: 1 1 auto; display: flex; align-items: center; gap: 8px;
+  overflow-x: auto; white-space: nowrap; scrollbar-width: thin;
+  max-height: 44px; font-size: 13px; font-weight: 700; line-height: 1.2;
+}
+html.online-immersive .online-fs-title .online-status {
+  display: inline-block !important; font-size: 13px !important; line-height: 1.2 !important; font-weight: 750 !important;
+  white-space: nowrap !important; overflow: visible !important; text-overflow: clip !important;
+  max-height: none !important; min-height: 0 !important; margin: 0 !important; padding: 0 !important;
+}
+html.online-immersive .online-body.online-fs-a .online-fs-title { overflow: hidden; white-space: normal; flex-wrap: wrap; }
+html.online-immersive .online-body.online-fs-a .online-fs-title .online-status { white-space: normal !important; }
+html.online-immersive .online-fs-info { position: static !important; margin: 0 !important; flex: none !important; }
+html.online-immersive .online-fs-info > summary,
+html.online-immersive #onlineOverlay .online-game-meta > .online-fullscreen-btn {
+  list-style: none; min-height: 44px !important; min-width: 44px !important; box-sizing: border-box !important;
+  display: flex !important; align-items: center !important; justify-content: center !important;
+  cursor: pointer !important; flex: none !important; font-size: 12px !important; line-height: 1.15 !important;
+  padding: 4px 8px !important; white-space: nowrap !important; margin: 0 !important;
+}
+html.online-immersive .online-fs-info > summary::-webkit-details-marker { display: none !important; }
+html.online-immersive .online-fs-drawer {
+  position: absolute; top: 48px; right: 0; width: min(620px, 96%);
+  max-height: calc(100dvh - 62px); overflow: auto;
+  background: var(--panel, #142938); color: var(--text, #edf7ff);
+  border: 1px solid #7693a8; border-radius: 8px; padding: 10px;
+  box-shadow: 0 6px 24px #0008; z-index: 40; overscroll-behavior: contain;
+  display: grid; gap: 8px; box-sizing: border-box;
+}
+html.online-immersive[data-theme-effective="light"] .online-fs-drawer { background: #f4f9fd; color: #17384e; border-color: #9cbccc; box-shadow: 0 6px 24px #35506a33; }
+html.online-immersive .online-fs-info:not([open]) .online-fs-drawer { display: none !important; }
+html.online-immersive .online-fs-drawer > .online-players-line { display: flex !important; flex-wrap: wrap !important; gap: 8px !important; }
+html.online-immersive .online-fs-drawer > .online-game-lower { display: grid !important; grid-template-columns: 1fr !important; gap: 8px !important; }
+html.online-immersive .online-fs-drawer > .online-zone { display: grid !important; max-height: none !important; }
+html.online-immersive .online-fs-drawer > .online-quit { justify-self: start; }
+html.online-immersive .online-fs-drawer .online-log { max-height: 180px; }
+html.online-immersive .online-fs-drawer > .online-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+
+/* ----- Champ en ligne : miroir de #fieldSection du solo ----- */
+html.online-immersive #onlineOverlay .online-body .online-battlefield {
+  grid-column: 1 !important;
+  grid-row: 2 !important;
+  display: grid !important;
+  grid-template-columns: 104px minmax(0, 1fr) !important;
+  grid-template-rows: minmax(0, 1fr) minmax(16px, auto) minmax(0, 1fr) !important;
+  align-items: stretch !important;
+  gap: 2px !important;
+  min-height: 0 !important;
+  height: auto !important;
+  max-height: none !important;
+  min-width: 0 !important;
+  width: auto !important;
+  margin: 0 !important;
+  padding: 2px !important;
+  overflow: hidden !important;
+  position: relative !important;
+  box-sizing: border-box !important;
+}
+html.online-immersive #onlineOverlay .online-battlefield > .base-station {
+  grid-column: 1; grid-row: 1;
+  min-width: 0 !important; width: 100% !important; height: 100% !important; min-height: 44px !important;
+  max-height: none !important; max-width: none !important; margin: 0 !important; padding: 2px !important;
+  display: flex !important; flex-direction: column !important; justify-content: center !important; align-items: center !important;
+  gap: 0 !important; overflow: auto !important; box-sizing: border-box !important;
+}
+html.online-immersive #onlineOverlay .online-battlefield > .base-station.friendly { grid-row: 3; }
 html.online-immersive #onlineOverlay .online-battlefield > .base-station .base-art,
-html.online-immersive #onlineOverlay .online-battlefield > .base-station .base-instruction{display:none!important;}
-html.online-immersive #onlineOverlay .online-battlefield > .base-station .base-info{
-  display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:0!important;min-width:0!important;width:100%!important;flex:0 1 auto!important;line-height:1.15!important;
+html.online-immersive #onlineOverlay .online-battlefield > .base-station .base-instruction { display: none !important; }
+html.online-immersive #onlineOverlay .online-battlefield > .base-station .base-info {
+  display: flex !important; flex-direction: column !important; align-items: center !important; justify-content: center !important;
+  gap: 0 !important; min-width: 0 !important; width: 100% !important; flex: 0 1 auto !important; line-height: 1.15 !important;
 }
-html.online-immersive #onlineOverlay .online-battlefield > .base-station .base-info :is(strong,.base-label,.base-life){
-  font-size:11px!important;white-space:normal!important;text-align:center!important;
+html.online-immersive #onlineOverlay .online-battlefield > .base-station .base-info :is(strong, .base-label, .base-life) {
+  font-size: 11px !important; white-space: normal !important; text-align: center !important;
 }
-html.online-immersive #onlineOverlay .online-battlefield > .base-station .base-info strong{margin:0!important;}
-html.online-immersive #onlineOverlay .online-battlefield > .belt{
-  grid-column:2;grid-row:1;min-height:0!important;min-width:0!important;display:flex!important;flex-direction:column!important;gap:0!important;
-  padding:0!important;margin:0!important;height:auto!important;overflow:hidden!important;
+html.online-immersive #onlineOverlay .online-battlefield > .base-station .base-info strong { margin: 0 !important; }
+html.online-immersive #onlineOverlay .online-battlefield > .belt {
+  grid-column: 2; grid-row: 1;
+  min-height: 0 !important; min-width: 0 !important; display: flex !important; flex-direction: column !important;
+  gap: 0 !important; padding: 0 !important; margin: 0 !important; height: auto !important; overflow: hidden !important;
 }
-html.online-immersive #onlineOverlay .online-battlefield > .belt:last-of-type{grid-row:3;}
-html.online-immersive #onlineOverlay .online-battlefield > .belt .belt-title{display:none!important;}
-html.online-immersive #onlineOverlay .online-battlefield > .belt .scroll-shell{flex:1 1 0;min-height:0!important;height:auto!important;max-height:none!important;padding:0!important;margin:0!important;overflow:hidden!important;}
-html.online-immersive #onlineOverlay .online-battlefield .creatures{
-  display:flex!important;flex-wrap:nowrap!important;align-items:stretch!important;justify-content:flex-start!important;gap:5px!important;
-  overflow-x:auto!important;overflow-y:hidden!important;min-height:0!important;height:100%!important;max-height:none!important;
-  min-width:0!important;width:100%!important;padding:2px!important;margin:0!important;box-sizing:border-box!important;scrollbar-width:thin!important;scroll-snap-type:none!important;
+html.online-immersive #onlineOverlay .online-battlefield > .belt:last-of-type { grid-row: 3; }
+html.online-immersive #onlineOverlay .online-battlefield > .belt .belt-title { display: none !important; }
+html.online-immersive #onlineOverlay .online-battlefield > .belt .scroll-shell {
+  flex: 1 1 0; min-height: 0 !important; height: auto !important; max-height: none !important;
+  padding: 0 !important; margin: 0 !important; overflow: hidden !important;
 }
-html.online-immersive #onlineOverlay .online-battlefield .creatures .empty{font-size:11px;line-height:1.25;padding:4px 8px;display:flex;align-items:center;}
-html.online-immersive #onlineOverlay .online-battlefield .central{
-  grid-column:1/-1;grid-row:2;min-height:16px!important;height:auto!important;max-height:none!important;
-  font-size:10px!important;line-height:16px!important;padding:0!important;margin:0!important;overflow:hidden!important;text-align:center!important;
+html.online-immersive #onlineOverlay .online-battlefield .central {
+  grid-column: 1 / -1; grid-row: 2;
+  min-height: 16px !important; height: auto !important; max-height: none !important;
+  font-size: 10px !important; line-height: 16px !important; padding: 0 !important; margin: 0 !important;
+  overflow: hidden !important; text-align: center !important;
 }
-html.online-immersive #onlineOverlay .online-battlefield .online-unit{
-  flex:0 0 188px!important;width:188px!important;min-width:188px!important;max-width:188px!important;
-  height:100%!important;min-height:44px!important;max-height:104px!important;margin:0!important;padding:0!important;display:block!important;
+html.online-immersive #onlineOverlay .online-battlefield .online-target-bar {
+  position: absolute !important; top: 2px !important; left: 50% !important; transform: translateX(-50%) !important;
+  width: max-content !important; max-width: calc(100% - 8px) !important; z-index: 30 !important;
+  margin: 0 !important; padding: 4px 8px !important; font-size: 11px !important; line-height: 1.2 !important;
+  flex-wrap: wrap !important; justify-content: center !important; box-shadow: 0 3px 12px #0005 !important;
 }
-html.online-immersive #onlineOverlay .online-battlefield .online-unit .online-terrain-card{
-  position:relative;width:100%!important;height:100%!important;min-height:44px!important;max-height:104px!important;
-  display:grid!important;grid-template-columns:44px minmax(0,1fr)!important;grid-template-rows:1fr!important;gap:3px!important;
-  margin:0!important;padding:3px 42px 3px 3px!important;overflow:hidden!important;border-radius:10px!important;box-sizing:border-box!important;transform:none!important;text-align:left;
+html.online-immersive #onlineOverlay .online-battlefield .online-target-bar .online-btn { min-height: 44px !important; padding: 4px 8px !important; font-size: 12px !important; }
+
+/* ----- Phase en ligne : miroir de #phaseSection du solo ----- */
+html.online-immersive #onlineOverlay .online-body .online-phase {
+  grid-column: 1 !important;
+  grid-row: 4 !important;
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: stretch !important;
+  gap: 4px !important;
+  height: auto !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  min-width: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  position: static !important;
+  overflow: hidden !important;
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
 }
-html.online-immersive #onlineOverlay .online-battlefield .online-unit .online-terrain-card .art{
-  grid-column:1;grid-row:1;width:44px!important;min-width:44px!important;max-width:44px!important;height:36px!important;min-height:36px!important;max-height:36px!important;
-  aspect-ratio:4/3!important;align-self:start!important;margin:0!important;padding:0!important;overflow:hidden!important;border-radius:6px!important;
+html.online-immersive #onlineOverlay .online-body.online-fs-b .online-phase {
+  grid-column: 2 !important;
+  grid-row: 2 / 4 !important;
+  flex-direction: column !important;
 }
-html.online-immersive #onlineOverlay .online-battlefield .online-unit .online-terrain-card .art img{width:100%!important;height:100%!important;object-fit:cover!important;}
-html.online-immersive #onlineOverlay .online-battlefield .online-unit .online-terrain-card .ct{
-  grid-column:2;grid-row:1;display:flex!important;flex-direction:column!important;justify-content:center!important;gap:1px!important;
-  margin:0!important;padding:0!important;min-width:0!important;height:auto!important;min-height:0!important;overflow:hidden!important;
+html.online-immersive #onlineOverlay .online-body .online-phase .phase-title { display: none !important; }
+html.online-immersive #onlineOverlay .online-body .online-phase .online-phase-actions {
+  display: flex !important;
+  flex: 1 1 0 !important;
+  flex-direction: row !important;
+  flex-wrap: nowrap !important;
+  align-items: stretch !important;
+  justify-content: flex-start !important;
+  gap: 4px !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  max-width: none !important;
+  margin: 0 !important;
+  padding: 1px !important;
+  overflow-x: auto !important;
+  overflow-y: hidden !important;
+  scrollbar-width: thin !important;
 }
-html.online-immersive #onlineOverlay .online-battlefield .online-unit .online-terrain-card .title-row{display:block!important;padding:0!important;margin:0!important;min-width:0!important;}
-html.online-immersive #onlineOverlay .online-battlefield .online-unit .online-terrain-card .title-row strong{
-  display:block!important;font-size:12px!important;line-height:1.15!important;min-height:0!important;max-height:none!important;
-  white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;
+html.online-immersive #onlineOverlay .online-body.online-fs-b .online-phase .online-phase-actions {
+  flex-direction: column !important;
+  align-items: stretch !important;
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
 }
-html.online-immersive #onlineOverlay .online-battlefield .online-unit .online-terrain-card :is(.card-info-placeholder,.ability-badges,.ct p){display:none!important;}
-html.online-immersive #onlineOverlay .online-battlefield .online-unit .online-terrain-card .ct em{
-  font-size:9px!important;line-height:1.1!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;
+html.online-immersive #onlineOverlay .online-body .online-phase .online-phase-actions .btn {
+  min-width: 44px !important;
+  min-height: 44px !important;
+  flex: 0 0 auto !important;
+  font-size: 12px !important;
+  line-height: 1.15 !important;
+  padding: 4px 8px !important;
+  white-space: normal !important;
+  margin: 0 !important;
+  box-sizing: border-box !important;
 }
-html.online-immersive #onlineOverlay .online-battlefield .online-unit .online-terrain-card .foot{
-  display:flex!important;font-size:11px!important;line-height:1.2!important;min-height:0!important;height:auto!important;max-height:none!important;
-  padding:0!important;margin:0!important;gap:0!important;white-space:nowrap!important;flex:0 0 auto!important;
+html.online-immersive #onlineOverlay .online-body.online-fs-b .online-phase .online-phase-actions .btn { width: 100% !important; }
+html.online-immersive #onlineOverlay .online-body .online-phase .online-phase-actions [data-online-action="end-turn"] { margin-left: auto !important; }
+html.online-immersive #onlineOverlay .online-body.online-fs-b .online-phase .online-phase-actions [data-online-action="end-turn"] { margin-left: 0 !important; margin-top: auto !important; }
+
+/* ----- Main en ligne : miroir de #ux1Hand du solo ----- */
+html.online-immersive #onlineOverlay .online-body .online-fs-hand {
+  grid-column: 1 !important;
+  grid-row: 3 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  min-height: 0 !important;
+  min-width: 0 !important;
+  overflow: hidden !important;
 }
-html.online-immersive #onlineOverlay .online-battlefield .online-unit .online-terrain-card .foot > span:last-child{display:none!important;}
-html.online-immersive #onlineOverlay .online-battlefield .online-unit .online-terrain-card .cost{
-  top:auto!important;left:2px!important;right:auto!important;bottom:2px!important;z-index:5!important;
-  font-size:9px!important;line-height:1!important;padding:1px 3px!important;min-height:0!important;min-width:0!important;
+html.online-immersive #onlineOverlay .online-fs-hand > .section-title {
+  flex: 0 0 15px !important; min-height: 15px !important; height: 15px !important;
+  padding: 0 !important; margin: 0 !important; font-size: 11px !important; line-height: 15px !important;
+  overflow: hidden !important; display: flex !important; align-items: center !important; justify-content: space-between !important;
 }
-html.online-immersive #onlineOverlay .online-battlefield .online-unit .online-terrain-card .unit-status{
-  font-size:9px!important;line-height:1!important;top:2px!important;left:2px!important;right:auto!important;padding:1px 2px!important;z-index:4!important;
+html.online-immersive #onlineOverlay .online-fs-hand > .section-title .tiny { display: none !important; }
+html.online-immersive #onlineOverlay .online-fs-hand > .hand { flex: 1 1 0 !important; min-height: 0 !important; }
+
+/* ----- Rangées de cartes (main et unités) : défilement horizontal ----- */
+html body.ux1-immersive #game #handSection.hand,
+html body.ux1-immersive #game #fieldSection .creatures,
+html.online-immersive #onlineOverlay .online-fs-hand > .hand,
+html.online-immersive #onlineOverlay .online-battlefield .creatures {
+  display: flex !important; flex-wrap: nowrap !important; align-items: center !important; justify-content: flex-start !important;
+  gap: 6px !important; overflow-x: auto !important; overflow-y: hidden !important;
+  min-height: 0 !important; max-height: none !important; min-width: 0 !important; width: 100% !important;
+  padding: 3px 4px !important; margin: 0 !important; scrollbar-width: thin !important;
+  box-sizing: border-box !important; scroll-snap-type: none !important;
 }
-html.online-immersive #onlineOverlay .online-battlefield .online-unit .online-inspect-btn{right:0!important;top:50%!important;transform:translateY(-50%)!important;}
-html.online-immersive #onlineOverlay .online-terrain > .section-title{
-  flex:0 0 15px;min-height:15px!important;height:15px!important;padding:0 2px!important;margin:0!important;font-size:11px!important;line-height:15px!important;overflow:hidden!important;
+html body.ux1-immersive #game #handSection.hand,
+html.online-immersive #onlineOverlay .online-fs-hand > .hand { flex: 1 1 0 !important; height: auto !important; }
+html body.ux1-immersive #game #fieldSection .creatures,
+html.online-immersive #onlineOverlay .online-battlefield .creatures { height: 100% !important; }
+html body.ux1-immersive #game #fieldSection .creatures .empty,
+html.online-immersive #onlineOverlay .online-battlefield .creatures .empty {
+  flex: 1 1 auto !important; min-width: 0 !important; text-align: center !important;
+  font-size: 11px !important; line-height: 1.25 !important; padding: 4px 8px !important;
+  display: flex !important; align-items: center !important; justify-content: center !important;
 }
-html.online-immersive #onlineOverlay .online-terrain > .section-title .tiny{display:none!important;}
-html.online-immersive #onlineOverlay .online-terrain > .hand{
-  flex:0 0 auto;height:112px;min-height:0!important;max-height:112px;display:flex!important;flex-wrap:nowrap!important;align-items:stretch!important;justify-content:flex-start!important;
-  gap:6px!important;overflow-x:auto!important;overflow-y:hidden!important;padding:2px 3px!important;margin:0!important;box-sizing:border-box!important;scroll-snap-type:none!important;scrollbar-width:thin;
+
+/* ----- Emplacement de carte : format portrait compact, hauteur adaptative ----- */
+html body.ux1-immersive #game .hand-slot,
+html.online-immersive #onlineOverlay .hand-slot {
+  container-type: inline-size !important;
+  position: relative !important;
+  display: block !important;
+  flex: 0 0 auto !important;
+  width: auto !important;
+  min-width: 0 !important;
+  max-width: none !important;
+  height: min(100%, 192px) !important;
+  min-height: 0 !important;
+  max-height: 192px !important;
+  aspect-ratio: 124 / 192 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  align-self: center !important;
+  overflow: visible !important;
+  transform: none !important;
+  box-sizing: border-box !important;
 }
-html.online-immersive #onlineOverlay .online-terrain > .hand .hand-slot{
-  flex:0 0 206px!important;width:206px!important;min-width:206px!important;max-width:206px!important;height:100%!important;min-height:44px!important;max-height:110px!important;
-  margin:0!important;padding:0!important;display:block!important;position:relative!important;
+
+/* ----- Carte miniature : design normal conservé, tous les éléments à l’intérieur ----- */
+html body.ux1-immersive #game .hand-slot > button.card,
+html body.ux1-immersive #game .hand-slot > button.terrain-card,
+html.online-immersive #onlineOverlay .hand-slot > button.card,
+html.online-immersive #onlineOverlay .hand-slot > button.terrain-card {
+  position: relative !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: stretch !important;
+  justify-content: flex-start !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  max-width: none !important;
+  height: 100% !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  gap: 0 !important;
+  grid-template-columns: none !important;
+  grid-template-rows: none !important;
+  border-radius: 12cqw !important;
+  overflow: hidden !important;
+  transform: none !important;
+  box-sizing: border-box !important;
+  text-align: left !important;
+  cursor: pointer !important;
 }
-html.online-immersive #onlineOverlay .online-terrain > .hand .online-card{
-  position:relative;width:100%!important;min-width:0!important;max-width:none!important;height:100%!important;min-height:44px!important;max-height:110px!important;
-  display:grid!important;grid-template-columns:46px minmax(0,1fr)!important;grid-template-rows:1fr!important;gap:3px!important;
-  margin:0!important;padding:3px 42px 3px 3px!important;overflow:hidden!important;border-radius:10px!important;box-sizing:border-box!important;transform:none!important;text-align:left;
+html body.ux1-immersive #game .hand-slot > button.card > .art,
+html body.ux1-immersive #game .hand-slot > button.terrain-card > .art,
+html.online-immersive #onlineOverlay .hand-slot > button.card > .art,
+html.online-immersive #onlineOverlay .hand-slot > button.terrain-card > .art {
+  display: block !important;
+  position: relative !important;
+  flex: 0 0 auto !important;
+  width: calc(100% - 8cqw) !important;
+  height: 55cqw !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  aspect-ratio: auto !important;
+  margin: 4cqw 4cqw 0 !important;
+  padding: 0 !important;
+  border-radius: 7cqw !important;
+  overflow: hidden !important;
+  grid-column: auto !important;
+  grid-row: auto !important;
+  background: #0b1d2c !important;
 }
-html.online-immersive #onlineOverlay .online-terrain > .hand .online-card .art{
-  grid-column:1;grid-row:1;width:46px!important;min-width:46px!important;max-width:46px!important;height:36px!important;min-height:36px!important;max-height:36px!important;
-  aspect-ratio:4/3!important;align-self:start!important;margin:0!important;padding:0!important;overflow:hidden!important;border-radius:6px!important;
+html body.ux1-immersive #game .hand-slot > button.card > .art :is(img, svg),
+html body.ux1-immersive #game .hand-slot > button.terrain-card > .art :is(img, svg),
+html.online-immersive #onlineOverlay .hand-slot > button.card > .art :is(img, svg),
+html.online-immersive #onlineOverlay .hand-slot > button.terrain-card > .art :is(img, svg) {
+  display: block !important; width: 100% !important; height: 100% !important; object-fit: cover !important;
 }
-html.online-immersive #onlineOverlay .online-terrain > .hand .online-card .art img{width:100%!important;height:100%!important;object-fit:cover!important;}
-html.online-immersive #onlineOverlay .online-terrain > .hand .online-card .ct{
-  grid-column:2;grid-row:1;display:flex!important;flex-direction:column!important;justify-content:center!important;gap:1px!important;
-  margin:0!important;padding:0!important;min-width:0!important;height:auto!important;min-height:0!important;overflow:hidden!important;
+html body.ux1-immersive #game .hand-slot > button.card > .ct,
+html body.ux1-immersive #game .hand-slot > button.terrain-card > .ct,
+html.online-immersive #onlineOverlay .hand-slot > button.card > .ct,
+html.online-immersive #onlineOverlay .hand-slot > button.terrain-card > .ct {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: stretch !important;
+  justify-content: flex-start !important;
+  flex: 1 1 auto !important;
+  width: 100% !important;
+  height: auto !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  margin: 0 !important;
+  padding: 2.2cqw 4cqw 2.8cqw !important;
+  gap: 1.1cqw !important;
+  grid-column: auto !important;
+  grid-row: auto !important;
+  overflow: hidden !important;
+  box-sizing: border-box !important;
 }
-html.online-immersive #onlineOverlay .online-terrain > .hand .online-card .title-row{display:block!important;padding:0!important;margin:0!important;min-width:0!important;}
-html.online-immersive #onlineOverlay .online-terrain > .hand .online-card .title-row strong{
-  display:block!important;font-size:12px!important;line-height:1.15!important;min-height:0!important;max-height:none!important;
-  white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;
+html body.ux1-immersive #game .hand-slot > button > .ct .title-row,
+html.online-immersive #onlineOverlay .hand-slot > button > .ct .title-row {
+  display: block !important; padding: 0 !important; margin: 0 !important; min-height: 0 !important;
 }
-html.online-immersive #onlineOverlay .online-terrain > .hand .online-card :is(.card-info-placeholder,.ability-badges,.ct p){display:none!important;}
-html.online-immersive #onlineOverlay .online-terrain > .hand .online-card .ct em{
-  font-size:9px!important;line-height:1.1!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;
+html body.ux1-immersive #game .hand-slot > button > .ct .title-row strong,
+html.online-immersive #onlineOverlay .hand-slot > button > .ct .title-row strong {
+  display: -webkit-box !important;
+  -webkit-line-clamp: 2 !important;
+  -webkit-box-orient: vertical !important;
+  font-size: 9.4cqw !important;
+  line-height: 1.06 !important;
+  font-weight: 850 !important;
+  min-height: 0 !important;
+  max-height: 2.12em !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  white-space: normal !important;
+  overflow: hidden !important;
+  overflow-wrap: anywhere !important;
 }
-html.online-immersive #onlineOverlay .online-terrain > .hand .online-card .foot{
-  display:flex!important;font-size:11px!important;line-height:1.2!important;min-height:0!important;height:auto!important;max-height:none!important;
-  padding:0!important;margin:0!important;gap:0!important;white-space:nowrap!important;flex:0 0 auto!important;
+html body.ux1-immersive #game .hand-slot > button > .ct .card-info-placeholder,
+html.online-immersive #onlineOverlay .hand-slot > button > .ct .card-info-placeholder { display: none !important; }
+html body.ux1-immersive #game .hand-slot > button > .ct em,
+html.online-immersive #onlineOverlay .hand-slot > button > .ct em {
+  display: block !important;
+  font-size: 6.4cqw !important;
+  line-height: 1.05 !important;
+  font-weight: 750 !important;
+  margin: 0 !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  min-height: 0 !important;
 }
-html.online-immersive #onlineOverlay .online-terrain > .hand .online-card .foot > span:last-child{display:none!important;}
-html.online-immersive #onlineOverlay .online-terrain > .hand .online-card .cost{
-  top:auto!important;left:2px!important;right:auto!important;bottom:2px!important;z-index:5!important;
-  font-size:10px!important;line-height:1!important;padding:2px!important;min-height:0!important;min-width:0!important;
+html body.ux1-immersive #game .hand-slot > button > .ct p,
+html.online-immersive #onlineOverlay .hand-slot > button > .ct p {
+  display: -webkit-box !important;
+  -webkit-line-clamp: 2 !important;
+  -webkit-box-orient: vertical !important;
+  font-size: 6.8cqw !important;
+  line-height: 1.13 !important;
+  max-height: 2.3em !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+  white-space: normal !important;
+  min-height: 0 !important;
 }
-html.online-immersive #onlineOverlay .online-terrain > .hand .online-inspect-btn{right:0!important;top:50%!important;transform:translateY(-50%)!important;}
-html.online-immersive #onlineOverlay :is(button,summary,[tabindex]):focus-visible{outline:2px solid var(--gold,#f5ce70)!important;outline-offset:-3px!important;}
-@media(max-height:480px){
-  html.online-immersive #onlineOverlay .online-terrain > .hand{height:96px;max-height:96px;}
-  html.online-immersive #onlineOverlay .online-terrain > .hand .hand-slot,
-  html.online-immersive #onlineOverlay .online-terrain > .hand .online-card{max-height:92px!important;}
-  html.online-immersive #onlineOverlay .online-battlefield .online-unit,
-  html.online-immersive #onlineOverlay .online-battlefield .online-unit .online-terrain-card{max-height:86px!important;}
-  html.online-immersive #onlineOverlay .online-game-meta{padding:2px 6px;}
-  html.online-immersive #onlineOverlay .online-phase{padding:2px 6px;}
+html body.ux1-immersive #game .hand-slot > button > .ct .ability-badges,
+html.online-immersive #onlineOverlay .hand-slot > button > .ct .ability-badges {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  gap: 1cqw !important;
+  max-height: 14cqw !important;
+  overflow: hidden !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  min-height: 0 !important;
+}
+html body.ux1-immersive #game .hand-slot > button > .ct .ability-badge,
+html.online-immersive #onlineOverlay .hand-slot > button > .ct .ability-badge {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 0.7cqw !important;
+  font-size: 5.6cqw !important;
+  line-height: 1.05 !important;
+  padding: 0.7cqw 1.5cqw !important;
+  border-radius: 2.2cqw !important;
+  max-width: 100% !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  min-height: 0 !important;
+  height: auto !important;
+}
+html body.ux1-immersive #game .hand-slot > button > .ct .ability-badge > span,
+html.online-immersive #onlineOverlay .hand-slot > button > .ct .ability-badge > span {
+  font-size: 5.6cqw !important; line-height: 1 !important; width: auto !important; height: auto !important;
+  min-width: 0 !important; min-height: 0 !important;
+}
+html body.ux1-immersive #game .hand-slot > button > .ct .foot,
+html.online-immersive #onlineOverlay .hand-slot > button > .ct .foot {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  margin-top: auto !important;
+  padding: 1.2cqw 2cqw !important;
+  flex: 0 0 auto !important;
+  min-height: 0 !important;
+  height: auto !important;
+  max-height: none !important;
+  font-size: 7.2cqw !important;
+  line-height: 1.05 !important;
+  gap: 1.2cqw !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  border-radius: 2.4cqw !important;
+  box-sizing: border-box !important;
+}
+html body.ux1-immersive #game .hand-slot > button > .ct .foot > span,
+html.online-immersive #onlineOverlay .hand-slot > button > .ct .foot > span {
+  display: inline-flex !important; align-items: center !important; min-height: 0 !important; height: auto !important;
+  line-height: 1.05 !important; white-space: nowrap !important;
+}
+html body.ux1-immersive #game .hand-slot > button > .ct .foot > span:last-child,
+html.online-immersive #onlineOverlay .hand-slot > button > .ct .foot > span:last-child { display: inline-flex !important; }
+
+/* Coût et statut : pastilles dans l’illustration */
+html body.ux1-immersive #game .hand-slot > button > .cost,
+html.online-immersive #onlineOverlay .hand-slot > button > .cost {
+  position: absolute !important;
+  top: 6cqw !important;
+  right: 6cqw !important;
+  left: auto !important;
+  bottom: auto !important;
+  z-index: 6 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: auto !important;
+  height: auto !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  font-size: 6.6cqw !important;
+  line-height: 1 !important;
+  padding: 1.3cqw 2cqw !important;
+  border-radius: 2.6cqw !important;
+  white-space: nowrap !important;
+}
+html body.ux1-immersive #game .hand-slot > button > .unit-status,
+html.online-immersive #onlineOverlay .hand-slot > button > .unit-status {
+  position: absolute !important;
+  top: 6cqw !important;
+  left: 6cqw !important;
+  right: auto !important;
+  bottom: auto !important;
+  z-index: 6 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  font-size: 5.4cqw !important;
+  line-height: 1 !important;
+  padding: 1.2cqw 1.8cqw !important;
+  min-height: 0 !important;
+  min-width: 0 !important;
+  border-radius: 2.2cqw !important;
+  white-space: nowrap !important;
+}
+
+/* Bouton ⓘ : cible 44×44 px, badge visuel 26 px, identique solo / en ligne */
+html body.ux1-immersive #game .hand-slot > button.card-info-control,
+html.online-immersive #onlineOverlay .hand-slot > button.online-inspect-btn {
+  position: absolute !important;
+  top: 30cqw !important;
+  right: -2px !important;
+  left: auto !important;
+  bottom: auto !important;
+  width: 44px !important;
+  height: 44px !important;
+  min-width: 44px !important;
+  min-height: 44px !important;
+  max-width: 44px !important;
+  max-height: 44px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  background: transparent !important;
+  background-image: none !important;
+  box-shadow: none !important;
+  border-radius: 50% !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  z-index: 9 !important;
+  transform: none !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  touch-action: manipulation !important;
+  box-sizing: border-box !important;
+}
+html body.ux1-immersive #game .hand-slot > button.card-info-control::after,
+html.online-immersive #onlineOverlay .hand-slot > button.online-inspect-btn > span {
+  box-sizing: border-box !important;
+  display: grid !important;
+  place-items: center !important;
+  width: 26px !important;
+  height: 26px !important;
+  min-width: 26px !important;
+  min-height: 26px !important;
+  border-radius: 50% !important;
+  border: 1px solid #5b889b !important;
+  background: #16394c !important;
+  color: #effbff !important;
+  font-size: 16px !important;
+  line-height: 1 !important;
+  font-weight: 750 !important;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, .25) !important;
+  pointer-events: none !important;
+}
+html body.ux1-immersive #game .hand-slot > button.card-info-control::after { content: "ⓘ"; }
+html[data-theme-effective="light"] body.ux1-immersive #game .hand-slot > button.card-info-control::after,
+html.online-immersive[data-theme-effective="light"] #onlineOverlay .hand-slot > button.online-inspect-btn > span {
+  background: #e9f4f8 !important; color: #164961 !important; border-color: #86a8b8 !important;
+}
+html body.ux1-immersive #game .hand-slot > button.card-info-control:focus-visible,
+html.online-immersive #onlineOverlay .hand-slot > button.online-inspect-btn:focus-visible {
+  outline: 2px solid var(--gold, #f5ce70) !important; outline-offset: -2px !important; border-radius: 50% !important;
+}
+html body.ux1-immersive #game .hand-slot > button.card-ability-control { display: none !important; }
+html.online-immersive #onlineOverlay :is(button, summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--gold, #f5ce70) !important; outline-offset: -3px !important;
+}
+
+/* ----- Écrans courts (mobiles paysage) : ceintures côte à côte, cartes plus lisibles ----- */
+@media (max-height: 560px) and (orientation: landscape) {
+  html body.ux1-immersive #game,
+  html.online-immersive #onlineOverlay .online-body {
+    grid-template-rows: 44px minmax(0, 1fr) minmax(120px, 1fr) 48px !important;
+  }
+  html body.ux1-immersive.ux1-b #game,
+  html.online-immersive #onlineOverlay .online-body.online-fs-b {
+    grid-template-rows: 44px minmax(0, 1fr) minmax(120px, 1fr) !important;
+  }
+  html body.ux1-immersive #game #fieldSection.battlefield,
+  html.online-immersive #onlineOverlay .online-body .online-battlefield {
+    grid-template-columns: 96px minmax(0, 1fr) minmax(0, 1fr) !important;
+    grid-template-rows: minmax(0, 1fr) minmax(0, 1fr) !important;
+  }
+  html body.ux1-immersive #game #fieldSection.battlefield > .base-station,
+  html.online-immersive #onlineOverlay .online-body .online-battlefield > .base-station {
+    grid-column: 1 !important; grid-row: 1 !important;
+  }
+  html body.ux1-immersive #game #fieldSection.battlefield > .base-station.friendly,
+  html.online-immersive #onlineOverlay .online-body .online-battlefield > .base-station.friendly {
+    grid-column: 1 !important; grid-row: 2 !important;
+  }
+  html body.ux1-immersive #game #fieldSection.battlefield > .belt,
+  html.online-immersive #onlineOverlay .online-body .online-battlefield > .belt {
+    grid-column: 2 !important; grid-row: 1 / 3 !important;
+  }
+  html body.ux1-immersive #game #fieldSection.battlefield > .belt:last-of-type,
+  html.online-immersive #onlineOverlay .online-body .online-battlefield > .belt:last-of-type {
+    grid-column: 3 !important; grid-row: 1 / 3 !important;
+  }
+  html body.ux1-immersive #game #fieldSection.battlefield > .central,
+  html.online-immersive #onlineOverlay .online-body .online-battlefield > .central {
+    display: none !important;
+  }
 }
 
 </style></head><body><div class="wrap"><header class="mast"><div><div class="brand">◈ TECHNO<b>LOGIE</b></div><div class="tiny">CONQUÊTE DE L’ÉNERGIE · SIX FACTIONS · NEXUS EN ESSAI · ILLUSTRATIONS 4:3</div></div><div class="row"><button class="btn sm" data-act="home" type="button" aria-label="Retour à l’accueil">⌂ Accueil</button><button class="btn sm" data-act="new">↻ Nouvelle partie</button>
@@ -13748,7 +14222,7 @@ WEB45.ready.then(ok=>{if(!ok||!WEB45.active())return;
     } catch {}
   }
   function clearSession() {
-    cancelOnlineImmersive(true, false);
+    cancelOnlineImmersive(true, false, true);
     session = null;
     view = null;
     local.screen = 'home';
@@ -13939,7 +14413,7 @@ WEB45.ready.then(ok=>{if(!ok||!WEB45.active())return;
     }
   }
 
-  // ---------- Mode plein écran / immersif en ligne ----------
+  // ---------- Mode plein écran / immersif en ligne (miroir du plein écran solo) ----------
   function onlineImmersiveDevice() {
     return /Android|iPhone|iPad|iPod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
   }
@@ -13955,6 +14429,15 @@ WEB45.ready.then(ok=>{if(!ok||!WEB45.active())return;
     const w = window.innerWidth, h = window.innerHeight;
     return w > h && w >= 560 && h >= 320;
   }
+  function onlineImmersiveMode() {
+    return window.innerWidth >= 800 && window.innerHeight >= 360 ? 'b' : 'a';
+  }
+  function setOnlineFsModeClass() {
+    if (!body) return;
+    const b = onlineImmersiveMode() === 'b';
+    body.classList.toggle('online-fs-b', b);
+    body.classList.toggle('online-fs-a', !b);
+  }
   function updateOnlineImmersiveButton() {
     if (!body) return;
     const btn = body.querySelector('.online-fullscreen-btn');
@@ -13964,21 +14447,57 @@ WEB45.ready.then(ok=>{if(!ok||!WEB45.active())return;
     btn.setAttribute('aria-pressed', String(on));
     btn.setAttribute('aria-label', on ? 'Quitter le mode plein écran' : 'Activer le mode plein écran');
   }
-  function applyOnlineImmersiveLayout() {
-    const allowed = onlineImmersiveAllowed();
-    const root = document.documentElement;
-    const active = root.classList.contains('online-immersive');
-    if (allowed && !active) {
-      if (overlay) {
-        onlineImmersiveSavedScroll = overlay.scrollTop || 0;
-        try { overlay.scrollTop = 0; } catch {}
-      }
-      root.classList.add('online-immersive');
-    } else if (!allowed && active) {
-      root.classList.remove('online-immersive');
-    }
-    updateOnlineImmersiveButton();
-    return allowed;
+  function packOnlineFullscreenDom() {
+    if (!body) return;
+    const meta = body.querySelector('.online-game-meta');
+    const terrain = body.querySelector('.online-terrain');
+    if (!meta || !terrain || meta.classList.contains('online-fs-packed')) return;
+    const status = meta.querySelector('.online-status');
+    const players = meta.querySelector('.online-players-line');
+    const quitBtn = meta.querySelector('.online-quit');
+    const fullBtn = meta.querySelector('.online-fullscreen-btn');
+    const disconnect = meta.querySelector(':scope > .online-row');
+    const lower = terrain.querySelector(':scope > .online-game-lower');
+    const blockZone = terrain.querySelector(':scope > .online-zone');
+    const targetBar = terrain.querySelector(':scope > .online-target-bar');
+    const battlefield = terrain.querySelector(':scope > .battlefield');
+    const sectionTitle = terrain.querySelector(':scope > .section-title');
+    const hand = terrain.querySelector(':scope > .hand');
+
+    const title = document.createElement('div');
+    title.className = 'online-fs-title';
+    title.setAttribute('role', 'region');
+    title.setAttribute('aria-label', 'Tour et salon');
+    if (status) title.append(status);
+
+    const details = document.createElement('details');
+    details.className = 'online-fs-info';
+    const summary = document.createElement('summary');
+    summary.className = 'btn';
+    summary.textContent = 'Infos et outils';
+    const drawer = document.createElement('div');
+    drawer.className = 'online-fs-drawer';
+    if (players) drawer.append(players);
+    if (lower) drawer.append(lower);
+    let autoOpen = false;
+    if (blockZone) { drawer.append(blockZone); autoOpen = true; }
+    if (disconnect) { drawer.append(disconnect); autoOpen = true; }
+    if (quitBtn) drawer.append(quitBtn);
+    details.append(summary, drawer);
+    details.open = autoOpen;
+
+    meta.replaceChildren(title, details);
+    if (fullBtn) meta.append(fullBtn);
+
+    const handBlock = document.createElement('div');
+    handBlock.className = 'online-fs-hand';
+    if (sectionTitle) handBlock.append(sectionTitle);
+    if (hand) handBlock.append(hand);
+    terrain.append(handBlock);
+
+    if (targetBar && battlefield) battlefield.append(targetBar);
+    meta.classList.add('online-fs-packed');
+    setOnlineFsModeClass();
   }
   function releaseOnlineNative() {
     onlineImmersiveEpoch++;
@@ -13996,21 +14515,51 @@ WEB45.ready.then(ok=>{if(!ok||!WEB45.active())return;
       }
     }
   }
-  function cancelOnlineImmersive(releaseNative, restoreScroll) {
+  function cancelOnlineImmersive(releaseNative, restoreScroll, skipRender) {
     onlineImmersiveWanted = false;
     if (releaseNative) releaseOnlineNative();
-    const root = document.documentElement;
-    root.classList.remove('online-immersive');
+    document.documentElement.classList.remove('online-immersive');
+    if (body) body.classList.remove('online-fs-a', 'online-fs-b');
+    const packed = !!(body && body.querySelector('.online-game-meta.online-fs-packed'));
+    if (!skipRender && packed && open && overlay && !overlay.classList.contains('hidden')) {
+      render();
+    } else {
+      updateOnlineImmersiveButton();
+    }
     if (restoreScroll && overlay) { try { overlay.scrollTop = onlineImmersiveSavedScroll || 0; } catch {} }
-    updateOnlineImmersiveButton();
   }
   function syncOnlineImmersive() {
-    const inGame = !!(view && view.game && view.game.phase !== 'finished' && open && overlay && !overlay.classList.contains('hidden'));
+    const root = document.documentElement;
+    const inGame = !!(view && view.game && view.game.phase !== 'finished' && open && overlay && !overlay.classList.contains('hidden') && body);
     if (!inGame) {
-      if (onlineImmersiveWanted || onlineImmersiveActive()) cancelOnlineImmersive(true, false);
+      if (onlineImmersiveWanted || onlineImmersiveActive()) cancelOnlineImmersive(true, false, true);
       return;
     }
-    applyOnlineImmersiveLayout();
+    const allowed = onlineImmersiveAllowed();
+    const active = root.classList.contains('online-immersive');
+    if (allowed && !active) {
+      const prevFocus = document.activeElement && body.contains(document.activeElement) ? onlineFocusSelector(document.activeElement) : '';
+      if (overlay) {
+        onlineImmersiveSavedScroll = overlay.scrollTop || 0;
+        try { overlay.scrollTop = 0; } catch {}
+      }
+      root.classList.add('online-immersive');
+      setOnlineFsModeClass();
+      packOnlineFullscreenDom();
+      updateOnlineImmersiveButton();
+      if (prevFocus) restoreOnlineFocus(prevFocus);
+    } else if (!allowed && active) {
+      root.classList.remove('online-immersive');
+      if (body) body.classList.remove('online-fs-a', 'online-fs-b');
+      updateOnlineImmersiveButton();
+      if (body && body.querySelector('.online-game-meta.online-fs-packed')) render();
+    } else if (allowed && active) {
+      setOnlineFsModeClass();
+      if (body && !body.querySelector('.online-game-meta.online-fs-packed')) packOnlineFullscreenDom();
+      updateOnlineImmersiveButton();
+    } else {
+      updateOnlineImmersiveButton();
+    }
   }
   function scheduleOnlineImmersiveSync() {
     if (onlineImmersiveRaf) return;
@@ -14048,22 +14597,20 @@ WEB45.ready.then(ok=>{if(!ok||!WEB45.active())return;
     }
   }
   function toggleOnlineImmersive() {
-    if (onlineImmersiveWanted) { cancelOnlineImmersive(true, true); return; }
+    if (onlineImmersiveWanted) { cancelOnlineImmersive(true, true, false); return; }
     if (!view || !view.game || view.game.phase === 'finished') { flash('Le plein écran est disponible en partie uniquement.', false); return; }
     if (onlineImmersivePending || onlineImmersiveExiting) { flash('La sortie du plein écran est en cours. Réessayez.', false); return; }
     if (onlineImmersiveTextBlocked()) { flash('Plein écran compact indisponible avec le texte agrandi : repassez à la taille normale dans Réglages.', false); return; }
+    const mobile = onlineImmersiveDevice();
+    const dimsOK = window.innerWidth > window.innerHeight && window.innerWidth >= 560 && window.innerHeight >= 320;
+    if (!mobile && !dimsOK) { flash('Espace insuffisant : passez la fenêtre en paysage (largeur ≥ 560 px) pour le plein écran.', false); return; }
     onlineImmersiveWanted = true;
-    if (onlineImmersiveDevice()) {
+    if (mobile) {
       enterOnlineNativeFullscreen().catch(() => { if (onlineImmersiveWanted) flash('Rotation automatique indisponible. Tournez votre téléphone en paysage.', false); });
-      applyOnlineImmersiveLayout();
+      render();
       if (!onlineImmersiveActive()) flash('Tournez votre téléphone en paysage pour le plein écran.', false);
     } else {
-      const ok = applyOnlineImmersiveLayout();
-      if (!ok) {
-        onlineImmersiveWanted = false;
-        updateOnlineImmersiveButton();
-        flash('Espace insuffisant : passez la fenêtre en paysage (largeur ≥ 560 px) pour le plein écran.', false);
-      }
+      render();
     }
   }
 
@@ -14093,7 +14640,7 @@ WEB45.ready.then(ok=>{if(!ok||!WEB45.active())return;
   function closePanel(options) {
     const fromHistory = !!(options && options.fromHistory);
     if (!open) return;
-    cancelOnlineImmersive(true, false);
+    cancelOnlineImmersive(true, false, true);
     if (queue) cancelQueue(false);
     cleanupLobbySocket();
     cleanupSocket();
@@ -14489,9 +15036,15 @@ WEB45.ready.then(ok=>{if(!ok||!WEB45.active())return;
   function render() {
     if (!overlay || !open || !body) return;
     const previousFocus = document.activeElement && body.contains(document.activeElement) ? onlineFocusSelector(document.activeElement) : '';
+    const prevHand = body.querySelector('.hand');
+    const handScroll = prevHand ? prevHand.scrollLeft : 0;
     renderScreen();
-    if (previousFocus) restoreOnlineFocus(previousFocus);
     syncOnlineImmersive();
+    if (handScroll) {
+      const nextHand = body.querySelector('.hand');
+      if (nextHand) nextHand.scrollLeft = handScroll;
+    }
+    if (previousFocus) restoreOnlineFocus(previousFocus);
   }
   function renderScreen() {
     if (!API) {
@@ -15339,7 +15892,14 @@ WEB45.ready.then(ok=>{if(!ok||!WEB45.active())return;
       if (e.key === 'Escape') {
         if (overlay && overlay.classList.contains('online-under-settings')) return;
         e.preventDefault();
-        if (onlineImmersiveWanted) { cancelOnlineImmersive(true, true); return; }
+        const fsInfo = body && body.querySelector('.online-fs-info[open]');
+        if (fsInfo) {
+          fsInfo.open = false;
+          const summary = fsInfo.querySelector('summary');
+          if (summary) summary.focus({ preventScroll: true });
+          return;
+        }
+        if (onlineImmersiveWanted) { cancelOnlineImmersive(true, true, false); return; }
         closePanel();
       }
     });
@@ -15347,7 +15907,7 @@ WEB45.ready.then(ok=>{if(!ok||!WEB45.active())return;
     window.addEventListener('orientationchange', scheduleOnlineImmersiveSync);
     if (window.visualViewport) { try { window.visualViewport.addEventListener('resize', scheduleOnlineImmersiveSync); } catch {} }
     document.addEventListener('fullscreenchange', () => {
-      if (onlineImmersiveOwnFullscreen && !document.fullscreenElement) cancelOnlineImmersive(true, true);
+      if (onlineImmersiveOwnFullscreen && !document.fullscreenElement) cancelOnlineImmersive(true, true, false);
       else if (onlineImmersiveWanted) scheduleOnlineImmersiveSync();
     });
     const syncLocation = (e) => {
@@ -15373,7 +15933,7 @@ WEB45.ready.then(ok=>{if(!ok||!WEB45.active())return;
   window.TECHNOLOGIE_ONLINE = {
     open: openPanel,
     close: closePanel,
-    getState: () => ({ open, view, session, apiBase: API, lobby: { connected: lobby.connected, pseudo: lobby.pseudo, challenges: lobby.challenges }, queue: queue ? { ...queue } : null, screen: local.screen, matchStats: local.matchStats ? { ...local.matchStats } : null, immersive: { wanted: onlineImmersiveWanted, active: onlineImmersiveActive(), ownFullscreen: onlineImmersiveOwnFullscreen, ownLock: onlineImmersiveOwnLock } }),
+    getState: () => ({ open, view, session, apiBase: API, lobby: { connected: lobby.connected, pseudo: lobby.pseudo, challenges: lobby.challenges }, queue: queue ? { ...queue } : null, screen: local.screen, matchStats: local.matchStats ? { ...local.matchStats } : null, immersive: { wanted: onlineImmersiveWanted, active: onlineImmersiveActive(), ownFullscreen: onlineImmersiveOwnFullscreen, ownLock: onlineImmersiveOwnLock, mode: body && body.classList.contains('online-fs-b') ? 'b' : (body && body.classList.contains('online-fs-a') ? 'a' : '') } }),
   };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
   else boot();
