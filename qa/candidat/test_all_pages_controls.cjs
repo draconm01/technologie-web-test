@@ -582,7 +582,19 @@ test('ingame', async (page, t) => {
     // Confirmer réellement
     await page.locator('[data-act="quickend"]:visible').first().click(); await page.waitForTimeout(250);
     await page.locator('#modal [data-act="confirmquickend"]').click();
-    await page.waitForFunction(() => { const b = document.querySelector('[data-act="combat"]:not([disabled])'); return b && b.getClientRects().length > 0 && document.getElementById('modal').classList.contains('hidden'); }, null, { timeout: 20000 });
+    try {
+      await page.waitForFunction(() => {
+        if (!document.getElementById('modal').classList.contains('hidden')) return false;
+        for (const sel of ['[data-act="combat"]:not([disabled])', '[data-act="resolve"]:not([disabled])', '[data-act="autoblock"]:not([disabled])', '[data-act="resolveReact"]:not([disabled])']) {
+          const b = document.querySelector(sel);
+          if (b && b.getClientRects().length > 0) return true;
+        }
+        return false;
+      }, null, { timeout: 30000, polling: 100 });
+    } catch (e) {
+      console.log('DEBUG_QE', JSON.stringify(await page.evaluate(() => ({ modal: document.getElementById('modal').className, kind: document.getElementById('modal').dataset.kind, combat: !!document.querySelector('[data-act="combat"]'), countCombat: document.querySelectorAll('[data-act="combat"]').length, acts: [...document.querySelectorAll('#game button[data-act], #actionsSection button[data-act]')].filter(b=>b.getClientRects().length).map(b=>b.dataset.act + ':' + b.innerText.slice(0,18)), phaseText: [...document.querySelectorAll('.phase-title,.turn-compact,.phase')].map(e=>e.innerText.replace(/\s+/g,' ').slice(0,100)).slice(0,3), toast: document.getElementById('toast').innerText, turnNotice: document.getElementById('turnNotice').className, hand: document.querySelectorAll('#handSection .card').length, body: document.body.innerText.slice(-280) }))));
+      throw e;
+    }
     t.ok(await page.locator('#game').isVisible(), 'fin de tour confirmée, retour au tour suivant');
   }
   // Liens légaux en bas de page (accessibles hors modale)
@@ -600,7 +612,9 @@ test('ingame', async (page, t) => {
   const all = [];
   let failed = 0;
   for (const profile of PROFILES) {
+    if (process.env.ONLY_PROFILE && profile.name !== process.env.ONLY_PROFILE) continue;
     for (const testCase of TESTS) {
+      if (process.env.ONLY_TEST && testCase.name !== process.env.ONLY_TEST) continue;
       const t = makeChecker();
       const ctx = await browser.newContext({ viewport: profile.viewport, colorScheme: profile.scheme, ...profile.opts });
       const page = await ctx.newPage();

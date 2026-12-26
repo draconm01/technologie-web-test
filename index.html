@@ -8166,7 +8166,48 @@ html body.ux1-immersive #ux1Title .phase-title{white-space:normal;line-height:1.
 html body.ux1-immersive #ux1Title .turn-compact{gap:3px}
 html body.ux1-immersive #ux1Title .turn-compact span{padding-inline:3px}
 </style>
-<style id="candidat-ux-capacites">
+<style id="ui-normalisation-pages">
+/* Socle normalisé des pages (contrat : SPEC_INTERFACE_PAGES.md) — tokens et composants partagés. */
+:root{
+ --ui-space-1:4px;--ui-space-2:8px;--ui-space-3:12px;--ui-space-4:16px;--ui-space-5:24px;
+ --ui-radius-sm:8px;--ui-radius-md:10px;--ui-radius-lg:12px;--ui-radius-modal:18px;
+ --ui-tap-min:44px;--ui-font-ui:system-ui,-apple-system,"Segoe UI",sans-serif;
+ --ui-field-radius:var(--ui-radius-md);--ui-field-min-h:var(--ui-tap-min);
+ --ui-field-bg:#0a1d2a;--ui-field-border:#456c82;--ui-field-text:#e8f7ff;--ui-field-placeholder:#9fbace;
+ --ui-z-board:1;--ui-z-sublayer:4;--ui-z-modal:10000;--ui-z-toast:10010;--ui-z-longpress:10020;--ui-z-turn-notice:10030;--ui-z-tutorial:11000;--ui-z-cue:11020;--ui-z-quality:2147483000;--ui-z-online:2147483600;
+}
+html[data-theme-effective="light"]{
+ --ui-field-bg:#f8fbfd;--ui-field-border:#bfd2dc;--ui-field-text:#17384e;--ui-field-placeholder:#5b7484;
+}
+/* Couches : une seule échelle de z-index documentée. */
+#modal.overlay,.overlay{z-index:var(--ui-z-modal);}
+html body .home-secondary-layer{z-index:var(--ui-z-sublayer);}
+html body #toast{z-index:var(--ui-z-toast);}
+html body .longpress-zoom{z-index:var(--ui-z-longpress);}
+html body #turnNotice{z-index:var(--ui-z-turn-notice);}
+html body #tech37-training{z-index:var(--ui-z-tutorial);}
+html body .qa-catalog-overlay{z-index:var(--ui-z-quality);}
+html body #onlineOverlay{z-index:var(--ui-z-online);}
+/* Champs texte, recherche et sélecteurs : même surface, même hauteur tactile, même focus. */
+#codexSearch,#builderSearch,#builderKind,#builderSort,#qaTestSearch,#onlineCodeInput,
+#modal input[type="search"],#modal select,.qa-catalog-overlay input[type="search"],#onlineOverlay input[type="text"]{
+ min-height:var(--ui-field-min-h);
+ border:1px solid var(--ui-field-border);
+ border-radius:var(--ui-field-radius);
+ background:var(--ui-field-bg);
+ color:var(--ui-field-text);
+ font-family:var(--ui-font-ui);
+ font-size:14px;
+ padding:10px 12px;
+}
+#codexSearch::placeholder,#builderSearch::placeholder,#qaTestSearch::placeholder,#onlineCodeInput::placeholder{color:var(--ui-field-placeholder);opacity:1;}
+#techAudioVolume,#techMusicVolume{accent-color:var(--cyan);min-height:24px;vertical-align:middle;}
+#onlineAllowAi,#skipAttackConfirmation,#skipDefenseConfirmation{width:20px;height:20px;accent-color:var(--cyan);}
+#backupImportFile{font:inherit;color:var(--ui-field-text);max-width:100%;}
+/* Focus visible commun à tous les contrôles interactifs. */
+html body input:focus-visible,html body select:focus-visible,html body textarea:focus-visible,html body summary:focus-visible,html body a[href]:focus-visible{outline:3px solid var(--gold);outline-offset:2px;}
+html body .modal-close-x{min-width:var(--ui-tap-min);min-height:var(--ui-tap-min);}
+</style><style id="candidat-ux-capacites">
 /* Fenêtre de capacité : titre et bouton « ✕ Fermer » standard sur la même ligne ; le bouton est remonté au niveau du kicker.
    Le bouton réutilise le composant standard .btn.sm.secondary-page-close-title. */
 .ability-info-dialog .ability-info-heading{flex:1 1 auto;min-width:0;}

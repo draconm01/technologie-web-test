@@ -1,0 +1,122 @@
+# TECHNOLOGIE — Spécification du socle d'interface et de normalisation des pages
+
+Version 1.0 — 26 décembre 2026. Ce document formalise le contrat commun aux pages de l'application et la première vague de normalisation. Il ne modifie aucune règle de jeu, sauvegarde, ni le protocole en ligne.
+
+## 1. Objet et non-objectifs
+
+**Objet** : rendre explicites les zones, tokens, couches, champs, états et règles d'accessibilité partagés par toutes les pages, puis faire converger leur présentation vers ce socle.
+
+**Non-objectifs** : refonte graphique, changement de framework, modification du moteur autoritaire, du catalogue officiel de tests ou des règles d'équilibrage.
+
+## 2. Inventaire des surfaces
+
+| Surface | Conteneur / point d'entrée | Fermeture |
+|---|---|---|
+| Accueil | `.home-modal` / `.home-menu` | Accueil permanent (pas de croix de fermeture) |
+| Pages secondaires (Nouvelle partie, Guide, Encyclopédie, Atelier, Sauvegardes, Découvrir, Tutoriels, Règles, Réglages, Charte des couleurs) | `.home-secondary-layer .secondary-page-modal` | croix `.modal-close-x` |
+| Encyclopédie — fiche détaillée | `.encyclopedia.codex-detail` | `codexback` puis `codexhome` |
+| Qualité & développement | `.qa-catalog-overlay .qa-catalog-modal` | croix `.modal-close-x` |
+| Panneau en ligne | `#onlineOverlay` | `.online-close-x` |
+| Confirmation d'attaque/défense/fin de tour | `#modal .attack-dialog` | `cancel*` / boutons dédiés |
+| Fiche de carte / capacité | `#modal .info-card-modal`, `.ability-info-dialog` | `.modal-close-x` / boutons dédiés |
+| Plateau de jeu | `#game` dans `.wrap` | en-tête Accueil / Nouvelle partie |
+| Tutoriels interactifs | `#tech37-training` + cibles | bouton Quitter/Terminer du panneau |
+| Pages légales | `#modal .legal-doc` | croix `.modal-close-x` |
+
+## 3. Tokens (`style#ui-normalisation-pages`)
+
+### Espacement et formes
+- Espacements : `--ui-space-1` 4 px, `--ui-space-2` 8 px, `--ui-space-3` 12 px, `--ui-space-4` 16 px, `--ui-space-5` 24 px.
+- Rayons : `--ui-radius-sm` 8 px, `--ui-radius-md` 10 px, `--ui-radius-lg` 12 px, `--ui-radius-modal` 18 px.
+- Cible tactile : `--ui-tap-min` **44 px**. La croix de fermeture `.modal-close-x` a une cible minimale 44×44 px.
+- Police d'interface : `--ui-font-ui` (`system-ui, -apple-system, "Segoe UI", sans-serif`).
+
+### Champs
+- Surface : `--ui-field-bg`, bordure `--ui-field-border`, texte `--ui-field-text`, placeholder `--ui-field-placeholder`.
+- Mode sombre par défaut : fond `#0a1d2a`, bordure `#456c82`, texte `#e8f7ff`, placeholder `#9fbace`.
+- Thème clair (`html[data-theme-effective="light"]`) : fond `#f8fbfd`, bordure `#bfd2dc`, texte `#17384e`, placeholder `#5b7484`.
+- Hauteur minimale `--ui-field-min-h` = 44 px ; rayon `--ui-field-radius` = 10 px ; texte 14 px ; padding 10×12 px.
+
+### Échelle z-index
+Les valeurs existantes sont conservées pour éviter toute régression, mais deviennent des tokens uniques :
+
+| Token | Valeur | Usage |
+|---|---|---|
+| `--ui-z-board` | 1 | contenu du plateau |
+| `--ui-z-sublayer` | 4 | `.home-secondary-layer` dans l'overlay |
+| `--ui-z-modal` | 10000 | `#modal.overlay`, `.overlay` |
+| `--ui-z-toast` | 10010 | `#toast` |
+| `--ui-z-longpress` | 10020 | `.longpress-zoom` |
+| `--ui-z-turn-notice` | 10030 | `#turnNotice` |
+| `--ui-z-tutorial` | 11000 | `#tech37-training` |
+| `--ui-z-cue` | 11020 | bulles de guidage (`#tech37-*-cue`) |
+| `--ui-z-quality` | 2147483000 | `.qa-catalog-overlay` |
+| `--ui-z-online` | 2147483600 | `#onlineOverlay` |
+
+Toute nouvelle couche doit réutiliser un de ces tokens ; aucune valeur `z-index` arbitraire n'est admise sans mise à jour de ce tableau.
+
+## 4. Contrat des champs et contrôles de formulaire
+
+Champs normalisés par la vague 1 : `#codexSearch`, `#builderSearch`, `#builderKind`, `#builderSort`, `#qaTestSearch`, `#onlineCodeInput`, plus tout `input[type=search]` ou `select` dans `#modal`/`.qa-catalog-overlay` et `input[type=text]` dans `#onlineOverlay`.
+
+- Même surface, rayon 10 px, hauteur ≥ 44 px, texte 14 px dans les deux thèmes.
+- Focus visible : contour 3 px `var(--gold)` décalé de 2 px, commun aux boutons, champs, sélecteurs, `details/summary` et liens.
+- Cases à cocher (`#onlineAllowAi`, `#skipAttackConfirmation`, `#skipDefenseConfirmation`) : 20×20 px, `accent-color: var(--cyan)`.
+- Curseurs `#techAudioVolume`, `#techMusicVolume` : `accent-color: var(--cyan)`, hauteur minimale 24 px.
+- Champ fichier `#backupImportFile` : police héritée, largeur limitée au conteneur.
+- **Nom accessible obligatoire** : `aria-label`, `title`, label englobant ou `label[for]` non vide.
+- Toute nouvelle recherche ou sélecteur doit utiliser un de ces contrôles ou être ajouté au présent contrat et à `qa/candidat/test_interface_contract.cjs`.
+
+## 5. Contrat de défilement et de guidage
+
+- Bureau : défilement du document ; mobile : conteneur `.wrap` (le document est en `overflow:hidden`).
+- Les helpers de tutoriel (`trainingScroller`, `trainingScrollBy`, `trainingFitDelta`) concentrent le choix du conteneur et la marge au-dessus de `.quicknav`.
+- Un panneau de tutoriel collant reste la limite haute ; une cible ne doit jamais être sous le panneau ou sous `.quicknav` après stabilisation.
+- La fenêtre de réaction (`beginReaction`) ne déclenche pas son défilement fluide lorsqu'un panneau `#tech37-training` est présent.
+- Les bulles de guidage sont ancrées au coin du bouton, à l'intérieur de la carte, ou à côté du badge de capacité ; une bulle ne doit pas recouvrir un texte explicatif.
+- Toute nouvelle page à défilement interne doit exposer son conteneur réel ou utiliser un helper existant.
+
+## 6. Composants et états
+
+- **Boutons** : `.btn` (secondaire), `.btn.gold` (action principale), `.btn.primary`, `.btn.danger`, `.btn.sm`. Cible tactile minimale 44 px pour les actions principales et les croix.
+- **Cartes** : `.card` (main, 3 modes Compact/Normal/Confort), `.terrain-card` (plateau, états `attack-ready`, `target`, `tapped`, `arrival-locked`, `marked`), `.codex` tuiles, `.training-hub-card`, `.online-challenge-item`.
+- **Panneaux** : `.glass`, `.setting-card`, `.builder-toolbar`, `.qa-catalog-modal`, `.home-secondary-layer .secondary-page-modal`.
+- **États** : sélection via `aria-pressed` / `.active` / `.selected` ; capacité `aria-expanded` ; dialogues `aria-modal="true"` et rôle `dialog` ; arrière-plan `inert` quand une modale est ouverte.
+- **Fermeture** : croix unique `.modal-close-x` (44×44, libellé accessible) ; Échap et clic sur le voile quand prévu ; jamais de fermeture implicite d'une page sans retour à l'accueil ou à la page précédente.
+
+## 7. Accessibilité
+
+- Chaque contrôle interactif a un nom accessible et un état lisible (`aria-pressed`, `aria-expanded`, `aria-selected`, `role=option`).
+- Focus visible sur tous les contrôles ; le focus est restauré après fermeture d'une modale ou d'un tutoriel.
+- L'arrière-plan est inerte pendant une modale (`#modal` / `.wrap`), et redevient actif à la fermeture.
+- Les textes ne doivent pas être masqués par un panneau, une bulle ou la navigation basse aux largeurs testées (390×844, 360×640, 1366×900).
+
+## 8. Vague de normalisation appliquée (socle v1)
+
+| Vague | Périmètre | État |
+|---|---|---|
+| 0. Contrat | ce document + suite de contrat d'interface | fait |
+| 1. Socle | tokens, z-index, champs/recherches/sélecteurs, focus, croix, cases/curseurs | fait |
+| 2. Formulaires | Encyclopédie, Atelier, Qualité, En ligne, Réglages, Sauvegardes | normalisé v1 (mêmes tokens) |
+| 3. Consultation | Guide, Encyclopédie, Règles, Découvrir, Charte, pages légales | conforme au socle (contrôles existants) |
+| 4. Gestion | Nouvelle partie, Atelier, Sauvegardes, Réglages, Qualité | conforme au socle |
+| 5. Jeu/tutoriels | plateau, main, barres, modales de confirmation, 6 tutoriels | contrôles validés ; normalisation visuelle progressive |
+| 6. Multijoueur | panneau en ligne, salon privé, file rapide, défis, partie en ligne | panneau en ligne déjà à 44 px/rayon 10 ; contrôles validés |
+
+## 9. Vérifications obligatoires
+
+- `qa/candidat/test_interface_contract.cjs` : tokens, hiérarchie z-index, styles de champs, labels accessibles, croix, focus et panneau tutoriel (3 profils).
+- `qa/candidat/test_all_pages_controls.cjs` : 26 parcours, 662 vérifications.
+- `qa/candidat/audit_tutoriels.cjs` : 30 parcours, 215 étapes, 0 alerte.
+- `qa/candidat/test_tuto2.cjs` : 25/25 étapes.
+- Suite publique : 127/127 + smoke 2/2 ; `test_close_buttons.cjs` 39/39 ; `test_version_catalog.cjs` 16/16 ; `test_quality_scroll.cjs` 5/5 ; `test_energy_grayscale.cjs` 4/4 ; tests Worker `qa/candidat`/`online-worker/test`.
+
+## 10. Checklist pour toute nouvelle page ou composant
+
+1. Réutiliser les tokens (`--ui-*`) et aucun z-index littéral hors échelle.
+2. Utiliser la croix unique `.modal-close-x` avec libellé accessible.
+3. Tout champ a un nom accessible, une hauteur ≥ 44 px et le focus visible.
+4. Vérifier le défilement dans `.wrap` et la marge au-dessus de `.quicknav` sur 360×640 et 390×844.
+5. Vérifier que textes, titres et bulles ne se chevauchent pas sur bureau/mobile clair/sombre.
+6. Ajouter la page au scénario `qa/candidat/test_all_pages_controls.cjs` et au contrat si nouveau champ/token.
+7. Rejouer le contrat d'interface, les recettes pages/tutoriels et la non-régression publique.

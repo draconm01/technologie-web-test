@@ -20,15 +20,19 @@ $env:QA_BASE_URL = "https://draconm01.github.io/technologie-web-test/index.html"
 
 | Script | Rôle | Résultat attendu |
 |---|---|---|
+| `test_interface_contract.cjs` | Contrat d'interface : tokens `--ui-*`, hiérarchie z-index, styles normalisés des champs, noms accessibles, croix 44×44, focus visible, panneau tutoriel. 3 profils (bureau clair/sombre, mobile clair). | `3/3` profils, `330` vérifications |
 | `test_all_pages_controls.cjs` | Toutes les pages, modales, boutons et champs : accueil, nouvelle partie, guide, encyclopédie, atelier des decks, sauvegardes, découverte, centre de tutoriels, règles, réglages, qualité, charte des couleurs, partie en cours, pages légales. Bureau 1366×900 et mobile 390×844. | `26/26` parcours, `662` vérifications, 0 erreur JS |
 | `audit_tutoriels.cjs` | Audit géométrique des 6 tutoriels interactifs (30 parcours : 6 modules × 5 profils) : cible visible, indice, recouvrement panneau, `elementFromPoint`, clic souris réel. | `30/30` parcours, `215` étapes, 0 blocage, 0 alerte |
 | `test_tuto2.cjs` | Recette ciblée du tutoriel 2 « Attaquer » (5 étapes × 5 profils) avec clics réels et progression. | `25/25` étapes |
 
 ```powershell
+node qa/candidat/test_interface_contract.cjs
 node qa/candidat/test_all_pages_controls.cjs
 node qa/candidat/audit_tutoriels.cjs
 node qa/candidat/test_tuto2.cjs
 ```
+
+Le contrat est décrit dans `SPEC_INTERFACE_PAGES.md` (tokens, z-index, champs, défilement, accessibilité, checklist nouvelle page).
 
 Sorties :
 - résultats JSON écrits à côté des scripts (`tests_pages_controles_resultats.json`, `audit_tutoriels_resultats.json`, `tuto2_resultats.json`) ;
