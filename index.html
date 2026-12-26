@@ -9125,6 +9125,16 @@ html.online-immersive #onlineOverlay :is(button, summary, [tabindex]):focus-visi
   outline: 2px solid var(--gold, #f5ce70) !important; outline-offset: -3px !important;
 }
 
+/* Barre d'action de carte : neutraliser le positionnement flottant hérité (centrage fixe). */
+html body.ux1-immersive #phaseSection .card-action-bar {
+  position: static !important;
+  left: auto !important;
+  right: auto !important;
+  top: auto !important;
+  bottom: auto !important;
+  transform: none !important;
+}
+
 /* ----- Écrans courts (mobiles paysage) : ceintures côte à côte, cartes plus lisibles ----- */
 @media (max-height: 560px) and (orientation: landscape) {
   html body.ux1-immersive #game,
@@ -9170,6 +9180,34 @@ html.online-immersive #onlineOverlay :is(button, summary, [tabindex]):focus-visi
   html.online-immersive #onlineOverlay .online-body.online-fs-b .online-phase .online-phase-actions [data-online-action="end-turn"] { margin-left: 0 !important; margin-top: auto !important; }
   html body.ux1-immersive #phaseSection .ux1-end { max-width: none !important; }
   html body.ux1-immersive #phaseSection .ux1-end button { width: 100% !important; }
+  /* Barre d'action de carte en plein écran mobile : garder tous les boutons visibles
+     (y compris « Fiche », masqué sous 750 px en mode normal) et les laisser passer à la
+     ligne dans la colonne étroite, sans bouton caché de taille nulle dans la rangée. */
+  html body.ux1-immersive #phaseSection .card-action-bar {
+    flex-wrap: wrap !important;
+    white-space: normal !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    height: auto !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+    left: auto !important;
+    right: auto !important;
+    top: auto !important;
+    bottom: auto !important;
+    transform: none !important;
+    box-sizing: border-box !important;
+  }
+  html body.ux1-immersive #phaseSection .card-action-bar .card-action-extra {
+    display: flex !important;
+    gap: 4px !important;
+  }
+  html body.ux1-immersive #phaseSection .card-action-bar .card-action-buttons {
+    flex-wrap: wrap !important;
+  }
+  html body.ux1-immersive #phaseSection .card-action-bar .card-action-info {
+    display: none !important;
+  }
 
   /* Cartes réduites de moitié : hauteur et largeur moitié, tout le contenu suit en cqw.
      Plancher 70 px (45 × 70 px) : le contrôle de géométrie du plein écran solo exige des
