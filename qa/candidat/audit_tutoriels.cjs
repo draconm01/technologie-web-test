@@ -1,0 +1,215 @@
+// Audit géométrique et visuel des 6 tutoriels interactifs (desktop + mobile, clair + sombre).
+// Pour chaque étape : cible active, indice visuel, recouvrement éventuel par le panneau, clic souris réel.
+const path = require('path');
+const fs = require('fs');
+const os = require('os');
+const { chromium } = require('./_playwright.cjs');
+const CHROME = process.env.CHROME_PATH || 'C:/Program Files/Google/Chrome/Application/chrome.exe';
+const BASE = process.env.QA_BASE_URL || 'http://127.0.0.1:8006/index.html';
+const OUT = process.env.SHOT_DIR || path.join(os.tmpdir(), 'technologie-audit-tutoriels');
+fs.mkdirSync(OUT, { recursive: true });
+
+const PROFILES = [
+  { name: 'desktop', viewport: { width: 1366, height: 768 }, opts: {}, scheme: 'light', shots: true },
+  { name: 'desktopDark', viewport: { width: 1366, height: 768 }, opts: {}, scheme: 'dark', shots: false },
+  { name: 'mobile390', viewport: { width: 390, height: 844 }, opts: { isMobile: true, hasTouch: true, deviceScaleFactor: 1 }, scheme: 'light', shots: true },
+  { name: 'mobile390Dark', viewport: { width: 390, height: 844 }, opts: { isMobile: true, hasTouch: true, deviceScaleFactor: 1 }, scheme: 'dark', shots: false },
+  { name: 'mobile360', viewport: { width: 360, height: 640 }, opts: { isMobile: true, hasTouch: true, deviceScaleFactor: 1 }, scheme: 'light', shots: true }
+];
+const MODULES = [
+  { id: 'first-steps', prefix: null, finish: 'trainingfinish', done: 'done' },
+  { id: 'attack', prefix: 'attack', finish: 'attacktrainingfinish', done: 'attack-done' },
+  { id: 'defense', prefix: 'defense', finish: 'defensetrainingfinish', done: 'defense-done' },
+  { id: 'abilities', prefix: 'abilities', finish: 'abilitiestrainingfinish', done: 'abilities-done' },
+  { id: 'technology', prefix: 'technology', finish: 'technologytrainingfinish', done: 'technology-done' },
+  { id: 'full-game', prefix: 'fullgame', finish: 'fullgametrainingfinish', done: 'fullgame-done' }
+];
+
+async function inspect(page) {
+  return page.evaluate(() => {
+    const rect = (el) => { if (!el) return null; const r = el.getBoundingClientRect(); return { x: Math.round(r.x), y: Math.round(r.y), right: Math.round(r.right), bottom: Math.round(r.bottom), w: Math.round(r.width), h: Math.round(r.height) }; };
+    const overlap = (a, b) => a && b ? Math.max(0, Math.min(a.right, b.right) - Math.max(a.x, b.x)) * Math.max(0, Math.min(a.bottom, b.bottom) - Math.max(a.y, b.y)) : 0;
+    const visible = (el) => { if (!el) return false; const cs = getComputedStyle(el), r = el.getBoundingClientRect(); return cs.display !== 'none' && cs.visibility !== 'hidden' && r.width > 0 && r.height > 0; };
+    const sels = ['.tech37c-focus', '.tech37c-focus-card', '.tech37-defense-focus-card', '.tech37-fullgame-focus-card', '.tech37-ability-control-focus', '.tech37-technology-focus', '.tech37-right-focus'];
+    let target = null, targetClass = null;
+    for (const s of sels) { const el = document.querySelector(s); if (el) { target = el; targetClass = s; break; } }
+    const panel = document.getElementById('tech37-training');
+    const pr = rect(panel), tr = rect(target);
+    const hit = target ? document.elementFromPoint((tr.x + tr.right) / 2, (tr.y + tr.bottom) / 2) : null;
+    const hitInside = !!(target && hit && (hit === target || target.contains(hit)));
+    const hitDesc = hit ? hit.tagName + '.' + String(hit.className).slice(0, 46) + (hit.dataset?.act ? '[' + hit.dataset.act + ']' : '') : null;
+    const cues = [...document.querySelectorAll('[id^="tech37-"][id$="-cue"]')].filter(visible).map(el => ({ id: el.id, text: el.textContent, rect: rect(el), overlapPanel: overlap(pr, rect(el)) }));
+    const after = target ? getComputedStyle(target, '::after') : null;
+    const cs = target ? getComputedStyle(target) : null;
+    const ring = target?.querySelector('.tech37-attack-focus-ring,.tech37-defense-focus-ring,.tech37-fullgame-focus-ring') || null;
+    const ringBorder = ring ? getComputedStyle(ring).border : null;
+    // modale ouverte : bouton de fermeture visible
+    const modal = document.getElementById('modal');
+    let modalClose = null, modalInfo = null;
+    if (modal && visible(modal)) {
+      const cands = [...modal.querySelectorAll('.modal-close-x, [data-act="close"]')].filter(visible);
+      const close = cands.find(el => { const r = el.getBoundingClientRect(); const h = document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2); return h && (h === el || el.contains(h)); }) || cands[0] || null;
+      if (close) {
+        const cr = rect(close);
+        const ch = document.elementFromPoint((cr.x + cr.right) / 2, (cr.y + cr.bottom) / 2);
+        modalClose = { rect: cr, act: close.dataset.act || '', cls: String(close.className), hitDesc: ch ? ch.tagName + '.' + String(ch.className).slice(0, 40) : null, hitOk: !!(ch && (ch === close || close.contains(ch))), overlapPanel: overlap(pr, cr) };
+      }
+      modalInfo = { kind: modal.dataset.kind || '', panel: rect(modal.querySelector('.modal')) };
+    }
+    return {
+      trainingStep: document.body.dataset.trainingStep || null,
+      panel: pr,
+      target: tr,
+      targetClass,
+      targetAct: target?.dataset?.act || null,
+      targetUid: target?.dataset?.uid || null,
+      targetTeam: target?.dataset?.team || null,
+      targetText: (target?.innerText || '').replace(/\s+/g, ' ').trim().slice(0, 70),
+      targetClassFull: target ? String(target.className) : null,
+      targetInViewport: tr ? tr.x >= 0 && tr.y >= 0 && tr.right <= innerWidth && tr.bottom <= innerHeight : null,
+      overlapPanel: overlap(pr, tr),
+      hitInside,
+      hitDesc,
+      outline: cs ? cs.outline : null,
+      boxShadow: cs ? cs.boxShadow : null,
+      ring: ringBorder,
+      afterContent: after ? after.content : null,
+      afterTop: after ? after.top : null,
+      afterRight: after ? after.right : null,
+      cues,
+      modalClose,
+      modalInfo,
+      innerW: innerWidth, innerH: innerHeight,
+      scrollY: Math.round(scrollY)
+    };
+  });
+}
+
+async function targetPoint(page, kind) {
+  return page.evaluate((kind) => {
+    const visible = (el) => { if (!el) return false; const cs = getComputedStyle(el), r = el.getBoundingClientRect(); return cs.display !== 'none' && cs.visibility !== 'hidden' && r.width > 0 && r.height > 0; };
+    let el = null;
+    if (kind === 'close') {
+      const modal = document.getElementById('modal');
+      const cands = modal ? [...modal.querySelectorAll('.modal-close-x, [data-act="close"]')].filter(visible) : [];
+      el = cands.find(x => { const r = x.getBoundingClientRect(); const h = document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2); return h && (h === x || x.contains(h)); }) || cands[0] || null;
+    } else {
+      for (const s of ['.tech37c-focus', '.tech37c-focus-card', '.tech37-defense-focus-card', '.tech37-fullgame-focus-card', '.tech37-ability-control-focus', '.tech37-technology-focus', '.tech37-right-focus']) {
+        const q = document.querySelector(s); if (q) { el = q; break; }
+      }
+    }
+    if (!el) return null;
+    const r = el.getBoundingClientRect();
+    return { x: r.x + r.width / 2, y: r.y + r.height / 2, w: r.width, h: r.height, text: (el.innerText || '').replace(/\s+/g, ' ').slice(0, 50), sel: kind === 'close' ? 'close' : String(el.className).slice(0, 50) };
+  }, kind);
+}
+
+function signature(s) {
+  return [s.trainingStep, s.targetClass, s.targetAct, s.targetUid, s.targetTeam, s.targetText, s.modalClose ? 'modal' : '', s.modalInfo?.kind || ''].join('|');
+}
+
+async function runModule(browser, profile, mod) {
+  const ctx = await browser.newContext({ viewport: profile.viewport, colorScheme: profile.scheme, ...profile.opts });
+  const page = await ctx.newPage();
+  const errors = [];
+  page.on('pageerror', (e) => errors.push(e.message));
+  page.on('console', (m) => { if (m.type() === 'error' && !/favicon|Failed to load resource/.test(m.text())) errors.push(m.text()); });
+  const res = { module: mod.id, profile: profile.name, steps: [], blocked: [], completed: false, errors };
+  try {
+    await page.goto(BASE, { waitUntil: 'load' });
+    await page.locator('.home-modal .home-menu').waitFor({ state: 'visible', timeout: 20000 });
+    await page.locator('[data-act="traininghub"]').click();
+    await page.locator(`.training-hub-list [data-act="trainingmodule"][data-id="${mod.id}"]`).click();
+    if (mod.prefix) await page.waitForFunction((p) => (document.body.dataset.trainingStep || '').startsWith(p + '-'), mod.prefix, { timeout: 8000 });
+    else await page.waitForFunction(() => document.body.dataset.trainingStep !== undefined, null, { timeout: 8000 });
+    await page.waitForTimeout(850);
+    let guard = 0;
+    while (guard++ < 25) {
+      const s = await inspect(page);
+      const tag = `${profile.name}_${mod.id}_${String(res.steps.length).padStart(2, '0')}_${s.trainingStep}`;
+      // Captures pour inspection visuelle
+      if (profile.shots || (s.overlapPanel > 0 || (s.target && !s.hitInside) || (s.modalClose && !s.modalClose.hitOk))) {
+        try { await page.screenshot({ path: path.join(OUT, `audit_${tag}.png`) }); } catch {}
+      }
+      const flags = [];
+      if (s.target) {
+        if (s.overlapPanel > 0) flags.push('TARGET_UNDER_PANEL');
+        if (!s.hitInside) flags.push('TARGET_HIT_OUTSIDE:' + s.hitDesc);
+        if (!s.targetInViewport) flags.push('TARGET_OUT_OF_VIEWPORT');
+        const hasRing = !!s.ring && /solid|dashed|double/.test(s.ring) && !/0px/.test(s.ring);
+        const hasOutline = !!s.outline && !/none/.test(s.outline) && !/^0px/.test(s.outline);
+        const hasAfter = !!s.afterContent && s.afterContent !== 'none' && s.afterContent !== 'normal' && s.afterContent !== '""';
+        const hasCue = s.cues.length > 0;
+        const visual = hasRing || hasOutline || hasAfter || hasCue;
+        if (!visual) flags.push('NO_VISUAL_CUE');
+        for (const c of s.cues) { if (c.overlapPanel > 0) flags.push('CUE_UNDER_PANEL:' + c.id); }
+      }
+      if (s.modalClose && !s.target && (!s.modalClose.hitOk || s.modalClose.overlapPanel > 0)) flags.push('MODAL_CLOSE_BLOCKED');
+      res.steps.push({ label: tag, flags, step: s });
+      // Condition de fin
+      const isDone = s.trainingStep === mod.done;
+      if (isDone) { res.completed = true; break; }
+      const kind = s.target ? 'target' : (s.modalClose ? 'close' : 'target');
+      const pt = await targetPoint(page, kind);
+      if (!pt) { res.blocked.push({ reason: 'NO_ACTION_TARGET', step: s.trainingStep }); break; }
+      const before = signature(s);
+      let clicked = false, realError = null;
+      // Clic souris réel au centre visible
+      try {
+        if (pt.x >= 0 && pt.y >= 0 && pt.x <= profile.viewport.width && pt.y <= profile.viewport.height) {
+          await page.mouse.click(pt.x, pt.y);
+          clicked = true;
+        } else realError = 'point hors fenêtre';
+      } catch (e) { realError = e.message.slice(0, 120); }
+      await page.waitForTimeout(520);
+      let after = await inspect(page);
+      if (signature(after) === before) {
+        // Le clic réel n'a pas progressé : noter le blocage puis poursuivre par clic DOM pour auditer la suite.
+        res.blocked.push({ reason: 'REAL_CLICK_NO_PROGRESS', step: s.trainingStep, target: pt.text, flags, realError });
+        const okFallback = await page.evaluate((kind) => {
+          const visible = (el) => { if (!el) return false; const cs = getComputedStyle(el), r = el.getBoundingClientRect(); return cs.display !== 'none' && cs.visibility !== 'hidden' && r.width > 0 && r.height > 0; };
+          let el = null;
+          if (kind === 'close') { const modal = document.getElementById('modal'); el = modal ? [...modal.querySelectorAll('[data-act="close"]')].filter(visible)[0] || null : null; }
+          else { for (const s of ['.tech37c-focus', '.tech37c-focus-card', '.tech37-defense-focus-card', '.tech37-fullgame-focus-card', '.tech37-ability-control-focus', '.tech37-technology-focus']) { const q = document.querySelector(s); if (q) { el = q; break; } } }
+          if (!el) return false; el.click(); return true;
+        }, kind);
+        if (!okFallback) { res.blocked.push({ reason: 'NO_FALLBACK_TARGET', step: s.trainingStep }); break; }
+        await page.waitForTimeout(650);
+        after = await inspect(page);
+        if (signature(after) === before) { res.blocked.push({ reason: 'NO_PROGRESS_AFTER_FALLBACK', step: s.trainingStep }); break; }
+      }
+      // digérer un éventuel 2e temps (ex. fermeture de modale)
+      await page.waitForTimeout(180);
+    }
+    // Vérifier que le bouton Terminer est présent et réellement cliquable en fin de module
+    if (res.completed) {
+      const fin = await page.evaluate((act) => {
+        const b = document.querySelector(`[data-act="${act}"]`); if (!b) return null; const r = b.getBoundingClientRect(); const h = document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2); return { rect: { x: Math.round(r.x), y: Math.round(r.y), w: Math.round(r.width), h: Math.round(r.height) }, hitOk: !!(h && (h === b || b.contains(h))), text: b.innerText };
+      }, mod.finish);
+      res.finish = fin;
+      if (!fin || !fin.hitOk) res.blocked.push({ reason: 'FINISH_BUTTON_BLOCKED', detail: fin });
+    }
+  } catch (e) {
+    res.blocked.push({ reason: 'EXCEPTION', message: String(e.message || e).slice(0, 300) });
+  }
+  await ctx.close();
+  return res;
+}
+
+(async () => {
+  const browser = await chromium.launch({ executablePath: CHROME, headless: true, args: ['--autoplay-policy=no-user-gesture-required'] });
+  const all = [];
+  for (const profile of PROFILES) {
+    for (const mod of MODULES) {
+      const r = await runModule(browser, profile, mod);
+      all.push(r);
+      const flagged = r.steps.flatMap(s => s.flags.map(f => s.label + ':' + f));
+      console.log(`${profile.name} ${mod.id}: ${r.completed ? 'OK' : 'INCOMPLET'} steps=${r.steps.length} flags=${flagged.length} blocked=${r.blocked.length}${flagged.length ? ' -> ' + flagged.slice(0, 6).join(', ') : ''}`);
+      if (r.blocked.length) console.log('   blocked:', JSON.stringify(r.blocked).slice(0, 400));
+    }
+  }
+  await browser.close();
+  fs.writeFileSync(path.join(__dirname, 'audit_tutoriels_resultats.json'), JSON.stringify({ date: new Date().toISOString(), base: BASE, modules: MODULES.length, profiles: PROFILES.map(p => p.name), runs: all }, null, 2));
+  const incomplete = all.filter(r => !r.completed).length, blocked = all.reduce((n, r) => n + r.blocked.length, 0), flags = all.reduce((n, r) => n + r.steps.reduce((m, s) => m + s.flags.length, 0), 0);
+  console.log(`AUDIT TUTORIELS — runs=${all.length} incomplets=${incomplete} blocages=${blocked} alertes=${flags}`);
+})().catch((e) => { console.error('AUDIT FAIL', e); process.exit(1); });

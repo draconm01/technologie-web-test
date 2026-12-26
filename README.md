@@ -19,6 +19,8 @@ Mise à jour produit du 24-25 décembre 2026, publiée à la même adresse. **Ve
 ## Organisation
 - index.html : jeu Web.
 - online-worker/ : Worker Cloudflare, Durable Objects `Room` et `Lobby`, contrôleur de partie en ligne et moteur encapsulé (voir `online-worker/README.md`).
+- qa/candidat/ : recettes complémentaires (toutes les pages/boutons/champs, audit des 6 tutoriels, tutoriel 2) — voir `qa/candidat/README.md`.
+- online-worker/test/ : tests d'intégration du Worker (moteur, WebSocket, Lobby, recettes en ligne).
 - assets/art/ : 238 illustrations WebP ; manifeste dans assets/art-manifest.json.
 - scripts/verify-media.cjs et tests/ : contrôles existants, à utiliser selon un mandat de qualification.
 - [État actuel](PROJECT_STATE.md), [Décisions](DECISIONS.md), [Prochaines étapes](NEXT_STEPS.md), [Bilan de qualification](TEST_REPORT.md), [Journal](CHANGELOG.md).

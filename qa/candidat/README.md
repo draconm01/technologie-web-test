@@ -1,0 +1,64 @@
+# Recettes complémentaires TECHNOLOGIE (hors catalogue officiel)
+
+Ces scripts sont les recettes de qualification complémentaires utilisées pour valider les fonctionnalités, les pages, les boutons et les champs du jeu. Ils complètent la suite officielle `tests/*.spec.cjs` (127 tests + smoke) sans modifier le catalogue embarqué dans l'application (160 tests / 37 fichiers).
+
+## Prérequis
+
+- Node.js 22 ou plus récent (fetch et WebSocket globaux pour les tests Worker).
+- Google Chrome installé (par défaut `C:/Program Files/Google/Chrome/Application/chrome.exe`) ou chemin fourni via `CHROME_PATH`.
+- Le module **`playwright-core`** accessible :
+  - soit installé localement (`npm i playwright-core`),
+  - soit via la variable `PLAYWRIGHT_CORE_PATH` pointant vers le dossier du module.
+- Pour les tests navigateur : servir `index.html` (et `assets/`) localement, par exemple `http://127.0.0.1:8006/index.html`, ou pointer vers le site publié avec `QA_BASE_URL`.
+
+```powershell
+$env:PLAYWRIGHT_CORE_PATH = "C:\chemin\vers\node_modules\playwright-core"
+$env:QA_BASE_URL = "https://draconm01.github.io/technologie-web-test/index.html"
+```
+
+## Tests navigateur (`qa/candidat/`)
+
+| Script | Rôle | Résultat attendu |
+|---|---|---|
+| `test_all_pages_controls.cjs` | Toutes les pages, modales, boutons et champs : accueil, nouvelle partie, guide, encyclopédie, atelier des decks, sauvegardes, découverte, centre de tutoriels, règles, réglages, qualité, charte des couleurs, partie en cours, pages légales. Bureau 1366×900 et mobile 390×844. | `26/26` parcours, `662` vérifications, 0 erreur JS |
+| `audit_tutoriels.cjs` | Audit géométrique des 6 tutoriels interactifs (30 parcours : 6 modules × 5 profils) : cible visible, indice, recouvrement panneau, `elementFromPoint`, clic souris réel. | `30/30` parcours, `215` étapes, 0 blocage, 0 alerte |
+| `test_tuto2.cjs` | Recette ciblée du tutoriel 2 « Attaquer » (5 étapes × 5 profils) avec clics réels et progression. | `25/25` étapes |
+
+```powershell
+node qa/candidat/test_all_pages_controls.cjs
+node qa/candidat/audit_tutoriels.cjs
+node qa/candidat/test_tuto2.cjs
+```
+
+Sorties :
+- résultats JSON écrits à côté des scripts (`tests_pages_controles_resultats.json`, `audit_tutoriels_resultats.json`, `tuto2_resultats.json`) ;
+- captures d'écran dans `SHOT_DIR` ou dans le dossier temporaire du système (`technologie-audit-tutoriels`, `technologie-tuto2`).
+
+## Tests Worker et en ligne (`online-worker/test/`)
+
+| Script | Rôle |
+|---|---|
+| `flow.test.cjs` | Flux moteur serveur (moteur encapsulé + contrôleur). |
+| `playthrough.test.cjs` | Parties simulées de bout en bout côté serveur (8/8). |
+| `ws.test.cjs` | Intégration HTTP + WebSocket d'un salon privé. |
+| `lobby.test.cjs` | Lobby : file rapide, annulation, défi en ligne, défi hors ligne + reprise, tour autoritaire. |
+| `ui.e2e.cjs` | Recette deux navigateurs : salon privé par code, partie, attaque, reconnexion, abandon. |
+| `phase_cd.e2e.cjs` | Recette deux navigateurs : partie rapide, repli IA à 30 s (option cochée/décochée), défi ouvert asynchrone. |
+
+```powershell
+cd online-worker/test
+node playthrough.test.cjs
+node flow.test.cjs
+$env:ONLINE_BASE = "http://127.0.0.1:8787"   # ou https://technologie-online.draconm01.workers.dev
+node ws.test.cjs
+node lobby.test.cjs
+$env:QA_BASE_URL = "https://draconm01.github.io/technologie-web-test/index.html"
+node ui.e2e.cjs
+node phase_cd.e2e.cjs
+```
+
+`ws.test.cjs` et `lobby.test.cjs` attendent un Worker local (`wrangler dev`, port 8787 par défaut) ou `ONLINE_BASE`. `phase_cd.e2e.cjs` attend le vrai délai serveur de repli IA (30 s par défaut ; surchargeable avec `FALLBACK_WAIT_MS`).
+
+## Remarque
+
+Ces recettes sont des tests de qualification complémentaires ; elles n'altèrent ni les règles du jeu, ni les sauvegardes, ni le catalogue officiel intégré. Les résultats ci-dessus correspondent au build publié `e33b669` / HTML SHA-256 `8c6e9185…`.

@@ -1,6 +1,7 @@
 # Journal des modifications
 
 ## 25 décembre 2026 — audit des 6 tutoriels interactifs : cadrage mobile, réactions et bulles de guidage
+- Versionnement : les recettes complémentaires sont désormais dans le dépôt public — `qa/candidat/` (`test_all_pages_controls.cjs`, `audit_tutoriels.cjs`, `test_tuto2.cjs`, `_playwright.cjs`, `README.md`) et `online-worker/test/` (`flow`, `playthrough`, `ws`, `lobby`, `ui.e2e`, `phase_cd.e2e`, `_playwright.cjs`). Le catalogue officiel intégré reste inchangé (160 tests / 37 fichiers).
 - Commit produit `e33b669ed4eaa8ba11c3dcaf3155ab122128a2b0` ; SHA-256 du HTML publié `8c6e9185f9e1794e7de64f049384ff3172f29ccbd2a48e1de5ecb7d8eae5704e` (3 363 238 octets Git LF ; fichier de travail Windows CRLF SHA-256 `8be0d8bac8fbe6aa9d6665e19f73f30d92c342f9d5f59362c8fa17cf8c8c20e8`, 3 376 293 octets). Moteur encapsulé `engine.generated.js` SHA-256 `b911e2ba52532f4d36e030e9bf3d4eb22a1c5324b13b8485e00c94de1919c0e1` (670 409 octets). Aucune règle de jeu modifiée.
 - **Suite fonctionnelle publique complète rejouée sur le build publié précédent** : 127/127 tests réussis en 17 min (0 échec) avant l'audit.
 - **Audit géométrique et visuel des 6 tutoriels** (`_tools/audit_tutoriels.cjs`) : 30 parcours (6 modules × bureau 1366×768 clair/sombre, mobile 390×844 clair/sombre, mobile 360×640), 215 étapes contrôlées (cible active, indice visuel, recouvrement par le panneau, `elementFromPoint()`, clic souris réel, bouton Terminer). Défauts trouvés puis corrigés :

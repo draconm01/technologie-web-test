@@ -37,6 +37,7 @@ Le front statique reste `index.html` sur GitHub Pages ; il appelle le Worker dé
   réactions, attaque/blocage, fin de partie, vues filtrées).
 - `src/engine.generated.js` — moteur encapsulé généré depuis `../index.html`.
 - `build-engine.cjs`, `package.json`, `package-lock.json`, `wrangler.jsonc`.
+- `test/` - tests d'intégration et recettes navigateur (`flow.test.cjs`, `playthrough.test.cjs`, `ws.test.cjs`, `lobby.test.cjs`, `ui.e2e.cjs`, `phase_cd.e2e.cjs`) ; prérequis et commandes dans `../qa/candidat/README.md`.
 
 ## Commandes
 
