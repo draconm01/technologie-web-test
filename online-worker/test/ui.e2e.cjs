@@ -202,6 +202,74 @@ async function resolveReactions(hostPage, guestPage) {
   });
   assert.deepEqual({ modal: longPressAfter.modal, under: longPressAfter.under, targetBar: longPressAfter.targetBar, hand: longPressAfter.hand, units: longPressAfter.units, log: longPressAfter.log },
     { modal: false, under: false, targetBar: false, hand: longPressCard.hand, units: longPressCard.units, log: longPressCard.log }, 'clic long : aucun effet de jeu, carte ' + longPressCard.name + ' non jouée');
+
+  // Mode plein écran / immersif en ligne (bureau paysage) : bouton, disposition compacte, couches, redimensionnement, clavier.
+  const fsInit = await host.locator('.online-fullscreen-btn').evaluate((e) => { const r = e.getBoundingClientRect(), c = getComputedStyle(e); return { w: Math.round(r.width), h: Math.round(r.height), radius: c.borderRadius, text: (e.innerText || '').trim(), pressed: e.getAttribute('aria-pressed'), aria: e.getAttribute('aria-label') || '' }; });
+  assert.ok(fsInit.w >= 44 && fsInit.h >= 44 && fsInit.radius === '10px' && fsInit.text === 'Plein écran' && fsInit.pressed === 'false' && /Activer le mode plein écran/i.test(fsInit.aria), 'bouton Plein écran en ligne 44px/10px nommé (' + JSON.stringify(fsInit) + ')');
+  await host.locator('.online-fullscreen-btn').click();
+  await host.waitForTimeout(400);
+  const fsState = await host.evaluate(() => {
+    const q = (s) => document.querySelector(s);
+    const rect = (s) => { const e = q(s); if (!e) return null; const r = e.getBoundingClientRect(); return { top: Math.round(r.top), bottom: Math.round(r.bottom), h: Math.round(r.height), w: Math.round(r.width), display: getComputedStyle(e).display }; };
+    const overlay = q('#onlineOverlay');
+    const state = window.TECHNOLOGIE_ONLINE.getState();
+    const btn = q('.online-fullscreen-btn');
+    return {
+      immersive: state.immersive,
+      htmlClass: document.documentElement.className,
+      btnText: btn ? btn.textContent.trim() : '', btnPressed: btn ? btn.getAttribute('aria-pressed') : '', btnAria: btn ? btn.getAttribute('aria-label') : '',
+      headDisplay: getComputedStyle(q('.online-page-head')).display,
+      statsDisplay: getComputedStyle(q('.online-stats')).display,
+      cardBoxDisplay: getComputedStyle(q('.online-card-box')).display,
+      lowerDisplay: getComputedStyle(q('.online-game-lower')).display,
+      meta: rect('.online-game-meta'), phase: rect('.online-phase'), field: rect('.online-battlefield'), hand: rect('.online-terrain > .hand'),
+      slot: rect('.online-terrain > .hand .hand-slot'), card: rect('.online-terrain > .hand .online-card'),
+      inspect: rect('.online-terrain > .hand .online-inspect-btn'),
+      overlay: { overflow: getComputedStyle(overlay).overflowY, scrollTop: Math.round(overlay.scrollTop), scrollH: overlay.scrollHeight, clientH: overlay.clientHeight },
+      docOverflow: getComputedStyle(document.documentElement).overflow,
+      vw: innerWidth, vh: innerHeight,
+      focusAction: document.activeElement && document.activeElement.dataset ? document.activeElement.dataset.onlineAction || '' : '',
+    };
+  });
+  assert.ok(fsState.immersive.wanted && fsState.immersive.active && /online-immersive/.test(fsState.htmlClass), 'mode plein écran en ligne actif (' + JSON.stringify(fsState.immersive) + ')');
+  assert.ok(fsState.headDisplay === 'none' && fsState.statsDisplay === 'none' && fsState.cardBoxDisplay === 'none' && fsState.lowerDisplay === 'none', 'mode plein écran : en-tête, statistiques redondantes, journal et pied masqués');
+  assert.ok(fsState.btnText === 'Quitter le plein écran' && fsState.btnPressed === 'true' && /Quitter le mode plein écran/.test(fsState.btnAria) && fsState.focusAction === 'toggle-fullscreen', 'bouton plein écran basculé, focus conservé (' + JSON.stringify({ text: fsState.btnText, pressed: fsState.btnPressed, aria: fsState.btnAria, focus: fsState.focusAction }) + ')');
+  assert.ok(fsState.overlay.overflow === 'hidden' && fsState.docOverflow === 'hidden' && fsState.overlay.scrollTop === 0 && fsState.overlay.scrollH <= fsState.overlay.clientH + 1, 'plein écran : défilement de page verrouillé, terrain contenu dans la hauteur (' + JSON.stringify(fsState.overlay) + ')');
+  assert.ok(fsState.meta.top >= 0 && fsState.phase.bottom <= fsState.field.top + 1 && fsState.field.bottom <= fsState.hand.top + 1 && fsState.hand.bottom <= fsState.vh + 1 && fsState.slot.w === 206 && fsState.slot.h >= 44 && fsState.slot.h <= 112 && fsState.card.h <= 112 && fsState.inspect.w === 44 && fsState.inspect.h === 44, 'plein écran : méta, phase, champ, titre et main compacte ajustés à la fenêtre (' + JSON.stringify({ meta: fsState.meta, phase: fsState.phase, field: fsState.field, hand: fsState.hand, slot: fsState.slot, card: fsState.card, inspect: fsState.inspect, vw: fsState.vw, vh: fsState.vh }) + ')');
+  await host.locator('.online-terrain > .hand .online-inspect-btn').first().click();
+  await host.locator('#modal .info-card-modal').waitFor({ state: 'visible', timeout: 5000 });
+  const fsInfo = await host.evaluate(() => ({ under: document.getElementById('onlineOverlay').classList.contains('online-under-settings'), inert: document.getElementById('onlineOverlay').hasAttribute('inert'), immersive: document.documentElement.classList.contains('online-immersive'), title: (document.querySelector('#modal .info-card-modal h1') || {}).innerText || '' }));
+  assert.ok(fsInfo.under && fsInfo.inert && fsInfo.immersive && fsInfo.title.length >= 2, 'fiche de carte ouverte au-dessus du plein écran (' + JSON.stringify(fsInfo) + ')');
+  await host.keyboard.press('Escape');
+  await host.waitForTimeout(350);
+  const fsAfterInfo = await host.evaluate(() => ({ modal: !!document.querySelector('#modal .info-card-modal'), under: document.getElementById('onlineOverlay').classList.contains('online-under-settings'), inert: document.getElementById('onlineOverlay').hasAttribute('inert'), hidden: document.getElementById('onlineOverlay').classList.contains('hidden'), immersive: window.TECHNOLOGIE_ONLINE.getState().immersive, htmlClass: document.documentElement.className }));
+  assert.ok(!fsAfterInfo.modal && !fsAfterInfo.under && !fsAfterInfo.inert && !fsAfterInfo.hidden && fsAfterInfo.immersive.active && fsAfterInfo.immersive.wanted && /online-immersive/.test(fsAfterInfo.htmlClass), 'fermeture de la fiche : plein écran conservé (' + JSON.stringify(fsAfterInfo) + ')');
+  await host.setViewportSize({ width: 520, height: 900 });
+  await host.waitForTimeout(400);
+  const fsResized = await host.evaluate(() => ({ immersive: window.TECHNOLOGIE_ONLINE.getState().immersive, htmlClass: document.documentElement.className, btnText: ((document.querySelector('.online-fullscreen-btn') || {}).textContent || '').trim() }));
+  assert.ok(fsResized.immersive.wanted && !fsResized.immersive.active && !/online-immersive/.test(fsResized.htmlClass) && fsResized.btnText === 'Quitter le plein écran', 'fenêtre trop étroite : repli hors plein écran compact, intention conservée (' + JSON.stringify(fsResized) + ')');
+  await host.setViewportSize({ width: 1400, height: 1000 });
+  await host.waitForTimeout(450);
+  const fsRestored = await host.evaluate(() => ({ immersive: window.TECHNOLOGIE_ONLINE.getState().immersive, htmlClass: document.documentElement.className }));
+  assert.ok(fsRestored.immersive.active && /online-immersive/.test(fsRestored.htmlClass), 'plein écran rétabli quand la fenêtre redevient paysage large (' + JSON.stringify(fsRestored) + ')');
+  await host.locator('.online-fullscreen-btn').click();
+  await host.waitForTimeout(350);
+  const fsExited = await host.evaluate(() => { const b = document.querySelector('.online-fullscreen-btn'); const o = document.getElementById('onlineOverlay'); return { immersive: window.TECHNOLOGIE_ONLINE.getState().immersive, htmlClass: document.documentElement.className, btnText: b ? b.textContent.trim() : '', pressed: b ? b.getAttribute('aria-pressed') : '', head: getComputedStyle(document.querySelector('.online-page-head')).display, hidden: o.classList.contains('hidden'), overflow: getComputedStyle(o).overflowY }; });
+  assert.ok(!fsExited.immersive.wanted && !fsExited.immersive.active && !/online-immersive/.test(fsExited.htmlClass) && fsExited.btnText === 'Plein écran' && fsExited.pressed === 'false' && fsExited.head !== 'none' && !fsExited.hidden && fsExited.overflow === 'auto', 'sortie du plein écran : page normale restaurée (' + JSON.stringify(fsExited) + ')');
+  await host.locator('.online-fullscreen-btn').focus();
+  await host.keyboard.press('Enter');
+  await host.waitForTimeout(300);
+  const fsKbOn = await host.evaluate(() => ({ active: window.TECHNOLOGIE_ONLINE.getState().immersive.active, focus: document.activeElement && document.activeElement.dataset ? document.activeElement.dataset.onlineAction || '' : '' }));
+  assert.ok(fsKbOn.active && fsKbOn.focus === 'toggle-fullscreen', 'plein écran activé au clavier (Entrée), focus conservé (' + JSON.stringify(fsKbOn) + ')');
+  await host.keyboard.press('Escape');
+  await host.waitForTimeout(300);
+  const fsKbOff = await host.evaluate(() => ({ active: window.TECHNOLOGIE_ONLINE.getState().immersive.active, hidden: document.getElementById('onlineOverlay').classList.contains('hidden'), hash: location.hash }));
+  assert.ok(!fsKbOff.active && !fsKbOff.hidden && fsKbOff.hash === '#multijoueur', 'Échap quitte le plein écran sans fermer la page (' + JSON.stringify(fsKbOff) + ')');
+  // Portrait / petit écran : le mode compact n'est pas activé, un message explique pourquoi.
+  await guest.locator('.online-fullscreen-btn').click();
+  await guest.waitForTimeout(300);
+  const fsPortrait = await guest.evaluate(() => ({ immersive: window.TECHNOLOGIE_ONLINE.getState().immersive, htmlClass: document.documentElement.className, flash: ((document.getElementById('onlineFlash') || {}).textContent || '').trim(), hidden: document.getElementById('onlineOverlay').classList.contains('hidden') }));
+  assert.ok(!fsPortrait.immersive.wanted && !fsPortrait.immersive.active && !/online-immersive/.test(fsPortrait.htmlClass) && /Espace insuffisant|paysage/i.test(fsPortrait.flash) && !fsPortrait.hidden, 'portrait / petit écran : plein écran compact refusé avec message (' + JSON.stringify(fsPortrait) + ')');
   const hostState = await host.evaluate(() => window.TECHNOLOGIE_ONLINE.getState());
   const guestState = await guest.evaluate(() => window.TECHNOLOGIE_ONLINE.getState());
   assert.equal(hostState.view.status, 'playing');
