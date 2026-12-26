@@ -65,4 +65,4 @@ Pour en ajouter : variable d'environnement `ALLOWED_ORIGINS` (liste séparée pa
 - Decks de départ uniquement ; aucun compte, aucun chat, aucun classement.
 - Abandon par déconnexion en partie rapide/privée : bouton « Réclamer la victoire » accepté après 60 s.
 - Défis et parties asynchrones : pas de notification hors ligne ; expiration après 7 jours sans activité.
-- La fermeture du panneau (croix) conserve la session ; seul le bouton Quitter / Quitter le salon abandonne.
+- La page multijoueur dédiée (`#multijoueur`) conserve la session lors d’un rechargement ou d’un retour à l’accueil ; seul le bouton Quitter / Quitter le salon abandonne.
