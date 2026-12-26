@@ -65,4 +65,4 @@ node phase_cd.e2e.cjs
 
 ## Remarque
 
-Ces recettes sont des tests de qualification complémentaires ; elles n'altèrent ni les règles du jeu, ni les sauvegardes, ni le catalogue officiel intégré. Les résultats ci-dessus correspondent au build publié `e33b669` / HTML SHA-256 `8c6e9185…`.
+Ces recettes sont des tests de qualification complémentaires ; elles n'altèrent ni les règles du jeu, ni les sauvegardes, ni le catalogue officiel intégré. Les résultats ci-dessus correspondent au build publié `606770cc656a2b7f7a4d9f0ea8c33519783bbd6a` / HTML SHA-256 `e76bc04fb25a5812e6a2e739c4db2cf08e47e1d610fa3f0451f2737fbe67ef27`.
