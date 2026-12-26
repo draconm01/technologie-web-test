@@ -1,6 +1,6 @@
 # TECHNOLOGIE - WEB45 (45 cartes), mise à jour du 25 décembre 2026
 
-Mise à jour produit du 24-25 décembre 2026, publiée à la même adresse. **Version affichée : TECHNOLOGIE v4.5.** Commit produit `b4642f92e7898d31f4f6bb9466bea7333d16da52` ; SHA-256 du HTML publié `73af6dac1bc2270456f9995199cce31ddf5f710721362c2e6f97ba4d00ede2e8` (octets Git LF, 3 440 215 octets). Ce commit désigne les octets du produit, non le dernier commit documentaire. Mode en ligne (partie rapide, salon privé par code, défis ouverts) : Worker `https://technologie-online.draconm01.workers.dev`.
+Mise à jour produit du 24-27 décembre 2026, publiée à la même adresse. **Version affichée : TECHNOLOGIE v4.5.** Commit produit `e86330cb0cea6a6aebf40a52e98bb660650070be` ; SHA-256 du HTML publié `6f7483b182763d01a7ef8e28dbdb649e1c7a998860f244a19519f91fa26e975f` (octets Git LF, 3 441 130 octets). Ce commit désigne les octets du produit, non le dernier commit documentaire. Mode en ligne (partie rapide, salon privé par code, défis ouverts) : Worker `https://technologie-online.draconm01.workers.dev`.
 
 [Jouer](https://draconm01.github.io/technologie-web-test/). L'accueil présente un écran de chargement puis le menu automatiquement.
 

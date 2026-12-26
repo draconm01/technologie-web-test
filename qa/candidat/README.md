@@ -24,12 +24,14 @@ $env:QA_BASE_URL = "https://draconm01.github.io/technologie-web-test/index.html"
 | `test_all_pages_controls.cjs` | Toutes les pages, modales, boutons et champs : accueil, nouvelle partie, guide, encyclopédie, atelier des decks, sauvegardes, découverte, centre de tutoriels, règles, réglages, qualité, charte des couleurs, partie en cours, pages légales. Bureau 1366×900 et mobile 390×844. | `26/26` parcours, `662` vérifications, 0 erreur JS |
 | `audit_tutoriels.cjs` | Audit géométrique des 6 tutoriels interactifs (30 parcours : 6 modules × 5 profils) : cible visible, indice, recouvrement panneau, `elementFromPoint`, clic souris réel. | `30/30` parcours, `215` étapes, 0 blocage, 0 alerte |
 | `test_tuto2.cjs` | Recette ciblée du tutoriel 2 « Attaquer » (5 étapes × 5 profils) avec clics réels et progression. | `25/25` étapes |
+| `test_plein_ecran_solo.cjs` | Plein écran solo mobile 800×360 (Android, tactiles) avec zones sûres émulées 24 px en haut et en bas : plein écran actif, colonne d’action à droite, carte réduite 45×70 px, bouton ⓘ discret, sélection d’une carte conservée (barre d’action dans la colonne), sortie et restauration. | `PLEIN ECRAN SOLO MOBILE OK` |
 
 ```powershell
 node qa/candidat/test_interface_contract.cjs
 node qa/candidat/test_all_pages_controls.cjs
 node qa/candidat/audit_tutoriels.cjs
 node qa/candidat/test_tuto2.cjs
+node qa/candidat/test_plein_ecran_solo.cjs
 ```
 
 Le contrat est décrit dans `SPEC_INTERFACE_PAGES.md` (tokens, z-index, champs, défilement, accessibilité, checklist nouvelle page).
@@ -65,4 +67,4 @@ node phase_cd.e2e.cjs
 
 ## Remarque
 
-Ces recettes sont des tests de qualification complémentaires ; elles n'altèrent ni les règles du jeu, ni les sauvegardes, ni le catalogue officiel intégré. Les résultats ci-dessus correspondent au build publié `b4642f92e7898d31f4f6bb9466bea7333d16da52` / HTML SHA-256 `73af6dac1bc2270456f9995199cce31ddf5f710721362c2e6f97ba4d00ede2e8`.
+Ces recettes sont des tests de qualification complémentaires ; elles n'altèrent ni les règles du jeu, ni les sauvegardes, ni le catalogue officiel intégré. Les résultats ci-dessus correspondent au build publié `e86330cb0cea6a6aebf40a52e98bb660650070be` / HTML SHA-256 `6f7483b182763d01a7ef8e28dbdb649e1c7a998860f244a19519f91fa26e975f`.
