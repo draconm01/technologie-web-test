@@ -159,6 +159,21 @@ async function checkFields(page, t, selector, label, colors, expectCount = 1) {
       t.ok(onlinePage.panel.radius === '0px' && onlinePage.panel.border === '0px' && onlinePage.panel.shadow === 'none' && onlinePage.panel.w === (onlinePage.vw <= 700 ? onlinePage.vw : Math.min(1160, onlinePage.vw)), 'page multijoueur sans cadre flottant (' + JSON.stringify(onlinePage.panel) + ')');
       t.ok(onlinePage.back.w >= 44 && onlinePage.back.h >= 44 && onlinePage.back.radius === '10px' && /Retour/.test(onlinePage.back.text) && /Retour/.test(onlinePage.back.name), 'retour page multijoueur 44px/10px (' + JSON.stringify(onlinePage.back) + ')');
       t.ok(onlinePage.title === 'Jouer en ligne' && onlinePage.head && onlinePage.wrapInert && /online-page-open/.test(onlinePage.htmlClass) && onlinePage.bodyOverflow === 'hidden' && onlinePage.role === 'region' && onlinePage.ariaModal === null, 'page multijoueur dédiée : en-tête, arrière-plan inerte, rôle région (' + JSON.stringify({ title: onlinePage.title, wrapInert: onlinePage.wrapInert, role: onlinePage.role }) + ')');
+      const facStyles = await page.evaluate(() => {
+        const root = document.getElementById('onlineOverlay');
+        const a = root.querySelector('.online-faction-choice.active'), o = root.querySelector('.online-faction-choice:not(.active)');
+        if (!a || !o) return null;
+        const get = (e) => { const c = getComputedStyle(e); return { bg: c.backgroundColor, border: c.borderTopColor, shadow: c.boxShadow }; };
+        return { active: get(a), other: get(o), pressed: a.getAttribute('aria-pressed') };
+      });
+      t.ok(!!facStyles && facStyles.pressed === 'true' && facStyles.active.bg !== facStyles.other.bg && facStyles.active.border !== facStyles.other.border && facStyles.active.shadow !== 'none' && facStyles.other.shadow === 'none', 'faction choisie en surbrillance (fond, bordure et halo distincts) ' + JSON.stringify(facStyles));
+      const onlineTheme = await page.evaluate(() => {
+        const gold = document.querySelector('#onlineOverlay .online-btn-gold'), normal = document.querySelector('#onlineOverlay .online-btn:not(.online-btn-gold):not(.online-btn-danger)');
+        if (!gold || !normal) return null;
+        const g = getComputedStyle(gold), n = getComputedStyle(normal);
+        return { goldBg: g.backgroundImage, goldColor: g.color, goldBorder: g.borderTopColor, normalColor: n.color, normalBorder: n.borderTopColor };
+      });
+      t.ok(!!onlineTheme && /gradient\(/.test(onlineTheme.goldBg) && onlineTheme.goldColor !== onlineTheme.normalColor && onlineTheme.goldBorder !== onlineTheme.normalBorder, 'boutons or en ligne non aplatis par le thème ' + JSON.stringify(onlineTheme));
       const onlineBtns = await page.evaluate(() => [...document.querySelectorAll('#onlineOverlay .online-btn, #onlineOverlay .online-faction-choice')].filter(e => e.getClientRects().length).map(e => { const r = e.getBoundingClientRect(), c = getComputedStyle(e); return { h: Math.round(r.height), radius: c.borderRadius }; }));
       t.ok(onlineBtns.length >= 6 && onlineBtns.every(x => x.h >= 44 && x.radius === '10px'), 'actions en ligne normalisées 44px/10px (' + onlineBtns.length + ')');
       await checkFields(page, t, '#onlineCodeInput', 'en ligne', colors);

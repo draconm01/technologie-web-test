@@ -4049,11 +4049,11 @@ html[data-theme-effective="light"] .practice-card{
 
 /* Boutons génériques dans le thème clair */
 html[data-theme-effective="light"] .btn:not(.gold):not(.danger):not(.primary),
-html[data-theme-effective="light"] button:not(.gold):not(.danger):not(.primary):not(.card):not(.turn-notice-skip){
+html[data-theme-effective="light"] button:not(#onlineOverlay *):not(.gold):not(.danger):not(.primary):not(.card):not(.turn-notice-skip){
   color:#17384e;
 }
 html[data-theme-effective="light"] .btn:disabled,
-html[data-theme-effective="light"] button:disabled{
+html[data-theme-effective="light"] button:not(#onlineOverlay *):disabled{
   opacity:.72!important;
 }
 
@@ -4085,7 +4085,7 @@ html[data-theme-effective="light"] summary{
 }
 
 /* Boutons génériques */
-html[data-theme-effective="light"] button:not(.gold):not(.danger):not(.primary):not(.card):not(.game-card):not(.opponent-mode):not(.turn-notice-skip):not(.card-info-control):not(.card-ability-control),
+html[data-theme-effective="light"] button:not(#onlineOverlay *):not(.gold):not(.danger):not(.primary):not(.card):not(.game-card):not(.opponent-mode):not(.turn-notice-skip):not(.card-info-control):not(.card-ability-control),
 html[data-theme-effective="light"] .btn:not(.gold):not(.danger):not(.primary):not(.opponent-mode),
 html[data-theme-effective="light"] [role="button"]:not(.gold):not(.danger):not(.primary):not(.opponent-mode){
   background:var(--v294-btn-bg)!important;
@@ -4095,19 +4095,19 @@ html[data-theme-effective="light"] [role="button"]:not(.gold):not(.danger):not(.
   text-shadow:none!important;
   opacity:1!important;
 }
-html[data-theme-effective="light"] button:not(.gold):not(.danger):not(.primary):not(.card):not(.game-card):not(.opponent-mode):not(.turn-notice-skip):not(.card-info-control):not(.card-ability-control) *,
+html[data-theme-effective="light"] button:not(#onlineOverlay *):not(.gold):not(.danger):not(.primary):not(.card):not(.game-card):not(.opponent-mode):not(.turn-notice-skip):not(.card-info-control):not(.card-ability-control) *,
 html[data-theme-effective="light"] .btn:not(.gold):not(.danger):not(.primary):not(.opponent-mode) *,
 html[data-theme-effective="light"] [role="button"]:not(.gold):not(.danger):not(.primary):not(.opponent-mode) *{
   color:inherit!important;
 }
-html[data-theme-effective="light"] button:not(.gold):not(.danger):not(.primary):not(.opponent-mode):not(.turn-notice-skip):not(.card-ability-control):not(.card-info-control):hover,
+html[data-theme-effective="light"] button:not(#onlineOverlay *):not(.gold):not(.danger):not(.primary):not(.opponent-mode):not(.turn-notice-skip):not(.card-ability-control):not(.card-info-control):hover,
 html[data-theme-effective="light"] .btn:not(.gold):not(.danger):not(.primary):not(.opponent-mode):hover,
 html[data-theme-effective="light"] [role="button"]:not(.gold):not(.danger):not(.primary):not(.opponent-mode):hover{
   background:var(--v294-btn-bg-hover)!important;
   border-color:#7daabc!important;
   color:#12394f!important;
 }
-html[data-theme-effective="light"] button:disabled,
+html[data-theme-effective="light"] button:not(#onlineOverlay *):disabled,
 html[data-theme-effective="light"] .btn:disabled{
   background:#edf2f5!important;
   border-color:#c4d3dc!important;
@@ -4116,9 +4116,9 @@ html[data-theme-effective="light"] .btn:disabled{
 }
 
 /* États actifs non-or */
-html[data-theme-effective="light"] button.active:not(.gold):not(.opponent-mode),
+html[data-theme-effective="light"] button.active:not(#onlineOverlay *):not(.gold):not(.opponent-mode),
 html[data-theme-effective="light"] .btn.active:not(.gold):not(.opponent-mode),
-html[data-theme-effective="light"] [aria-pressed="true"]:not(.gold):not(.opponent-mode){
+html[data-theme-effective="light"] [aria-pressed="true"]:not(#onlineOverlay *):not(.gold):not(.opponent-mode){
   background:#d5ebf4!important;
   border-color:#2c8da8!important;
   color:#123c52!important;
@@ -6992,14 +6992,14 @@ html[data-theme-effective="light"] body .collapsible summary{
 }
 
 /* 8) Boutons secondaires oubliés (sans toucher au CTA home-resume ni aux boutons or/danger) */
-html[data-theme-effective="light"] body button:not(.gold):not(.danger):not(.home-resume):not(.opponent-mode):not([data-card-kind]):not(.turn-notice-skip):not(.card-info-control):not(.card-ability-control),
+html[data-theme-effective="light"] body button:not(#onlineOverlay *):not(.gold):not(.danger):not(.home-resume):not(.opponent-mode):not([data-card-kind]):not(.turn-notice-skip):not(.card-info-control):not(.card-ability-control),
 html[data-theme-effective="light"] body .btn:not(.gold):not(.danger):not(.home-resume):not(.opponent-mode){
   background:#ecf5f9!important;
   background-image:none!important;
   border-color:#b0c8d5!important;
   color:#17384e!important;
 }
-html[data-theme-effective="light"] body button.active:not(.gold):not(.danger):not(.home-resume):not(.opponent-mode),
+html[data-theme-effective="light"] body button.active:not(#onlineOverlay *):not(.gold):not(.danger):not(.home-resume):not(.opponent-mode),
 html[data-theme-effective="light"] body .btn.active:not(.gold):not(.danger):not(.home-resume):not(.opponent-mode){
   background:#d9ecf4!important;
   border-color:var(--lt-accent)!important;
@@ -8354,7 +8354,8 @@ html[data-theme-effective="light"] .online-card-box{border-color:#b9cfdd;backgro
 html[data-theme-effective="light"] .online-faction-choice{background:#f4f9fd;border-color:#b9cfdd}
 .online-faction-choice:hover:not(:disabled){border-color:var(--faction-accent,#7fe3f7)}
 .online-faction-choice.active{border-color:var(--faction-accent,#7fe3f7);background:color-mix(in srgb,var(--faction-accent,#7fe3f7) 16%,transparent);box-shadow:0 0 0 2px color-mix(in srgb,var(--faction-accent,#7fe3f7) 35%,transparent)}
-html[data-theme-effective="light"] .online-faction-choice.active{background:color-mix(in srgb,var(--faction-accent,#7fe3f7) 18%,#fff);box-shadow:0 0 0 2px color-mix(in srgb,var(--faction-accent,#7fe3f7) 45%,transparent)}
+html[data-theme-effective="light"] .online-faction-choice.active,
+html[data-theme-effective="light"] .online-faction-choice[aria-pressed="true"]{background:color-mix(in srgb,var(--faction-accent,#7fe3f7) 18%,#fff);border-color:var(--faction-accent,#7fe3f7);color:#12394f;box-shadow:0 0 0 2px color-mix(in srgb,var(--faction-accent,#7fe3f7) 45%,transparent),0 2px 8px color-mix(in srgb,var(--faction-accent,#7fe3f7) 22%,transparent)}
 .online-faction-choice:disabled{opacity:.6;cursor:not-allowed}
 .online-faction-choice>span{min-width:0;overflow-wrap:anywhere}
 .online-faction-icon{width:26px!important;height:26px!important;object-fit:contain;flex:0 0 26px;display:inline-block;vertical-align:middle}
@@ -8433,6 +8434,8 @@ html[data-theme-effective="light"] .online-log-entry.opp{color:#8a4d08}
 .online-cards{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 6px;scrollbar-width:thin}
 .online-card{flex:0 0 150px;width:150px;border:1px solid #4a7891;border-radius:12px;background:#0e283a;color:#eaf7ff;padding:0;overflow:hidden;text-align:left;font:inherit;cursor:pointer;display:flex;flex-direction:column;min-height:44px}
 html[data-theme-effective="light"] .online-card{background:#fff;color:#173043;border-color:#9cbccc}
+html[data-theme-effective="light"] .online-card:hover:not(:disabled),html[data-theme-effective="light"] .online-card.selected{border-color:#7fe3f7}
+html[data-theme-effective="light"] .online-card.selected{border-color:#ffd166}
 .online-card:hover:not(:disabled),.online-card.selected{border-color:#7fe3f7;box-shadow:0 0 0 2px #7fe3f755}
 .online-card:disabled{opacity:.48;cursor:not-allowed}
 .online-card.selected{border-color:#ffd166;box-shadow:0 0 0 2px #ffd16666}
