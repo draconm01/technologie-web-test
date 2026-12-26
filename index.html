@@ -4049,11 +4049,11 @@ html[data-theme-effective="light"] .practice-card{
 
 /* Boutons génériques dans le thème clair */
 html[data-theme-effective="light"] .btn:not(.gold):not(.danger):not(.primary),
-html[data-theme-effective="light"] button:not(#onlineOverlay *):not(.gold):not(.danger):not(.primary):not(.card):not(.turn-notice-skip){
+html[data-theme-effective="light"] button:not(:where(#onlineOverlay *)):not(.gold):not(.danger):not(.primary):not(.card):not(.turn-notice-skip){
   color:#17384e;
 }
 html[data-theme-effective="light"] .btn:disabled,
-html[data-theme-effective="light"] button:not(#onlineOverlay *):disabled{
+html[data-theme-effective="light"] button:not(:where(#onlineOverlay *)):disabled{
   opacity:.72!important;
 }
 
@@ -4085,7 +4085,7 @@ html[data-theme-effective="light"] summary{
 }
 
 /* Boutons génériques */
-html[data-theme-effective="light"] button:not(#onlineOverlay *):not(.gold):not(.danger):not(.primary):not(.card):not(.game-card):not(.opponent-mode):not(.turn-notice-skip):not(.card-info-control):not(.card-ability-control),
+html[data-theme-effective="light"] button:not(:where(#onlineOverlay *)):not(.gold):not(.danger):not(.primary):not(.card):not(.game-card):not(.opponent-mode):not(.turn-notice-skip):not(.card-info-control):not(.card-ability-control),
 html[data-theme-effective="light"] .btn:not(.gold):not(.danger):not(.primary):not(.opponent-mode),
 html[data-theme-effective="light"] [role="button"]:not(.gold):not(.danger):not(.primary):not(.opponent-mode){
   background:var(--v294-btn-bg)!important;
@@ -4095,19 +4095,19 @@ html[data-theme-effective="light"] [role="button"]:not(.gold):not(.danger):not(.
   text-shadow:none!important;
   opacity:1!important;
 }
-html[data-theme-effective="light"] button:not(#onlineOverlay *):not(.gold):not(.danger):not(.primary):not(.card):not(.game-card):not(.opponent-mode):not(.turn-notice-skip):not(.card-info-control):not(.card-ability-control) *,
+html[data-theme-effective="light"] button:not(:where(#onlineOverlay *)):not(.gold):not(.danger):not(.primary):not(.card):not(.game-card):not(.opponent-mode):not(.turn-notice-skip):not(.card-info-control):not(.card-ability-control) *,
 html[data-theme-effective="light"] .btn:not(.gold):not(.danger):not(.primary):not(.opponent-mode) *,
 html[data-theme-effective="light"] [role="button"]:not(.gold):not(.danger):not(.primary):not(.opponent-mode) *{
   color:inherit!important;
 }
-html[data-theme-effective="light"] button:not(#onlineOverlay *):not(.gold):not(.danger):not(.primary):not(.opponent-mode):not(.turn-notice-skip):not(.card-ability-control):not(.card-info-control):hover,
+html[data-theme-effective="light"] button:not(:where(#onlineOverlay *)):not(.gold):not(.danger):not(.primary):not(.opponent-mode):not(.turn-notice-skip):not(.card-ability-control):not(.card-info-control):hover,
 html[data-theme-effective="light"] .btn:not(.gold):not(.danger):not(.primary):not(.opponent-mode):hover,
 html[data-theme-effective="light"] [role="button"]:not(.gold):not(.danger):not(.primary):not(.opponent-mode):hover{
   background:var(--v294-btn-bg-hover)!important;
   border-color:#7daabc!important;
   color:#12394f!important;
 }
-html[data-theme-effective="light"] button:not(#onlineOverlay *):disabled,
+html[data-theme-effective="light"] button:not(:where(#onlineOverlay *)):disabled,
 html[data-theme-effective="light"] .btn:disabled{
   background:#edf2f5!important;
   border-color:#c4d3dc!important;
@@ -4116,9 +4116,9 @@ html[data-theme-effective="light"] .btn:disabled{
 }
 
 /* États actifs non-or */
-html[data-theme-effective="light"] button.active:not(#onlineOverlay *):not(.gold):not(.opponent-mode),
+html[data-theme-effective="light"] button.active:not(:where(#onlineOverlay *)):not(.gold):not(.opponent-mode),
 html[data-theme-effective="light"] .btn.active:not(.gold):not(.opponent-mode),
-html[data-theme-effective="light"] [aria-pressed="true"]:not(#onlineOverlay *):not(.gold):not(.opponent-mode){
+html[data-theme-effective="light"] [aria-pressed="true"]:not(:where(#onlineOverlay *)):not(.gold):not(.opponent-mode){
   background:#d5ebf4!important;
   border-color:#2c8da8!important;
   color:#123c52!important;
@@ -6992,14 +6992,14 @@ html[data-theme-effective="light"] body .collapsible summary{
 }
 
 /* 8) Boutons secondaires oubliés (sans toucher au CTA home-resume ni aux boutons or/danger) */
-html[data-theme-effective="light"] body button:not(#onlineOverlay *):not(.gold):not(.danger):not(.home-resume):not(.opponent-mode):not([data-card-kind]):not(.turn-notice-skip):not(.card-info-control):not(.card-ability-control),
+html[data-theme-effective="light"] body button:not(:where(#onlineOverlay *)):not(.gold):not(.danger):not(.home-resume):not(.opponent-mode):not([data-card-kind]):not(.turn-notice-skip):not(.card-info-control):not(.card-ability-control),
 html[data-theme-effective="light"] body .btn:not(.gold):not(.danger):not(.home-resume):not(.opponent-mode){
   background:#ecf5f9!important;
   background-image:none!important;
   border-color:#b0c8d5!important;
   color:#17384e!important;
 }
-html[data-theme-effective="light"] body button.active:not(#onlineOverlay *):not(.gold):not(.danger):not(.home-resume):not(.opponent-mode),
+html[data-theme-effective="light"] body button.active:not(:where(#onlineOverlay *)):not(.gold):not(.danger):not(.home-resume):not(.opponent-mode),
 html[data-theme-effective="light"] body .btn.active:not(.gold):not(.danger):not(.home-resume):not(.opponent-mode){
   background:#d9ecf4!important;
   border-color:var(--lt-accent)!important;
@@ -8396,55 +8396,51 @@ html[data-theme-effective="light"] .online-pill.warn{color:#7a430b;background:#f
 html[data-theme-effective="light"] .online-flash{color:#a12626}
 html[data-theme-effective="light"] .online-flash.ok{color:#17643e}
 .online-lobby-head{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:flex-start}
-.online-board{display:grid;gap:12px}
-.online-side{border:1px solid #3b6278;border-radius:14px;padding:12px;background:rgba(8,28,40,.28);display:grid;gap:8px}
-html[data-theme-effective="light"] .online-side{border-color:#b9cfdd;background:#f4f9fd}
-.online-side.is-you{border-color:#5fc9dc}
-.online-side-head{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;flex-wrap:wrap}
-.online-side-name{font-weight:900;font-size:15px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
-.online-stats{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
-.online-units{display:flex;gap:8px;flex-wrap:wrap;min-height:20px}
-.online-unit{position:relative;border:1px solid #4a7891;border-radius:10px;background:#0e283a;color:#eaf7ff;padding:8px 9px;font:inherit;text-align:left;min-width:104px;max-width:180px;cursor:default}
-html[data-theme-effective="light"] .online-unit{background:#fff;color:#173043;border-color:#9cbccc}
-.online-unit strong{display:block;font-size:12px;line-height:1.2}
-.online-unit small{display:block;font-size:11px;opacity:.82;margin-top:3px}
-.online-unit.exhaust{opacity:.55}
-.online-unit.targetable{border-color:#ffd166;box-shadow:0 0 0 2px #ffd16655;cursor:pointer}
-.online-unit.selectable{cursor:pointer}
-.online-unit.selected{border-color:#5fe0ff;box-shadow:0 0 0 2px #5fe0ff66}
-.online-unit.attacker{border-color:#ff9a6b}
-.online-unit .online-unit-act{margin-top:5px;display:block;width:100%;font-size:12px;padding:8px;border-radius:10px;border:1px solid #5d8ca4;background:#153a50;color:inherit;cursor:pointer;min-height:44px}
+/* Terrain en ligne : mêmes composants visuels que la partie simple. */
+.online-game-meta{display:grid;gap:6px;margin-bottom:10px;padding:10px 12px}
+.online-players-line{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.online-side-chip{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:800}
+.online-side-name{display:inline-flex;align-items:center;gap:5px;flex-wrap:wrap;font-size:12px;font-weight:900}
+.online-side-name .online-faction-icon{width:18px!important;height:18px!important;flex:0 0 18px}
+.online-quit{flex:0 0 auto}
+.online-terrain{display:grid;gap:10px}
+.online-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.online-base-summary{display:flex!important;flex-direction:column!important;align-items:flex-start!important;justify-content:flex-start!important;gap:3px!important;cursor:default!important}
+.online-base-summary .life{display:block}
+.online-base-summary .tiny{line-height:1.35}
+html[data-theme-effective="light"] .online-stats .online-base-summary:not(.enemy){background:linear-gradient(130deg,#edfaff,#e2f3fb)!important;background-image:linear-gradient(130deg,#edfaff,#e2f3fb)!important;border-color:#b7ccdc!important;color:#17384e!important;box-shadow:0 4px 16px #35506a0c!important}
+html[data-theme-effective="light"] .online-stats .online-base-summary:not(.enemy) .tiny{color:#647887!important}
+.online-phase{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:10px 12px}
+.online-phase .phase-title{flex:1 1 220px;min-width:0;font-size:13px;font-weight:950;letter-spacing:.05em;color:inherit}
+.online-phase-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.online-terrain .battlefield{padding:12px}
+.online-terrain .base-station{color:inherit}
+.online-terrain .base-station.targetable,.online-terrain .base-station.healing-target{cursor:pointer}
+.online-terrain .base-station .base-art img.base-photo{display:block;width:100%;height:100%;object-fit:cover}
+html[data-theme-effective="light"] .online-terrain .battlefield .base-station.friendly{background:linear-gradient(112deg,color-mix(in srgb,var(--base-accent,#70defb) 11%,white),#f6fafc 76%)!important;background-image:linear-gradient(112deg,color-mix(in srgb,var(--base-accent,#70defb) 11%,white),#f6fafc 76%)!important;border-color:color-mix(in srgb,var(--base-accent,#70defb) 45%,#b9ccd7)!important;color:#17384e!important;box-shadow:inset 0 0 18px rgba(116,143,158,.10),0 3px 10px rgba(31,63,82,.06)!important}
+html[data-theme-effective="light"] .online-terrain .battlefield .base-station.friendly .base-instruction{color:#587284!important}
+html[data-theme-effective="light"] .online-terrain .battlefield .base-station.friendly .base-info strong,
+html[data-theme-effective="light"] .online-terrain .battlefield .base-station.friendly .base-life{color:#17384e!important}
+.online-terrain .terrain-card[data-online-action]{cursor:pointer}
+.online-terrain .terrain-card.marked{outline:3px solid #ffcf75;outline-offset:2px}
+.online-terrain .hand{gap:10px;min-height:0}
+.online-terrain .hand .card.online-card{cursor:pointer}
+.online-terrain .hand .card.online-card:disabled{cursor:not-allowed}
+.online-terrain .hand .card .ct p{-webkit-line-clamp:3;display:-webkit-box;-webkit-box-orient:vertical;overflow:hidden}
+.online-terrain .section-title{margin-top:2px}
+.online-terrain .online-zone{padding:10px 12px}
+.online-game-lower{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.online-unit .online-unit-act{display:block;width:100%;font-size:12px;padding:8px;border-radius:10px;border:1px solid #5d8ca4;background:#153a50;color:inherit;cursor:pointer;min-height:44px}
 html[data-theme-effective="light"] .online-unit .online-unit-act{background:#eaf3f8}
-.online-unit .online-unit-act.on{border-color:#ffd166;background:#4a3b17;color:#ffe9ac}
-html[data-theme-effective="light"] .online-unit .online-unit-act.on{background:#fff0c2;color:#5a3f06}
-.online-base{display:flex;align-items:center;justify-content:space-between;gap:8px;border:1px dashed #467089;border-radius:10px;padding:8px 10px;font-size:12px;font-weight:800;min-height:44px}
-.online-base.targetable{border-style:solid;border-color:#ffd166;box-shadow:0 0 0 2px #ffd16655;cursor:pointer}
-.online-mid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:12px}
-@media(max-width:760px){.online-mid{grid-template-columns:1fr}}
 .online-zone{border:1px solid #3b6278;border-radius:14px;padding:10px 12px;background:rgba(8,28,40,.28);display:grid;gap:7px;align-content:start}
 html[data-theme-effective="light"] .online-zone{border-color:#b9cfdd;background:#f4f9fd}
 .online-zone h4{margin:0;font-size:13px;letter-spacing:.04em}
-.online-log{display:grid;gap:4px;font-size:12px;line-height:1.35;max-height:150px;overflow:auto}
+.online-log{display:grid;gap:4px;font-size:12px;line-height:1.35;max-height:180px;overflow:auto}
 .online-log-entry{opacity:.9}
 .online-log-entry.you{color:#9be9ff}
 .online-log-entry.opp{color:#ffd19b}
 html[data-theme-effective="light"] .online-log-entry.you{color:#0d6885}
 html[data-theme-effective="light"] .online-log-entry.opp{color:#8a4d08}
-.online-hand{display:grid;gap:8px}
-.online-cards{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 6px;scrollbar-width:thin}
-.online-card{flex:0 0 150px;width:150px;border:1px solid #4a7891;border-radius:12px;background:#0e283a;color:#eaf7ff;padding:0;overflow:hidden;text-align:left;font:inherit;cursor:pointer;display:flex;flex-direction:column;min-height:44px}
-html[data-theme-effective="light"] .online-card{background:#fff;color:#173043;border-color:#9cbccc}
-html[data-theme-effective="light"] .online-card:hover:not(:disabled),html[data-theme-effective="light"] .online-card.selected{border-color:#7fe3f7}
-html[data-theme-effective="light"] .online-card.selected{border-color:#ffd166}
-.online-card:hover:not(:disabled),.online-card.selected{border-color:#7fe3f7;box-shadow:0 0 0 2px #7fe3f755}
-.online-card:disabled{opacity:.48;cursor:not-allowed}
-.online-card.selected{border-color:#ffd166;box-shadow:0 0 0 2px #ffd16666}
-.online-card-art{display:block;width:100%;height:72px;object-fit:cover;background:#081a28}
-.online-card-body{padding:7px 8px 8px;display:grid;gap:4px}
-.online-card-head{display:flex;justify-content:space-between;gap:6px;align-items:center;font-size:11px;font-weight:800}
-.online-card-name{font-size:12px;font-weight:900;line-height:1.2}
-.online-card-meta{font-size:10px;opacity:.8;line-height:1.3}
-.online-card-text{font-size:10px;line-height:1.35;opacity:.88;margin:0;max-height:58px;overflow:hidden}
 .online-target-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;border:1px solid #ffd166;border-radius:10px;padding:8px 10px;background:#3b3013;color:#fff0c2;font-size:13px;font-weight:750}
 html[data-theme-effective="light"] .online-target-bar{background:#fff4d6;color:#5c4107}
 .online-block-row{border:1px solid #3b6278;border-radius:10px;padding:8px;display:grid;gap:6px}
@@ -8467,15 +8463,13 @@ html[data-theme-effective="light"] .online-sep{border-color:#c4d8e4}
 @keyframes onlineSpin{to{transform:rotate(360deg)}}
 @media (prefers-reduced-motion:reduce){.online-spinner{animation:none}}
 @media(max-width:700px){
+  .online-game-lower{grid-template-columns:1fr}
   .online-overlay{padding:0}
   .online-panel{max-width:none;min-height:100dvh;padding:0 14px 32px;border-radius:0}
   .online-page-head{padding:16px 0 14px;margin-bottom:14px;gap:10px}
   .online-head{padding-right:0}
   .online-head .online-title{font-size:clamp(24px,7vw,30px)}
   .online-players{grid-template-columns:1fr}
-  .online-card{flex-basis:136px;width:136px}
-  .online-card-art{height:64px}
-  .online-unit{min-width:92px;max-width:150px}
 }
 
 /* Phases C/D : partie rapide, repli IA, défis ouverts */
@@ -13458,12 +13452,12 @@ WEB45.ready.then(ok=>{if(!ok||!WEB45.active())return;
   const GUEST_KEY = 'technologie_online_guest_v1';
   const ALLOW_AI_KEY = 'technologie_online_allow_ai_v1';
   const FACTIONS = {
-    helios: { name: 'EMPIRE HÉLIOS', color: '#70defb' },
-    nyx: { name: 'FAUNE FERRIQUE', color: '#d4a1ff' },
-    synode: { name: 'SYNODE ASTRA', color: '#edd48b' },
-    spectre: { name: 'RÉSEAU SPECTRE', color: '#ff8b9c' },
-    biosyn: { name: 'COLLECTIF BIOSYN', color: '#77e7b4' },
-    nexus: { name: 'NEXUS LA CONSCIENCE MÉCANIQUE', color: '#76e7fd' },
+    helios: { name: 'EMPIRE HÉLIOS', short: 'HÉLIOS', color: '#70defb', dark: '#14364f' },
+    nyx: { name: 'FAUNE FERRIQUE', short: 'FERRIQUE', color: '#d4a1ff', dark: '#3a214b' },
+    synode: { name: 'SYNODE ASTRA', short: 'ASTRA', color: '#edd48b', dark: '#453c27' },
+    spectre: { name: 'RÉSEAU SPECTRE', short: 'SPECTRE', color: '#ff8b9c', dark: '#49212e' },
+    biosyn: { name: 'COLLECTIF BIOSYN', short: 'BIOSYN', color: '#77e7b4', dark: '#17463b' },
+    nexus: { name: 'NEXUS LA CONSCIENCE MÉCANIQUE', short: 'NEXUS', color: '#76e7fd', dark: '#133b50' },
   };
 
   const esc = (value) => String(value == null ? '' : value).replace(/[&<>"']/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
@@ -14225,10 +14219,44 @@ WEB45.ready.then(ok=>{if(!ok||!WEB45.active())return;
       '</div>';
   }
 
-  function cardArt(id) {
+  const ABILITY_LABELS = {
+    flying: 'Vol', armor: 'Blindage', haste: 'Rapidité', reach: 'Anti-aérien', trample: 'Percée',
+    stealth: 'Furtivité', detect: 'Détection', command: 'Commandement', jammer: 'Sabotage',
+    replicate: 'Réplication', regen: 'Régénération', medic: 'Soins de campagne', sync: 'Synchronisation',
+  };
+  const ABILITY_ICONS = {
+    flying: '✈', armor: '🛡', haste: '⚡', reach: '◎', trample: '➤', stealth: '◐', detect: '◉',
+    command: '★', jammer: '✕', replicate: '⧉', regen: '↻', medic: '✚', sync: '⇄',
+  };
+  function cardArtSrc(id) {
     const node = document.getElementById('thumb-' + id) || document.getElementById('full-' + id);
-    const src = node && node.dataset ? node.dataset.src : '';
-    return src ? '<img class="online-card-art" src="' + esc(src) + '" alt="" loading="lazy">' : '';
+    return node && node.dataset ? node.dataset.src : '';
+  }
+  function baseArtSrc(fid) {
+    const node = document.getElementById('base-' + fid);
+    return node && node.dataset && node.dataset.src ? node.dataset.src : ('assets/art/base-' + fid + '.webp');
+  }
+  function cardArtImage(id, name) {
+    const src = cardArtSrc(id);
+    return src ? '<img class="photo-game" src="' + esc(src) + '" alt="Illustration de ' + esc(name) + '" loading="lazy" decoding="async">' : '';
+  }
+  function abilityList(ability) {
+    return String(ability || '').split(',').map((v) => v.trim()).filter(Boolean);
+  }
+  function abilityBadges(ability) {
+    const keys = abilityList(ability);
+    if (!keys.length) return '';
+    return '<div class="ability-badges" aria-label="Capacités : ' + esc(keys.map((k) => ABILITY_LABELS[k] || k).join(', ')) + '">' +
+      keys.map((k) => '<span class="ability-badge" aria-hidden="true"><span aria-hidden="true">' + (ABILITY_ICONS[k] || '◆') + '</span>' + esc(ABILITY_LABELS[k] || k) + '</span>').join('') +
+      '</div>';
+  }
+  function cardTypeLine(kind, instant, branch) {
+    if (kind === 'unit' || kind === 'token') return kind === 'token' ? 'UNITÉ AUXILIAIRE' : ('UNITÉ' + (branch ? ' · ' + String(branch).toUpperCase() : ''));
+    if (kind === 'module') return 'INSTALLATION';
+    return instant ? 'TECHNOLOGIE · RÉACTION' : 'TECHNOLOGIE';
+  }
+  function factionMeta(fid) {
+    return FACTIONS[fid] || { name: fid || 'Faction', short: fid || 'Faction', color: '#7fe3f7', dark: '#173e52' };
   }
   function needsTarget(card) {
     return card && ['strike', 'ping', 'boost', 'heal'].includes(card.effect);
@@ -14251,42 +14279,81 @@ WEB45.ready.then(ok=>{if(!ok||!WEB45.active())return;
     if (card.effect === 'heal') return side === 'self' && unit && unit.dmg > 0;
     return false;
   }
-  function sideLabel(seat, yourSeat) { return seat === yourSeat ? 'vous' : 'l’adversaire'; }
+  function sideLabel(seat, yourSeat) { return seat === yourSeat ? 'vous' : "l'adversaire"; }
 
+  // Terrain et main : mêmes classes et même rendu visuel que la partie simple.
   function unitHtml(unit, side, g, v, selectedCard) {
-    const targetable = selectedCard && validTargetFor(selectedCard, unit, side);
+    const targetable = !!(selectedCard && validTargetFor(selectedCard, unit, side));
     const canSelectAttack = side === 'self' && g.canAttack && unit.canAttack && !selectedCard;
     const selectedAttack = side === 'self' && local.attackSel.has(unit.uid);
-    const isAttacker = g.attack && g.attack.attackerSeat === (side === 'self' ? v.yourSeat : 1 - v.yourSeat) && g.attack.attackers.includes(unit.uid);
-    const classes = 'online-unit' + (unit.exhaust ? ' exhaust' : '') + (targetable ? ' targetable' : '') + (canSelectAttack ? ' selectable' : '') + (selectedAttack ? ' selected' : '') + (isAttacker ? ' attacker' : '');
-    const meta = '⚔ ' + unit.atk + ' · ♥ ' + unit.hp + '/' + unit.hpMax + (unit.exhaust ? ' · engagée' : '');
-    const attrs = targetable ? ' data-online-action="target-unit" data-side="' + side + '" data-uid="' + unit.uid + '"' : '';
-    const actionBtn = canSelectAttack
-      ? '<button type="button" class="online-unit-act' + (selectedAttack ? ' on' : '') + '" data-online-action="toggle-attack" data-uid="' + unit.uid + '">' + (selectedAttack ? 'Attaquant ✓' : 'Attaquer') + '</button>'
-      : '';
-    return '<div class="' + classes + '"' + attrs + ' title="' + esc(unit.text || '') + '">' +
-      '<strong>' + esc(unit.name) + '</strong><small>' + meta + '</small>' +
-      (unit.ability ? '<small>' + esc(unit.ability.split(',').map((a) => a.trim()).filter(Boolean).join(' · ')) + '</small>' : '') +
-      actionBtn +
+    const fid = side === 'self' ? g.you.faction : g.opp.faction;
+    const action = targetable
+      ? ' data-online-action="target-unit" data-side="' + side + '" data-uid="' + unit.uid + '"'
+      : (canSelectAttack ? ' data-online-action="toggle-attack" data-uid="' + unit.uid + '"' : '');
+    const status = selectedAttack ? '⚔ ATQ' : (unit.exhaust ? 'ENG.' : '');
+    const cls = 'card smallcard terrain-card online-terrain-card' +
+      (unit.exhaust ? ' tapped' : '') +
+      (targetable ? ' target' : '') +
+      (canSelectAttack ? ' attack-ready' : '') +
+      (selectedAttack ? ' marked' : '');
+    const type = cardTypeLine(unit.kind || 'unit', false, '');
+    const label = unit.name + ', ' + type + ', ' + (side === 'self' ? 'alliée' : 'adverse') + ', coût ' + unit.cost + ' énergie, ' +
+      unit.atk + ' attaque, ' + unit.hp + ' points de vie sur ' + unit.hpMax +
+      (selectedAttack ? ', attaquant sélectionné' : targetable ? ', cible valide' : unit.exhaust ? ', engagée' : canSelectAttack ? ', prête à attaquer' : '');
+    const abilities = abilityList(unit.ability);
+    return '<div class="hand-slot terrain-slot online-unit' + (selectedAttack ? ' selected' : '') + '">' +
+      '<button type="button" class="' + cls + '" data-card-kind="' + esc(unit.kind || 'unit') + '" data-faction="' + esc(fid || 'neutral') + '" data-uid="' + unit.uid + '"' + action + ' title="' + esc(unit.name + ' — ' + (unit.text || '')) + '" aria-label="' + esc(label) + '">' +
+        '<div class="art">' + cardArtImage(unit.id, unit.name) + '</div>' +
+        '<span class="cost" title="Coût de la carte en énergie">⚡ ' + unit.cost + '</span>' +
+        (status ? '<span class="unit-status" aria-hidden="true">' + status + '</span>' : '') +
+        '<div class="ct"><div class="title-row"><strong>' + esc(unit.name) + '</strong><span class="card-info-placeholder" aria-hidden="true"></span></div>' +
+        '<em>' + esc(type) + '</em><p>' + esc(unit.text || '') + '</p>' + abilityBadges(unit.ability) +
+        '<div class="foot"><span>⚔ ' + unit.atk + ' · ♥ ' + unit.hp + '/' + unit.hpMax + '</span><span>' + (abilities.length ? '◈' + abilities.length : '') + '</span></div></div>' +
+      '</button>' +
     '</div>';
   }
 
-  function baseHtml(side, player, selectedCard) {
-    const targetable = selectedCard && selectedCard.effect === 'heal' && side === 'self' && player.hp < 20;
-    return '<div class="online-base' + (targetable ? ' targetable' : '') + '"' +
-      (targetable ? ' data-online-action="target-base" data-side="self"' : '') + '>' +
-      '<span>🏰 Base</span><span>❤ ' + player.hp + ' / 20' + (player.shield ? ' · 🛡 ' + player.shield : '') + '</span></div>';
+  function fieldBelt(side, x, g, v, selectedCard) {
+    const units = x.units || [];
+    const engaged = units.filter((u) => u.exhaust).length;
+    const ready = units.filter((u) => u.canAttack && !u.exhaust).length;
+    const title = side === 'opp' ? ('UNITÉS ENNEMIES · ' + units.length) : ('VOS UNITÉS · ' + units.length);
+    const counts = side === 'opp' ? (engaged + ' NON ENGAGÉES') : ((units.length - engaged) + ' NON ENGAGÉES · ' + ready + ' PRÊTES À ATTAQUER');
+    return '<section class="belt online-belt"><div class="belt-title"><span>' + title + '</span><span class="tiny">' + counts + '</span></div>' +
+      '<div class="scroll-shell"><div class="creatures">' +
+      (units.length ? units.map((u) => unitHtml(u, side, g, v, selectedCard)).join('') : '<div class="empty">Aucune unité déployée · la zone grandit avec votre armée</div>') +
+      '</div></div></section>';
   }
 
-  function playerChips(player, isYou) {
-    const chips = [
-      '<span class="online-pill">❤ ' + player.hp + '/20</span>',
-      '<span class="online-pill gold">⚡ ' + player.gold + '/' + player.goldMax + '</span>',
-      '<span class="online-pill">🂠 ' + (isYou ? player.handCount + ' en main' : player.handCount + ' en main') + ' · 📚 ' + player.deckCount + '</span>',
-    ];
-    if (player.shield) chips.push('<span class="online-pill">🛡 ' + player.shield + '</span>');
-    for (const mod of player.mods || []) chips.push('<span class="online-pill">' + esc(mod.name) + '</span>');
-    return '<div class="online-stats">' + chips.join('') + '</div>';
+  function baseHtml(side, player, g, selectedCard) {
+    const fid = side === 'self' ? g.you.faction : g.opp.faction;
+    const f = factionMeta(fid);
+    const friendly = side === 'self';
+    const targetable = !!(selectedCard && selectedCard.effect === 'heal' && friendly && player.hp < 20);
+    const tag = targetable ? 'button' : 'div';
+    const attrs = targetable ? ' type="button" data-online-action="target-base" data-side="self"' : '';
+    const cls = 'base-station' + (friendly ? ' friendly' : '') + (targetable ? ' healing-target targetable' : '');
+    const hint = targetable ? 'Touchez pour réparer jusqu’à +4 PV' : (friendly ? 'Cible de Nano-réparation' : 'Objectif : réduire à 0 PV');
+    return '<' + tag + attrs + ' class="' + cls + '" style="--base-accent:' + f.color + ';--base-bg:' + f.dark + '">' +
+      '<span class="base-art"><img class="base-photo" src="' + esc(baseArtSrc(fid)) + '" alt=""></span>' +
+      '<span class="base-info"><span class="base-label">' + (friendly ? 'VOTRE BASE' : 'BASE ADVERSE') + '</span><strong>' + esc(f.short || f.name || fid) + '</strong>' +
+      '<span class="base-life">♥ ' + Math.max(0, Math.min(20, player.hp)) + ' / 20 PV' + (player.shield ? ' · 🛡 ' + player.shield : '') + '</span>' +
+      '<span class="ux2b-compact-metrics"><span class="ux2b-metrics"><span class="ux2b-energy">⚡ ' + player.gold + '/' + player.goldMax + '</span></span></span></span>' +
+      '<span class="base-instruction"><span class="ux2b-hint">' + hint + '</span></span>' +
+    '</' + tag + '>';
+  }
+
+  function renderStats(g) {
+    const yf = factionMeta(g.you.faction);
+    const of = factionMeta(g.opp.faction);
+    return '<div class="stats online-stats">' +
+      '<div class="glass stat online-base-summary"><div><div class="tiny">VOTRE BASE · ' + esc(yf.short || yf.name) + '</div>' +
+        '<strong class="life">♥ ' + Math.max(0, g.you.hp) + ' / 20 PV' + (g.you.shield ? ' · 🛡 ' + g.you.shield : '') + '</strong>' +
+        '<div class="tiny">' + g.you.hand.length + ' en main · ' + g.you.deckCount + ' en pioche</div></div></div>' +
+      '<div class="glass stat enemy online-base-summary"><div><div class="tiny">BASE ADVERSE · ' + esc(of.short || of.name) + '</div>' +
+        '<strong class="life">♥ ' + Math.max(0, g.opp.hp) + ' / 20 PV' + (g.opp.shield ? ' · 🛡 ' + g.opp.shield : '') + '</strong>' +
+        '<div class="tiny">' + g.opp.handCount + ' en main · ' + g.opp.deckCount + ' en pioche</div></div></div>' +
+    '</div>';
   }
 
   function renderBlockZone(g, v) {
@@ -14297,40 +14364,45 @@ WEB45.ready.then(ok=>{if(!ok||!WEB45.active())return;
       const assigned = local.blocks[att.uid] || [];
       const opts = blockers.map((b) => {
         const on = assigned.includes(b.uid);
-        return '<button type="button" class="online-block-opt' + (on ? ' on' : '') + '" data-online-action="assign-block" data-attacker="' + att.uid + '" data-blocker="' + b.uid + '">' + esc(b.name) + ' (' + b.hp + ' PV)' + (on ? ' ✓' : '') + '</button>';
+        return '<button type="button" class="online-block-opt' + (on ? ' on' : '') + '" data-online-action="assign-block" data-attacker="' + att.uid + '" data-blocker="' + b.uid + '">' + esc(b.name) + ' (' + b.hp + ' PV)' + (on ? ' V' : '') + '</button>';
       }).join('');
       return '<div class="online-block-row"><div class="online-row-between"><strong>' + esc(att.name) + '</strong><span class="online-pill">⚔ ' + att.atk + '</span></div>' +
         '<div class="online-block-options">' + (opts || '<span class="online-hint">Aucune unité disponible pour bloquer.</span>') + '</div></div>';
     }).join('');
-    return '<div class="online-zone"><h4>🛡 Phase de défense — attribuez vos bloqueurs</h4>' + rows +
+    return '<div class="online-zone"><h4>🛡 Phase de défense - attribuez vos bloqueurs</h4>' + rows +
       '<div class="online-row"><button type="button" class="online-btn online-btn-gold" data-online-action="submit-blocks">Valider la défense</button><button type="button" class="online-btn" data-online-action="submit-no-blocks">Ne pas bloquer</button></div>' +
-      '<p class="online-hint">Chaque unité ne peut bloquer qu’un seul attaquant ; une unité déjà engagée ne peut pas bloquer.</p></div>';
+      '<p class="online-hint">Chaque unité ne peut bloquer qu\'un seul attaquant ; une unité déjà engagée ne peut pas bloquer.</p></div>';
   }
 
-  function renderHand(g, v) {
+  function renderHand(g) {
     if (!g.you.hand || !g.you.hand.length) return '<div class="online-hint">Votre main est vide.</div>';
-    return '<div class="online-cards">' + g.you.hand.map((card, index) => {
+    return g.you.hand.map((card, index) => {
       const playable = isCardPlayable(card, g);
       const selected = local.selectedHand === index;
-      const kindLabel = card.kind === 'unit' ? 'Unité' : card.kind === 'tech' ? (card.instant ? 'Réaction' : 'Technologie') : card.kind === 'module' ? 'Installation' : esc(card.kind);
-      const stat = card.kind === 'unit' ? '⚔ ' + card.atk + ' · ♥ ' + card.hp : (card.effect ? esc(card.effect) : '');
-      return '<button type="button" class="online-card' + (selected ? ' selected' : '') + '" data-online-action="play-card" data-index="' + index + '" ' + (playable ? '' : 'disabled') + ' title="' + esc(card.text || '') + '">' +
-        cardArt(card.id) +
-        '<div class="online-card-body">' +
-          '<div class="online-card-head"><span>⚡ ' + card.cost + '</span><span>' + kindLabel + '</span></div>' +
-          '<div class="online-card-name">' + esc(card.name) + '</div>' +
-          '<div class="online-card-meta">' + stat + '</div>' +
-          '<p class="online-card-text">' + esc(card.text || '') + '</p>' +
-        '</div>' +
-      '</button>';
-    }).join('') + '</div>';
+      const isUnit = card.kind === 'unit' || card.kind === 'token';
+      const type = cardTypeLine(card.kind, card.instant, card.branch);
+      const isExp = card.cost > g.you.gold;
+      const cls = 'card online-card' + (selected ? ' selected' : '') + (playable ? '' : ' art-muted') + (isExp ? ' card-energy-unavailable' : '');
+      const abilities = abilityList(card.ability);
+      const label = card.name + ', ' + type + ', coût ' + card.cost + ' énergie' +
+        (isUnit ? ', ' + card.atk + ' attaque, ' + card.hp + ' points de vie' : '') + ', ' + (playable ? 'jouable' : 'indisponible');
+      const footLeft = isUnit ? '⚔ ' + card.atk + ' · ♥ ' + card.hp : '⚡' + card.cost;
+      const footRight = isUnit ? (abilities.length ? '◈' + abilities.length : '') : (card.kind === 'module' ? '⬡' : '⚡');
+      return '<div class="hand-slot online-hand-slot"><button type="button" class="' + cls + '" data-online-action="play-card" data-index="' + index + '" data-card-kind="' + esc(card.kind) + '" data-faction="' + esc(card.faction || 'neutral') + '" aria-pressed="' + String(selected) + '"' + (playable ? '' : ' disabled aria-disabled="true"') + ' title="' + esc(card.text || '') + '" aria-label="' + esc(label) + '">' +
+        '<div class="art">' + cardArtImage(card.id, card.name) + '</div>' +
+        '<div class="cost" title="Coût de la carte en énergie">⚡ ' + card.cost + '</div>' +
+        '<div class="ct"><div class="title-row"><strong>' + esc(card.name) + '</strong><span class="card-info-placeholder" aria-hidden="true"></span></div>' +
+        '<em>' + esc(type) + '</em><p>' + esc(card.text || '') + '</p>' + (isUnit ? abilityBadges(card.ability) : '') +
+        '<div class="foot"><span>' + footLeft + '</span><span>' + footRight + '</span></div></div>' +
+      '</button></div>';
+    }).join('');
   }
 
   function renderGame() {
     const v = view;
     const g = v.game;
     if (!g) { body.innerHTML = '<div class="online-card-box"><p>État de partie indisponible.</p></div>'; return; }
-    const youMeta = v.players.find((p) => p.seat === v.yourSeat) || { pseudo: 'Vous', faction: v.you?.faction, connected: true };
+    const youMeta = v.players.find((p) => p.seat === v.yourSeat) || { pseudo: 'Vous', faction: v.you ? v.you.faction : g.you.faction, connected: true };
     const oppMeta = v.players.find((p) => p.seat !== v.yourSeat) || { pseudo: 'Adversaire', faction: g.opp.faction, connected: false };
     let selectedCard = local.selectedHand != null ? g.you.hand[local.selectedHand] : null;
     if (selectedCard && !isCardPlayable(selectedCard, g)) { local.selectedHand = null; selectedCard = null; }
@@ -14339,14 +14411,14 @@ WEB45.ready.then(ok=>{if(!ok||!WEB45.active())return;
       if (finished) return 'Partie terminée';
       if (g.phase === 'reaction') {
         const who = g.reaction && g.reaction.isPriority ? 'à vous de réagir' : 'en attente de la réaction adverse';
-        return 'Fenêtre de réaction — ' + who;
+        return 'Fenêtre de réaction - ' + who;
       }
-      if (g.phase === 'block') return g.blocking && g.blocking.defenderSeat === v.yourSeat ? 'Phase de défense — à vous de bloquer' : 'Phase de défense — en attente des blocages adverses';
-      return (g.yourTurn ? 'À vous de jouer' : 'Au tour de ' + oppMeta.pseudo) + ' — Tour ' + g.turn + ' · ' + (g.phase === 'main1' ? 'phase principale I' : 'phase principale II');
+      if (g.phase === 'block') return g.blocking && g.blocking.defenderSeat === v.yourSeat ? 'Phase de défense - à vous de bloquer' : 'Phase de défense - en attente des blocages adverses';
+      return (g.yourTurn ? 'À vous de jouer' : 'Au tour de ' + oppMeta.pseudo) + ' - Tour ' + g.turn + ' · ' + (g.phase === 'main1' ? 'phase principale I' : 'phase principale II');
     })();
     const disconnectNotice = (!finished && oppMeta && oppMeta.connected === false)
-      ? '<div class="online-pill warn">⚠ Adversaire déconnecté' + (oppMeta.disconnectedAt ? ' depuis ' + Math.max(0, Math.round((Date.now() - oppMeta.disconnectedAt) / 1000)) + ' s' : '') + ' — reconnexion possible</div>' +
-        (oppMeta.disconnectedAt ? '<button type="button" class="online-btn" data-online-action="claim-forfeit">Réclamer la victoire par abandon</button>' : '')
+      ? '<div class="online-row"><div class="online-pill warn">⚠ Adversaire déconnecté' + (oppMeta.disconnectedAt ? ' depuis ' + Math.max(0, Math.round((Date.now() - oppMeta.disconnectedAt) / 1000)) + ' s' : '') + ' - reconnexion possible</div>' +
+        (oppMeta.disconnectedAt ? '<button type="button" class="online-btn" data-online-action="claim-forfeit">Réclamer la victoire par abandon</button>' : '') + '</div>'
       : '';
 
     let targetBar = '';
@@ -14356,41 +14428,33 @@ WEB45.ready.then(ok=>{if(!ok||!WEB45.active())return;
         : selectedCard.effect === 'boost'
           ? 'Choisissez une unité alliée à renforcer.'
           : 'Choisissez une unité ennemie à cibler.';
-      targetBar = '<div class="online-target-bar"><span>🎯 ' + esc(selectedCard.name) + ' — ' + prompt + '</span><button type="button" class="online-btn" data-online-action="cancel-target">Annuler</button></div>';
+      targetBar = '<div class="online-target-bar"><span>🎯 ' + esc(selectedCard.name) + ' - ' + prompt + '</span><button type="button" class="online-btn" data-online-action="cancel-target">Annuler</button></div>';
     }
 
-    const reactionBar = g.phase === 'reaction' && g.reaction && g.reaction.isPriority
-      ? '<div class="online-row"><button type="button" class="online-btn online-btn-gold" data-online-action="pass-reaction">Passer la réaction</button></div>'
-      : '';
+    let phaseActions = '';
+    if (!finished) {
+      if ((g.phase === 'main1' || g.phase === 'main2') && g.canAct) {
+        if (g.canAttack) {
+          phaseActions += '<button type="button" class="btn gold" data-online-action="declare-attack" ' + (local.attackSel.size ? '' : 'disabled') + '>⚔ Déclarer l’attaque' + (local.attackSel.size ? ' (' + local.attackSel.size + ')' : '') + '</button>' +
+            '<button type="button" class="btn" data-online-action="pass-combat">Passer le combat</button>';
+        }
+        phaseActions += '<button type="button" class="btn' + (g.canAttack ? '' : ' gold') + '" data-online-action="end-turn">⏭ Fin de tour</button>';
+        if (g.canMulligan) phaseActions += '<button type="button" class="btn sm" data-online-action="mulligan">Nouvelle main</button>';
+      } else if (g.phase === 'reaction' && g.reaction && g.reaction.isPriority) {
+        phaseActions += '<button type="button" class="btn gold" data-online-action="pass-reaction">Passer la réaction</button>';
+      }
+    }
 
     const stackHtml = (g.stack && g.stack.length)
-      ? '<div class="online-zone"><h4>⚡ Pile d’effets</h4>' + g.stack.slice().reverse().map((e) =>
-          '<div class="online-row-between"><span>' + (e.owner === 'you' ? 'Vous' : esc(oppMeta.pseudo)) + ' — <strong>' + esc(e.name) + '</strong></span>' +
+      ? '<div class="online-zone"><h4>⚡ Pile d\'effets</h4>' + g.stack.slice().reverse().map((e) =>
+          '<div class="online-row-between"><span>' + (e.owner === 'you' ? 'Vous' : esc(oppMeta.pseudo)) + ' - <strong>' + esc(e.name) + '</strong></span>' +
           (e.countered ? '<span class="online-pill warn">Neutralisée</span>' : '<span class="online-pill">En attente</span>') + '</div>'
         ).join('') + '</div>'
       : '';
 
-    const logHtml = '<div class="online-zone"><h4>📜 Journal</h4><div class="online-log">' +
+    const logHtml = '<div class="online-zone online-log-zone"><h4>📜 Journal</h4><div class="online-log">' +
       (g.log && g.log.length ? g.log.slice(0, 14).map((entry) => '<div class="online-log-entry ' + (entry.who === 'you' ? 'you' : entry.who === 'opp' ? 'opp' : '') + '">' + esc(entry.text) + '</div>').join('') : '<div class="online-hint">Aucun événement.</div>') +
       '</div></div>';
-
-    let endActions = '';
-    if (!finished) {
-      if (g.phase === 'reaction' && g.reaction && g.reaction.isPriority) {
-        // bouton déjà dans reactionBar
-      } else if (g.phase === 'main1' || g.phase === 'main2') {
-        if (g.canAct) {
-          const attackBtn = g.canAttack
-            ? '<button type="button" class="online-btn online-btn-gold" data-online-action="declare-attack" ' + (local.attackSel.size ? '' : 'disabled') + '>Déclarer l’attaque' + (local.attackSel.size ? ' (' + local.attackSel.size + ')' : '') + '</button>' +
-              '<button type="button" class="online-btn" data-online-action="pass-combat">Passer le combat</button>'
-            : '';
-          endActions = '<div class="online-end-actions">' + attackBtn +
-            '<button type="button" class="online-btn" data-online-action="end-turn">Fin de tour</button>' +
-            (g.canMulligan ? '<button type="button" class="online-btn" data-online-action="mulligan">Changer ma main</button>' : '') +
-            '</div>';
-        }
-      }
-    }
 
     let resultHtml = '';
     if (finished) {
@@ -14400,50 +14464,59 @@ WEB45.ready.then(ok=>{if(!ok||!WEB45.active())return;
       const remBtn = rem
         ? (!rem.you
           ? '<button type="button" class="online-btn online-btn-gold" data-online-action="rematch">' + (rem.opp ? 'Accepter la revanche' : 'Proposer une revanche') + '</button>'
-          : '<button type="button" class="online-btn" disabled>Revanche demandée — en attente de l’adversaire</button>')
+          : '<button type="button" class="online-btn" disabled>Revanche demandée - en attente de l\'adversaire</button>')
         : '';
       resultHtml = '<div class="online-result"><h3>' + title + '</h3><p class="online-hint">' + sub + '</p>' +
         '<div class="online-row">' + remBtn + '<button type="button" class="online-btn online-btn-danger" data-online-action="leave-finished">Quitter le salon</button></div></div>';
     }
 
+    const phaseName = g.phase === 'main1' ? 'Phase principale I' : g.phase === 'main2' ? 'Phase principale II' :
+      g.phase === 'block' ? 'Phase de défense' : g.phase === 'reaction' ? 'Fenêtre de réaction' :
+      g.phase === 'finished' ? 'Partie terminée' : 'Partie en cours';
+    const actor = g.yourTurn ? 'VOUS' : (oppMeta.pseudo || 'Adversaire');
+    const phaseTitle = 'TOUR ' + g.turn + ' · ' + actor + ' · ' + phaseName;
+
+    const playerTag = (sideClass, fid, pseudo, connected, label) =>
+      '<span class="online-side ' + sideClass + ' online-side-chip"><span class="online-side-name"><span class="online-dot' + (connected ? ' on' : '') + '"></span>' +
+      factionName(fid) + ' <span>' + esc(pseudo) + (label ? ' (' + esc(label) + ')' : '') + '</span></span></span>';
+
     body.innerHTML =
-      '<div class="online-card-box">' +
+      '<div class="glass online-game-meta">' +
         '<div class="online-row-between">' +
-          '<div class="online-row"><span class="online-pill">Salon ' + esc(v.code) + '</span><span class="online-pill">' + esc(youMeta.pseudo) + ' vs ' + esc(oppMeta.pseudo) + '</span></div>' +
-          '<button type="button" class="online-btn online-btn-danger" data-online-action="leave-current">Quitter</button>' +
+          '<div class="online-row online-players-line">' +
+            playerTag('is-opp', g.opp.faction, oppMeta.pseudo, oppMeta.connected !== false, '') +
+            '<span class="online-pill">VS</span>' +
+            playerTag('is-you', g.you.faction, youMeta.pseudo, true, 'vous') +
+            '<span class="online-pill">Salon ' + esc(v.code) + '</span>' +
+          '</div>' +
+          '<button type="button" class="btn sm online-quit" data-online-action="leave-current">Quitter</button>' +
         '</div>' +
-        '<div class="online-status" style="margin-top:8px">' + esc(status) + '</div>' +
-        '<div class="online-row" style="margin-top:6px">' + disconnectNotice + '</div>' +
+        '<div class="online-status">' + esc(status) + '</div>' +
+        disconnectNotice +
       '</div>' +
       (resultHtml || '') +
-      targetBar +
-      '<div class="online-board">' +
-        '<section class="online-side">' +
-          '<div class="online-side-head"><div class="online-side-name"><span class="online-dot' + (oppMeta.connected ? ' on' : '') + '"></span>' + esc(oppMeta.pseudo) + ' <small>' + factionName(g.opp.faction) + '</small></div>' + playerChips(g.opp, false) + '</div>' +
-          '<div class="online-units">' + g.opp.units.map((u) => unitHtml(u, 'opp', g, v, selectedCard)).join('') + '</div>' +
-          baseHtml('opp', g.opp, selectedCard) +
-        '</section>' +
-        '<div class="online-mid">' +
-          '<div class="online-zone">' +
-            '<h4>⚔ Vos unités' + (g.canAttack ? ' — sélectionnez vos attaquants' : '') + '</h4>' +
-            '<div class="online-units">' + (g.you.units.length ? g.you.units.map((u) => unitHtml(u, 'self', g, v, selectedCard)).join('') : '<span class="online-hint">Aucune unité déployée.</span>') + '</div>' +
-            baseHtml('self', g.you, selectedCard) +
-            renderBlockZone(g, v) +
-            reactionBar +
-            endActions +
-          '</div>' +
-          stackHtml +
-          logHtml +
+      '<div class="online-terrain">' +
+        renderStats(g) +
+        '<div class="phase online-phase"><div class="phase-title">' + esc(phaseTitle) + '</div>' +
+          (phaseActions ? '<div class="online-phase-actions">' + phaseActions + '</div>' : '') +
         '</div>' +
-        '<section class="online-side is-you">' +
-          '<div class="online-side-head"><div class="online-side-name"><span class="online-dot on"></span>' + esc(youMeta.pseudo) + ' (vous) <small>' + factionName(g.you.faction) + '</small></div>' + playerChips(g.you, true) + '</div>' +
-          '<div class="online-hand"><h4 style="margin:0;font-size:13px">Votre main' + (g.phase === 'reaction' ? ' — technologies de réaction uniquement' : '') + '</h4>' + renderHand(g, v) + '</div>' +
-        '</section>' +
+        targetBar +
+        '<div class="battlefield online-battlefield">' +
+          baseHtml('opp', g.opp, g, selectedCard) +
+          fieldBelt('opp', g.opp, g, v, selectedCard) +
+          '<div class="central" aria-hidden="true"></div>' +
+          fieldBelt('self', g.you, g, v, selectedCard) +
+          baseHtml('self', g.you, g, selectedCard) +
+        '</div>' +
+        renderBlockZone(g, v) +
+        '<div class="section-title"><span>VOTRE MAIN · ' + g.you.hand.length + ' CARTES</span><span class="tiny">' +
+          (g.phase === 'reaction' ? 'Technologies de réaction uniquement' : 'Touchez une carte pour la jouer') + '</span></div>' +
+        '<section class="hand online-side is-you" aria-label="Votre main">' + renderHand(g) + '</section>' +
+        (stackHtml || logHtml ? '<div class="online-game-lower">' + stackHtml + logHtml + '</div>' : '') +
       '</div>' +
-      '<div class="online-card-box"><p class="online-hint">Partie en ligne autoritaire : votre main et celle de l’adversaire restent séparées côté serveur. Aucun chat libre.</p></div>';
+      '<div class="online-card-box"><p class="online-hint">Partie en ligne autoritaire : votre main et celle de l\'adversaire restent séparées côté serveur. Aucun chat libre.</p></div>';
   }
 
-  // ---------- Événements ----------
   function onClick(e) {
     const target = e.target.closest ? e.target.closest('[data-online-action]') : null;
     if (!target) return;

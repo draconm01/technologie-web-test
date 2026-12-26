@@ -127,6 +127,30 @@ async function resolveReactions(hostPage, guestPage) {
     loaded: [...document.querySelectorAll('.online-side .online-faction-icon')].every((img) => img.complete && img.naturalWidth > 0),
   }));
   assert.ok(gameIcons.sideIcons >= 2 && gameIcons.loaded, 'icônes de faction dans la partie en ligne');
+  await host.locator('.online-terrain .hand').scrollIntoViewIfNeeded();
+  await host.waitForTimeout(350);
+  const terrainUi = await host.evaluate(() => {
+    const cards = [...document.querySelectorAll('.online-terrain .hand .online-card')];
+    const imgs = [...document.querySelectorAll('.online-terrain .hand .online-card img.photo-game')];
+    const bases = [...document.querySelectorAll('.online-terrain .battlefield .base-station')];
+    const baseImgs = [...document.querySelectorAll('.online-terrain .battlefield .base-station img.base-photo')];
+    const cardStyle = cards[0] ? getComputedStyle(cards[0]) : null;
+    return {
+      battlefield: !!document.querySelector('.online-terrain .battlefield'),
+      belts: document.querySelectorAll('.online-terrain .battlefield .belt').length,
+      bases: bases.length,
+      baseImgs: baseImgs.length === 2 && baseImgs.every((i) => i.complete && i.naturalWidth > 0),
+      handCards: cards.length,
+      cardDisplay: cardStyle ? cardStyle.display : '',
+      cardHeight: cardStyle ? Math.round(parseFloat(cardStyle.height)) : 0,
+      handImgs: imgs.length === cards.length && imgs.every((i) => i.complete && i.naturalWidth > 0),
+    };
+  });
+  assert.equal(terrainUi.battlefield, true, 'terrain du jeu simple présent (battlefield)');
+  assert.ok(terrainUi.belts >= 2 && terrainUi.bases === 2, 'deux bases et deux zones d’unités du terrain simple');
+  assert.ok(terrainUi.baseImgs, 'illustrations de base chargées sur le terrain en ligne');
+  assert.ok(terrainUi.handCards >= 7 && terrainUi.cardDisplay === 'flex' && terrainUi.cardHeight >= 200, 'main en cartes illustrées du jeu simple');
+  assert.ok(terrainUi.handImgs, 'illustrations de main chargées');
   const hostState = await host.evaluate(() => window.TECHNOLOGIE_ONLINE.getState());
   const guestState = await guest.evaluate(() => window.TECHNOLOGIE_ONLINE.getState());
   assert.equal(hostState.view.status, 'playing');
