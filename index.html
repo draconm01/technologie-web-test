@@ -9142,14 +9142,32 @@ html.online-immersive #onlineOverlay :is(button, summary, [tabindex]):focus-visi
     flex-direction: column !important;
   }
   html body.ux1-immersive #phaseSection > .row,
+  html body.ux1-immersive #phaseSection .ux1-end,
   html.online-immersive #onlineOverlay .online-body .online-phase .online-phase-actions {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+  }
+  html body.ux1-immersive #phaseSection > .row,
+  html.online-immersive #onlineOverlay .online-body .online-phase .online-phase-actions {
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    overflow-x: auto !important;
+    overflow-y: hidden !important;
+  }
+  /* Mode B (paysage large) : boutons empilés sur toute la largeur de la colonne.
+     Mode A mobile : bande horizontale défilante dans la colonne de droite, ce qui garde
+     tous les boutons (y compris barre d'action de carte) dans les bornes de la rangée. */
+  html body.ux1-immersive.ux1-b #phaseSection > .row,
+  html.online-immersive #onlineOverlay .online-body.online-fs-b .online-phase .online-phase-actions {
     flex-direction: column !important;
     align-items: stretch !important;
     overflow-x: hidden !important;
     overflow-y: auto !important;
   }
-  html.online-immersive #onlineOverlay .online-body .online-phase .online-phase-actions .btn { width: 100% !important; }
-  html.online-immersive #onlineOverlay .online-body .online-phase .online-phase-actions [data-online-action="end-turn"] { margin-left: 0 !important; margin-top: auto !important; }
+  html.online-immersive #onlineOverlay .online-body.online-fs-b .online-phase .online-phase-actions .btn { width: 100% !important; }
+  html.online-immersive #onlineOverlay .online-body.online-fs-b .online-phase .online-phase-actions [data-online-action="end-turn"] { margin-left: 0 !important; margin-top: auto !important; }
   html body.ux1-immersive #phaseSection .ux1-end { max-width: none !important; }
   html body.ux1-immersive #phaseSection .ux1-end button { width: 100% !important; }
 
