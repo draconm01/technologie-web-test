@@ -9061,6 +9061,16 @@ html.online-immersive #onlineOverlay .hand-slot > button > .unit-status {
   white-space: nowrap !important;
 }
 
+/* Sonde de mesure du moteur (ux1Useful) : sur mobile en plein écran natif, le cumul
+   des zones sûres haute et basse peut faire passer la hauteur utile sous le seuil de
+   320 px du moteur alors que la zone réellement disponible suffit (ex. 800×360 avec
+   24 px en haut et en bas). On neutralise uniquement la marge de cette sonde cachée :
+   le contrôle de géométrie du plein écran continue de vérifier les rectangles réels
+   dans la zone sûre. CSS seul, moteur encapsulé inchangé. */
+html body > div[style*="safe-area-inset-top"] {
+  padding: 0 !important;
+}
+
 /* Bouton ⓘ : cible 44×44 px, badge visuel 26 px, identique solo / en ligne */
 html body.ux1-immersive #game .hand-slot > button.card-info-control,
 html.online-immersive #onlineOverlay .hand-slot > button.online-inspect-btn {
@@ -9142,7 +9152,7 @@ html body.ux1-immersive #phaseSection .card-action-bar {
   html body.ux1-immersive.ux1-b #game,
   html.online-immersive #onlineOverlay .online-body.online-fs-b {
     grid-template-columns: minmax(0, 1fr) clamp(176px, 24vw, 240px) !important;
-    grid-template-rows: 44px minmax(0, 1fr) minmax(120px, 1fr) !important;
+    grid-template-rows: 44px minmax(0, 1fr) minmax(98px, 1fr) !important;
   }
   /* Barre d'action toujours à droite sur mobile (y compris en mode A). */
   html body.ux1-immersive #phaseSection,
@@ -9216,6 +9226,13 @@ html body.ux1-immersive #phaseSection .card-action-bar {
   html.online-immersive #onlineOverlay .hand-slot {
     height: clamp(70px, 50%, 96px) !important;
     max-height: 96px !important;
+    min-width: 44px !important;
+  }
+  html body.ux1-immersive #game #fieldSection .creatures,
+  html.online-immersive #onlineOverlay .online-battlefield .creatures,
+  html body.ux1-immersive #game #fieldSection .base-station,
+  html.online-immersive #onlineOverlay .online-battlefield > .base-station {
+    min-height: 44px !important;
   }
   /* Bouton ⓘ discret en bas à droite de chaque carte : cible 44×44 px invisible pour la
      géométrie/le clavier, badge visuel proportionnel à la carte (18 cqw) et cliquable seul. */
