@@ -319,6 +319,46 @@ async function resolveReactions(hostPage, guestPage) {
   await guest.waitForTimeout(300);
   const fsPortrait = await guest.evaluate(() => ({ immersive: window.TECHNOLOGIE_ONLINE.getState().immersive, htmlClass: document.documentElement.className, flash: ((document.getElementById('onlineFlash') || {}).textContent || '').trim(), hidden: document.getElementById('onlineOverlay').classList.contains('hidden') }));
   assert.ok(!fsPortrait.immersive.wanted && !fsPortrait.immersive.active && !/online-immersive/.test(fsPortrait.htmlClass) && /Espace insuffisant|paysage/i.test(fsPortrait.flash) && !fsPortrait.hidden, 'portrait / petit écran : plein écran compact refusé avec message (' + JSON.stringify(fsPortrait) + ')');
+  // Plein écran mobile paysage : barre d'action à droite, cartes réduites de moitié, ⓘ discret en bas à droite.
+  await guest.setViewportSize({ width: 844, height: 390 });
+  await guest.waitForTimeout(450);
+  await guest.locator('.online-fullscreen-btn').click();
+  await guest.waitForTimeout(450);
+  const fsMobile = await guest.evaluate(() => {
+    const q = (s) => document.querySelector(s);
+    const rect = (e) => { if (!e) return null; const r = e.getBoundingClientRect(); return { left: Math.round(r.left), right: Math.round(r.right), top: Math.round(r.top), bottom: Math.round(r.bottom), w: Math.round(r.width), h: Math.round(r.height) }; };
+    const slot = q('.online-fs-hand .hand-slot'); const card = slot && slot.querySelector('button.card');
+    const info = slot && slot.querySelector('.online-inspect-btn'); const span = info && info.querySelector('span');
+    const cardRect = rect(card);
+    const R = (sel) => card ? rect(card.querySelector(sel)) : null;
+    const inside = (r) => !!(r && cardRect && r.left >= cardRect.left - 1 && r.right <= cardRect.right + 1 && r.top >= cardRect.top - 1 && r.bottom <= cardRect.bottom + 1);
+    return {
+      active: window.TECHNOLOGIE_ONLINE.getState().immersive.active,
+      field: rect(q('.online-battlefield')), phase: rect(q('.online-phase')), hand: rect(q('.online-fs-hand')),
+      slot: rect(slot), card: cardRect, info: rect(info), span: rect(span),
+      infoPE: info ? getComputedStyle(info).pointerEvents : '', spanPE: span ? getComputedStyle(span).pointerEvents : '',
+      parts: { art: R('.art'), title: R('.title-row strong'), em: R('.ct em'), p: R('.ct p'), foot: R('.foot'), cost: R('.cost') },
+      partsInside: ['.art', '.title-row strong', '.ct em', '.ct p', '.foot', '.cost'].every((s) => inside(R(s))),
+    };
+  });
+  const fsMobileHtml = await guest.evaluate(() => document.documentElement.className);
+  assert.ok(fsMobile.active && /online-immersive/.test(fsMobileHtml), 'mobile paysage : plein écran actif (' + fsMobileHtml + ')');
+  assert.ok(fsMobile.phase.left >= fsMobile.field.right - 1 && fsMobile.phase.right <= 845 && fsMobile.phase.top <= fsMobile.field.top + 2 && fsMobile.phase.bottom >= fsMobile.hand.bottom - 4, 'mobile paysage : barre d’action à droite du champ et de la main (' + JSON.stringify({ field: fsMobile.field, phase: fsMobile.phase, hand: fsMobile.hand }) + ')');
+  assert.ok(fsMobile.slot.h >= 44 && fsMobile.slot.h <= 76 && fsMobile.slot.w <= 52 && Math.abs(fsMobile.slot.w / fsMobile.slot.h - 124 / 192) < 0.03, 'mobile paysage : cartes réduites de moitié, format conservé (' + JSON.stringify(fsMobile.slot) + ')');
+  assert.ok(fsMobile.card && fsMobile.card.w === fsMobile.slot.w && fsMobile.card.h === fsMobile.slot.h && fsMobile.partsInside && fsMobile.info.w === 44 && fsMobile.info.h === 44 && fsMobile.span.w <= 12 && fsMobile.span.h <= 12 && fsMobile.infoPE === 'none' && fsMobile.spanPE === 'auto', 'mobile paysage : tous les éléments dans la carte, ⓘ discret en bas à droite (' + JSON.stringify({ card: fsMobile.card, info: fsMobile.info, span: fsMobile.span, partsInside: fsMobile.partsInside }) + ')');
+  assert.ok(fsMobile.info.right > fsMobile.card.right && fsMobile.info.bottom > fsMobile.card.bottom && fsMobile.span.right <= fsMobile.card.right + 1 && fsMobile.span.bottom <= fsMobile.card.bottom + 1, 'mobile paysage : badge ⓘ au coin inférieur droit de la carte (' + JSON.stringify({ card: fsMobile.card, info: fsMobile.info, span: fsMobile.span }) + ')');
+  await guest.locator('.online-fs-hand .online-inspect-btn').first().click();
+  await guest.locator('#modal .info-card-modal').waitFor({ state: 'visible', timeout: 5000 });
+  const fsMobileInfo = await guest.evaluate(() => ({ title: (document.querySelector('#modal .info-card-modal h1') || {}).innerText || '', inert: document.getElementById('onlineOverlay').hasAttribute('inert') }));
+  assert.ok(fsMobileInfo.title.length >= 2 && fsMobileInfo.inert, 'mobile paysage : fiche ouverte par le bouton ⓘ discret (' + JSON.stringify(fsMobileInfo) + ')');
+  await guest.keyboard.press('Escape');
+  await guest.waitForTimeout(300);
+  await guest.locator('.online-fullscreen-btn').click();
+  await guest.waitForTimeout(400);
+  const fsMobileExit = await guest.evaluate(() => ({ active: window.TECHNOLOGIE_ONLINE.getState().immersive.active, hidden: document.getElementById('onlineOverlay').classList.contains('hidden'), head: getComputedStyle(document.querySelector('.online-page-head')).display }));
+  assert.ok(!fsMobileExit.active && !fsMobileExit.hidden && fsMobileExit.head !== 'none', 'mobile paysage : sortie du plein écran, page normale restaurée (' + JSON.stringify(fsMobileExit) + ')');
+  await guest.setViewportSize({ width: 390, height: 844 });
+  await guest.waitForTimeout(400);
   const hostState = await host.evaluate(() => window.TECHNOLOGIE_ONLINE.getState());
   const guestState = await guest.evaluate(() => window.TECHNOLOGIE_ONLINE.getState());
   assert.equal(hostState.view.status, 'playing');

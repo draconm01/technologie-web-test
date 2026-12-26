@@ -9128,13 +9128,79 @@ html.online-immersive #onlineOverlay :is(button, summary, [tabindex]):focus-visi
 /* ----- Écrans courts (mobiles paysage) : ceintures côte à côte, cartes plus lisibles ----- */
 @media (max-height: 560px) and (orientation: landscape) {
   html body.ux1-immersive #game,
-  html.online-immersive #onlineOverlay .online-body {
-    grid-template-rows: 44px minmax(0, 1fr) minmax(120px, 1fr) 48px !important;
-  }
+  html.online-immersive #onlineOverlay .online-body,
   html body.ux1-immersive.ux1-b #game,
   html.online-immersive #onlineOverlay .online-body.online-fs-b {
+    grid-template-columns: minmax(0, 1fr) clamp(176px, 24vw, 240px) !important;
     grid-template-rows: 44px minmax(0, 1fr) minmax(120px, 1fr) !important;
   }
+  /* Barre d'action toujours à droite sur mobile (y compris en mode A). */
+  html body.ux1-immersive #phaseSection,
+  html.online-immersive #onlineOverlay .online-body .online-phase {
+    grid-column: 2 !important;
+    grid-row: 2 / 4 !important;
+    flex-direction: column !important;
+  }
+  html body.ux1-immersive #phaseSection > .row,
+  html.online-immersive #onlineOverlay .online-body .online-phase .online-phase-actions {
+    flex-direction: column !important;
+    align-items: stretch !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+  }
+  html.online-immersive #onlineOverlay .online-body .online-phase .online-phase-actions .btn { width: 100% !important; }
+  html.online-immersive #onlineOverlay .online-body .online-phase .online-phase-actions [data-online-action="end-turn"] { margin-left: 0 !important; margin-top: auto !important; }
+  html body.ux1-immersive #phaseSection .ux1-end { max-width: none !important; }
+  html body.ux1-immersive #phaseSection .ux1-end button { width: 100% !important; }
+
+  /* Cartes réduites de moitié : hauteur et largeur moitié, tout le contenu suit en cqw.
+     Plancher 70 px (45 × 70 px) : le contrôle de géométrie du plein écran solo exige des
+     cartes et un bouton ⓘ d'au moins 44 px ; sur les grands mobiles la moitié exacte est atteinte. */
+  html body.ux1-immersive #game .hand-slot,
+  html.online-immersive #onlineOverlay .hand-slot {
+    height: clamp(70px, 50%, 96px) !important;
+    max-height: 96px !important;
+  }
+  /* Bouton ⓘ discret en bas à droite de chaque carte : cible 44×44 px invisible pour la
+     géométrie/le clavier, badge visuel proportionnel à la carte (18 cqw) et cliquable seul. */
+  html body.ux1-immersive #game .hand-slot > button.card-info-control,
+  html.online-immersive #onlineOverlay .hand-slot > button.online-inspect-btn {
+    top: auto !important;
+    left: auto !important;
+    right: -14px !important;
+    bottom: -14px !important;
+    width: 44px !important;
+    height: 44px !important;
+    min-width: 44px !important;
+    min-height: 44px !important;
+    max-width: 44px !important;
+    max-height: 44px !important;
+    opacity: 1 !important;
+    pointer-events: none !important;
+  }
+  html body.ux1-immersive #game .hand-slot > button.card-info-control::after,
+  html.online-immersive #onlineOverlay .hand-slot > button.online-inspect-btn > span {
+    width: 18cqw !important;
+    height: 18cqw !important;
+    min-width: 0 !important;
+    min-height: 0 !important;
+    font-size: 11cqw !important;
+    font-weight: 700 !important;
+    border-width: 1px !important;
+    border-color: rgba(91, 136, 155, .45) !important;
+    background: rgba(22, 57, 76, .62) !important;
+    color: #cfe7f2 !important;
+    box-shadow: none !important;
+    opacity: .86 !important;
+    pointer-events: auto !important;
+  }
+  html[data-theme-effective="light"] body.ux1-immersive #game .hand-slot > button.card-info-control::after,
+  html.online-immersive[data-theme-effective="light"] #onlineOverlay .hand-slot > button.online-inspect-btn > span {
+    background: rgba(233, 244, 248, .72) !important;
+    color: #41657a !important;
+    border-color: rgba(134, 168, 184, .5) !important;
+  }
+
   html body.ux1-immersive #game #fieldSection.battlefield,
   html.online-immersive #onlineOverlay .online-body .online-battlefield {
     grid-template-columns: 96px minmax(0, 1fr) minmax(0, 1fr) !important;
