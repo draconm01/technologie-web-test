@@ -1,5 +1,12 @@
 # Journal des modifications
 
+## 26 décembre 2026 — normalisation des pages, vague 4 : plateau, main, barres d'action et modales de partie
+- Commit produit `9dbd32e9dbd61574f7097b54cf0edad1cb39dfd8` ; SHA-256 du HTML publié `b6ed1768fa9c8c5b598392def1c1a15a14765a1056de3de395b16b5e3c2e9590` (3 367 522 octets Git LF ; fichier de travail Windows CRLF SHA-256 `47430703827147a7e254df267ffddf796e6c8ad6c0db9f50b83e67ca09ab7109`, 3 380 592 octets). Moteur encapsulé et Worker inchangés (`b911e2ba…`, `70a90386…`). Aucune règle de jeu modifiée.
+- Barre d'action `.card-action-bar` : panneau rayon 12 px sur bureau et mobile ; boutons `.btn` et `.card-action-mini` à 44 px / rayon 10 px. **6 `!important` hérités retirés** (hauteurs 30/32/36/38 px et rayons 12/11 px du panneau) et 4 déclarations dupliquées.
+- Main et plateau : badges `.card-ability-control` visuels 28 px dotés d'une cible tactile **44×44 px** via `::after` centré ; fiches `.card-info-control` 44×44 nommées ; tri de main 34 px visuels / cible 44 px conservé ; flèches de repli 44×44 (boîte visuelle 28 px, rayon 10 px) ; synthèses `.card-color-guide` et `.energy-help` avec résumés 44 px / rayon 10 px et panneaux rayon 10 px ; `#ux2bEnergyToggle` ≥ 44 px.
+- Modales de partie vérifiées : fiche de carte (panneau 18 px, croix et bouton 44 px), fin de tour et confirmation d'attaque (boutons ≥ 44 px). 18 captures de référence dans `_tools/captures_reference_vague4/`.
+- Validation : contrat d'interface 3/3 profils, **489 vérifications** (local + direct) ; pages/boutons/champs 26/26, 662 vérifications (local + direct) ; audit des 6 tutoriels 30/30 (215 étapes, 0 alerte) ; `test_tuto2.cjs` 25/25 ; `playthrough` 8/8 ; smoke 2/2 ; fermeture 39/39 ; version/catalogue 16/16 ; défilement Qualité 5/5 ; grisage 4/4 ; **suite fonctionnelle publique complète 127/127** (14,1 min, 0 échec) sur le build vague 4.
+
 ## 26 décembre 2026 — normalisation des pages, vague 3 : composants de consultation
 - Commit produit `9e759f63beea7dc501210e0c41239327069ec324` ; SHA-256 du HTML publié `d5fd01b000c0c6ac3bd61fdf46289d10b5a64f2f19ad4f4f99154f23fdf1c9f4` (3 366 969 octets Git LF ; fichier de travail Windows CRLF SHA-256 `92f9940f7315baa12f22bd62f8bd7c4713d2431e5a92953a311a8edd5939aa43`, 3 380 039 octets). Moteur encapsulé et Worker inchangés (`b911e2ba…`, `70a90386…`). Aucune règle de jeu modifiée.
 - Nouveaux tokens `--ui-surface-radius:12px` (tuiles de consultation) et `--ui-details-radius:12px` (listes dépliables).
