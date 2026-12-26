@@ -1,4 +1,4 @@
-// Contrat d'interface des pages : tokens, hiérarchie z-index, champs normalisés, labels accessibles, croix et focus.
+﻿// Contrat d'interface des pages : tokens, hiérarchie z-index, champs normalisés, labels accessibles, croix et focus.
 const path = require('path');
 const fs = require('fs');
 const { chromium } = require('./_playwright.cjs');
@@ -188,6 +188,8 @@ async function checkFields(page, t, selector, label, colors, expectCount = 1) {
         host.remove(); return out;
       });
       t.ok(onlineFuture.unitAct.h >= 44 && onlineFuture.unitAct.radius === '10px' && onlineFuture.blockOpt.h >= 44 && onlineFuture.blockOpt.radius === '10px' && onlineFuture.btnSm.h >= 44 && onlineFuture.btnSm.radius === '10px' && onlineFuture.panelRadius === '0px', 'finitions en ligne : actions unité/blocage/défi 44px/10px, page sans rayon (' + JSON.stringify(onlineFuture) + ')');
+      const uiApi = await page.evaluate(() => ({ keys: Object.keys(window.TECHNOLOGIE_UI || {}).sort(), ok: ['openSettings', 'rules', 'codexOpen', 'openCardInfo'].every((k) => typeof (window.TECHNOLOGIE_UI || {})[k] === 'function') }));
+      t.ok(uiApi.ok, 'API d’interface exposée hors moteur : openSettings, rules, codexOpen, openCardInfo (' + JSON.stringify(uiApi) + ')');
       const onlineSettingsBtn = await page.locator('.online-settings-btn').evaluate(e => { const r = e.getBoundingClientRect(), c = getComputedStyle(e); return { w: Math.round(r.width), h: Math.round(r.height), radius: c.borderRadius, text: (e.innerText || '').trim(), aria: e.getAttribute('aria-label') || '' }; });
       t.ok(onlineSettingsBtn.h >= 44 && onlineSettingsBtn.w >= 44 && onlineSettingsBtn.radius === '10px' && /Réglages/.test(onlineSettingsBtn.text) && /réglages/i.test(onlineSettingsBtn.aria), 'bouton Réglages page multijoueur 44px/10px (' + JSON.stringify(onlineSettingsBtn) + ')');
       await page.locator('.online-settings-btn').click();
@@ -198,6 +200,22 @@ async function checkFields(page, t, selector, label, colors, expectCount = 1) {
       await page.locator('#modal .home-secondary-layer .modal-close-x').click(); await page.waitForTimeout(350);
       const onlineSettingsClosed = await page.evaluate(() => { const o = document.getElementById('onlineOverlay'); return { under: o.classList.contains('online-under-settings'), overlayInert: o.hasAttribute('inert'), overlayZ: Number(getComputedStyle(o).zIndex), hidden: o.classList.contains('hidden'), layer: !!document.querySelector('#modal .home-secondary-layer'), hash: location.hash }; });
       t.ok(!onlineSettingsClosed.under && !onlineSettingsClosed.overlayInert && onlineSettingsClosed.overlayZ === 2147483600 && !onlineSettingsClosed.hidden && !onlineSettingsClosed.layer && onlineSettingsClosed.hash === '#multijoueur', 'fermeture des Réglages : page multijoueur restaurée (' + JSON.stringify(onlineSettingsClosed) + ')');
+      const onlineHelpBtns = await page.evaluate(() => [...document.querySelectorAll('.online-page-actions button')].map(e => { const r = e.getBoundingClientRect(), c = getComputedStyle(e); return { act: e.dataset.onlineAction || '', h: Math.round(r.height), w: Math.round(r.width), radius: c.borderRadius, label: e.getAttribute('aria-label') || '' }; }));
+      t.ok(onlineHelpBtns.length === 4 && onlineHelpBtns.every(x => x.h >= 44 && x.w >= 44 && x.radius === '10px' && x.label), 'en-tête multijoueur : Règles, Cartes, Réglages et Retour 44px/10px (' + JSON.stringify(onlineHelpBtns) + ')');
+      await page.locator('.online-help-btn[data-online-action="open-rules"]').click();
+      await page.locator('#modal .home-secondary-layer .modal').waitFor({ state: 'visible', timeout: 5000 });
+      await page.waitForTimeout(200);
+      const rulesOpen = await page.evaluate(() => { const o = document.getElementById('onlineOverlay'), layer = document.querySelector('#modal .home-secondary-layer .modal'); return { under: o.classList.contains('online-under-settings'), inert: o.hasAttribute('inert'), z: Number(getComputedStyle(o).zIndex), title: layer ? (layer.querySelector('h1') || {}).innerText || '' : '' }; });
+      await page.locator('#modal .home-secondary-layer .modal-close-x').click(); await page.waitForTimeout(350);
+      const rulesClosed = await page.evaluate(() => ({ under: document.getElementById('onlineOverlay').classList.contains('online-under-settings'), layer: !!document.querySelector('#modal .home-secondary-layer'), hidden: document.getElementById('onlineOverlay').classList.contains('hidden') }));
+      t.ok(rulesOpen.under && rulesOpen.inert && rulesOpen.z === 9000 && /Règles complètes/.test(rulesOpen.title) && !rulesClosed.under && !rulesClosed.layer && !rulesClosed.hidden, 'Règles ouvertes au-dessus de la page multijoueur puis refermées (' + JSON.stringify({ rulesOpen, rulesClosed }) + ')');
+      await page.locator('.online-help-btn[data-online-action="open-codex"]').click();
+      await page.locator('#modal .home-secondary-layer .modal').waitFor({ state: 'visible', timeout: 5000 });
+      await page.waitForTimeout(250);
+      const codexOpenState = await page.evaluate(() => { const o = document.getElementById('onlineOverlay'), layer = document.querySelector('#modal .home-secondary-layer .modal'); return { under: o.classList.contains('online-under-settings'), inert: o.hasAttribute('inert'), title: layer ? (layer.querySelector('h1') || {}).innerText || '' : '' }; });
+      await page.locator('#modal .home-secondary-layer .modal-close-x').click(); await page.waitForTimeout(350);
+      const codexClosed = await page.evaluate(() => ({ under: document.getElementById('onlineOverlay').classList.contains('online-under-settings'), layer: !!document.querySelector('#modal .home-secondary-layer'), hidden: document.getElementById('onlineOverlay').classList.contains('hidden') }));
+      t.ok(codexOpenState.under && codexOpenState.inert && /Collection des cartes/.test(codexOpenState.title) && !codexClosed.under && !codexClosed.layer && !codexClosed.hidden, 'Encyclopédie ouverte au-dessus de la page multijoueur puis refermée (' + JSON.stringify({ codexOpenState, codexClosed }) + ')');
       await page.locator('.online-close-x').click(); await page.waitForTimeout(350);
       const onlineClosed = await page.evaluate(() => ({ hash: location.hash, hidden: document.getElementById('onlineOverlay').classList.contains('hidden'), wrapInert: !!document.querySelector('.wrap')?.hasAttribute('inert'), home: !!document.querySelector('.home-modal .home-menu'), htmlClass: document.documentElement.className }));
       t.ok(onlineClosed.hash === '' && onlineClosed.hidden && !onlineClosed.wrapInert && onlineClosed.home && !/online-page-open/.test(onlineClosed.htmlClass), 'retour page multijoueur : hash effacé, accueil réactivé (' + JSON.stringify(onlineClosed) + ')');

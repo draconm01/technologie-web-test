@@ -8340,6 +8340,7 @@ html[data-theme-effective="light"] .online-page-head{border-bottom-color:#b9cfdd
 .online-page-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end}
 .online-back{flex:0 0 auto;display:inline-flex!important;align-items:center;justify-content:center;gap:6px;white-space:nowrap}
 html body #onlineOverlay.online-under-settings{z-index:9000!important}
+html.online-layer-open #modal > .home-modal{visibility:hidden!important}
 .online-head{padding-right:0;margin:0}
 .online-head .online-title{margin:0 0 4px;font-size:clamp(26px,4vw,38px);line-height:1.08}
 .online-head p{margin:0;font-size:13px;opacity:.82;line-height:1.45}
@@ -8393,6 +8394,7 @@ html[data-theme-effective="light"] .online-pill.ok{color:#17643e;background:#e4f
 .online-pill.warn{border-color:#d18a49;color:#ffe0b7}
 html[data-theme-effective="light"] .online-pill.warn{color:#7a430b;background:#fff1df}
 .online-status{font-size:13px;line-height:1.45;font-weight:750}
+.online-status:focus-visible{outline:2px solid var(--gold);outline-offset:2px;border-radius:6px}
 .online-hint{font-size:12px;line-height:1.45;opacity:.8}
 .online-flash{min-height:18px;font-size:13px;font-weight:750;color:#ffd4d4}
 .online-flash.ok{color:#b9f7d4}
@@ -8459,6 +8461,17 @@ html[data-theme-effective="light"] .online-kicker{color:#087b94}
 .online-result{border:1px solid #cfa44a;border-radius:14px;padding:14px;display:grid;gap:8px;background:linear-gradient(130deg,rgba(107,83,32,.55),rgba(12,33,50,.4))}
 html[data-theme-effective="light"] .online-result{background:linear-gradient(130deg,#fff3d2,#f6fbff)}
 .online-result h3{margin:0;font-size:22px}
+.online-result-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:4px 0 10px}
+.online-result-stats span{border:1px solid #3b6278;border-radius:10px;padding:8px 10px;background:rgba(8,28,40,.35);display:flex;flex-direction:column;gap:2px}
+html[data-theme-effective="light"] .online-result-stats span{background:#fff;border-color:#9cbccc}
+.online-result-stats strong{font-size:20px;line-height:1.1}
+.online-result-stats small{font-size:11px;opacity:.8;line-height:1.25}
+.online-inspect-btn{position:absolute;right:2px;top:52%;transform:translateY(-50%);width:44px;height:44px;min-width:44px;min-height:44px;padding:0;border:0;border-radius:50%;background:transparent;cursor:pointer;z-index:8;display:grid;place-items:center;touch-action:manipulation}
+.online-hand-slot,.online-unit{position:relative}
+.online-inspect-btn span{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;border:1px solid #5b889b;background:#16394c;color:#effbff;font-size:15px;font-weight:800;line-height:1;box-shadow:0 2px 6px #0003}
+html[data-theme-effective="light"] .online-inspect-btn span{background:#eaf4f8;color:#164961;border-color:#86a8b8}
+.online-inspect-btn:hover span{filter:brightness(1.1)}
+.online-inspect-btn:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .online-sep{border:0;border-top:1px solid #3b6278;margin:4px 0}
 html[data-theme-effective="light"] .online-sep{border-color:#c4d8e4}
 .online-loading{display:flex;align-items:center;gap:10px;font-weight:750;padding:12px 0}
@@ -8466,6 +8479,7 @@ html[data-theme-effective="light"] .online-sep{border-color:#c4d8e4}
 @keyframes onlineSpin{to{transform:rotate(360deg)}}
 @media (prefers-reduced-motion:reduce){.online-spinner{animation:none}}
 @media(max-width:700px){
+  .online-result-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
   .online-game-lower{grid-template-columns:1fr}
   .online-overlay{padding:0}
   .online-panel{max-width:none;min-height:100dvh;padding:0 14px 32px;border-radius:0}
@@ -13186,7 +13200,8 @@ try{if(!history.state?.techUi)history.pushState({techUi:true},'')}catch{}
 
 document.addEventListener('click',e=>dispatch(e));document.addEventListener('change',e=>{if(e.target?.id==='backupImportFile')return importBackup(e.target.files?.[0],e.target);if(e.target?.id==='builderKind'){builderKind=e.target.value;return builder()}if(e.target?.id==='builderSort'){builderSort=e.target.value;return builder()}});document.addEventListener('input',e=>{if(e.target?.id==='builderSearch')return builderLiveSearch(e.target.value)});function dispatch(e){const b=e.target.closest('[data-act]');if(!b)return;if(longPressTriggered){longPressTriggered=false;return}let op=b.dataset.act;if(op==='modalclose')op=b.dataset.closeAct||'close';if(op==='fieldempty'){if(ui.pick!==null||ui.blockUnit!==null||ui.unitPick!==null){ui.pick=null;ui.cardReady=false;ui.blockUnit=null;ui.unitPick=null;haptic('tap');return game?.phase==='block'?showPreserveCombatView():show()}return}if(op==='handsort'){uiPrefs.handSort=b.dataset.value||'arrival';saveUiPrefs();return show()}if(op==='closelongzoom')return closeLongPressZoom();if(op==='settings')return openSettings();if(op==='quality')return openQuality();if(op==='qualityrecent')return qualityRecentSuiteDetails(b.dataset.id);if(op==='qualitysuite')return qualitySuiteDetails(b.dataset.id);if(op==='qualitycheck')return qualityCheckNow();if(op==='qualitytrainingcheck')return qualityTrainingCheckNow();if(op==='combatconfirm')return setCombatConfirmation(b.dataset.confirm,b.dataset.value==='true');if(op==='setpref'){const key=b.dataset.key;let value=b.dataset.value;if(value==='true'||value==='false')value=value==='true';return setUiPref(key,value)}if(op==='togglefx')return toggleFx();if(op==='jump'){const target=document.getElementById(b.dataset.target);if(target){const mainJump=target.id==='handSection';const scrollTarget=mainJump?(document.querySelector('#game > .hand-controls')||document.querySelector('.hand-controls')||target):target;scrollTarget.scrollIntoView({behavior:window.matchMedia?.('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:mainJump?'end':'start'});}return}if(op==='inspectstack')return inspectStackEffect(Number(b.dataset.sid));if(op==='abilityinfo')return showAbilityInfo(b.dataset.ability);if(op==='inspecthand')return inspectHand(Number(b.dataset.i));if(op==='inspectterrain'){const team=b.dataset.team,uid=Number(b.dataset.uid);const unit=game&&side(team).units.find(x=>x.uid===uid);if(!unit)return;return openCardInfo(C[unit.id],team,unit)}if(op==='codex')return codexOpen();if(op==='codexfaction'){if(FA[b.dataset.id]){codexFaction=b.dataset.id;codexRender()}return}if(op==='codexfilter'){if(['all','unit','tech','module'].includes(b.dataset.id)){codexCategory=b.dataset.id;codexRender()}return}if(op==='codexdetail')return codexDetail(b.dataset.id);if(op==='codexback')return codexRender();if(op==='codexhome')return openHome();if(op==='contextreturn')return returnToNavigationOrigin();if(op==='home'){if(isSecondaryModalControl(b))return returnToNavigationOrigin();return openHome()}if(op==='discovery')return openDiscovery(0);if(op==='discoverystep')return openDiscovery(Number(b.dataset.i));if(op==='traininghub')return openTrainingHub();if(op==='trainingmodule')return launchTrainingModule(b.dataset.id);if(op==='tutorial')return openTrainingHub();if(op==='tutorialstep')return openTutorial(Number(b.dataset.i));if(op==='practiceact')return doTutorialAction();if(op==='tutorialnext'){if(!practicePassed.has(practiceStep))return toast('Effectuez l’action avant de continuer.');return openTutorial(practiceStep+1)}if(op==='guide')return factionGuide();if(op==='unitcolors')return openUnitColorCharter();if(op==='tgstyle'){if(TG_RECOMMENDATIONS[b.dataset.id]){tgStyle=b.dataset.id;tgUpdateRecommendation()}return}if(op==='tglevel'){if(['beginner','advanced'].includes(b.dataset.id)){tgLevel=b.dataset.id;tgUpdateRecommendation()}return}if(op==='guidechoose'){if(FA[b.dataset.id]){chosen=b.dataset.id;openStart()}return}if(op==='legal')return openLegalCenter();if(op==='legalnotice')return openLegalNotice();if(op==='privacy')return openPrivacy();if(op==='terms')return openTerms();if(op==='credits')return openCredits();if(op==='sales')return openSales();if(op==='rules')return rules();if(op==='resume'){if(isSecondaryModalControl(b))return returnToNavigationOrigin();if(!game)return openHome();return resumeGameFromHome()}if(op==='close')return returnToNavigationOrigin();if(op==='new')return openStart();if(op==='start')return requestStartGame();if(op==='startconfirm')return openGame();if(op==='startcancel')return openStart();if(op==='aidifficulty')return setAiDifficulty(b.dataset.id);if(op==='backup')return openBackup();if(op==='backup-source')return exportV03Archive(false);if(op==='backup-previous')return exportV03Archive(true);if(op==='backup-export')return exportBackup();if(op==='backup-commit')return commitBackupImport(b);if(op==='backup-cancel'){invalidateBackupImport();return openBackup()}if(op==='faction'){if(!FA[b.dataset.id])return;chosen=b.dataset.id;for(const item of $('modal').querySelectorAll('[data-act="faction"]')){const selected=item.dataset.id===chosen;item.classList.toggle('active',selected);item.setAttribute('aria-pressed',String(selected))}refreshOpponentChoice();return}if(op==='opponentmode'){opponentMode=b.dataset.mode==='manual'?'manual':'random';refreshOpponentChoice();return}if(op==='opponentpicker'){const menu=$('opponentFactionMenu'),btn=$('opponentFactionButton');if(menu){const opening=menu.classList.contains('hidden');menu.classList.toggle('hidden',!opening);btn?.setAttribute('aria-expanded',String(opening))}return}if(op==='opponentpick'){if(FA[b.dataset.id]){opponentChosen=b.dataset.id;refreshOpponentChoice();$('opponentFactionMenu')?.classList.add('hidden');$('opponentFactionButton')?.setAttribute('aria-expanded','false')}return}if(op==='builder')return builder();if(op==='deckminus'||op==='deckplus'||op==='deckreset')return updateDeck(op==='deckreset'?'reset':op==='deckplus'?'plus':'minus',b.dataset.id);if(op==='deckdone'){if(!deckValid(deckFor(chosen),chosen))return toast('Deck non conforme.');const label='Deck enregistré pour'+FA[chosen].short+'.';returnToNavigationOrigin();return toast(label)}if(op==='hand')return chooseCard(Number(b.dataset.i));if(op==='playselected')return playSelectedCard();if(op==='playgroup')return playSelectedGroup();if(op==='cancelselected'){clearHandSelection();return show()}if(op==='backattackreaction')return returnToAttackersFromReaction();if(op==='backdefensereaction')return returnToDefenseFromReaction();if(op==='resolveReact')return resolveReaction();if(op==='unit')return chooseUnit(b.dataset.team,Number(b.dataset.uid));if(op==='base')return hitBase();if(op==='cancel'){clearHandSelection();return show()}if(op==='cancelunitselect'){ui.unitPick=null;return show()}if(op==='inspectunit'){if(ui.unitPick){ui.inspect={team:ui.unitPick.team,uid:ui.unitPick.uid};return modalInspect()}return}if(op==='combat')return prepareAttack();if(op==='backattack')return backFromAttack();if(op==='backmain2')return backFromEmptyAttack();if(op==='attack')return askAttackConfirmation();if(op==='cancelattack')return hideModal();if(op==='confirmattack')return confirmAttackDialog();if(op==='clearattack'){if(!game||game.phase!=='select_attack')return;ui.attackers=[];return showPreserveCombatView()}if(op==='allattack'){if(!game||game.phase!=='select_attack')return;ui.attackers=game.p.units.filter(u=>canAttack(u,game.p)).map(u=>u.uid);return showPreserveCombatView()}if(op==='quickend'||op==='end')return askQuickEndTurn();if(op==='cancelquickend'){quickEndTurnSnapshot=null;return hideModal()}if(op==='confirmquickend')return confirmQuickEndTurn();if(op==='resolve')return askDefenseConfirmation();if(op==='canceldefense')return hideModal();if(op==='confirmdefense')return confirmDefenseDialog();if(op==='autoblock')return autoBlockPlayer();if(op==='undoblock')return undoDefenseAttribution();if(op==='clearblocks')return clearDefenseAssignments();if(op==='mulligan')return mulligan()}
 document.addEventListener('click',e=>{const a=e.target?.closest?.('#modal .tg-jumps a[href^="#"]');if(!a)return;const target=document.getElementById(a.getAttribute('href').slice(1));if(!target)return;e.preventDefault();target.scrollIntoView({behavior:window.matchMedia?.('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});});
-window.TECHNOLOGIE_UI=Object.freeze({openSettings});
+function openCardInfoForLayer(c,unit){if(!c)return null;if(unit)openCardInfo(c,null,unit);else openCardInfo(c);const host=$('modal');const wrong=host?.querySelector(':scope > .home-modal.info-card-modal');if(wrong)wrong.classList.remove('info-card-modal');const layer=host?.querySelector(':scope > .home-secondary-layer > .modal');if(layer)layer.classList.add('info-card-modal');return layer;}
+window.TECHNOLOGIE_UI=Object.freeze({openSettings,rules,codexOpen,openCardInfo:openCardInfoForLayer});
 // L'accueil est la première vue affichée. Le terrain est rendu à la demande
 // sur « Continuer ma partie » : aucun calcul d'affichage ni persist() au démarrage.
 WEB45.reveal();loadUiPrefs();applyUiPrefs();$('game').replaceChildren();deferredGameRender=true;openHome();WEB45.complete();if(WEB45.bootReceipt()?.importOperation)toast('Résultat historique relu, sans nouveau comptage.');
@@ -13496,6 +13511,9 @@ WEB45.ready.then(ok=>{if(!ok||!WEB45.active())return;
   let historyPushed = false;
   let ignoreNextPop = false;
   let settingsObserver = null;
+  let longPressTimer = null;
+  let longPressPoint = null;
+  let longPressFired = false;
   let ws = null;
   let wsIntentional = false;
   let reconnectTimer = null;
@@ -13521,6 +13539,7 @@ WEB45.ready.then(ok=>{if(!ok||!WEB45.active())return;
     selectedHand: null,
     attackSel: new Set(),
     blocks: {},
+    matchStats: null,
   };
   try { local.allowAi = localStorage.getItem(ALLOW_AI_KEY) !== '0'; } catch {}
   const guestToken = loadOrCreateGuestToken();
@@ -13586,6 +13605,8 @@ WEB45.ready.then(ok=>{if(!ok||!WEB45.active())return;
           '<div class="online-page-bar">' +
             '<div class="online-kicker">TECHNOLOGIE · MULTIJOUEUR</div>' +
             '<div class="online-page-actions">' +
+              '<button type="button" class="btn sm online-help-btn" data-online-action="open-rules" aria-label="Ouvrir les règles">📖 Règles</button>' +
+              '<button type="button" class="btn sm online-help-btn" data-online-action="open-codex" aria-label="Ouvrir l’Encyclopédie des cartes">📚 Cartes</button>' +
               '<button type="button" class="btn sm online-settings-btn" data-online-action="open-settings" aria-label="Ouvrir les réglages">⚙ Réglages</button>' +
               '<button type="button" class="btn sm online-back online-close-x" aria-label="Retour à l’accueil"><span aria-hidden="true">←</span> Retour à l’accueil</button>' +
             '</div>' +
@@ -13605,6 +13626,11 @@ WEB45.ready.then(ok=>{if(!ok||!WEB45.active())return;
     overlay.querySelector('.online-close-x').addEventListener('click', closePanel);
     overlay.addEventListener('click', onClick);
     overlay.addEventListener('change', onChange);
+    overlay.addEventListener('pointerdown', onPointerDown);
+    overlay.addEventListener('pointermove', onPointerMove);
+    overlay.addEventListener('pointerup', cancelLongPress);
+    overlay.addEventListener('pointercancel', cancelLongPress);
+    overlay.addEventListener('pointerleave', cancelLongPress);
     overlay.addEventListener('input', (e) => {
       if (e.target && e.target.id === 'onlineCodeInput') {
         e.target.value = e.target.value.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 6);
@@ -13629,32 +13655,98 @@ WEB45.ready.then(ok=>{if(!ok||!WEB45.active())return;
 
   function restoreAfterSettings() {
     if (settingsObserver) { settingsObserver.disconnect(); settingsObserver = null; }
+    longPressFired = false;
+    document.documentElement.classList.remove('online-layer-open');
     if (overlay) {
       overlay.classList.remove('online-under-settings');
       overlay.removeAttribute('inert');
     }
   }
 
-  function openOnlineSettings() {
-    const ui = window.TECHNOLOGIE_UI;
-    if (!overlay || !ui || typeof ui.openSettings !== 'function') { flash('Réglages indisponibles.', false); return; }
+  function openOnlineUiLayer(openFn, failMessage) {
+    if (!overlay || typeof openFn !== 'function') { flash(failMessage || 'Action indisponible.', false); return; }
+    document.documentElement.classList.add('online-layer-open');
     overlay.classList.add('online-under-settings');
     overlay.setAttribute('inert', '');
-    try { ui.openSettings(); }
+    try { openFn(); }
     catch {
       restoreAfterSettings();
-      flash('Réglages indisponibles.', false);
+      flash(failMessage || 'Action indisponible.', false);
       return;
     }
     const modal = document.getElementById('modal');
-    if (!modal || !modal.querySelector(':scope > .home-secondary-layer')) { restoreAfterSettings(); return; }
+    const layerSelector = ':scope > .home-secondary-layer, :scope > .modal:not(.home-modal)';
+    const layer = modal ? modal.querySelector(layerSelector) : null;
+    if (!modal || !layer || modal.classList.contains('hidden')) { restoreAfterSettings(); return; }
     if (settingsObserver) settingsObserver.disconnect();
     const check = () => {
-      const layer = modal.querySelector(':scope > .home-secondary-layer');
-      if (!layer || modal.classList.contains('hidden')) restoreAfterSettings();
+      const current = modal.querySelector(layerSelector);
+      if (!current || modal.classList.contains('hidden')) restoreAfterSettings();
     };
     settingsObserver = new MutationObserver(check);
     settingsObserver.observe(modal, { childList: true, subtree: false, attributes: true, attributeFilter: ['class'] });
+  }
+
+  function openOnlineSettings() {
+    const ui = window.TECHNOLOGIE_UI;
+    if (!ui || typeof ui.openSettings !== 'function') { flash('Réglages indisponibles.', false); return; }
+    openOnlineUiLayer(() => ui.openSettings(), 'Réglages indisponibles.');
+  }
+
+  function openOnlineRules() {
+    const ui = window.TECHNOLOGIE_UI;
+    if (!ui || typeof ui.rules !== 'function') { flash('Règles indisponibles.', false); return; }
+    openOnlineUiLayer(() => ui.rules(), 'Règles indisponibles.');
+  }
+
+  function openOnlineCodex() {
+    const ui = window.TECHNOLOGIE_UI;
+    if (!ui || typeof ui.codexOpen !== 'function') { flash('Encyclopédie indisponible.', false); return; }
+    openOnlineUiLayer(() => ui.codexOpen(), 'Encyclopédie indisponible.');
+  }
+
+  function openOnlineCardInfo(card, faction) {
+    const ui = window.TECHNOLOGIE_UI;
+    if (!ui || typeof ui.openCardInfo !== 'function' || !card) { flash('Fiche indisponible.', false); return; }
+    const clean = {
+      id: card.id, f: faction || card.faction || card.f || 'neutral', name: card.name, cost: card.cost,
+      kind: card.kind || 'unit', effect: card.effect || '', instant: !!card.instant,
+      text: card.text || '', ability: card.ability || '', atk: card.atk != null ? card.atk : null,
+      hp: card.hpMax != null ? card.hpMax : (card.hp != null ? card.hp : null), branch: card.branch || '',
+    };
+    const maxHp = Number(card.hpMax);
+    const curHp = Number(card.hp);
+    const unitState = card.uid != null && card.hpMax != null && Number.isFinite(maxHp)
+      ? { hp: Math.max(0, maxHp), dmg: Math.max(0, maxHp - (Number.isFinite(curHp) ? Math.max(0, curHp) : maxHp)) }
+      : null;
+    openOnlineUiLayer(() => ui.openCardInfo(clean, unitState), 'Fiche indisponible.');
+  }
+
+  function onlineFocusSelector(el) {
+    if (!el) return '';
+    if (el.id) return '#' + (window.CSS && CSS.escape ? CSS.escape(el.id) : el.id);
+    if (el.classList && el.classList.contains('online-status')) return '.online-status';
+    const act = el.dataset ? el.dataset.onlineAction : '';
+    if (!act) return '';
+    let selector = '[data-online-action="' + act.replace(/"/g, '\\"') + '"]';
+    for (const key of ['index', 'side', 'uid', 'cardId', 'faction', 'target', 'attacker', 'blocker', 'key', 'value']) {
+      const value = el.dataset[key];
+      if (value != null && value !== '') selector += '[data-' + key + '="' + String(value).replace(/"/g, '\\"') + '"]';
+    }
+    return selector;
+  }
+
+  function restoreOnlineFocus(selector) {
+    if (!selector || !body) return;
+    let target = null;
+    try { target = body.querySelector(selector); } catch {}
+    if (!target || target.disabled || target.getAttribute('aria-disabled') === 'true') {
+      target = body.querySelector('.online-status');
+      if (target && !target.hasAttribute('tabindex')) target.setAttribute('tabindex', '-1');
+    }
+    if (target) {
+      try { target.focus({ preventScroll: true }); } catch {}
+    }
   }
 
   function setPageMode(active) {
@@ -14091,9 +14183,12 @@ WEB45.ready.then(ok=>{if(!ok||!WEB45.active())return;
 
   // ---------- Rendu ----------
   function render() {
-    if (!overlay) return;
-    if (!open) return;
-    if (!body) return;
+    if (!overlay || !open || !body) return;
+    const previousFocus = document.activeElement && body.contains(document.activeElement) ? onlineFocusSelector(document.activeElement) : '';
+    renderScreen();
+    if (previousFocus) restoreOnlineFocus(previousFocus);
+  }
+  function renderScreen() {
     if (!API) {
       body.innerHTML = '<div class="online-card-box"><p>' + esc(local.error) + '</p></div>';
       return;
@@ -14340,16 +14435,16 @@ WEB45.ready.then(ok=>{if(!ok||!WEB45.active())return;
       unit.atk + ' attaque, ' + unit.hp + ' points de vie sur ' + unit.hpMax +
       (selectedAttack ? ', attaquant sélectionné' : targetable ? ', cible valide' : unit.exhaust ? ', engagée' : canSelectAttack ? ', prête à attaquer' : '');
     const abilities = abilityList(unit.ability);
-    return '<div class="hand-slot terrain-slot online-unit' + (selectedAttack ? ' selected' : '') + '">' +
-      '<button type="button" class="' + cls + '" data-card-kind="' + esc(unit.kind || 'unit') + '" data-faction="' + esc(fid || 'neutral') + '" data-uid="' + unit.uid + '"' + action + ' title="' + esc(unit.name + ' — ' + (unit.text || '')) + '" aria-label="' + esc(label) + '">' +
+    const card = '<button type="button" class="' + cls + '" data-card-kind="' + esc(unit.kind || 'unit') + '" data-card-id="' + esc(unit.id || '') + '" data-faction="' + esc(fid || 'neutral') + '" data-uid="' + unit.uid + '"' + action + (action ? '' : ' tabindex="-1" aria-disabled="true"') + ' title="' + esc(unit.name + ' — ' + (unit.text || '')) + '" aria-label="' + esc(label) + '">' +
         '<div class="art">' + cardArtImage(unit.id, unit.name) + '</div>' +
         '<span class="cost" title="Coût de la carte en énergie">⚡ ' + unit.cost + '</span>' +
         (status ? '<span class="unit-status" aria-hidden="true">' + status + '</span>' : '') +
         '<div class="ct"><div class="title-row"><strong>' + esc(unit.name) + '</strong><span class="card-info-placeholder" aria-hidden="true"></span></div>' +
         '<em>' + esc(type) + '</em><p>' + esc(unit.text || '') + '</p>' + abilityBadges(unit.ability) +
         '<div class="foot"><span>⚔ ' + unit.atk + ' · ♥ ' + unit.hp + '/' + unit.hpMax + '</span><span>' + (abilities.length ? '◈' + abilities.length : '') + '</span></div></div>' +
-      '</button>' +
-    '</div>';
+      '</button>';
+    const inspect = '<button type="button" class="online-inspect-btn" data-online-action="inspect-unit" data-side="' + side + '" data-uid="' + unit.uid + '" aria-label="Informations sur ' + esc(unit.name) + '" title="Informations"><span aria-hidden="true">ⓘ</span></button>';
+    return '<div class="hand-slot terrain-slot online-unit' + (selectedAttack ? ' selected' : '') + '">' + card + inspect + '</div>';
   }
 
   function fieldBelt(side, x, g, v, selectedCard) {
@@ -14427,14 +14522,66 @@ WEB45.ready.then(ok=>{if(!ok||!WEB45.active())return;
         (isUnit ? ', ' + card.atk + ' attaque, ' + card.hp + ' points de vie' : '') + ', ' + (playable ? 'jouable' : 'indisponible');
       const footLeft = isUnit ? '⚔ ' + card.atk + ' · ♥ ' + card.hp : '⚡' + card.cost;
       const footRight = isUnit ? (abilities.length ? '◈' + abilities.length : '') : (card.kind === 'module' ? '⬡' : '⚡');
-      return '<div class="hand-slot online-hand-slot"><button type="button" class="' + cls + '" data-online-action="play-card" data-index="' + index + '" data-card-kind="' + esc(card.kind) + '" data-faction="' + esc(card.faction || 'neutral') + '" aria-pressed="' + String(selected) + '"' + (playable ? '' : ' disabled aria-disabled="true"') + ' title="' + esc(card.text || '') + '" aria-label="' + esc(label) + '">' +
+      const cardHtml = '<button type="button" class="' + cls + '" data-online-action="play-card" data-index="' + index + '" data-card-kind="' + esc(card.kind) + '" data-card-id="' + esc(card.id || '') + '" data-faction="' + esc(card.faction || 'neutral') + '" aria-pressed="' + String(selected) + '"' + (playable ? '' : ' disabled aria-disabled="true"') + ' title="' + esc(card.text || '') + '" aria-label="' + esc(label) + '">' +
         '<div class="art">' + cardArtImage(card.id, card.name) + '</div>' +
         '<div class="cost" title="Coût de la carte en énergie">⚡ ' + card.cost + '</div>' +
         '<div class="ct"><div class="title-row"><strong>' + esc(card.name) + '</strong><span class="card-info-placeholder" aria-hidden="true"></span></div>' +
         '<em>' + esc(type) + '</em><p>' + esc(card.text || '') + '</p>' + (isUnit ? abilityBadges(card.ability) : '') +
         '<div class="foot"><span>' + footLeft + '</span><span>' + footRight + '</span></div></div>' +
-      '</button></div>';
+      '</button>';
+      const inspect = '<button type="button" class="online-inspect-btn" data-online-action="inspect-hand" data-index="' + index + '" aria-label="Informations sur ' + esc(card.name) + '" title="Informations"><span aria-hidden="true">ⓘ</span></button>';
+      return '<div class="hand-slot online-hand-slot">' + cardHtml + inspect + '</div>';
     }).join('');
+  }
+
+  const MATCH_STATS_KEY = 'technologie.online.matchStats.v1';
+  function readSavedMatchStats(code) {
+    try {
+      const saved = JSON.parse(sessionStorage.getItem(MATCH_STATS_KEY) || 'null');
+      if (!saved || typeof saved !== 'object' || saved.code !== code) return null;
+      return {
+        code: saved.code, cardsPlayed: Number(saved.cardsPlayed) || 0, unitsDeployed: Number(saved.unitsDeployed) || 0,
+        attacks: Number(saved.attacks) || 0, damageDealt: Number(saved.damageDealt) || 0, damageTaken: Number(saved.damageTaken) || 0,
+        lastYou: Number(saved.lastYou) || 0, lastOpp: Number(saved.lastOpp) || 0, finished: !!saved.finished,
+      };
+    } catch { return null; }
+  }
+  function saveMatchStats(stats) {
+    if (!stats) return;
+    try { sessionStorage.setItem(MATCH_STATS_KEY, JSON.stringify(stats)); } catch {}
+  }
+  function ensureMatchStats(g) {
+    const finished = g.phase === 'finished';
+    const viewCode = (view && view.code) || '';
+    let stats = local.matchStats;
+    if (!stats || stats.code !== viewCode) stats = readSavedMatchStats(viewCode);
+    if (!stats || stats.code !== viewCode || (stats.finished && !finished)) {
+      stats = {
+        code: viewCode, cardsPlayed: 0, unitsDeployed: 0, attacks: 0,
+        damageDealt: 0, damageTaken: 0, lastYou: Math.max(0, g.you.hp), lastOpp: Math.max(0, g.opp.hp),
+        finished: false,
+      };
+      local.matchStats = stats;
+      saveMatchStats(stats);
+    }
+    const you = Math.max(0, g.you.hp);
+    const opp = Math.max(0, g.opp.hp);
+    if (opp < stats.lastOpp) stats.damageDealt += stats.lastOpp - opp;
+    if (you < stats.lastYou) stats.damageTaken += stats.lastYou - you;
+    stats.lastYou = you;
+    stats.lastOpp = opp;
+    if (finished) stats.finished = true;
+    local.matchStats = stats;
+    saveMatchStats(stats);
+    return stats;
+  }
+
+  function recordCardPlay(card) {
+    if (!card || !view || !view.game) return;
+    const stats = ensureMatchStats(view.game);
+    stats.cardsPlayed += 1;
+    if (card.kind === 'unit' || card.kind === 'token') stats.unitsDeployed += 1;
+    saveMatchStats(stats);
   }
 
   function renderGame() {
@@ -14496,6 +14643,7 @@ WEB45.ready.then(ok=>{if(!ok||!WEB45.active())return;
       '</div></div>';
 
     let resultHtml = '';
+    const matchStats = ensureMatchStats(g);
     if (finished) {
       const rem = v.rematch;
       const title = g.winner === 'draw' ? 'Égalité' : g.winner === 'you' ? 'Victoire !' : 'Défaite';
@@ -14505,7 +14653,15 @@ WEB45.ready.then(ok=>{if(!ok||!WEB45.active())return;
           ? '<button type="button" class="online-btn online-btn-gold" data-online-action="rematch">' + (rem.opp ? 'Accepter la revanche' : 'Proposer une revanche') + '</button>'
           : '<button type="button" class="online-btn" disabled>Revanche demandée - en attente de l\'adversaire</button>')
         : '';
-      resultHtml = '<div class="online-result"><h3>' + title + '</h3><p class="online-hint">' + sub + '</p>' +
+      const summary = '<div class="online-result-stats" aria-label="Résumé de la partie">' +
+        '<span><strong>' + g.turn + '</strong><small>tours</small></span>' +
+        '<span><strong>' + matchStats.damageDealt + '</strong><small>dégâts infligés</small></span>' +
+        '<span><strong>' + matchStats.damageTaken + '</strong><small>dégâts subis</small></span>' +
+        '<span><strong>' + matchStats.cardsPlayed + '</strong><small>cartes jouées</small></span>' +
+        '<span><strong>' + matchStats.unitsDeployed + '</strong><small>unités déployées</small></span>' +
+        '<span><strong>' + matchStats.attacks + '</strong><small>attaques déclarées</small></span>' +
+        '</div>';
+      resultHtml = '<div class="online-result"><h3>' + title + '</h3><p class="online-hint">' + sub + '</p>' + summary +
         '<div class="online-row">' + remBtn + '<button type="button" class="online-btn online-btn-danger" data-online-action="leave-finished">Quitter le salon</button></div></div>';
     }
 
@@ -14530,7 +14686,7 @@ WEB45.ready.then(ok=>{if(!ok||!WEB45.active())return;
           '</div>' +
           '<button type="button" class="btn sm online-quit" data-online-action="leave-current">Quitter</button>' +
         '</div>' +
-        '<div class="online-status">' + esc(status) + '</div>' +
+        '<div class="online-status" role="status" aria-live="polite" aria-atomic="true">' + esc(status) + '</div>' +
         disconnectNotice +
       '</div>' +
       (resultHtml || '') +
@@ -14556,12 +14712,66 @@ WEB45.ready.then(ok=>{if(!ok||!WEB45.active())return;
       '<div class="online-card-box"><p class="online-hint">Partie en ligne autoritaire : votre main et celle de l\'adversaire restent séparées côté serveur. Aucun chat libre.</p></div>';
   }
 
+  function openInspectForButton(btn) {
+    if (!btn || !view || !view.game) return false;
+    const g = view.game;
+    const action = btn.dataset.onlineAction;
+    if (action === 'inspect-hand') {
+      const card = g.you.hand[Number(btn.dataset.index)];
+      if (!card) return false;
+      openOnlineCardInfo(card, g.you.faction);
+      return true;
+    }
+    if (action === 'inspect-unit') {
+      const side = btn.dataset.side === 'opp' ? 'opp' : 'self';
+      const x = side === 'self' ? g.you : g.opp;
+      const unit = x.units.find((u) => u.uid === Number(btn.dataset.uid));
+      if (!unit) return false;
+      openOnlineCardInfo(unit, side === 'self' ? g.you.faction : g.opp.faction);
+      return true;
+    }
+    return false;
+  }
+
+  function cancelLongPress() {
+    if (longPressTimer) { clearTimeout(longPressTimer); longPressTimer = null; }
+    longPressPoint = null;
+  }
+
+  function onPointerDown(e) {
+    if (e.pointerType === 'mouse' && e.button !== 0) return;
+    const card = e.target && e.target.closest ? e.target.closest('.online-card, .online-terrain-card') : null;
+    if (!card || (e.target.closest && e.target.closest('.online-inspect-btn'))) return;
+    cancelLongPress();
+    longPressFired = false;
+    longPressPoint = { x: e.clientX, y: e.clientY, card };
+    longPressTimer = setTimeout(() => {
+      longPressTimer = null;
+      const point = longPressPoint;
+      longPressPoint = null;
+      if (!point || !point.card.isConnected) return;
+      const slot = point.card.closest('.online-hand-slot, .online-unit');
+      const btn = slot ? slot.querySelector('.online-inspect-btn') : null;
+      if (!btn) return;
+      longPressFired = true;
+      openInspectForButton(btn);
+    }, 550);
+  }
+
+  function onPointerMove(e) {
+    if (!longPressTimer || !longPressPoint) return;
+    if (Math.hypot(e.clientX - longPressPoint.x, e.clientY - longPressPoint.y) > 10) cancelLongPress();
+  }
+
   function onClick(e) {
+    if (longPressFired) { longPressFired = false; return; }
     const target = e.target.closest ? e.target.closest('[data-online-action]') : null;
     if (!target) return;
     const action = target.dataset.onlineAction;
     e.preventDefault();
     if (action === 'open-settings') { openOnlineSettings(); return; }
+    if (action === 'open-rules') { openOnlineRules(); return; }
+    if (action === 'open-codex') { openOnlineCodex(); return; }
     if (action === 'abandon-session') {
       cleanupSocket();
       clearSession();
@@ -14653,6 +14863,7 @@ WEB45.ready.then(ok=>{if(!ok||!WEB45.active())return;
     }
     if (!view.game) return;
     const g = view.game;
+    if (action === 'inspect-hand' || action === 'inspect-unit') { openInspectForButton(target); return; }
     if (action === 'play-card') {
       const index = Number(target.dataset.index);
       const card = g.you.hand[index];
@@ -14662,6 +14873,7 @@ WEB45.ready.then(ok=>{if(!ok||!WEB45.active())return;
         local.attackSel = new Set();
         render();
       } else {
+        recordCardPlay(card);
         sendAction({ type: 'playCard', handIndex: index });
       }
       return;
@@ -14672,6 +14884,7 @@ WEB45.ready.then(ok=>{if(!ok||!WEB45.active())return;
       const index = local.selectedHand;
       const side = target.dataset.side;
       const uid = Number(target.dataset.uid);
+      recordCardPlay(g.you.hand[index]);
       local.selectedHand = null;
       sendAction({ type: 'playCard', handIndex: index, target: { kind: 'unit', side, uid } });
       return;
@@ -14679,6 +14892,7 @@ WEB45.ready.then(ok=>{if(!ok||!WEB45.active())return;
     if (action === 'target-base') {
       if (local.selectedHand == null) return;
       const index = local.selectedHand;
+      recordCardPlay(g.you.hand[index]);
       local.selectedHand = null;
       sendAction({ type: 'playCard', handIndex: index, target: { kind: 'base', side: target.dataset.side || 'self' } });
       return;
@@ -14696,6 +14910,7 @@ WEB45.ready.then(ok=>{if(!ok||!WEB45.active())return;
       if (!local.attackSel.size) return;
       const attackers = [...local.attackSel];
       local.attackSel = new Set();
+      if (view && view.game) { const stats = ensureMatchStats(view.game); stats.attacks += 1; saveMatchStats(stats); }
       sendAction({ type: 'declareAttack', attackers });
       return;
     }
@@ -14841,7 +15056,7 @@ WEB45.ready.then(ok=>{if(!ok||!WEB45.active())return;
   window.TECHNOLOGIE_ONLINE = {
     open: openPanel,
     close: closePanel,
-    getState: () => ({ open, view, session, apiBase: API, lobby: { connected: lobby.connected, pseudo: lobby.pseudo, challenges: lobby.challenges }, queue: queue ? { ...queue } : null, screen: local.screen }),
+    getState: () => ({ open, view, session, apiBase: API, lobby: { connected: lobby.connected, pseudo: lobby.pseudo, challenges: lobby.challenges }, queue: queue ? { ...queue } : null, screen: local.screen, matchStats: local.matchStats ? { ...local.matchStats } : null }),
   };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
   else boot();
