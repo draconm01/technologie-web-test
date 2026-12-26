@@ -292,7 +292,7 @@ body.ui-high-contrast .btn{border-width:2px}
 .card-action-preview .art{width:100%;height:100%;min-height:0;border:0;border-radius:0}
 .card-action-main{display:flex;align-items:center;gap:9px;min-width:0;flex:1}
 .card-action-extra{display:flex;gap:6px;align-items:center}
-.card-action-mini{min-height:32px!important;padding:7px 9px!important;font-size:10px!important}
+.card-action-mini{padding:7px 9px!important;font-size:10px!important}
 .longpress-zoom{position:fixed;inset:0;z-index:70;display:flex;align-items:center;justify-content:center;padding:18px;background:#02080fd9;backdrop-filter:blur(7px)}
 .longpress-zoom.hidden{display:none}
 .longpress-zoom-card{width:min(390px,92vw);max-height:90vh;overflow:auto;border:1px solid #6ca0ba;border-radius:18px;background:#081a28;box-shadow:0 18px 60px #000c;padding:14px}
@@ -322,14 +322,13 @@ body.ui-high-contrast .btn{border-width:2px}
  html:not([data-theme-choice="dark"]) .longpress-zoom-card{background:#f8fcff;border-color:#8fb3c6}html:not([data-theme-choice="dark"]) .builder-toolbar{background:#f8fcfff2}html:not([data-theme-choice="dark"]) .builder-toolbar input,html:not([data-theme-choice="dark"]) .builder-toolbar select{background:#fff;color:#173043}html:not([data-theme-choice="dark"]) .builder-count-sticky{background:#eef7fbf2}
 }
 
-.card-action-bar{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:18;width:min(720px,calc(100% - 24px));display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;border:1px solid #4f8199;border-radius:14px;background:#081b29f2;backdrop-filter:blur(14px);box-shadow:0 10px 34px #0009}
+.card-action-bar{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:18;width:min(720px,calc(100% - 24px));display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;border:1px solid #4f8199;background:#081b29f2;backdrop-filter:blur(14px);box-shadow:0 10px 34px #0009}
 .card-action-bar .card-action-info{min-width:0;display:flex;flex-direction:column;gap:2px}
 .card-action-bar .card-action-info strong{font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .card-action-bar .card-action-info span{font-size:10px;color:#9fc4d5}
 .card-action-bar .card-action-buttons{display:flex;gap:7px;flex:0 0 auto}
-.card-action-bar .btn{min-height:42px}
 .card.selected{outline:3px solid #ffcf75!important;outline-offset:2px;box-shadow:0 0 22px #ffcf7566!important;transform:translateY(-2px)}
-@media(max-width:750px){.card-action-bar{left:8px;right:8px;bottom:72px;transform:none;width:auto;padding:9px 10px;border-radius:13px}.card-action-bar .card-action-info span{display:none}.card-action-bar .card-action-info .energy-preview{display:inline-flex!important}.card-action-bar .btn{min-height:44px;padding:9px 12px}.wrap:has(.card-action-bar){padding-bottom:165px}}
+@media(max-width:750px){.card-action-bar{left:8px;right:8px;bottom:72px;transform:none;width:auto;padding:9px 10px}.card-action-bar .card-action-info span{display:none}.card-action-bar .card-action-info .energy-preview{display:inline-flex!important}.card-action-bar .btn{padding:9px 12px}.wrap:has(.card-action-bar){padding-bottom:165px}}
 @media (prefers-color-scheme:light){html:not([data-theme-choice="dark"]) .card-action-bar{background:#f7fbfdf5;border-color:#9cbccc;box-shadow:0 8px 28px #314a5a33}html:not([data-theme-choice="dark"]) .card-action-bar .card-action-info span{color:#587386}}
 .combat-fx{position:absolute;inset:0;pointer-events:none;z-index:8;opacity:0;display:grid;place-items:center}
 .combat-fx.active{animation:combatShimmer 1.02s ease-out both}
@@ -2965,7 +2964,6 @@ body:before{
 .card-action-bar{
   gap:8px!important;
   padding:7px 9px!important;
-  border-radius:12px!important;
   border-color:var(--ui-action-border)!important;
   background:var(--ui-action-bg)!important;
   box-shadow:var(--ui-action-shadow)!important;
@@ -2989,12 +2987,10 @@ body:before{
   gap:5px!important;
 }
 .card-action-bar .btn{
-  min-height:36px!important;
   padding:7px 10px!important;
   font-size:11px!important;
 }
 .card-action-mini{
-  min-height:30px!important;
   padding:5px 7px!important;
   font-size:9px!important;
 }
@@ -3004,7 +3000,6 @@ body:before{
     right:10px!important;
     bottom:76px!important;
     padding:6px 8px!important;
-    border-radius:11px!important;
     gap:6px!important;
     box-shadow:var(--ui-action-shadow)!important;
   }
@@ -3013,7 +3008,6 @@ body:before{
     height:38px!important;
   }
   .card-action-bar .btn{
-    min-height:38px!important;
     padding:7px 10px!important;
     font-size:11px!important;
   }
@@ -8180,6 +8174,12 @@ html body .tech31-manual details > summary,html body .qa-catalog-overlay details
 html body .tech31-step{min-width:var(--ui-control-min-h);min-height:var(--ui-control-min-h);width:var(--ui-control-min-h);height:var(--ui-control-min-h);display:inline-flex;align-items:center;justify-content:center;}
 html body .unit-color-charter .tuc-anchor{border-radius:var(--ui-control-radius);}
 html body #modal .tg-jumps a{display:inline-flex;align-items:center;min-height:var(--ui-control-min-h);border-radius:var(--ui-control-radius);}
+/* Vague 4 — plateau, main, barres d'action et modales de partie. */
+html body #game .card-action-bar{border-radius:var(--ui-surface-radius);}
+html body #game .card-action-bar .btn,html body #game .card-action-bar .card-action-mini{min-height:var(--ui-control-min-h);}
+html body .hand-slot > button.card-ability-control[data-act="abilityinfo"]::after{content:"";position:absolute;left:50%;top:50%;width:max(100%,var(--ui-control-min-h));height:var(--ui-control-min-h);transform:translate(-50%,-50%);}
+html body .card-color-guide,html body .energy-help{border-radius:var(--ui-control-radius);}
+html body .card-color-guide > summary,html body .energy-help > summary{min-height:var(--ui-control-min-h);border-radius:var(--ui-control-radius);}
 </style><style id="candidat-ux-capacites">
 /* Fenêtre de capacité : titre et bouton « ✕ Fermer » standard sur la même ligne ; le bouton est remonté au niveau du kicker.
    Le bouton réutilise le composant standard .btn.sm.secondary-page-close-title. */
@@ -8226,14 +8226,14 @@ html body.ux1-immersive #ux1Hand > .section-title .hand-hint-toggle{display:none
 @media (max-width:750px){.hand-title-head{gap:5px;}}
 </style><style id="candidat-fleches-disclosure">
 /* Flèches d'agrandissement/réduction uniques : même glyphe, même bouton 44x44 (cible tactile), même apparence discrète 28x28 et même hauteur utile de 28 px. */
-html body button#phaseCollapseToggle.disclosure-arrow-toggle.btn,html body button#handHintToggle.disclosure-arrow-toggle.btn{position:relative!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;width:44px!important;height:44px!important;min-width:44px!important;min-height:44px!important;padding:0!important;margin:-8px!important;border:0!important;border-radius:0!important;background:transparent!important;background-image:none!important;box-shadow:none!important;color:var(--text)!important;font-size:14px!important;line-height:1!important;font-weight:900!important;flex:0 0 auto;touch-action:manipulation;z-index:1;}
-html body button#phaseCollapseToggle.disclosure-arrow-toggle.btn::before,html body button#handHintToggle.disclosure-arrow-toggle.btn::before{content:"";position:absolute;left:50%;top:50%;width:28px;height:28px;transform:translate(-50%,-50%);border:1px solid var(--line);border-radius:9px;background:var(--panel2);box-shadow:inset 0 1px 0 rgba(255,255,255,.06);z-index:-1;pointer-events:none;}
+html body button#phaseCollapseToggle.disclosure-arrow-toggle.btn,html body button#handHintToggle.disclosure-arrow-toggle.btn{position:relative!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;width:44px!important;height:44px!important;min-width:44px!important;min-height:44px!important;padding:0!important;margin:-8px!important;border:0!important;border-radius:var(--ui-control-radius)!important;background:transparent!important;background-image:none!important;box-shadow:none!important;color:var(--text)!important;font-size:14px!important;line-height:1!important;font-weight:900!important;flex:0 0 auto;touch-action:manipulation;z-index:1;}
+html body button#phaseCollapseToggle.disclosure-arrow-toggle.btn::before,html body button#handHintToggle.disclosure-arrow-toggle.btn::before{content:"";position:absolute;left:50%;top:50%;width:28px;height:28px;transform:translate(-50%,-50%);border:1px solid var(--line);border-radius:var(--ui-control-radius);background:var(--panel2);box-shadow:inset 0 1px 0 rgba(255,255,255,.06);z-index:-1;pointer-events:none;}
 html body button#phaseCollapseToggle.disclosure-arrow-toggle.btn:hover::before,html body button#handHintToggle.disclosure-arrow-toggle.btn:hover::before{border-color:var(--cyan);filter:brightness(1.08);}
 html body button#phaseCollapseToggle.disclosure-arrow-toggle.btn:active::before,html body button#handHintToggle.disclosure-arrow-toggle.btn:active::before{transform:translate(-50%,-50%) scale(.96);}
-html body button#phaseCollapseToggle.disclosure-arrow-toggle.btn:focus-visible,html body button#handHintToggle.disclosure-arrow-toggle.btn:focus-visible{outline:2px solid var(--cyan)!important;outline-offset:-2px!important;border-radius:10px!important;}
+html body button#phaseCollapseToggle.disclosure-arrow-toggle.btn:focus-visible,html body button#handHintToggle.disclosure-arrow-toggle.btn:focus-visible{outline:2px solid var(--cyan)!important;outline-offset:-2px!important;border-radius:var(--ui-control-radius)!important;}
 /* Même flèche 28x28 et même convention ▸ (replié) / ▾ (déployé) pour Détails de l'énergie, Code couleur des cartes et Comprendre l'énergie. */
 html body #ux2bEnergyToggle{display:flex!important;align-items:center!important;gap:8px!important;}
-html body #ux2bEnergyToggle::before,html body .card-color-guide > summary::before,html body .energy-help > summary::before{content:"▸";display:inline-flex!important;align-items:center;justify-content:center;flex:0 0 28px;width:28px;height:28px;box-sizing:border-box;border:1px solid var(--line);border-radius:9px;background:var(--panel2);color:var(--text);font-size:14px;font-weight:900;line-height:1;}
+html body #ux2bEnergyToggle::before,html body .card-color-guide > summary::before,html body .energy-help > summary::before{content:"▸";display:inline-flex!important;align-items:center;justify-content:center;flex:0 0 28px;width:28px;height:28px;box-sizing:border-box;border:1px solid var(--line);border-radius:var(--ui-control-radius);background:var(--panel2);color:var(--text);font-size:14px;font-weight:900;line-height:1;}
 html body #ux2bEnergyToggle[aria-expanded="true"]::before,html body .card-color-guide[open] > summary::before,html body .energy-help[open] > summary::before{content:"▾";}
 html body .card-color-guide > summary,html body .energy-help > summary{display:flex!important;align-items:center;gap:8px;list-style:none!important;}
 html body .card-color-guide > summary::-webkit-details-marker,html body .energy-help > summary::-webkit-details-marker{display:none!important;}

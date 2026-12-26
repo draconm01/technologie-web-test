@@ -1,6 +1,6 @@
 # TECHNOLOGIE — Spécification du socle d'interface et de normalisation des pages
 
-Version 1.1 — 26 décembre 2026. Ce document formalise le contrat commun aux pages de l'application et les vagues de normalisation 1 à 3 (socle, actions, consultation). Il ne modifie aucune règle de jeu, sauvegarde, ni le protocole en ligne.
+Version 1.2 — 26 décembre 2026. Ce document formalise le contrat commun aux pages de l'application et les vagues de normalisation 1 à 4 (socle, actions, consultation, plateau/main). Il ne modifie aucune règle de jeu, sauvegarde, ni le protocole en ligne.
 
 ## 1. Objet et non-objectifs
 
@@ -51,6 +51,16 @@ Version 1.1 — 26 décembre 2026. Ce document formalise le contrat commun aux p
 - Actions Charte : `.tg-tools-row .btn` (Guide) et `.codex-heading > .btn` (Encyclopédie) ≥ 44 px via `.btn` ; les surcharges héritées de 38 px / 36 px et de texte 10 px sont retirées.
 - Ancres de la Charte `.tuc-anchor` : rayon 10 px.
 - Surcharges héritées retirées : 4 `!important` (`.encyclopedia .codex-faction`, `.encyclopedia .codex-heading > .btn` ×2, `.tg-tools-row .btn`) et 7 rayons dupliqués (`.codex-faction`, `.codex-filter`, `.encyclopedia .codex-card`, `.tg-jumps a`, `.tg-term`, `.tech31-manual-group`, `.qa-file`/`.qa-test`). Aucun tableau HTML statique n'existe dans le produit : les consultations reposent sur des grilles, listes, tuiles et listes dépliables.
+
+### Plateau, main, barres d'action et modales de partie (vague 4)
+- Toutes les cibles visibles du plateau, de la main, de l'en-tête et de la navigation rapide atteignent au moins 44 px (taille réelle ou pseudo-élément d'extension).
+- **Barre d'action** `.card-action-bar` : panneau rayon `--ui-surface-radius` 12 px sur bureau et mobile ; boutons `.btn` et `.card-action-mini` à `--ui-control-min-h` 44 px, rayon `--ui-control-radius` 10 px. Les hauteurs héritées 30/32/36/38/42/44 px et les 4 rayons dupliqués du panneau ont été retirés.
+- **Main** : `.card-info-control` (Fiche) conserve une cible 44×44 px nommée « Informations sur … » avec badge visuel 26 px ; `.card-ability-control[data-act="abilityinfo"]` garde son badge visuel de 28 px mais expose une cible tactile ≥ 44×44 px via `::after` centré, avec `aria-label` « Voir la capacité … ». Les boutons de tri `.hand-controls .btn` conservent 34 px visuels et une cible tactile 44 px via `::after` (exception documentée).
+- **Flèches de repli** `#phaseCollapseToggle` et `#handHintToggle` : boutons 44×44 px nommés, boîte visuelle 28×28 px et rayon `--ui-control-radius` 10 px.
+- **Synthèses d'aide de la main** : `.card-color-guide` et `.energy-help` en rayon 10 px ; leurs résumés cliquables `summary` font au moins 44 px de haut avec rayon 10 px ; `#ux2bEnergyToggle` fait au moins 44 px.
+- **Modales de partie** : `.attack-dialog` (fin de tour, confirmation d'attaque/défense), `.info-card-modal`, `.ability-info-dialog` : panneau `--ui-radius-modal` 18 px, boutons ≥ 44 px, boutons `.btn` rayon 10 px, croix de fermeture 44×44 px.
+- Navigation basse mobile `.quicknav button` : 46 px de haut, libellés accessibles.
+- Surcharges héritées retirées : 6 `!important` (4 `min-height` de `.card-action-mini`/`.card-action-bar .btn` et 2 `border-radius` du panneau) et 4 déclarations de taille/rayon dupliquées ; le compteur `!important` de la source passe de 2 633 à 2 627.
 
 ### Champs
 - Surface : `--ui-field-bg`, bordure `--ui-field-border`, texte `--ui-field-text`, placeholder `--ui-field-placeholder`.
@@ -120,13 +130,14 @@ Champs normalisés par la vague 1 : `#codexSearch`, `#builderSearch`, `#builderK
 | 1. Socle | tokens, z-index, champs/recherches/sélecteurs, focus, croix, cases/curseurs | fait |
 | 2. Actions | `.btn`, actions du Guide, liens outils Accueil, steppers Atelier, actions Encyclopédie, cible tactile des tris ; nettoyage de surcharges héritées mortes | fait |
 | 3. Consultation | Guide (sommaire, onglets, dictionnaire, tuiles), Encyclopédie (onglets, filtres, cartes, actions), Règles/Découvrir (listes, étapes), Charte, Qualité (listes dépliables) ; surcharges héritées retirées | fait |
-| 4. Gestion | Nouvelle partie, Atelier, Sauvegardes, Réglages, Qualité | conforme au socle |
-| 5. Jeu/tutoriels | plateau, main, barres, modales de confirmation, 6 tutoriels | contrôles validés ; normalisation visuelle progressive |
-| 6. Multijoueur | panneau en ligne, salon privé, file rapide, défis, partie en ligne | panneau en ligne déjà à 44 px/rayon 10 ; contrôles validés |
+| 4. Plateau/main | plateau, main, barres d'action, flèches de repli, synthèses d'aide, modales de fin de tour/attaque/fiche de carte ; surcharges héritées retirées | fait |
+| 5. Gestion | Nouvelle partie, Atelier, Sauvegardes, Réglages, Qualité | conforme au socle |
+| 6. Jeu/tutoriels | 6 tutoriels interactifs, panneau et bulles | contrôles validés et audités (30/30 parcours) |
+| 7. Multijoueur | panneau en ligne, salon privé, file rapide, défis, partie en ligne | panneau en ligne déjà à 44 px/rayon 10 ; contrôles validés |
 
 ## 9. Vérifications obligatoires
 
-- `qa/candidat/test_interface_contract.cjs` : tokens, hiérarchie z-index, styles de champs, actions/boutons 44 px, composants de consultation (onglets, tuiles, listes dépliables, sommaire, étapes), labels accessibles, croix, focus et panneau tutoriel (3 profils, 438 vérifications).
+- `qa/candidat/test_interface_contract.cjs` : tokens, hiérarchie z-index, styles de champs, actions/boutons 44 px, composants de consultation (onglets, tuiles, listes dépliables, sommaire, étapes), plateau/main/barres d'action/modales de partie (cibles 44 px, synthèses d'aide, fiche de carte, fin de tour, attaque), labels accessibles, croix, focus et panneau tutoriel (3 profils, 489 vérifications).
 - `qa/candidat/test_all_pages_controls.cjs` : 26 parcours, 662 vérifications.
 - `qa/candidat/audit_tutoriels.cjs` : 30 parcours, 215 étapes, 0 alerte.
 - `qa/candidat/test_tuto2.cjs` : 25/25 étapes.

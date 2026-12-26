@@ -217,6 +217,113 @@ async function checkFields(page, t, selector, label, colors, expectCount = 1) {
       t.ok(tucTiles.length === 6 && tucTiles.every(r => r === '12px'), 'tuiles Charte des couleurs rayon 12px');
       await closeLayer(page);
 
+      // Vague 4 : plateau, main, barre d'action et modales de partie.
+      await page.locator('.home-menu [data-act="new"]').click(); await page.waitForTimeout(200);
+      await page.locator('.home-secondary-layer [data-act="start"]').click();
+      await page.locator('#fieldSection').waitFor({ state: 'visible', timeout: 10000 });
+      await page.locator('#handSection .card').first().waitFor({ state: 'visible', timeout: 10000 });
+      await page.waitForTimeout(550);
+
+      // Toutes les cibles de jeu visibles (boutons du plateau, de la main, en-tête, navigation).
+      const gameTargets = await page.evaluate(() => [...document.querySelectorAll('#game button, .mast button, .quicknav button')].filter(e => {
+        const r = e.getBoundingClientRect(), c = getComputedStyle(e);
+        return r.width > 0 && r.height > 0 && c.display !== 'none' && c.visibility !== 'hidden' && !e.closest('.hidden,[hidden]') && !e.closest('#modal');
+      }).map(e => {
+        const r = e.getBoundingClientRect(), a = getComputedStyle(e, '::after');
+        const w = Math.max(r.width, parseFloat(a.width) || 0), h = Math.max(r.height, parseFloat(a.height) || 0);
+        return { act: e.dataset.act || '', cls: String(e.className).slice(0, 40), name: (e.getAttribute('aria-label') || e.innerText || '').replace(/\s+/g, ' ').trim().slice(0, 28), w: Math.round(r.width), h: Math.round(r.height), effW: Math.round(w), effH: Math.round(h) };
+      }));
+      const smallTargets = gameTargets.filter(x => x.effW < 43.5 || x.effH < 43.5);
+      t.ok(gameTargets.length >= 12 && smallTargets.length === 0, 'toutes les cibles de jeu visibles ≥ 44px (' + gameTargets.length + ' contrôles)' + (smallTargets.length ? ' ' + JSON.stringify(smallTargets.slice(0, 4)) : ''));
+
+      const toggles = await page.evaluate(() => ['phaseCollapseToggle', 'handHintToggle'].map(id => {
+        const e = document.getElementById(id); if (!e || !e.getClientRects().length) return { id, missing: true };
+        const r = e.getBoundingClientRect(), c = getComputedStyle(e), b = getComputedStyle(e, '::before');
+        return { id, w: Math.round(r.width), h: Math.round(r.height), radius: c.borderRadius, beforeRadius: b.borderRadius, beforeW: b.width, beforeH: b.height, name: e.getAttribute('aria-label') || '' };
+      }));
+      t.ok(toggles.every(x => !x.missing && x.w >= 44 && x.h >= 44 && x.radius === '10px' && x.beforeRadius === '10px' && x.name), 'flèches repli tour/main 44×44 cible et boîte 28px rayon 10px');
+
+      const sorts = await page.evaluate(() => [...document.querySelectorAll('.hand-controls .btn')].filter(e => e.getClientRects().length).map(e => { const r = e.getBoundingClientRect(), a = getComputedStyle(e, '::after'); return { h: Math.round(r.height), hit: parseFloat(a.height) || 0, name: (e.innerText || '').trim() }; }));
+      t.ok(sorts.length === 4 && sorts.every(x => x.h >= 30 && x.hit >= 44 && x.name), 'tri de main : visuel 34px, cible tactile 44px (' + sorts.length + ')');
+
+      const handInfos = await page.evaluate(() => [...document.querySelectorAll('#handSection .card-info-control')].filter(e => e.getClientRects().length).map(e => { const r = e.getBoundingClientRect(); return { w: Math.round(r.width), h: Math.round(r.height), name: e.getAttribute('aria-label') || '' }; }));
+      t.ok(handInfos.length >= 4 && handInfos.every(x => x.w >= 44 && x.h >= 44 && x.name), 'fiches de carte en main 44×44 nommées (' + handInfos.length + ')');
+
+      const abHit = await page.evaluate(() => {
+        let e = [...document.querySelectorAll('#handSection .card-ability-control')].find(x => x.getClientRects().length);
+        let temp = null;
+        if (!e) {
+          const slot = document.createElement('div'); slot.className = 'hand-slot';
+          e = document.createElement('button'); e.type = 'button'; e.className = 'card-ability-control'; e.dataset.act = 'abilityinfo'; e.dataset.ability = 'flying';
+          e.setAttribute('aria-label', 'Voir la capacité Vol'); e.style.cssText = 'display:block;position:absolute;left:10px;top:10px;width:70px;height:28px';
+          slot.appendChild(e); (document.querySelector('#handSection') || document.body).appendChild(slot); temp = slot;
+        }
+        const a = getComputedStyle(e, '::after'), r = e.getBoundingClientRect();
+        const out = { w: parseFloat(a.width) || 0, h: parseFloat(a.height) || 0, pos: a.position, visualH: Math.round(r.height), name: e.getAttribute('aria-label') || '' };
+        if (temp) temp.remove();
+        return out;
+      });
+      t.ok(!!abHit && abHit.pos === 'absolute' && abHit.w >= 44 && abHit.h >= 44 && abHit.visualH >= 20 && /^Voir la capacité /.test(abHit.name), 'capacité en main : cible tactile 44px autour du badge (' + JSON.stringify(abHit) + ')');
+
+      // Modale de fiche de carte (croix et bouton 44px, panneau 18px)
+      const infoBtn = page.locator('#handSection .card-info-control:visible').first();
+      t.ok(await infoBtn.count() === 1, 'bouton fiche de carte présent dans la main');
+      await infoBtn.click(); await page.waitForTimeout(250);
+      const infoModal = await page.evaluate(() => { const m = document.querySelector('#modal .info-card-modal'); if (!m) return null; const btns = [...m.querySelectorAll('button')].filter(e => e.getClientRects().length).map(e => { const r = e.getBoundingClientRect(), c = getComputedStyle(e); return { h: Math.round(r.height), radius: c.borderRadius, name: e.getAttribute('aria-label') || (e.innerText || '').trim() }; }); return { radius: getComputedStyle(m).borderRadius, btns }; });
+      t.ok(!!infoModal && infoModal.radius === '18px' && infoModal.btns.length >= 2 && infoModal.btns.every(x => x.h >= 44 && x.name), 'modale fiche de carte : boutons 44px nommés (' + JSON.stringify(infoModal) + ')');
+      await page.locator('#modal .info-card-modal .modal-close-x').click(); await page.waitForTimeout(200);
+
+      // Synthèses repliables de la main : cible 44px et surfaces 10px
+      await page.evaluate(() => document.querySelector('#handSection')?.scrollIntoView({ block: 'start' })); await page.waitForTimeout(200);
+      const colorSummary = page.locator('#game .card-color-guide > summary').first();
+      const colorSt = await colorSummary.evaluate(e => { const r = e.getBoundingClientRect(), c = getComputedStyle(e), d = e.parentElement, dc = getComputedStyle(d); return { h: Math.round(r.height), radius: c.borderRadius, cursor: c.cursor, boxRadius: dc.borderRadius }; });
+      t.ok(colorSt.h >= 44 && colorSt.radius === '10px' && colorSt.boxRadius === '10px' && colorSt.cursor === 'pointer', 'code couleur des cartes : résumé 44px/10px (' + JSON.stringify(colorSt) + ')');
+      await colorSummary.click(); await page.waitForTimeout(150);
+      t.ok(await colorSummary.evaluate(e => e.parentElement.open), 'code couleur des cartes dépliable');
+      await colorSummary.click(); await page.waitForTimeout(120);
+
+      const energyToggle = page.locator('#ux2bEnergyToggle:visible').first();
+      if (await energyToggle.count()) {
+        const etH = await energyToggle.evaluate(e => Math.round(e.getBoundingClientRect().height));
+        t.ok(etH >= 44, 'bouton Détails de l’énergie ≥ 44px (' + etH + ')');
+        if (!(await page.locator('#game .energy-help > summary:visible').count())) { await energyToggle.click(); await page.waitForTimeout(200); }
+        const energySt = await page.locator('#game .energy-help > summary:visible').first().evaluate(e => { const r = e.getBoundingClientRect(), c = getComputedStyle(e), d = e.parentElement, dc = getComputedStyle(d); return { h: Math.round(r.height), radius: c.borderRadius, boxRadius: dc.borderRadius, cursor: c.cursor }; });
+        t.ok(energySt.h >= 44 && energySt.radius === '10px' && energySt.boxRadius === '10px' && energySt.cursor === 'pointer', 'comprendre l’énergie : résumé 44px/10px (' + JSON.stringify(energySt) + ')');
+      }
+
+      // Barre d'action : styles normalisés (panneau 12px, boutons 44px/10px) sur un échantillon réel du DOM.
+      const barCss = await page.evaluate(() => {
+        const game = document.getElementById('game'); if (!game) return null;
+        const bar = document.createElement('div'); bar.className = 'card-action-bar'; bar.style.cssText = 'position:fixed;left:-9999px;top:0;display:flex';
+        for (const cls of ['btn gold', 'btn card-action-mini', 'btn']) { const b = document.createElement('button'); b.type = 'button'; b.className = cls; b.textContent = 'Action'; bar.appendChild(b); }
+        game.appendChild(bar);
+        const bc = getComputedStyle(bar);
+        const btns = [...bar.querySelectorAll('button')].map(e => { const c = getComputedStyle(e); return { minH: c.minHeight, radius: c.borderRadius }; });
+        const out = { radius: bc.borderRadius, btns }; bar.remove(); return out;
+      });
+      t.ok(!!barCss && barCss.radius === '12px' && barCss.btns.length === 3 && barCss.btns.every(x => x.minH === '44px' && x.radius === '10px'), 'barre d’action : panneau 12px et boutons 44px/10px (' + JSON.stringify(barCss) + ')');
+
+      // Modale de fin de tour
+      const quick = page.locator('[data-act="quickend"]:visible').first();
+      t.ok(await quick.count() === 1 && await quick.isEnabled(), 'action Terminer mon tour disponible');
+      await quick.click(); await page.locator('#modal [data-act="confirmquickend"]').waitFor({ state: 'visible', timeout: 5000 });
+      const qe = await page.evaluate(() => { const m = document.querySelector('#modal .attack-dialog'); if (!m) return null; const btns = [...m.querySelectorAll('button')].filter(e => e.getClientRects().length).map(e => { const r = e.getBoundingClientRect(); return { h: Math.round(r.height), name: e.getAttribute('aria-label') || (e.innerText || '').trim() }; }); return { btns }; });
+      t.ok(!!qe && qe.btns.length >= 3 && qe.btns.every(x => x.h >= 44 && x.name), 'modale de fin de tour : boutons ≥ 44px (' + JSON.stringify(qe) + ')');
+      await page.locator('#modal [data-act="cancelquickend"]').click(); await page.waitForTimeout(200);
+
+      // Phase de combat et confirmation d'attaque (même dialecte de modale)
+      const combat = page.locator('[data-act="combat"]:visible').first();
+      t.ok(await combat.count() === 1 && await combat.isEnabled(), 'action Passer au combat disponible');
+      await combat.click(); await page.waitForTimeout(350);
+      const atk = page.locator('[data-act="attack"]:visible').first();
+      t.ok(await atk.count() === 1 && await atk.isEnabled(), 'action d’attaque disponible en phase de combat');
+      if (await atk.count() && await atk.isEnabled()) {
+        await atk.click(); await page.locator('#modal [data-act="confirmattack"]').waitFor({ state: 'visible', timeout: 5000 });
+        const am = await page.evaluate(() => { const m = document.querySelector('#modal .attack-dialog'); if (!m) return null; const btns = [...m.querySelectorAll('button')].filter(e => e.getClientRects().length).map(e => { const r = e.getBoundingClientRect(); return { h: Math.round(r.height), name: e.getAttribute('aria-label') || (e.innerText || '').trim() }; }); return { btns }; });
+        t.ok(!!am && am.btns.length >= 3 && am.btns.every(x => x.h >= 44 && x.name), 'modale de confirmation d’attaque : boutons ≥ 44px (' + JSON.stringify(am) + ')');
+        await page.locator('#modal [data-act="cancelattack"]').click(); await page.waitForTimeout(200);
+      }
+
       t.ok(errors.length === 0, 'aucune erreur JS: ' + errors.join(' | '));
       console.log('OK  ', profile.name.padEnd(14), 'checks=' + t.checks);
       all.push({ profile: profile.name, status: 'OK', checks: t.checks });
