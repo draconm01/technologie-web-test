@@ -1,6 +1,6 @@
 # TECHNOLOGIE - WEB45 (45 cartes), mise à jour du 25 décembre 2026
 
-Mise à jour produit du 24-25 décembre 2026, publiée à la même adresse. **Version affichée : TECHNOLOGIE v4.5.** Commit produit `e33b669ed4eaa8ba11c3dcaf3155ab122128a2b0` ; SHA-256 du HTML publié `8c6e9185f9e1794e7de64f049384ff3172f29ccbd2a48e1de5ecb7d8eae5704e` (octets Git LF, 3 363 238 octets). Ce commit désigne les octets du produit, non le dernier commit documentaire. Mode en ligne (partie rapide, salon privé par code, défis ouverts) : Worker `https://technologie-online.draconm01.workers.dev`.
+Mise à jour produit du 24-25 décembre 2026, publiée à la même adresse. **Version affichée : TECHNOLOGIE v4.5.** Commit produit `a89bc0fb948bddd2de69055f22ebe2af6ffe1e77` ; SHA-256 du HTML publié `814618656e96c4edb5849457ebcb5bb970b8e58b65baf84a68782571bf2728cc` (octets Git LF, 3 366 039 octets). Ce commit désigne les octets du produit, non le dernier commit documentaire. Mode en ligne (partie rapide, salon privé par code, défis ouverts) : Worker `https://technologie-online.draconm01.workers.dev`.
 
 [Jouer](https://draconm01.github.io/technologie-web-test/). L'accueil présente un écran de chargement puis le menu automatiquement.
 
@@ -23,7 +23,7 @@ Mise à jour produit du 24-25 décembre 2026, publiée à la même adresse. **Ve
 - online-worker/test/ : tests d'intégration du Worker (moteur, WebSocket, Lobby, recettes en ligne).
 - assets/art/ : 238 illustrations WebP ; manifeste dans assets/art-manifest.json.
 - scripts/verify-media.cjs et tests/ : contrôles existants, à utiliser selon un mandat de qualification.
-- [État actuel](PROJECT_STATE.md), [Décisions](DECISIONS.md), [Prochaines étapes](NEXT_STEPS.md), [Bilan de qualification](TEST_REPORT.md), [Journal](CHANGELOG.md).
+- [État actuel](PROJECT_STATE.md), [Décisions](DECISIONS.md), [Prochaines étapes](NEXT_STEPS.md), [Bilan de qualification](TEST_REPORT.md), [Journal](CHANGELOG.md), [Socle d'interface et normalisation des pages](SPEC_INTERFACE_PAGES.md).
 
 Les rapports QA_* de v2.10.3 constituent des archives historiques, non des résultats de la mise à jour du 24 décembre 2026. Les trois workflows de tests personnalisés restent désactivés ; Pages natif assure uniquement la diffusion autorisée.
 
