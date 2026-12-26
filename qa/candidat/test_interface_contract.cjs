@@ -188,6 +188,16 @@ async function checkFields(page, t, selector, label, colors, expectCount = 1) {
         host.remove(); return out;
       });
       t.ok(onlineFuture.unitAct.h >= 44 && onlineFuture.unitAct.radius === '10px' && onlineFuture.blockOpt.h >= 44 && onlineFuture.blockOpt.radius === '10px' && onlineFuture.btnSm.h >= 44 && onlineFuture.btnSm.radius === '10px' && onlineFuture.panelRadius === '0px', 'finitions en ligne : actions unité/blocage/défi 44px/10px, page sans rayon (' + JSON.stringify(onlineFuture) + ')');
+      const onlineSettingsBtn = await page.locator('.online-settings-btn').evaluate(e => { const r = e.getBoundingClientRect(), c = getComputedStyle(e); return { w: Math.round(r.width), h: Math.round(r.height), radius: c.borderRadius, text: (e.innerText || '').trim(), aria: e.getAttribute('aria-label') || '' }; });
+      t.ok(onlineSettingsBtn.h >= 44 && onlineSettingsBtn.w >= 44 && onlineSettingsBtn.radius === '10px' && /Réglages/.test(onlineSettingsBtn.text) && /réglages/i.test(onlineSettingsBtn.aria), 'bouton Réglages page multijoueur 44px/10px (' + JSON.stringify(onlineSettingsBtn) + ')');
+      await page.locator('.online-settings-btn').click();
+      await page.locator('#modal .home-secondary-layer .modal').waitFor({ state: 'visible', timeout: 5000 });
+      await page.waitForTimeout(200);
+      const onlineSettingsOpen = await page.evaluate(() => { const o = document.getElementById('onlineOverlay'), m = document.getElementById('modal'), layer = m.querySelector('.home-secondary-layer .modal'); return { under: o.classList.contains('online-under-settings'), overlayInert: o.hasAttribute('inert'), overlayZ: Number(getComputedStyle(o).zIndex), modalZ: Number(getComputedStyle(m).zIndex), title: layer ? (layer.querySelector('h1') || {}).innerText || '' : '', layer: !!layer }; });
+      t.ok(onlineSettingsOpen.under && onlineSettingsOpen.overlayInert && onlineSettingsOpen.overlayZ < onlineSettingsOpen.modalZ && onlineSettingsOpen.layer && onlineSettingsOpen.title === 'Réglages', 'Réglages ouverts au-dessus de la page multijoueur (' + JSON.stringify(onlineSettingsOpen) + ')');
+      await page.locator('#modal .home-secondary-layer .modal-close-x').click(); await page.waitForTimeout(350);
+      const onlineSettingsClosed = await page.evaluate(() => { const o = document.getElementById('onlineOverlay'); return { under: o.classList.contains('online-under-settings'), overlayInert: o.hasAttribute('inert'), overlayZ: Number(getComputedStyle(o).zIndex), hidden: o.classList.contains('hidden'), layer: !!document.querySelector('#modal .home-secondary-layer'), hash: location.hash }; });
+      t.ok(!onlineSettingsClosed.under && !onlineSettingsClosed.overlayInert && onlineSettingsClosed.overlayZ === 2147483600 && !onlineSettingsClosed.hidden && !onlineSettingsClosed.layer && onlineSettingsClosed.hash === '#multijoueur', 'fermeture des Réglages : page multijoueur restaurée (' + JSON.stringify(onlineSettingsClosed) + ')');
       await page.locator('.online-close-x').click(); await page.waitForTimeout(350);
       const onlineClosed = await page.evaluate(() => ({ hash: location.hash, hidden: document.getElementById('onlineOverlay').classList.contains('hidden'), wrapInert: !!document.querySelector('.wrap')?.hasAttribute('inert'), home: !!document.querySelector('.home-modal .home-menu'), htmlClass: document.documentElement.className }));
       t.ok(onlineClosed.hash === '' && onlineClosed.hidden && !onlineClosed.wrapInert && onlineClosed.home && !/online-page-open/.test(onlineClosed.htmlClass), 'retour page multijoueur : hash effacé, accueil réactivé (' + JSON.stringify(onlineClosed) + ')');
@@ -294,6 +304,9 @@ async function checkFields(page, t, selector, label, colors, expectCount = 1) {
         return { id, w: Math.round(r.width), h: Math.round(r.height), radius: c.borderRadius, beforeRadius: b.borderRadius, beforeW: b.width, beforeH: b.height, name: e.getAttribute('aria-label') || '' };
       }));
       t.ok(toggles.every(x => !x.missing && x.w >= 44 && x.h >= 44 && x.radius === '10px' && x.beforeRadius === '10px' && x.name), 'flèches repli tour/main 44×44 cible et boîte 28px rayon 10px');
+
+      const beltTitles = await page.evaluate(() => [...document.querySelectorAll('.battlefield .belt-title')].map(e => getComputedStyle(e).display));
+      t.ok(beltTitles.length >= 2 && beltTitles.every(d => d === 'none'), 'titres de zones d’unités masqués sur le terrain (' + beltTitles.length + ')');
 
       const sorts = await page.evaluate(() => [...document.querySelectorAll('.hand-controls .btn')].filter(e => e.getClientRects().length).map(e => { const r = e.getBoundingClientRect(), a = getComputedStyle(e, '::after'); return { h: Math.round(r.height), hit: parseFloat(a.height) || 0, name: (e.innerText || '').trim() }; }));
       t.ok(sorts.length === 4 && sorts.every(x => x.h >= 30 && x.hit >= 44 && x.name), 'tri de main : visuel 34px, cible tactile 44px (' + sorts.length + ')');

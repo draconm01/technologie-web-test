@@ -8179,6 +8179,7 @@ html body .card-color-guide > summary,html body .energy-help > summary{min-heigh
 html body #modal .opponent-select-menu .opponent-option{min-height:var(--ui-control-min-h);border-radius:var(--ui-control-radius);}
 html body #backupImportFile{display:block;width:100%;max-width:100%;min-height:var(--ui-field-min-h);padding:5px 8px;border:1px solid var(--ui-field-border);border-radius:var(--ui-field-radius);background:var(--ui-field-bg);color:var(--ui-field-text);font-family:var(--ui-font-ui);font-size:13px;line-height:1.2;}
 html body #backupImportFile::file-selector-button{min-height:32px;padding:6px 12px;margin-right:10px;border:1px solid var(--ui-field-border);border-radius:var(--ui-control-radius);background:transparent;color:var(--ui-field-text);font-family:inherit;font-size:13px;cursor:pointer;}
+html body .battlefield .belt-title{display:none!important;}
 </style><style id="candidat-ux-capacites">
 /* Fenêtre de capacité : titre et bouton « ✕ Fermer » standard sur la même ligne ; le bouton est remonté au niveau du kicker.
    Le bouton réutilise le composant standard .btn.sm.secondary-page-close-title. */
@@ -8336,7 +8337,9 @@ html[data-theme-effective="light"] .online-panel .kicker{color:#087b94}
 html[data-theme-effective="light"] .online-page-head{border-bottom-color:#b9cfdd}
 .online-page-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .online-page-bar .online-kicker{flex:1 1 auto;min-width:0}
+.online-page-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end}
 .online-back{flex:0 0 auto;display:inline-flex!important;align-items:center;justify-content:center;gap:6px;white-space:nowrap}
+html body #onlineOverlay.online-under-settings{z-index:9000!important}
 .online-head{padding-right:0;margin:0}
 .online-head .online-title{margin:0 0 4px;font-size:clamp(26px,4vw,38px);line-height:1.08}
 .online-head p{margin:0;font-size:13px;opacity:.82;line-height:1.45}
@@ -13183,6 +13186,7 @@ try{if(!history.state?.techUi)history.pushState({techUi:true},'')}catch{}
 
 document.addEventListener('click',e=>dispatch(e));document.addEventListener('change',e=>{if(e.target?.id==='backupImportFile')return importBackup(e.target.files?.[0],e.target);if(e.target?.id==='builderKind'){builderKind=e.target.value;return builder()}if(e.target?.id==='builderSort'){builderSort=e.target.value;return builder()}});document.addEventListener('input',e=>{if(e.target?.id==='builderSearch')return builderLiveSearch(e.target.value)});function dispatch(e){const b=e.target.closest('[data-act]');if(!b)return;if(longPressTriggered){longPressTriggered=false;return}let op=b.dataset.act;if(op==='modalclose')op=b.dataset.closeAct||'close';if(op==='fieldempty'){if(ui.pick!==null||ui.blockUnit!==null||ui.unitPick!==null){ui.pick=null;ui.cardReady=false;ui.blockUnit=null;ui.unitPick=null;haptic('tap');return game?.phase==='block'?showPreserveCombatView():show()}return}if(op==='handsort'){uiPrefs.handSort=b.dataset.value||'arrival';saveUiPrefs();return show()}if(op==='closelongzoom')return closeLongPressZoom();if(op==='settings')return openSettings();if(op==='quality')return openQuality();if(op==='qualityrecent')return qualityRecentSuiteDetails(b.dataset.id);if(op==='qualitysuite')return qualitySuiteDetails(b.dataset.id);if(op==='qualitycheck')return qualityCheckNow();if(op==='qualitytrainingcheck')return qualityTrainingCheckNow();if(op==='combatconfirm')return setCombatConfirmation(b.dataset.confirm,b.dataset.value==='true');if(op==='setpref'){const key=b.dataset.key;let value=b.dataset.value;if(value==='true'||value==='false')value=value==='true';return setUiPref(key,value)}if(op==='togglefx')return toggleFx();if(op==='jump'){const target=document.getElementById(b.dataset.target);if(target){const mainJump=target.id==='handSection';const scrollTarget=mainJump?(document.querySelector('#game > .hand-controls')||document.querySelector('.hand-controls')||target):target;scrollTarget.scrollIntoView({behavior:window.matchMedia?.('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:mainJump?'end':'start'});}return}if(op==='inspectstack')return inspectStackEffect(Number(b.dataset.sid));if(op==='abilityinfo')return showAbilityInfo(b.dataset.ability);if(op==='inspecthand')return inspectHand(Number(b.dataset.i));if(op==='inspectterrain'){const team=b.dataset.team,uid=Number(b.dataset.uid);const unit=game&&side(team).units.find(x=>x.uid===uid);if(!unit)return;return openCardInfo(C[unit.id],team,unit)}if(op==='codex')return codexOpen();if(op==='codexfaction'){if(FA[b.dataset.id]){codexFaction=b.dataset.id;codexRender()}return}if(op==='codexfilter'){if(['all','unit','tech','module'].includes(b.dataset.id)){codexCategory=b.dataset.id;codexRender()}return}if(op==='codexdetail')return codexDetail(b.dataset.id);if(op==='codexback')return codexRender();if(op==='codexhome')return openHome();if(op==='contextreturn')return returnToNavigationOrigin();if(op==='home'){if(isSecondaryModalControl(b))return returnToNavigationOrigin();return openHome()}if(op==='discovery')return openDiscovery(0);if(op==='discoverystep')return openDiscovery(Number(b.dataset.i));if(op==='traininghub')return openTrainingHub();if(op==='trainingmodule')return launchTrainingModule(b.dataset.id);if(op==='tutorial')return openTrainingHub();if(op==='tutorialstep')return openTutorial(Number(b.dataset.i));if(op==='practiceact')return doTutorialAction();if(op==='tutorialnext'){if(!practicePassed.has(practiceStep))return toast('Effectuez l’action avant de continuer.');return openTutorial(practiceStep+1)}if(op==='guide')return factionGuide();if(op==='unitcolors')return openUnitColorCharter();if(op==='tgstyle'){if(TG_RECOMMENDATIONS[b.dataset.id]){tgStyle=b.dataset.id;tgUpdateRecommendation()}return}if(op==='tglevel'){if(['beginner','advanced'].includes(b.dataset.id)){tgLevel=b.dataset.id;tgUpdateRecommendation()}return}if(op==='guidechoose'){if(FA[b.dataset.id]){chosen=b.dataset.id;openStart()}return}if(op==='legal')return openLegalCenter();if(op==='legalnotice')return openLegalNotice();if(op==='privacy')return openPrivacy();if(op==='terms')return openTerms();if(op==='credits')return openCredits();if(op==='sales')return openSales();if(op==='rules')return rules();if(op==='resume'){if(isSecondaryModalControl(b))return returnToNavigationOrigin();if(!game)return openHome();return resumeGameFromHome()}if(op==='close')return returnToNavigationOrigin();if(op==='new')return openStart();if(op==='start')return requestStartGame();if(op==='startconfirm')return openGame();if(op==='startcancel')return openStart();if(op==='aidifficulty')return setAiDifficulty(b.dataset.id);if(op==='backup')return openBackup();if(op==='backup-source')return exportV03Archive(false);if(op==='backup-previous')return exportV03Archive(true);if(op==='backup-export')return exportBackup();if(op==='backup-commit')return commitBackupImport(b);if(op==='backup-cancel'){invalidateBackupImport();return openBackup()}if(op==='faction'){if(!FA[b.dataset.id])return;chosen=b.dataset.id;for(const item of $('modal').querySelectorAll('[data-act="faction"]')){const selected=item.dataset.id===chosen;item.classList.toggle('active',selected);item.setAttribute('aria-pressed',String(selected))}refreshOpponentChoice();return}if(op==='opponentmode'){opponentMode=b.dataset.mode==='manual'?'manual':'random';refreshOpponentChoice();return}if(op==='opponentpicker'){const menu=$('opponentFactionMenu'),btn=$('opponentFactionButton');if(menu){const opening=menu.classList.contains('hidden');menu.classList.toggle('hidden',!opening);btn?.setAttribute('aria-expanded',String(opening))}return}if(op==='opponentpick'){if(FA[b.dataset.id]){opponentChosen=b.dataset.id;refreshOpponentChoice();$('opponentFactionMenu')?.classList.add('hidden');$('opponentFactionButton')?.setAttribute('aria-expanded','false')}return}if(op==='builder')return builder();if(op==='deckminus'||op==='deckplus'||op==='deckreset')return updateDeck(op==='deckreset'?'reset':op==='deckplus'?'plus':'minus',b.dataset.id);if(op==='deckdone'){if(!deckValid(deckFor(chosen),chosen))return toast('Deck non conforme.');const label='Deck enregistré pour'+FA[chosen].short+'.';returnToNavigationOrigin();return toast(label)}if(op==='hand')return chooseCard(Number(b.dataset.i));if(op==='playselected')return playSelectedCard();if(op==='playgroup')return playSelectedGroup();if(op==='cancelselected'){clearHandSelection();return show()}if(op==='backattackreaction')return returnToAttackersFromReaction();if(op==='backdefensereaction')return returnToDefenseFromReaction();if(op==='resolveReact')return resolveReaction();if(op==='unit')return chooseUnit(b.dataset.team,Number(b.dataset.uid));if(op==='base')return hitBase();if(op==='cancel'){clearHandSelection();return show()}if(op==='cancelunitselect'){ui.unitPick=null;return show()}if(op==='inspectunit'){if(ui.unitPick){ui.inspect={team:ui.unitPick.team,uid:ui.unitPick.uid};return modalInspect()}return}if(op==='combat')return prepareAttack();if(op==='backattack')return backFromAttack();if(op==='backmain2')return backFromEmptyAttack();if(op==='attack')return askAttackConfirmation();if(op==='cancelattack')return hideModal();if(op==='confirmattack')return confirmAttackDialog();if(op==='clearattack'){if(!game||game.phase!=='select_attack')return;ui.attackers=[];return showPreserveCombatView()}if(op==='allattack'){if(!game||game.phase!=='select_attack')return;ui.attackers=game.p.units.filter(u=>canAttack(u,game.p)).map(u=>u.uid);return showPreserveCombatView()}if(op==='quickend'||op==='end')return askQuickEndTurn();if(op==='cancelquickend'){quickEndTurnSnapshot=null;return hideModal()}if(op==='confirmquickend')return confirmQuickEndTurn();if(op==='resolve')return askDefenseConfirmation();if(op==='canceldefense')return hideModal();if(op==='confirmdefense')return confirmDefenseDialog();if(op==='autoblock')return autoBlockPlayer();if(op==='undoblock')return undoDefenseAttribution();if(op==='clearblocks')return clearDefenseAssignments();if(op==='mulligan')return mulligan()}
 document.addEventListener('click',e=>{const a=e.target?.closest?.('#modal .tg-jumps a[href^="#"]');if(!a)return;const target=document.getElementById(a.getAttribute('href').slice(1));if(!target)return;e.preventDefault();target.scrollIntoView({behavior:window.matchMedia?.('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});});
+window.TECHNOLOGIE_UI=Object.freeze({openSettings});
 // L'accueil est la première vue affichée. Le terrain est rendu à la demande
 // sur « Continuer ma partie » : aucun calcul d'affichage ni persist() au démarrage.
 WEB45.reveal();loadUiPrefs();applyUiPrefs();$('game').replaceChildren();deferredGameRender=true;openHome();WEB45.complete();if(WEB45.bootReceipt()?.importOperation)toast('Résultat historique relu, sans nouveau comptage.');
@@ -13491,6 +13495,7 @@ WEB45.ready.then(ok=>{if(!ok||!WEB45.active())return;
   let open = false;
   let historyPushed = false;
   let ignoreNextPop = false;
+  let settingsObserver = null;
   let ws = null;
   let wsIntentional = false;
   let reconnectTimer = null;
@@ -13580,7 +13585,10 @@ WEB45.ready.then(ok=>{if(!ok||!WEB45.active())return;
         '<header class="online-page-head">' +
           '<div class="online-page-bar">' +
             '<div class="online-kicker">TECHNOLOGIE · MULTIJOUEUR</div>' +
-            '<button type="button" class="btn sm online-back online-close-x" aria-label="Retour à l’accueil"><span aria-hidden="true">←</span> Retour à l’accueil</button>' +
+            '<div class="online-page-actions">' +
+              '<button type="button" class="btn sm online-settings-btn" data-online-action="open-settings" aria-label="Ouvrir les réglages">⚙ Réglages</button>' +
+              '<button type="button" class="btn sm online-back online-close-x" aria-label="Retour à l’accueil"><span aria-hidden="true">←</span> Retour à l’accueil</button>' +
+            '</div>' +
           '</div>' +
           '<div class="online-head">' +
             '<h1 class="online-title" id="onlineTitle">Jouer en ligne</h1>' +
@@ -13619,7 +13627,38 @@ WEB45.ready.then(ok=>{if(!ok||!WEB45.active())return;
     if (message) flashTimer = setTimeout(() => { if (flashEl) flashEl.textContent = ''; }, 4200);
   }
 
+  function restoreAfterSettings() {
+    if (settingsObserver) { settingsObserver.disconnect(); settingsObserver = null; }
+    if (overlay) {
+      overlay.classList.remove('online-under-settings');
+      overlay.removeAttribute('inert');
+    }
+  }
+
+  function openOnlineSettings() {
+    const ui = window.TECHNOLOGIE_UI;
+    if (!overlay || !ui || typeof ui.openSettings !== 'function') { flash('Réglages indisponibles.', false); return; }
+    overlay.classList.add('online-under-settings');
+    overlay.setAttribute('inert', '');
+    try { ui.openSettings(); }
+    catch {
+      restoreAfterSettings();
+      flash('Réglages indisponibles.', false);
+      return;
+    }
+    const modal = document.getElementById('modal');
+    if (!modal || !modal.querySelector(':scope > .home-secondary-layer')) { restoreAfterSettings(); return; }
+    if (settingsObserver) settingsObserver.disconnect();
+    const check = () => {
+      const layer = modal.querySelector(':scope > .home-secondary-layer');
+      if (!layer || modal.classList.contains('hidden')) restoreAfterSettings();
+    };
+    settingsObserver = new MutationObserver(check);
+    settingsObserver.observe(modal, { childList: true, subtree: false, attributes: true, attributeFilter: ['class'] });
+  }
+
   function setPageMode(active) {
+    if (!active) restoreAfterSettings();
     open = active;
     if (overlay) {
       overlay.classList.toggle('hidden', !active);
@@ -14522,6 +14561,7 @@ WEB45.ready.then(ok=>{if(!ok||!WEB45.active())return;
     if (!target) return;
     const action = target.dataset.onlineAction;
     e.preventDefault();
+    if (action === 'open-settings') { openOnlineSettings(); return; }
     if (action === 'abandon-session') {
       cleanupSocket();
       clearSession();
@@ -14773,6 +14813,7 @@ WEB45.ready.then(ok=>{if(!ok||!WEB45.active())return;
     document.addEventListener('keydown', (e) => {
       if (!open) return;
       if (e.key === 'Escape') {
+        if (overlay && overlay.classList.contains('online-under-settings')) return;
         e.preventDefault();
         closePanel();
       }

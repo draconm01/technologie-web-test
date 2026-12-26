@@ -144,9 +144,11 @@ async function resolveReactions(hostPage, guestPage) {
       cardDisplay: cardStyle ? cardStyle.display : '',
       cardHeight: cardStyle ? Math.round(parseFloat(cardStyle.height)) : 0,
       handImgs: imgs.length === cards.length && imgs.every((i) => i.complete && i.naturalWidth > 0),
+      beltTitlesHidden: [...document.querySelectorAll('.online-terrain .battlefield .belt-title')].length >= 2 && [...document.querySelectorAll('.online-terrain .battlefield .belt-title')].every((e) => getComputedStyle(e).display === 'none'),
     };
   });
   assert.equal(terrainUi.battlefield, true, 'terrain du jeu simple présent (battlefield)');
+  assert.ok(terrainUi.beltTitlesHidden, 'titres de zones d’unités masqués sur le terrain en ligne');
   assert.ok(terrainUi.belts >= 2 && terrainUi.bases === 2, 'deux bases et deux zones d’unités du terrain simple');
   assert.ok(terrainUi.baseImgs, 'illustrations de base chargées sur le terrain en ligne');
   assert.ok(terrainUi.handCards >= 7 && terrainUi.cardDisplay === 'flex' && terrainUi.cardHeight >= 200, 'main en cartes illustrées du jeu simple');
