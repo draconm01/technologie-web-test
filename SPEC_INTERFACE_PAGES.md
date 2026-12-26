@@ -1,6 +1,6 @@
 # TECHNOLOGIE — Spécification du socle d'interface et de normalisation des pages
 
-Version 1.3 — 26 décembre 2026. Ce document formalise le contrat commun aux pages de l'application et les vagues de normalisation 1 à 5 (socle, actions, consultation, plateau/main, gestion/multijoueur). Il ne modifie aucune règle de jeu, sauvegarde, ni le protocole en ligne.
+Version 1.4 — 26 décembre 2026. Ce document formalise le contrat commun aux pages de l'application, les vagues de normalisation 1 à 5 (socle, actions, consultation, plateau/main, gestion/multijoueur) et la page multijoueur dédiée. Il ne modifie aucune règle de jeu, sauvegarde, ni le protocole en ligne.
 
 ## 1. Objet et non-objectifs
 
@@ -67,7 +67,8 @@ Version 1.3 — 26 décembre 2026. Ce document formalise le contrat commun aux p
 - **Sauvegardes** : `#backupImportFile` aligné sur les tokens de champ (hauteur minimale 44 px, rayon 10 px, surface/bordure/texte du thème, nom accessible) ; bouton natif `::file-selector-button` en rayon 10 px (32 px de haut dans la ligne de 44 px) ; règles héritées dupliquées retirées.
 - **Réglages** : curseurs `#techAudioVolume`, `#techMusicVolume` portés à **44 px de haut** (cible tactile, piste visuelle inchangée) ; boutons du groupe 44 px / rayon 10 px ; libellés accessibles conservés.
 - **Atelier** : champs et sélecteurs 44 px / rayon 10 px ; boutons +/− 44×44 px rayon 8 px (vagues 1/2).
-- **Multijoueur** (`online_client.css`) : `.online-check` (ligne cliquable) 44 px avec case 20 px ; `.online-btn-sm` 44 px ; `.online-unit-act` 44 px / rayon 10 px ; `.online-block-opt` 44 px / rayon 10 px ; `.online-base` hauteur minimale 44 px ; panneau `.online-panel` rayon 18 px aussi sur mobile ; champs, sélecteurs, factions et actions en ligne 44 px / rayon 10 px conservés.
+- **Multijoueur** (`online_client.css`) : `.online-check` (ligne cliquable) 44 px avec case 20 px ; `.online-btn-sm` 44 px ; `.online-unit-act` 44 px / rayon 10 px ; `.online-block-opt` 44 px / rayon 10 px ; `.online-base` hauteur minimale 44 px ; champs, sélecteurs, factions et actions en ligne 44 px / rayon 10 px conservés.
+- **Page multijoueur dédiée (`#multijoueur`)** : `#onlineOverlay` est une page plein écran opaque (aucun panneau flottant : largeur pleine, rayon/bordure/ombre nuls), avec en-tête `.online-page-head` (kicker, titre `h1` « Jouer en ligne », bouton « ← Retour à l’accueil » 44 px / rayon 10 px) et contenu centré (largeur maximale 1160 px, pleine largeur sur mobile). L’ouverture depuis l’accueil pousse une entrée d’historique et met l’URL à `#multijoueur` ; l’accès direct `index.html#multijoueur` ouvre la page ; le bouton Retour, Échap ou le retour navigateur ferment la page et retirent le hash. Pendant l’ouverture : `role="region"` sans `aria-modal`, `.wrap` en `inert`, défilement `html/body` verrouillé et défilement propre de la page en ligne ; tout est restauré à la fermeture.
 - Surcharges héritées retirées : 3 `!important` (`.opponent-option` 42/40 px et rayon 9 px) ; le compteur `!important` de la source passe de 2 627 à **2 624**.
 
 ### Champs
@@ -141,11 +142,11 @@ Champs normalisés par la vague 1 : `#codexSearch`, `#builderSearch`, `#builderK
 | 4. Plateau/main | plateau, main, barres d'action, flèches de repli, synthèses d'aide, modales de fin de tour/attaque/fiche de carte ; surcharges héritées retirées | fait |
 | 5. Gestion | Nouvelle partie et choix d'adversaire, Atelier, Sauvegardes (champ fichier), Réglages (boutons et curseurs audio 44 px), Qualité | fait |
 | 6. Jeu/tutoriels | 6 tutoriels interactifs, panneau et bulles | contrôles validés et audités (30/30 parcours) |
-| 7. Multijoueur | panneau en ligne, salon privé, file rapide, défis ouverts, actions de partie en ligne | finitions faites : cibles 44 px / rayon 10 px, panneau 18 px |
+| 7. Multijoueur | page dédiée plein écran `#multijoueur` (accueil en ligne, salon privé, file rapide, défis ouverts, actions de partie en ligne) | finitions faites : cibles 44 px / rayon 10 px, page plein écran et historique |
 
 ## 9. Vérifications obligatoires
 
-- `qa/candidat/test_interface_contract.cjs` : tokens, hiérarchie z-index, styles de champs, actions/boutons 44 px, composants de consultation (onglets, tuiles, listes dépliables, sommaire, étapes), plateau/main/barres d'action/modales de partie, gestion (adversaire, fichier de sauvegarde, curseurs 44 px) et finitions multijoueur (case 44 px, actions unité/blocage/défi 44 px, panneau 18 px), labels accessibles, croix, focus et panneau tutoriel (3 profils, 507 vérifications).
+- `qa/candidat/test_interface_contract.cjs` : tokens, hiérarchie z-index, styles de champs, actions/boutons 44 px, composants de consultation (onglets, tuiles, listes dépliables, sommaire, étapes), plateau/main/barres d'action/modales de partie, gestion (adversaire, fichier de sauvegarde, curseurs 44 px) et finitions multijoueur (case 44 px, actions unité/blocage/défi 44 px, page dédiée plein écran `#multijoueur`, en-tête/retour, inertie et historique), labels accessibles, croix, focus et panneau tutoriel (3 profils, 531 vérifications).
 - `qa/candidat/test_all_pages_controls.cjs` : 26 parcours, 662 vérifications.
 - `qa/candidat/audit_tutoriels.cjs` : 30 parcours, 215 étapes, 0 alerte.
 - `qa/candidat/test_tuto2.cjs` : 25/25 étapes.

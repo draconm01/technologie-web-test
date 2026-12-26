@@ -145,11 +145,20 @@ async function checkFields(page, t, selector, label, colors, expectCount = 1) {
       await page.locator('.home-secondary-layer [data-act="opponentpicker"]:visible').click(); await page.waitForTimeout(100);
       await closeLayer(page);
 
-      // Panneau en ligne
+      // Page dédiée multijoueur (plein écran, URL #multijoueur)
       await page.locator('[data-online-open]').first().click();
       await page.locator('#onlineOverlay:not(.hidden)').waitFor({ state: 'visible', timeout: 8000 });
       t.ok(await page.locator('#onlineOverlay').evaluate(el => Number(getComputedStyle(el).zIndex)) === 10000 || Number(tokens['--ui-z-online']) === 2147483600, 'token online');
-      t.ok(await page.locator('#onlineOverlay').evaluate(el => Number(getComputedStyle(el).zIndex)) === 2147483600, 'overlay en ligne z=2147483600');
+      t.ok(await page.locator('#onlineOverlay').evaluate(el => Number(getComputedStyle(el).zIndex)) === 2147483600, 'page en ligne z=2147483600');
+      const onlinePage = await page.evaluate(() => {
+        const o = document.getElementById('onlineOverlay'), p = o.querySelector('.online-panel'), back = o.querySelector('.online-close-x'), wrap = document.querySelector('.wrap'), title = document.getElementById('onlineTitle');
+        const or = o.getBoundingClientRect(), pr = p.getBoundingClientRect(), br = back.getBoundingClientRect(), sc = getComputedStyle(o), pc = getComputedStyle(p), bc = getComputedStyle(back);
+        return { hash: location.hash, vw: innerWidth, vh: innerHeight, overlay: { x: Math.round(or.x), y: Math.round(or.y), w: Math.round(or.width), h: Math.round(or.height), overflow: sc.overflowY }, panel: { w: Math.round(pr.width), radius: pc.borderRadius, border: pc.borderTopWidth, shadow: pc.boxShadow }, back: { w: Math.round(br.width), h: Math.round(br.height), radius: bc.borderRadius, name: back.getAttribute('aria-label') || '', text: (back.innerText || '').replace(/\s+/g, ' ').trim() }, title: title ? title.innerText : '', head: !!o.querySelector('.online-page-head .online-kicker'), wrapInert: !!wrap && wrap.hasAttribute('inert'), htmlClass: document.documentElement.className, bodyOverflow: getComputedStyle(document.body).overflow, role: o.getAttribute('role'), ariaModal: o.getAttribute('aria-modal') };
+      });
+      t.ok(onlinePage.hash === '#multijoueur' && onlinePage.overlay.x === 0 && onlinePage.overlay.y === 0 && onlinePage.overlay.w === onlinePage.vw && onlinePage.overlay.h === onlinePage.vh && /auto|scroll/.test(onlinePage.overlay.overflow), 'page multijoueur plein écran et URL #multijoueur (' + JSON.stringify(onlinePage.overlay) + ')');
+      t.ok(onlinePage.panel.radius === '0px' && onlinePage.panel.border === '0px' && onlinePage.panel.shadow === 'none' && onlinePage.panel.w === (onlinePage.vw <= 700 ? onlinePage.vw : Math.min(1160, onlinePage.vw)), 'page multijoueur sans cadre flottant (' + JSON.stringify(onlinePage.panel) + ')');
+      t.ok(onlinePage.back.w >= 44 && onlinePage.back.h >= 44 && onlinePage.back.radius === '10px' && /Retour/.test(onlinePage.back.text) && /Retour/.test(onlinePage.back.name), 'retour page multijoueur 44px/10px (' + JSON.stringify(onlinePage.back) + ')');
+      t.ok(onlinePage.title === 'Jouer en ligne' && onlinePage.head && onlinePage.wrapInert && /online-page-open/.test(onlinePage.htmlClass) && onlinePage.bodyOverflow === 'hidden' && onlinePage.role === 'region' && onlinePage.ariaModal === null, 'page multijoueur dédiée : en-tête, arrière-plan inerte, rôle région (' + JSON.stringify({ title: onlinePage.title, wrapInert: onlinePage.wrapInert, role: onlinePage.role }) + ')');
       const onlineBtns = await page.evaluate(() => [...document.querySelectorAll('#onlineOverlay .online-btn, #onlineOverlay .online-faction-choice')].filter(e => e.getClientRects().length).map(e => { const r = e.getBoundingClientRect(), c = getComputedStyle(e); return { h: Math.round(r.height), radius: c.borderRadius }; }));
       t.ok(onlineBtns.length >= 6 && onlineBtns.every(x => x.h >= 44 && x.radius === '10px'), 'actions en ligne normalisées 44px/10px (' + onlineBtns.length + ')');
       await checkFields(page, t, '#onlineCodeInput', 'en ligne', colors);
@@ -163,8 +172,10 @@ async function checkFields(page, t, selector, label, colors, expectCount = 1) {
         const out = { unitAct: get('.online-unit-act'), blockOpt: get('.online-block-opt'), btnSm: get('.online-btn-sm'), panelRadius: getComputedStyle(document.querySelector('#onlineOverlay .online-panel')).borderRadius };
         host.remove(); return out;
       });
-      t.ok(onlineFuture.unitAct.h >= 44 && onlineFuture.unitAct.radius === '10px' && onlineFuture.blockOpt.h >= 44 && onlineFuture.blockOpt.radius === '10px' && onlineFuture.btnSm.h >= 44 && onlineFuture.btnSm.radius === '10px' && onlineFuture.panelRadius === '18px', 'finitions en ligne : actions unité/blocage/défi 44px/10px, panneau 18px (' + JSON.stringify(onlineFuture) + ')');
-      await page.locator('.online-close-x').click(); await page.waitForTimeout(200);
+      t.ok(onlineFuture.unitAct.h >= 44 && onlineFuture.unitAct.radius === '10px' && onlineFuture.blockOpt.h >= 44 && onlineFuture.blockOpt.radius === '10px' && onlineFuture.btnSm.h >= 44 && onlineFuture.btnSm.radius === '10px' && onlineFuture.panelRadius === '0px', 'finitions en ligne : actions unité/blocage/défi 44px/10px, page sans rayon (' + JSON.stringify(onlineFuture) + ')');
+      await page.locator('.online-close-x').click(); await page.waitForTimeout(350);
+      const onlineClosed = await page.evaluate(() => ({ hash: location.hash, hidden: document.getElementById('onlineOverlay').classList.contains('hidden'), wrapInert: !!document.querySelector('.wrap')?.hasAttribute('inert'), home: !!document.querySelector('.home-modal .home-menu'), htmlClass: document.documentElement.className }));
+      t.ok(onlineClosed.hash === '' && onlineClosed.hidden && !onlineClosed.wrapInert && onlineClosed.home && !/online-page-open/.test(onlineClosed.htmlClass), 'retour page multijoueur : hash effacé, accueil réactivé (' + JSON.stringify(onlineClosed) + ')');
 
       // Encyclopédie
       await page.locator('.home-menu [data-act="codex"]').click(); await page.waitForTimeout(250);
@@ -349,6 +360,23 @@ async function checkFields(page, t, selector, label, colors, expectCount = 1) {
         t.ok(!!am && am.btns.length >= 3 && am.btns.every(x => x.h >= 44 && x.name), 'modale de confirmation d’attaque : boutons ≥ 44px (' + JSON.stringify(am) + ')');
         await page.locator('#modal [data-act="cancelattack"]').click(); await page.waitForTimeout(200);
       }
+
+      // Route directe #multijoueur et retour navigateur (chargement neuf de la page)
+      await page.goto('about:blank');
+      await page.goto(BASE + '#multijoueur', { waitUntil: 'load' });
+      await page.locator('#onlineOverlay:not(.hidden)').waitFor({ state: 'visible', timeout: 8000 });
+      await page.locator('.home-modal .home-menu').waitFor({ state: 'visible', timeout: 15000 });
+      await page.waitForTimeout(250);
+      const directPage = await page.evaluate(() => { const o = document.getElementById('onlineOverlay'), r = o.getBoundingClientRect(); return { hash: location.hash, open: !o.classList.contains('hidden'), inert: !!document.querySelector('.wrap')?.hasAttribute('inert'), overlay: Math.round(r.width) === innerWidth && Math.round(r.height) === innerHeight }; });
+      t.ok(directPage.hash === '#multijoueur' && directPage.open && directPage.inert && directPage.overlay, 'accès direct #multijoueur : page ouverte plein écran (' + JSON.stringify(directPage) + ')');
+      await page.locator('.online-close-x').click(); await page.waitForTimeout(350);
+      const directClosed = await page.evaluate(() => ({ hash: location.hash, hidden: document.getElementById('onlineOverlay').classList.contains('hidden'), inert: !!document.querySelector('.wrap')?.hasAttribute('inert'), home: !!document.querySelector('.home-modal .home-menu') }));
+      t.ok(directClosed.hash === '' && directClosed.hidden && !directClosed.inert && directClosed.home, 'fermeture accès direct : URL nettoyée et accueil réactivé (' + JSON.stringify(directClosed) + ')');
+      await page.locator('[data-online-open]').first().click();
+      await page.waitForFunction(() => location.hash === '#multijoueur');
+      await page.goBack(); await page.waitForTimeout(350);
+      const backState = await page.evaluate(() => ({ hash: location.hash, hidden: document.getElementById('onlineOverlay').classList.contains('hidden'), inert: !!document.querySelector('.wrap')?.hasAttribute('inert'), home: !!document.querySelector('.home-modal .home-menu') }));
+      t.ok(backState.hash === '' && backState.hidden && !backState.inert && backState.home, 'retour navigateur depuis #multijoueur : page fermée et accueil réactivé (' + JSON.stringify(backState) + ')');
 
       t.ok(errors.length === 0, 'aucune erreur JS: ' + errors.join(' | '));
       console.log('OK  ', profile.name.padEnd(14), 'checks=' + t.checks);

@@ -228,10 +228,10 @@ async function resolveReactions(hostPage, guestPage) {
     }
   }
 
-  // Reconnexion invité : rechargement de la page, le bouton en ligne reprend la session.
+  // Reconnexion invité : rechargement de la page #multijoueur, la page dédiée reprend la session.
   await guest.reload({ waitUntil: 'load' });
-  await guest.locator('.home-modal .home-menu').waitFor({ state: 'visible', timeout: 15000 });
-  await guest.locator('[data-online-open]').first().click();
+  await guest.locator('#onlineOverlay:not(.hidden)').waitFor({ state: 'visible', timeout: 8000 });
+  assert.equal(await guest.evaluate(() => location.hash), '#multijoueur', 'URL dédiée conservée au rechargement');
   await guest.locator('.online-side.is-you .online-card').first().waitFor({ state: 'visible', timeout: 12000 });
   const resumed = await guest.evaluate(() => window.TECHNOLOGIE_ONLINE.getState());
   assert.equal(resumed.view.status, 'playing');

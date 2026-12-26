@@ -8325,15 +8325,21 @@ html[data-theme-effective] body .modal-close-x:hover,html body .modal-close-x:ho
 .online-home-entry small{display:block;color:#a8c5d5;font-size:10px;margin-top:4px;line-height:1.25}
 @media(max-width:520px){.online-home-entry{min-height:60px;padding:10px;gap:9px}.online-home-entry strong{font-size:11px}.online-home-entry small{font-size:9px}}
 /* MULTIJOUEUR EN LIGNE — panneau autonome, même langage visuel que le jeu. */
-.online-overlay{position:fixed;inset:0;z-index:2147483600;background:rgba(2,8,23,.72);display:flex;align-items:center;justify-content:center;padding:24px;box-sizing:border-box;overflow:hidden}
+/* Page dédiée multijoueur : plein écran, route #multijoueur, fond de page opaque. */
+html.online-page-open,html.online-page-open body{overflow:hidden!important;height:100%;}
+.online-overlay{position:fixed;inset:0;z-index:2147483600;display:block;box-sizing:border-box;overflow:auto;overscroll-behavior:contain;background:radial-gradient(ellipse at 15% 0%,#143149 0%,#081725 58%,#050d16 100%);color:#eaf7ff}
 .online-overlay.hidden{display:none!important}
-.online-panel{position:relative;width:min(1040px,96vw);max-height:92dvh;overflow:auto;box-sizing:border-box;border:1px solid #5384a1;border-radius:18px;padding:24px;background:linear-gradient(140deg,#173147,#0c1829);color:#eaf7ff;box-shadow:0 20px 80px #000a;overscroll-behavior:contain}
-html[data-theme-effective="light"] .online-panel{background:linear-gradient(145deg,#ffffff,#edf5fc);border-color:#9dbdd1;color:#183347;box-shadow:0 18px 70px #152c4052}
+html[data-theme-effective="light"] .online-overlay{background:radial-gradient(ellipse at 15% 0%,#f9fcff 0%,#eaf3f9 62%,#e2edf6 100%);color:#183347}
+.online-panel{position:relative;width:100%;max-width:1160px;min-height:100vh;min-height:100dvh;margin:0 auto;box-sizing:border-box;border:0;border-radius:0;padding:0 28px 44px;background:transparent;color:inherit;box-shadow:none;overflow:visible}
 html[data-theme-effective="light"] .online-panel .kicker{color:#087b94}
-.online-panel > .online-close-x{position:absolute!important;top:20px!important;right:22px!important;z-index:40!important}
-.online-head{padding-right:58px;margin-bottom:14px}
-.online-head .online-title{margin:2px 0 4px;font-size:clamp(22px,4vw,32px);line-height:1.1}
-.online-head p{margin:0;font-size:13px;opacity:.78;line-height:1.4}
+.online-page-head{padding:24px 0 18px;margin-bottom:18px;border-bottom:1px solid #4a7891;display:grid;gap:14px}
+html[data-theme-effective="light"] .online-page-head{border-bottom-color:#b9cfdd}
+.online-page-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.online-page-bar .online-kicker{flex:1 1 auto;min-width:0}
+.online-back{flex:0 0 auto;display:inline-flex!important;align-items:center;justify-content:center;gap:6px;white-space:nowrap}
+.online-head{padding-right:0;margin:0}
+.online-head .online-title{margin:0 0 4px;font-size:clamp(26px,4vw,38px);line-height:1.08}
+.online-head p{margin:0;font-size:13px;opacity:.82;line-height:1.45}
 .online-body{display:grid;gap:14px}
 .online-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .online-row-between{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
@@ -8458,10 +8464,11 @@ html[data-theme-effective="light"] .online-sep{border-color:#c4d8e4}
 @keyframes onlineSpin{to{transform:rotate(360deg)}}
 @media (prefers-reduced-motion:reduce){.online-spinner{animation:none}}
 @media(max-width:700px){
-  .online-overlay{padding:8px;padding-bottom:max(8px,env(safe-area-inset-bottom,0px))}
-  .online-panel{width:100%;max-height:calc(100vh - 16px);max-height:calc(100dvh - 16px);padding:16px;border-radius:18px}
-  .online-panel > .online-close-x{top:14px!important;right:16px!important}
-  .online-head{padding-right:48px}
+  .online-overlay{padding:0}
+  .online-panel{max-width:none;min-height:100dvh;padding:0 14px 32px;border-radius:0}
+  .online-page-head{padding:16px 0 14px;margin-bottom:14px;gap:10px}
+  .online-head{padding-right:0}
+  .online-head .online-title{font-size:clamp(24px,7vw,30px)}
   .online-players{grid-template-columns:1fr}
   .online-card{flex-basis:136px;width:136px}
   .online-card-art{height:64px}
@@ -13485,6 +13492,8 @@ WEB45.ready.then(ok=>{if(!ok||!WEB45.active())return;
   let flashEl = null;
   let flashTimer = null;
   let open = false;
+  let historyPushed = false;
+  let ignoreNextPop = false;
   let ws = null;
   let wsIntentional = false;
   let reconnectTimer = null;
@@ -13566,17 +13575,21 @@ WEB45.ready.then(ok=>{if(!ok||!WEB45.active())return;
     overlay = document.createElement('div');
     overlay.id = 'onlineOverlay';
     overlay.className = 'online-overlay hidden';
-    overlay.setAttribute('role', 'dialog');
-    overlay.setAttribute('aria-modal', 'true');
+    overlay.setAttribute('role', 'region');
     overlay.setAttribute('aria-labelledby', 'onlineTitle');
+    overlay.setAttribute('aria-hidden', 'true');
     overlay.innerHTML =
       '<div class="online-panel">' +
-        '<button type="button" class="modal-close-x online-close-x" aria-label="Fermer le multijoueur" title="Fermer"><span aria-hidden="true">×</span></button>' +
-        '<div class="online-head">' +
-          '<div class="online-kicker">MULTIJOUEUR</div>' +
-          '<h2 class="online-title" id="onlineTitle">Jouer en ligne</h2>' +
-          '<p>Partie rapide, salon privé par code et défis ouverts. Aucune règle de jeu modifiée.</p>' +
-        '</div>' +
+        '<header class="online-page-head">' +
+          '<div class="online-page-bar">' +
+            '<div class="online-kicker">TECHNOLOGIE · MULTIJOUEUR</div>' +
+            '<button type="button" class="btn sm online-back online-close-x" aria-label="Retour à l’accueil"><span aria-hidden="true">←</span> Retour à l’accueil</button>' +
+          '</div>' +
+          '<div class="online-head">' +
+            '<h1 class="online-title" id="onlineTitle">Jouer en ligne</h1>' +
+            '<p>Partie rapide, salon privé par code et défis ouverts. Aucune règle de jeu modifiée.</p>' +
+          '</div>' +
+        '</header>' +
         '<div class="online-flash" id="onlineFlash" role="status" aria-live="polite"></div>' +
         '<div class="online-body" id="onlineBody"></div>' +
       '</div>';
@@ -13609,10 +13622,31 @@ WEB45.ready.then(ok=>{if(!ok||!WEB45.active())return;
     if (message) flashTimer = setTimeout(() => { if (flashEl) flashEl.textContent = ''; }, 4200);
   }
 
-  function openPanel() {
+  function setPageMode(active) {
+    open = active;
+    if (overlay) {
+      overlay.classList.toggle('hidden', !active);
+      overlay.setAttribute('aria-hidden', String(!active));
+    }
+    document.documentElement.classList.toggle('online-page-open', active);
+    const wrap = document.querySelector('.wrap');
+    if (wrap) {
+      if (active) wrap.setAttribute('inert', '');
+      else wrap.removeAttribute('inert');
+    }
+  }
+
+  function openPanel(options) {
     ensureDom();
-    open = true;
-    overlay.classList.remove('hidden');
+    const fromHistory = !!(options && options.fromHistory);
+    const alreadyOpen = open;
+    setPageMode(true);
+    if (!alreadyOpen && !fromHistory && location.hash !== '#multijoueur') {
+      try {
+        history.pushState({ techUi: true, techOnline: true }, '', location.pathname + location.search + '#multijoueur');
+        historyPushed = true;
+      } catch { try { location.hash = 'multijoueur'; } catch {} }
+    }
     if (!API) {
       local.error = 'Serveur en ligne non configuré. Le mode hors ligne reste disponible.';
       local.screen = 'home';
@@ -13625,14 +13659,24 @@ WEB45.ready.then(ok=>{if(!ok||!WEB45.active())return;
     ensureLobby();
   }
 
-  function closePanel() {
+  function closePanel(options) {
+    const fromHistory = !!(options && options.fromHistory);
     if (!open) return;
     if (queue) cancelQueue(false);
     cleanupLobbySocket();
     cleanupSocket();
-    open = false;
-    if (overlay) overlay.classList.add('hidden');
+    setPageMode(false);
     renderHomeEntry();
+    if (fromHistory) { historyPushed = false; return; }
+    if (location.hash === '#multijoueur') {
+      if (historyPushed) {
+        historyPushed = false;
+        ignoreNextPop = true;
+        try { history.back(); } catch { try { history.replaceState({ techUi: true }, '', location.pathname + location.search); } catch {} }
+      } else {
+        try { history.replaceState({ techUi: true }, '', location.pathname + location.search); } catch {}
+      }
+    }
   }
 
   function cleanupSocket() {
@@ -14623,8 +14667,7 @@ WEB45.ready.then(ok=>{if(!ok||!WEB45.active())return;
   }
 
   function closeOverlayImmediately() {
-    open = false;
-    if (overlay) overlay.classList.add('hidden');
+    closePanel();
   }
 
   // Entrée « Jouer en ligne » dans le menu d'accueil.
@@ -14637,7 +14680,7 @@ WEB45.ready.then(ok=>{if(!ok||!WEB45.active())return;
       btn.type = 'button';
       btn.dataset.onlineOpen = '1';
       btn.className = 'online-home-entry';
-      btn.innerHTML = '<span class="home-menu-ico">🌐</span><span><strong>Jouer en ligne</strong><small>Salon privé par code</small></span>';
+      btn.innerHTML = '<span class="home-menu-ico">🌐</span><span><strong>Jouer en ligne</strong><small>Partie rapide, salon privé, défis</small></span>';
       btn.addEventListener('click', (ev) => { ev.preventDefault(); ev.stopPropagation(); openPanel(); });
       menu.insertAdjacentElement('afterend', btn);
     }
@@ -14658,6 +14701,24 @@ WEB45.ready.then(ok=>{if(!ok||!WEB45.active())return;
         closePanel();
       }
     });
+    const syncLocation = (e) => {
+      if (e && e.type === 'popstate' && ignoreNextPop) {
+        ignoreNextPop = false;
+        e.stopImmediatePropagation();
+        return;
+      }
+      const onPage = location.hash === '#multijoueur';
+      if (onPage && !open) {
+        if (e && e.type === 'popstate') e.stopImmediatePropagation();
+        openPanel({ fromHistory: true });
+      } else if (!onPage && open) {
+        if (e && e.type === 'popstate') e.stopImmediatePropagation();
+        closePanel({ fromHistory: true });
+      }
+    };
+    window.addEventListener('popstate', syncLocation, true);
+    window.addEventListener('hashchange', () => syncLocation(null));
+    if (location.hash === '#multijoueur') openPanel({ fromHistory: true });
     if (!document.getElementById('onlineOverlay')) ensureDom();
   }
   window.TECHNOLOGIE_ONLINE = {

@@ -144,6 +144,7 @@ async function openReady(page) {
     // L'hôte ferme le panneau sans abandonner (le défi reste ouvert et asynchrone).
     await e.page.locator('.online-close-x').click();
     await e.page.locator('#onlineOverlay.hidden').waitFor({ state: 'attached', timeout: 3000 });
+    await e.page.waitForFunction(() => location.hash === '');
     // L'invité voit le défi et le relève.
     await openReady(f.page);
     await pickHomeFaction(f.page, 'helios');
@@ -168,6 +169,7 @@ async function openReady(page) {
     await f.page.waitForFunction(() => window.TECHNOLOGIE_ONLINE.getState().view?.game?.turn === 2 && window.TECHNOLOGIE_ONLINE.getState().view?.game?.yourTurn === true, null, { timeout: 8000 });
     // L'invité ferme le panneau, recharge son navigateur et reprend la partie asynchrone.
     await f.page.locator('.online-close-x').click();
+    await f.page.waitForFunction(() => location.hash === '' && document.getElementById('onlineOverlay').classList.contains('hidden'));
     await f.page.reload({ waitUntil: 'load' });
     await f.page.locator('.home-modal .home-menu').waitFor({ state: 'visible', timeout: 15000 });
     await f.page.locator('[data-online-open]').first().click();
