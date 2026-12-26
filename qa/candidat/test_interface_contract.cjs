@@ -10,7 +10,7 @@ const PROFILES = [
   { name: 'desktop-dark', viewport: { width: 1366, height: 900 }, scheme: 'dark' },
 ];
 
-const TOKENS = ['--ui-space-1', '--ui-space-2', '--ui-space-3', '--ui-space-4', '--ui-space-5', '--ui-radius-sm', '--ui-radius-md', '--ui-radius-lg', '--ui-radius-modal', '--ui-tap-min', '--ui-font-ui', '--ui-field-radius', '--ui-field-min-h', '--ui-field-bg', '--ui-field-border', '--ui-field-text', '--ui-field-placeholder', '--ui-control-radius', '--ui-control-min-h', '--ui-control-font-size', '--ui-control-font-weight', '--ui-z-board', '--ui-z-sublayer', '--ui-z-modal', '--ui-z-toast', '--ui-z-longpress', '--ui-z-turn-notice', '--ui-z-tutorial', '--ui-z-cue', '--ui-z-quality', '--ui-z-online'];
+const TOKENS = ['--ui-space-1', '--ui-space-2', '--ui-space-3', '--ui-space-4', '--ui-space-5', '--ui-radius-sm', '--ui-radius-md', '--ui-radius-lg', '--ui-radius-modal', '--ui-tap-min', '--ui-font-ui', '--ui-field-radius', '--ui-field-min-h', '--ui-field-bg', '--ui-field-border', '--ui-field-text', '--ui-field-placeholder', '--ui-control-radius', '--ui-control-min-h', '--ui-control-font-size', '--ui-control-font-weight', '--ui-surface-radius', '--ui-details-radius', '--ui-z-board', '--ui-z-sublayer', '--ui-z-modal', '--ui-z-toast', '--ui-z-longpress', '--ui-z-turn-notice', '--ui-z-tutorial', '--ui-z-cue', '--ui-z-quality', '--ui-z-online'];
 const EXPECTED_Z = { '--ui-z-modal': 10000, '--ui-z-toast': 10010, '--ui-z-longpress': 10020, '--ui-z-turn-notice': 10030, '--ui-z-tutorial': 11000, '--ui-z-cue': 11020, '--ui-z-quality': 2147483000, '--ui-z-online': 2147483600 };
 
 function checker() {
@@ -81,6 +81,7 @@ async function checkFields(page, t, selector, label, colors, expectCount = 1) {
       t.ok(tokens['--ui-control-min-h'] === '44px', 'token hauteur action 44px');
       t.ok(tokens['--ui-control-radius'] === '10px', 'token rayon action 10px');
       t.ok(tokens['--ui-control-font-size'] === '12px' && tokens['--ui-control-font-weight'] === '800', 'token typographie action');
+      t.ok(tokens['--ui-surface-radius'] === '12px' && tokens['--ui-details-radius'] === '12px', 'tokens surface et details 12px');
       const normEl = await page.locator('style#ui-normalisation-pages').first();
       t.ok(await normEl.count() === 1, 'feuille de normalisation présente');
       const handHit = await page.evaluate(() => {
@@ -106,6 +107,31 @@ async function checkFields(page, t, selector, label, colors, expectCount = 1) {
       await page.locator('.home-menu [data-act="guide"]').click(); await page.waitForTimeout(250);
       const picks = await page.evaluate(() => [...document.querySelectorAll('#modal .tg-picker .tg-pick')].filter(e => e.getClientRects().length).map(e => { const r = e.getBoundingClientRect(), c = getComputedStyle(e); return { h: Math.round(r.height), radius: c.borderRadius }; }));
       t.ok(picks.length >= 6 && picks.every(x => x.h >= 44 && x.radius === '10px'), 'boutons de sélection Guide normalisés 44px/10px (' + picks.length + ')');
+      const guideJumps = await page.evaluate(() => [...document.querySelectorAll('#modal .tg-jumps a')].filter(e => e.getClientRects().length).map(e => { const r = e.getBoundingClientRect(), c = getComputedStyle(e); return { h: Math.round(r.height), radius: c.borderRadius }; }));
+      t.ok(guideJumps.length === 4 && guideJumps.every(x => x.h >= 44 && x.radius === '10px'), 'sommaire du Guide 44px/10px (' + guideJumps.length + ')');
+      await page.locator('#modal .tg-jumps a[href="#tg-profiles"]').click(); await page.waitForTimeout(700);
+      const jumpState = await page.evaluate(() => { const bar = document.querySelector('#modal .tg-jumps')?.getBoundingClientRect(); const target = document.getElementById('tg-profiles')?.getBoundingClientRect(); return { open: !!bar, top: target ? Math.round(target.top) : 0, barBottom: bar ? Math.round(bar.bottom) : 0, hash: location.hash }; });
+      t.ok(jumpState.open && jumpState.top >= jumpState.barBottom - 1 && jumpState.hash === '', 'sommaire du Guide : saut interne sans fermeture ni hash (' + JSON.stringify(jumpState) + ')');
+      const guideToolsBtn = await page.evaluate(() => { const e = document.querySelector('#modal .tg-tools-row .btn'); if (!e || !e.getClientRects().length) return null; const r = e.getBoundingClientRect(); return Math.round(r.height); });
+      t.ok(guideToolsBtn >= 44, 'bouton Charte depuis le Guide ≥ 44px (' + guideToolsBtn + ')');
+      const guideTerms = await page.evaluate(() => [...document.querySelectorAll('#modal .tg-term > summary')].filter(e => e.getClientRects().length).slice(0, 4).map(e => { const r = e.getBoundingClientRect(), c = getComputedStyle(e); return { h: Math.round(r.height), radius: c.borderRadius, cursor: c.cursor }; }));
+      t.ok(guideTerms.length > 0 && guideTerms.every(x => x.h >= 44 && x.radius === '10px' && x.cursor === 'pointer'), 'rubriques de dictionnaire Guide 44px/10px (' + guideTerms.length + ')');
+      const guideTermTiles = await page.evaluate(() => [...document.querySelectorAll('#modal .tg-term')].filter(e => e.getClientRects().length).map(e => getComputedStyle(e).borderRadius));
+      t.ok(guideTermTiles.length > 0 && guideTermTiles.every(r => r === '12px'), 'listes dépliables Guide rayon 12px (' + guideTermTiles.length + ')');
+      const guideTiles = await page.evaluate(() => [...document.querySelectorAll('#modal .tg-faction')].filter(e => e.getClientRects().length).map(e => getComputedStyle(e).borderRadius));
+      t.ok(guideTiles.length === 6 && guideTiles.every(r => r === '12px'), 'tuiles de faction Guide rayon 12px (' + guideTiles.length + ')');
+      await closeLayer(page);
+
+      // Règles complètes et Découvrir le jeu : listes dépliables et étapes normalisées
+      await page.locator('.home-menu [data-act="rules"]').click(); await page.waitForTimeout(250);
+      const ruleSummaries = await page.evaluate(() => [...document.querySelectorAll('#modal .tech31-manual details > summary')].filter(e => e.getClientRects().length).map(e => { const r = e.getBoundingClientRect(), c = getComputedStyle(e); return { h: Math.round(r.height), cursor: c.cursor }; }));
+      t.ok(ruleSummaries.length >= 5 && ruleSummaries.every(x => x.h >= 44 && x.cursor === 'pointer'), 'rubriques Règles 44px cliquables (' + ruleSummaries.length + ')');
+      const ruleGroups = await page.evaluate(() => [...document.querySelectorAll('#modal .tech31-manual-group')].filter(e => e.getClientRects().length).map(e => getComputedStyle(e).borderRadius));
+      t.ok(ruleGroups.length >= 5 && ruleGroups.every(r => r === '12px'), 'groupes dépliables Règles rayon 12px (' + ruleGroups.length + ')');
+      await closeLayer(page);
+      await page.locator('.home-menu [data-act="discovery"]').click(); await page.waitForTimeout(250);
+      const steps = await page.evaluate(() => [...document.querySelectorAll('#modal .tech31-step')].filter(e => e.getClientRects().length).map(e => { const r = e.getBoundingClientRect(), c = getComputedStyle(e); return { w: Math.round(r.width), h: Math.round(r.height), radius: c.borderRadius }; }));
+      t.ok(steps.length === 6 && steps.every(x => x.w >= 44 && x.h >= 44 && x.radius === '50%'), 'étapes Découvrir 44×44 (' + steps.length + ')');
       await closeLayer(page);
 
       // Panneau en ligne
@@ -121,8 +147,14 @@ async function checkFields(page, t, selector, label, colors, expectCount = 1) {
       // Encyclopédie
       await page.locator('.home-menu [data-act="codex"]').click(); await page.waitForTimeout(250);
       const cf = await checkFields(page, t, '#codexSearch', 'encyclopédie', colors);
-      const cardActions = await page.evaluate(() => [...document.querySelectorAll('#modal .codex-card-action')].filter(e => e.getClientRects().length).map(e => Math.round(e.getBoundingClientRect().height)));
-      t.ok(cardActions.length > 0 && cardActions.every(h => h >= 44), 'actions de carte Encyclopédie ≥ 44px (' + cardActions.length + ')');
+      const cardActions = await page.evaluate(() => [...document.querySelectorAll('#modal .codex-card-action')].filter(e => e.getClientRects().length).map(e => { const r = e.getBoundingClientRect(), c = getComputedStyle(e); return { h: Math.round(r.height), radius: c.borderRadius }; }));
+      t.ok(cardActions.length > 0 && cardActions.every(x => x.h >= 44 && /12px/.test(x.radius)), 'actions de carte Encyclopédie ≥ 44px et coins bas 12px (' + cardActions.length + ')');
+      const codexTabs = await page.evaluate(() => [...document.querySelectorAll('#modal .codex-faction, #modal .codex-filter')].filter(e => e.getClientRects().length).map(e => { const r = e.getBoundingClientRect(), c = getComputedStyle(e); return { h: Math.round(r.height), radius: c.borderRadius, font: c.fontSize }; }));
+      t.ok(codexTabs.length >= 10 && codexTabs.every(x => x.h >= 44 && x.radius === '10px' && x.font === '12px'), 'filtres/onglets Encyclopédie 44px/10px/12px (' + codexTabs.length + ')');
+      const codexTiles = await page.evaluate(() => [...document.querySelectorAll('#modal .codex-card')].filter(e => e.getClientRects().length).map(e => getComputedStyle(e).borderRadius));
+      t.ok(codexTiles.length > 0 && codexTiles.every(r => r === '12px'), 'tuiles Encyclopédie rayon 12px (' + codexTiles.length + ')');
+      const codexToolsBtn = await page.evaluate(() => { const e = document.querySelector('#modal .codex-heading > .btn'); if (!e || !e.getClientRects().length) return null; const r = e.getBoundingClientRect(); return Math.round(r.height); });
+      t.ok(codexToolsBtn >= 44, 'bouton Charte depuis l’Encyclopédie ≥ 44px (' + codexToolsBtn + ')');
       await page.locator('#codexSearch').focus();
       t.ok((await page.locator('#codexSearch').evaluate(el => getComputedStyle(el).outlineStyle)) === 'solid', 'focus visible sur recherche encyclopédie');
       await closeLayer(page);
@@ -140,6 +172,11 @@ async function checkFields(page, t, selector, label, colors, expectCount = 1) {
       await page.locator('.home-info-tools [data-act="quality"]').click(); await page.waitForTimeout(300);
       t.ok(await page.locator('.qa-catalog-overlay').evaluate(el => Number(getComputedStyle(el).zIndex)) === 2147483000, 'catalogue qualité z=2147483000');
       await checkFields(page, t, '#qaTestSearch', 'qualité', colors);
+      await page.locator('.qa-catalog-overlay .qa-file > summary').first().click(); await page.waitForTimeout(140);
+      const qaSummaries = await page.evaluate(() => [...document.querySelectorAll('.qa-catalog-overlay .qa-file > summary, .qa-catalog-overlay .qa-test > summary')].filter(e => e.getClientRects().length).slice(0, 6).map(e => { const r = e.getBoundingClientRect(), c = getComputedStyle(e); return { h: Math.round(r.height), cursor: c.cursor }; }));
+      t.ok(qaSummaries.length >= 2 && qaSummaries.every(x => x.h >= 44 && x.cursor === 'pointer'), 'listes dépliables Qualité 44px cliquables (' + qaSummaries.length + ')');
+      const qaTiles = await page.evaluate(() => [...document.querySelectorAll('.qa-catalog-overlay .qa-file, .qa-catalog-overlay .qa-test')].filter(e => e.getClientRects().length).map(e => getComputedStyle(e).borderRadius));
+      t.ok(qaTiles.length >= 2 && qaTiles.every(r => r === '12px'), 'listes Qualité rayon 12px (' + qaTiles.length + ')');
       await page.locator('.qa-catalog-overlay .modal-close-x').click(); await page.waitForTimeout(200);
 
       // Réglages
@@ -162,12 +199,22 @@ async function checkFields(page, t, selector, label, colors, expectCount = 1) {
 
       // Tutoriel : panneau et indice au-dessus du plateau
       await page.locator('.home-menu [data-act="traininghub"]').click(); await page.waitForTimeout(250);
+      const hubTiles = await page.evaluate(() => [...document.querySelectorAll('.training-hub-card')].filter(e => e.getClientRects().length).map(e => getComputedStyle(e).borderRadius));
+      t.ok(hubTiles.length === 6 && hubTiles.every(r => r === '12px'), 'tuiles Centre de tutoriels rayon 12px');
       await page.locator('.training-hub-list [data-act="trainingmodule"][data-id="first-steps"]').click();
       await page.locator('#tech37-training').waitFor({ state: 'visible', timeout: 8000 });
       const tutorialZ = await page.locator('#tech37-training').evaluate(el => Number(getComputedStyle(el).zIndex));
       t.ok(tutorialZ === 10000 + 1000, 'panneau tutoriel z=11000 (' + tutorialZ + ')');
       await page.locator('#tech37-training button[data-act$="trainingexit"]').click();
       await page.locator('.training-hub').waitFor({ state: 'visible', timeout: 8000 });
+      await closeLayer(page);
+
+      // Charte des couleurs : ancres normalisées
+      await page.locator('.home-info-tools [data-act="unitcolors"]').click(); await page.waitForTimeout(250);
+      const anchors = await page.evaluate(() => [...document.querySelectorAll('.unit-color-charter .tuc-anchor')].filter(e => e.getClientRects().length).map(e => { const r = e.getBoundingClientRect(), c = getComputedStyle(e); return { h: Math.round(r.height), radius: c.borderRadius }; }));
+      t.ok(anchors.length === 6 && anchors.every(x => x.h >= 44 && x.radius === '10px'), 'ancres Charte des couleurs 44px/10px (' + anchors.length + ')');
+      const tucTiles = await page.evaluate(() => [...document.querySelectorAll('.unit-color-charter .tuc-faction')].filter(e => e.getClientRects().length).map(e => getComputedStyle(e).borderRadius));
+      t.ok(tucTiles.length === 6 && tucTiles.every(r => r === '12px'), 'tuiles Charte des couleurs rayon 12px');
       await closeLayer(page);
 
       t.ok(errors.length === 0, 'aucune erreur JS: ' + errors.join(' | '));

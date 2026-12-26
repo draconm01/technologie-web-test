@@ -397,14 +397,14 @@ body.ui-high-contrast .btn{border-width:2px}
 .encyclopedia h1{font-size:clamp(20px,3.7vw,29px);margin:1px 0 3px;line-height:1.15}
 .encyclopedia .codex-intro{font-size:12px;color:#a5c4d6;margin:4px 0 12px}
 .codex-factions{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 12px}
-.codex-faction{padding:8px 10px;border:1px solid #45657b;border-radius:9px;background:#0d2433;color:#c6dce7;font-weight:800;font-size:11px;display:flex;gap:6px;align-items:center;justify-content:center}
+.codex-faction{padding:8px 10px;border:1px solid #45657b;background:#0d2433;color:#c6dce7;font-weight:800;font-size:11px;display:flex;gap:6px;align-items:center;justify-content:center}
 
 .codex-faction .codex-sigil{color:var(--faction);font-size:18px;line-height:1}
 .codex-tools{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 12px}
 .codex-search{background:#091824;border:1px solid #567388;border-radius:9px;padding:10px;color:#f5faff;flex:1 1 200px;min-width:0;font-size:13px;outline-offset:2px}
 .codex-search:focus{outline:2px solid #6bd9f0}
 .codex-categories{display:flex;flex-wrap:wrap;gap:5px}
-.codex-filter{border:1px solid #446880;background:#142c40;padding:9px 11px;border-radius:8px;font-size:11px;font-weight:800}
+.codex-filter{border:1px solid #446880;background:#142c40;padding:9px 11px;font-size:11px;font-weight:800}
 
 .codex-summary{margin:5px 0 12px;font-size:12px;color:#b1cbd7}
 .codex-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
@@ -448,7 +448,7 @@ body.ui-high-contrast .btn{border-width:2px}
 .encyclopedia .codex-heading{margin-bottom:14px}
 .encyclopedia .codex-heading h1{margin:3px 0 6px}
 .encyclopedia .codex-heading .codex-intro{margin:0}
-.encyclopedia .codex-card{border-radius:13px;gap:0;box-shadow:0 6px 17px #0003;background:#0b1d2c;align-self:stretch}
+.encyclopedia .codex-card{gap:0;box-shadow:0 6px 17px #0003;background:#0b1d2c;align-self:stretch}
 .encyclopedia .codex-card-art{
  width:calc(100% - (2 * var(--codex-card-gutter)));height:auto!important;
  aspect-ratio:var(--codex-art-ratio);min-height:0;max-height:none;
@@ -1015,7 +1015,7 @@ body.ui-high-contrast .btn{border-width:2px}
 .modal.tg-modal{width:min(1040px,100%);max-height:92dvh;padding:clamp(12px,3vw,22px);scroll-behavior:auto}
 .tg-modal .tg-intro,.tg-modal .tg-section p,.tg-modal .tg-faction p{color:#c0d6e6;line-height:1.55;font-size:13px}
 .tg-jumps{display:flex;flex-wrap:wrap;gap:8px;margin:15px 0}
-.tg-jumps a{color:var(--tg-nav-btn-text);border:1px solid var(--tg-nav-btn-border);background:var(--tg-nav-btn-bg);padding:8px 10px;border-radius:9px;text-decoration:none;font-size:12px;font-weight:750}
+.tg-jumps a{color:var(--tg-nav-btn-text);border:1px solid var(--tg-nav-btn-border);background:var(--tg-nav-btn-bg);padding:8px 10px;text-decoration:none;font-size:12px;font-weight:750}
 .tg-jumps a[aria-current="page"],
 .tg-jumps a.active{
   background:var(--tg-nav-btn-active-bg);
@@ -1036,7 +1036,7 @@ body.ui-high-contrast .btn{border-width:2px}
 .tg-metrics span b{color:#fff}
 .tg-section{margin:22px 0 12px;padding:15px;background:#0d2030;border:1px solid #36556b;border-radius:14px}
 .tg-section h2{font-size:18px!important;margin:0 0 8px!important;color:#eaf6ff}
-.tg-term{border:1px solid #2b5269;background:#132c40;border-radius:9px;margin:7px 0;overflow:hidden}
+.tg-term{border:1px solid #2b5269;background:#132c40;margin:7px 0;overflow:hidden}
 .tg-term summary{cursor:pointer;padding:10px 12px;font-weight:750;color:#d6f6ff;font-size:13px}
 .tg-term[open] summary{border-bottom:1px solid #2b5269}
 .tg-term p{padding:0 12px 10px;margin:10px 0 0}
@@ -5434,7 +5434,7 @@ html body :is(
 .tech31-manual-quick{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0;}
 .tech31-manual-quick .btn{white-space:normal;text-align:center;}
 .tech31-intro,.tech31-manual-note{color:var(--muted);line-height:1.5;}
-.tech31-manual-group{margin:11px 0;border:1px solid var(--line);border-radius:12px;background:var(--panel2);overflow:hidden;}
+.tech31-manual-group{margin:11px 0;border:1px solid var(--line);background:var(--panel2);overflow:hidden;}
 .tech31-manual-group summary{cursor:pointer;list-style:none;padding:15px;display:flex;align-items:center;gap:12px;color:var(--text);font-weight:780;font-size:15px;}
 .tech31-manual-group summary::-webkit-details-marker{display:none;}
 .tech31-manual-group summary:focus-visible{outline:3px solid var(--cyan);outline-offset:-3px;}
@@ -6214,7 +6214,7 @@ html[data-theme-effective="dark"] #modal .ai-difficulty{
 .qa-summary span{display:block;font-size:.76rem;opacity:.68;margin-bottom:4px}.qa-summary strong{font-size:.92rem;overflow-wrap:anywhere}
 .qa-search{display:flex;gap:8px;align-items:center;margin:10px 0}.qa-search input{width:100%;padding:11px 12px;border-radius:10px;border:1px solid var(--border,#cbd5e1);background:var(--panel,#fff);color:inherit}
 .qa-note,.qa-empty{padding:12px 14px;border:1px solid var(--border,#dbe2ea);border-radius:10px;margin:12px 0;font-size:.88rem}
-.qa-file,.qa-test{border:1px solid var(--border,#dbe2ea);border-radius:10px;margin:8px 0;overflow:hidden}.qa-file>summary,.qa-test>summary{cursor:pointer;padding:12px 14px;display:flex;align-items:center;gap:10px}.qa-file>summary{justify-content:space-between}.qa-tests{padding:0 10px 10px}
+.qa-file,.qa-test{border:1px solid var(--border,#dbe2ea);margin:8px 0;overflow:hidden}.qa-file>summary,.qa-test>summary{cursor:pointer;padding:12px 14px;display:flex;align-items:center;gap:10px}.qa-file>summary{justify-content:space-between}.qa-tests{padding:0 10px 10px}
 .qa-test-body{padding:0 14px 14px}.qa-test-body dl{display:grid;grid-template-columns:120px 1fr;gap:6px 12px}.qa-test-body dt{font-weight:700}.qa-test-body dd{margin:0}
 .qa-status{font-size:.72rem;font-weight:800;border-radius:999px;padding:3px 8px;white-space:nowrap}.qa-pass{background:#dcfce7;color:#166534}.qa-fail{background:#fee2e2;color:#991b1b}.qa-skip{background:#fef3c7;color:#92400e}.qa-notrun{background:#e2e8f0;color:#334155}
 .qa-code-head{font-weight:800;margin:12px 0 6px}.qa-test pre{max-height:360px;overflow:auto;background:#0b1220;color:#e5e7eb;border-radius:10px;padding:14px;font-size:.78rem;white-space:pre-wrap;overflow-wrap:anywhere}
@@ -7738,9 +7738,7 @@ html[data-theme-effective="light"] body .hand-slot > button.card.art-muted .cost
     line-height:1.32!important;
   }
   .encyclopedia .codex-heading > .btn{
-    min-height:36px!important;
     padding:5px 8px!important;
-    font-size:10px!important;
   }
   .encyclopedia .codex-factions{
     display:grid!important;
@@ -7759,7 +7757,6 @@ html[data-theme-effective="light"] body .hand-slot > button.card.art-muted .cost
     height:64px!important;
     min-height:64px!important;
     padding:6px 8px!important;
-    font-size:10px!important;
     line-height:1.08!important;
     text-align:left!important;
     overflow:hidden!important;
@@ -7798,7 +7795,6 @@ html[data-theme-effective="light"] body .hand-slot > button.card.art-muted .cost
     margin:8px 0 10px;
   }
   .tg-tools-row .btn{
-    min-height:38px!important;
     padding:7px 10px!important;
     font-size:11px!important;
     line-height:1.2!important;
@@ -8132,6 +8128,7 @@ html body.ux1-immersive #ux1Title .turn-compact span{padding-inline:3px}
  --ui-field-radius:var(--ui-radius-md);--ui-field-min-h:var(--ui-tap-min);
  --ui-field-bg:#0a1d2a;--ui-field-border:#456c82;--ui-field-text:#e8f7ff;--ui-field-placeholder:#9fbace;
  --ui-control-radius:10px;--ui-control-min-h:44px;--ui-control-font-size:12px;--ui-control-font-weight:800;
+ --ui-surface-radius:12px;--ui-details-radius:12px;
  --ui-z-board:1;--ui-z-sublayer:4;--ui-z-modal:10000;--ui-z-toast:10010;--ui-z-longpress:10020;--ui-z-turn-notice:10030;--ui-z-tutorial:11000;--ui-z-cue:11020;--ui-z-quality:2147483000;--ui-z-online:2147483600;
 }
 html[data-theme-effective="light"]{
@@ -8173,6 +8170,16 @@ html body .modal-close-x{min-width:var(--ui-tap-min);min-height:var(--ui-tap-min
 html body .builder .counter button{min-width:var(--ui-control-min-h);min-height:var(--ui-control-min-h);border-radius:var(--ui-radius-sm);}
 html body .codex-card-action{min-height:var(--ui-control-min-h);}
 html body .hand-controls .btn::after{height:var(--ui-control-min-h);}
+/* Vague 3 — composants de consultation : tuiles, listes dépliables, filtres et onglets. */
+html body #modal .codex-faction,html body #modal .codex-filter{min-height:var(--ui-control-min-h);border-radius:var(--ui-control-radius);font-size:12px;}
+html body #modal .codex-card,html body #modal .tg-faction,html body #modal .tuc-faction,html body #modal .training-hub-card{border-radius:var(--ui-surface-radius);}
+html body #modal .codex-card-action{border-radius:0 0 var(--ui-surface-radius) var(--ui-surface-radius);}
+html body .tg-term,html body .tech31-manual-group,html body .qa-catalog-overlay .qa-file,html body .qa-catalog-overlay .qa-test{border-radius:var(--ui-details-radius);}
+html body .tg-term summary{min-height:var(--ui-control-min-h);border-radius:var(--ui-control-radius);font-weight:800;}
+html body .tech31-manual details > summary,html body .qa-catalog-overlay details > summary{min-height:var(--ui-control-min-h);cursor:pointer;}
+html body .tech31-step{min-width:var(--ui-control-min-h);min-height:var(--ui-control-min-h);width:var(--ui-control-min-h);height:var(--ui-control-min-h);display:inline-flex;align-items:center;justify-content:center;}
+html body .unit-color-charter .tuc-anchor{border-radius:var(--ui-control-radius);}
+html body #modal .tg-jumps a{display:inline-flex;align-items:center;min-height:var(--ui-control-min-h);border-radius:var(--ui-control-radius);}
 </style><style id="candidat-ux-capacites">
 /* Fenêtre de capacité : titre et bouton « ✕ Fermer » standard sur la même ligne ; le bouton est remonté au niveau du kicker.
    Le bouton réutilise le composant standard .btn.sm.secondary-page-close-title. */
@@ -13172,6 +13179,7 @@ window.addEventListener('popstate',e=>{
 try{if(!history.state?.techUi)history.pushState({techUi:true},'')}catch{}
 
 document.addEventListener('click',e=>dispatch(e));document.addEventListener('change',e=>{if(e.target?.id==='backupImportFile')return importBackup(e.target.files?.[0],e.target);if(e.target?.id==='builderKind'){builderKind=e.target.value;return builder()}if(e.target?.id==='builderSort'){builderSort=e.target.value;return builder()}});document.addEventListener('input',e=>{if(e.target?.id==='builderSearch')return builderLiveSearch(e.target.value)});function dispatch(e){const b=e.target.closest('[data-act]');if(!b)return;if(longPressTriggered){longPressTriggered=false;return}let op=b.dataset.act;if(op==='modalclose')op=b.dataset.closeAct||'close';if(op==='fieldempty'){if(ui.pick!==null||ui.blockUnit!==null||ui.unitPick!==null){ui.pick=null;ui.cardReady=false;ui.blockUnit=null;ui.unitPick=null;haptic('tap');return game?.phase==='block'?showPreserveCombatView():show()}return}if(op==='handsort'){uiPrefs.handSort=b.dataset.value||'arrival';saveUiPrefs();return show()}if(op==='closelongzoom')return closeLongPressZoom();if(op==='settings')return openSettings();if(op==='quality')return openQuality();if(op==='qualityrecent')return qualityRecentSuiteDetails(b.dataset.id);if(op==='qualitysuite')return qualitySuiteDetails(b.dataset.id);if(op==='qualitycheck')return qualityCheckNow();if(op==='qualitytrainingcheck')return qualityTrainingCheckNow();if(op==='combatconfirm')return setCombatConfirmation(b.dataset.confirm,b.dataset.value==='true');if(op==='setpref'){const key=b.dataset.key;let value=b.dataset.value;if(value==='true'||value==='false')value=value==='true';return setUiPref(key,value)}if(op==='togglefx')return toggleFx();if(op==='jump'){const target=document.getElementById(b.dataset.target);if(target){const mainJump=target.id==='handSection';const scrollTarget=mainJump?(document.querySelector('#game > .hand-controls')||document.querySelector('.hand-controls')||target):target;scrollTarget.scrollIntoView({behavior:window.matchMedia?.('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:mainJump?'end':'start'});}return}if(op==='inspectstack')return inspectStackEffect(Number(b.dataset.sid));if(op==='abilityinfo')return showAbilityInfo(b.dataset.ability);if(op==='inspecthand')return inspectHand(Number(b.dataset.i));if(op==='inspectterrain'){const team=b.dataset.team,uid=Number(b.dataset.uid);const unit=game&&side(team).units.find(x=>x.uid===uid);if(!unit)return;return openCardInfo(C[unit.id],team,unit)}if(op==='codex')return codexOpen();if(op==='codexfaction'){if(FA[b.dataset.id]){codexFaction=b.dataset.id;codexRender()}return}if(op==='codexfilter'){if(['all','unit','tech','module'].includes(b.dataset.id)){codexCategory=b.dataset.id;codexRender()}return}if(op==='codexdetail')return codexDetail(b.dataset.id);if(op==='codexback')return codexRender();if(op==='codexhome')return openHome();if(op==='contextreturn')return returnToNavigationOrigin();if(op==='home'){if(isSecondaryModalControl(b))return returnToNavigationOrigin();return openHome()}if(op==='discovery')return openDiscovery(0);if(op==='discoverystep')return openDiscovery(Number(b.dataset.i));if(op==='traininghub')return openTrainingHub();if(op==='trainingmodule')return launchTrainingModule(b.dataset.id);if(op==='tutorial')return openTrainingHub();if(op==='tutorialstep')return openTutorial(Number(b.dataset.i));if(op==='practiceact')return doTutorialAction();if(op==='tutorialnext'){if(!practicePassed.has(practiceStep))return toast('Effectuez l’action avant de continuer.');return openTutorial(practiceStep+1)}if(op==='guide')return factionGuide();if(op==='unitcolors')return openUnitColorCharter();if(op==='tgstyle'){if(TG_RECOMMENDATIONS[b.dataset.id]){tgStyle=b.dataset.id;tgUpdateRecommendation()}return}if(op==='tglevel'){if(['beginner','advanced'].includes(b.dataset.id)){tgLevel=b.dataset.id;tgUpdateRecommendation()}return}if(op==='guidechoose'){if(FA[b.dataset.id]){chosen=b.dataset.id;openStart()}return}if(op==='legal')return openLegalCenter();if(op==='legalnotice')return openLegalNotice();if(op==='privacy')return openPrivacy();if(op==='terms')return openTerms();if(op==='credits')return openCredits();if(op==='sales')return openSales();if(op==='rules')return rules();if(op==='resume'){if(isSecondaryModalControl(b))return returnToNavigationOrigin();if(!game)return openHome();return resumeGameFromHome()}if(op==='close')return returnToNavigationOrigin();if(op==='new')return openStart();if(op==='start')return requestStartGame();if(op==='startconfirm')return openGame();if(op==='startcancel')return openStart();if(op==='aidifficulty')return setAiDifficulty(b.dataset.id);if(op==='backup')return openBackup();if(op==='backup-source')return exportV03Archive(false);if(op==='backup-previous')return exportV03Archive(true);if(op==='backup-export')return exportBackup();if(op==='backup-commit')return commitBackupImport(b);if(op==='backup-cancel'){invalidateBackupImport();return openBackup()}if(op==='faction'){if(!FA[b.dataset.id])return;chosen=b.dataset.id;for(const item of $('modal').querySelectorAll('[data-act="faction"]')){const selected=item.dataset.id===chosen;item.classList.toggle('active',selected);item.setAttribute('aria-pressed',String(selected))}refreshOpponentChoice();return}if(op==='opponentmode'){opponentMode=b.dataset.mode==='manual'?'manual':'random';refreshOpponentChoice();return}if(op==='opponentpicker'){const menu=$('opponentFactionMenu'),btn=$('opponentFactionButton');if(menu){const opening=menu.classList.contains('hidden');menu.classList.toggle('hidden',!opening);btn?.setAttribute('aria-expanded',String(opening))}return}if(op==='opponentpick'){if(FA[b.dataset.id]){opponentChosen=b.dataset.id;refreshOpponentChoice();$('opponentFactionMenu')?.classList.add('hidden');$('opponentFactionButton')?.setAttribute('aria-expanded','false')}return}if(op==='builder')return builder();if(op==='deckminus'||op==='deckplus'||op==='deckreset')return updateDeck(op==='deckreset'?'reset':op==='deckplus'?'plus':'minus',b.dataset.id);if(op==='deckdone'){if(!deckValid(deckFor(chosen),chosen))return toast('Deck non conforme.');const label='Deck enregistré pour'+FA[chosen].short+'.';returnToNavigationOrigin();return toast(label)}if(op==='hand')return chooseCard(Number(b.dataset.i));if(op==='playselected')return playSelectedCard();if(op==='playgroup')return playSelectedGroup();if(op==='cancelselected'){clearHandSelection();return show()}if(op==='backattackreaction')return returnToAttackersFromReaction();if(op==='backdefensereaction')return returnToDefenseFromReaction();if(op==='resolveReact')return resolveReaction();if(op==='unit')return chooseUnit(b.dataset.team,Number(b.dataset.uid));if(op==='base')return hitBase();if(op==='cancel'){clearHandSelection();return show()}if(op==='cancelunitselect'){ui.unitPick=null;return show()}if(op==='inspectunit'){if(ui.unitPick){ui.inspect={team:ui.unitPick.team,uid:ui.unitPick.uid};return modalInspect()}return}if(op==='combat')return prepareAttack();if(op==='backattack')return backFromAttack();if(op==='backmain2')return backFromEmptyAttack();if(op==='attack')return askAttackConfirmation();if(op==='cancelattack')return hideModal();if(op==='confirmattack')return confirmAttackDialog();if(op==='clearattack'){if(!game||game.phase!=='select_attack')return;ui.attackers=[];return showPreserveCombatView()}if(op==='allattack'){if(!game||game.phase!=='select_attack')return;ui.attackers=game.p.units.filter(u=>canAttack(u,game.p)).map(u=>u.uid);return showPreserveCombatView()}if(op==='quickend'||op==='end')return askQuickEndTurn();if(op==='cancelquickend'){quickEndTurnSnapshot=null;return hideModal()}if(op==='confirmquickend')return confirmQuickEndTurn();if(op==='resolve')return askDefenseConfirmation();if(op==='canceldefense')return hideModal();if(op==='confirmdefense')return confirmDefenseDialog();if(op==='autoblock')return autoBlockPlayer();if(op==='undoblock')return undoDefenseAttribution();if(op==='clearblocks')return clearDefenseAssignments();if(op==='mulligan')return mulligan()}
+document.addEventListener('click',e=>{const a=e.target?.closest?.('#modal .tg-jumps a[href^="#"]');if(!a)return;const target=document.getElementById(a.getAttribute('href').slice(1));if(!target)return;e.preventDefault();target.scrollIntoView({behavior:window.matchMedia?.('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});});
 // L'accueil est la première vue affichée. Le terrain est rendu à la demande
 // sur « Continuer ma partie » : aucun calcul d'affichage ni persist() au démarrage.
 WEB45.reveal();loadUiPrefs();applyUiPrefs();$('game').replaceChildren();deferredGameRender=true;openHome();WEB45.complete();if(WEB45.bootReceipt()?.importOperation)toast('Résultat historique relu, sans nouveau comptage.');

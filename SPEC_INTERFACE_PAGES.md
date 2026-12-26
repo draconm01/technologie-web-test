@@ -1,6 +1,6 @@
 # TECHNOLOGIE — Spécification du socle d'interface et de normalisation des pages
 
-Version 1.0 — 26 décembre 2026. Ce document formalise le contrat commun aux pages de l'application et la première vague de normalisation. Il ne modifie aucune règle de jeu, sauvegarde, ni le protocole en ligne.
+Version 1.1 — 26 décembre 2026. Ce document formalise le contrat commun aux pages de l'application et les vagues de normalisation 1 à 3 (socle, actions, consultation). Il ne modifie aucune règle de jeu, sauvegarde, ni le protocole en ligne.
 
 ## 1. Objet et non-objectifs
 
@@ -28,6 +28,7 @@ Version 1.0 — 26 décembre 2026. Ce document formalise le contrat commun aux p
 ### Espacement et formes
 - Espacements : `--ui-space-1` 4 px, `--ui-space-2` 8 px, `--ui-space-3` 12 px, `--ui-space-4` 16 px, `--ui-space-5` 24 px.
 - Rayons : `--ui-radius-sm` 8 px, `--ui-radius-md` 10 px, `--ui-radius-lg` 12 px, `--ui-radius-modal` 18 px.
+- Rayons de consultation : `--ui-surface-radius` 12 px (tuiles), `--ui-details-radius` 12 px (listes dépliables).
 - Cible tactile : `--ui-tap-min` **44 px**. La croix de fermeture `.modal-close-x` a une cible minimale 44×44 px.
 - Police d'interface : `--ui-font-ui` (`system-ui, -apple-system, "Segoe UI", sans-serif`).
 
@@ -40,6 +41,16 @@ Version 1.0 — 26 décembre 2026. Ce document formalise le contrat commun aux p
 - `.codex-card-action` : 44 px minimum.
 - `.hand-controls .btn` (tri de main) : 34 px visuels conservés, cible tactile 44 px via pseudo-élément `::after`.
 - Surcharges héritées retirées : sélecteurs morts `.topbar`, `.toolbar`, `.game-toolbar`, `.bottom-nav`, `.nav-bottom`, `.home-return`, `.deck-builder`, `.ency-filter`, `.ency-tab` (21 sélecteurs, 13 `!important`) ; malgré l'ajout de la vague 2, le HTML final perd 651 octets.
+
+### Composants de consultation (vague 3)
+- Onglets et filtres Encyclopédie `.codex-faction`, `.codex-filter` : hauteur ≥ 44 px, rayon 10 px, texte 12 px (l'override mobile à 10 px est retiré).
+- Tuiles `.codex-card`, `.tg-faction`, `.tuc-faction`, `.training-hub-card` : rayon 12 px (`--ui-surface-radius`) ; `.codex-card-action` conserve des coins inférieurs à 12 px.
+- Listes dépliables `.tg-term`, `.tech31-manual-group`, `.qa-file`, `.qa-test` : rayon 12 px (`--ui-details-radius`) ; résumés `.tg-term summary`, `.tech31-manual details > summary`, `.qa-catalog-overlay details > summary` : hauteur ≥ 44 px, curseur pointeur ; `.tg-term summary` rayon 10 px.
+- Étapes illustrées Découvrir `.tech31-step` : **44×44 px**.
+- Sommaire du Guide `.tg-jumps a` : boîte flexible centrée, hauteur ≥ 44 px, rayon 10 px ; le clic effectue un saut interne sans modifier l'URL ni fermer la page (le gestionnaire `popstate` ne détourne plus le lien).
+- Actions Charte : `.tg-tools-row .btn` (Guide) et `.codex-heading > .btn` (Encyclopédie) ≥ 44 px via `.btn` ; les surcharges héritées de 38 px / 36 px et de texte 10 px sont retirées.
+- Ancres de la Charte `.tuc-anchor` : rayon 10 px.
+- Surcharges héritées retirées : 4 `!important` (`.encyclopedia .codex-faction`, `.encyclopedia .codex-heading > .btn` ×2, `.tg-tools-row .btn`) et 7 rayons dupliqués (`.codex-faction`, `.codex-filter`, `.encyclopedia .codex-card`, `.tg-jumps a`, `.tg-term`, `.tech31-manual-group`, `.qa-file`/`.qa-test`). Aucun tableau HTML statique n'existe dans le produit : les consultations reposent sur des grilles, listes, tuiles et listes dépliables.
 
 ### Champs
 - Surface : `--ui-field-bg`, bordure `--ui-field-border`, texte `--ui-field-text`, placeholder `--ui-field-placeholder`.
@@ -108,14 +119,14 @@ Champs normalisés par la vague 1 : `#codexSearch`, `#builderSearch`, `#builderK
 | 0. Contrat | ce document + suite de contrat d'interface | fait |
 | 1. Socle | tokens, z-index, champs/recherches/sélecteurs, focus, croix, cases/curseurs | fait |
 | 2. Actions | `.btn`, actions du Guide, liens outils Accueil, steppers Atelier, actions Encyclopédie, cible tactile des tris ; nettoyage de surcharges héritées mortes | fait |
-| 3. Consultation | Guide, Encyclopédie, Règles, Découvrir, Charte, pages légales | conforme au socle (contrôles existants) |
+| 3. Consultation | Guide (sommaire, onglets, dictionnaire, tuiles), Encyclopédie (onglets, filtres, cartes, actions), Règles/Découvrir (listes, étapes), Charte, Qualité (listes dépliables) ; surcharges héritées retirées | fait |
 | 4. Gestion | Nouvelle partie, Atelier, Sauvegardes, Réglages, Qualité | conforme au socle |
 | 5. Jeu/tutoriels | plateau, main, barres, modales de confirmation, 6 tutoriels | contrôles validés ; normalisation visuelle progressive |
 | 6. Multijoueur | panneau en ligne, salon privé, file rapide, défis, partie en ligne | panneau en ligne déjà à 44 px/rayon 10 ; contrôles validés |
 
 ## 9. Vérifications obligatoires
 
-- `qa/candidat/test_interface_contract.cjs` : tokens, hiérarchie z-index, styles de champs, actions/boutons 44 px, labels accessibles, croix, focus et panneau tutoriel (3 profils, 378 vérifications).
+- `qa/candidat/test_interface_contract.cjs` : tokens, hiérarchie z-index, styles de champs, actions/boutons 44 px, composants de consultation (onglets, tuiles, listes dépliables, sommaire, étapes), labels accessibles, croix, focus et panneau tutoriel (3 profils, 438 vérifications).
 - `qa/candidat/test_all_pages_controls.cjs` : 26 parcours, 662 vérifications.
 - `qa/candidat/audit_tutoriels.cjs` : 30 parcours, 215 étapes, 0 alerte.
 - `qa/candidat/test_tuto2.cjs` : 25/25 étapes.
