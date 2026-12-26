@@ -134,6 +134,17 @@ async function checkFields(page, t, selector, label, colors, expectCount = 1) {
       t.ok(steps.length === 6 && steps.every(x => x.w >= 44 && x.h >= 44 && x.radius === '50%'), 'étapes Découvrir 44×44 (' + steps.length + ')');
       await closeLayer(page);
 
+      // Nouvelle partie : adversaire manuel et options 44px/10px
+      await page.locator('.home-menu [data-act="new"]').click(); await page.waitForTimeout(250);
+      const startCtrls = await page.evaluate(() => [...document.querySelectorAll('.home-secondary-layer .secondary-page-modal button,.home-secondary-layer .secondary-page-modal [role="button"]')].filter(e => { const r = e.getBoundingClientRect(), c = getComputedStyle(e); return r.width > 0 && r.height > 0 && c.display !== 'none' && c.visibility !== 'hidden'; }).map(e => { const r = e.getBoundingClientRect(); return { h: Math.round(r.height), name: (e.innerText || e.getAttribute('aria-label') || '').replace(/\s+/g, ' ').trim().slice(0, 30) }; }));
+      t.ok(startCtrls.length >= 8 && startCtrls.every(x => x.h >= 44 && x.name), 'Nouvelle partie : boutons ≥ 44px nommés (' + startCtrls.length + ')');
+      await page.locator('.home-secondary-layer [data-act="opponentmode"][data-mode="manual"]').click(); await page.waitForTimeout(120);
+      await page.locator('.home-secondary-layer [data-act="opponentpicker"]:visible').click(); await page.waitForTimeout(180);
+      const oppOpts = await page.evaluate(() => [...document.querySelectorAll('#modal .opponent-select-menu .opponent-option')].filter(e => e.getClientRects().length).map(e => { const r = e.getBoundingClientRect(), c = getComputedStyle(e); return { h: Math.round(r.height), radius: c.borderRadius, name: (e.innerText || e.getAttribute('aria-label') || '').replace(/\s+/g, ' ').trim().slice(0, 30) }; }));
+      t.ok(oppOpts.length === 6 && oppOpts.every(x => x.h >= 44 && x.radius === '10px' && x.name), 'Nouvelle partie : choix adversaire 44px/10px (' + oppOpts.length + ')');
+      await page.locator('.home-secondary-layer [data-act="opponentpicker"]:visible').click(); await page.waitForTimeout(100);
+      await closeLayer(page);
+
       // Panneau en ligne
       await page.locator('[data-online-open]').first().click();
       await page.locator('#onlineOverlay:not(.hidden)').waitFor({ state: 'visible', timeout: 8000 });
@@ -142,6 +153,17 @@ async function checkFields(page, t, selector, label, colors, expectCount = 1) {
       const onlineBtns = await page.evaluate(() => [...document.querySelectorAll('#onlineOverlay .online-btn, #onlineOverlay .online-faction-choice')].filter(e => e.getClientRects().length).map(e => { const r = e.getBoundingClientRect(), c = getComputedStyle(e); return { h: Math.round(r.height), radius: c.borderRadius }; }));
       t.ok(onlineBtns.length >= 6 && onlineBtns.every(x => x.h >= 44 && x.radius === '10px'), 'actions en ligne normalisées 44px/10px (' + onlineBtns.length + ')');
       await checkFields(page, t, '#onlineCodeInput', 'en ligne', colors);
+      const ocheck = await page.evaluate(() => [...document.querySelectorAll('#onlineOverlay .online-check')].filter(e => e.getClientRects().length).map(e => { const r = e.getBoundingClientRect(), inp = e.querySelector('input[type="checkbox"]'); const ir = inp ? inp.getBoundingClientRect() : null; return { h: Math.round(r.height), name: (e.innerText || '').trim().slice(0, 30), cbW: ir ? Math.round(ir.width) : 0, cbH: ir ? Math.round(ir.height) : 0 }; }));
+      t.ok(ocheck.length >= 1 && ocheck.every(x => x.h >= 44 && x.cbW === 20 && x.cbH === 20 && x.name), 'case à cocher en ligne : ligne 44px, case 20px (' + JSON.stringify(ocheck) + ')');
+      const onlineFuture = await page.evaluate(() => {
+        const host = document.createElement('div'); host.style.cssText = 'position:fixed;left:-9999px;top:0';
+        host.innerHTML = '<div class="online-unit"><button type="button" class="online-unit-act">Attaquer</button></div><div class="online-block-options"><button type="button" class="online-block-opt">Bloquer</button></div><button type="button" class="online-btn online-btn-sm">Relever</button>';
+        document.body.appendChild(host);
+        const get = (s) => { const e = host.querySelector(s); const r = e.getBoundingClientRect(), c = getComputedStyle(e); return { h: Math.round(r.height), minH: c.minHeight, radius: c.borderRadius }; };
+        const out = { unitAct: get('.online-unit-act'), blockOpt: get('.online-block-opt'), btnSm: get('.online-btn-sm'), panelRadius: getComputedStyle(document.querySelector('#onlineOverlay .online-panel')).borderRadius };
+        host.remove(); return out;
+      });
+      t.ok(onlineFuture.unitAct.h >= 44 && onlineFuture.unitAct.radius === '10px' && onlineFuture.blockOpt.h >= 44 && onlineFuture.blockOpt.radius === '10px' && onlineFuture.btnSm.h >= 44 && onlineFuture.btnSm.radius === '10px' && onlineFuture.panelRadius === '18px', 'finitions en ligne : actions unité/blocage/défi 44px/10px, panneau 18px (' + JSON.stringify(onlineFuture) + ')');
       await page.locator('.online-close-x').click(); await page.waitForTimeout(200);
 
       // Encyclopédie
@@ -189,12 +211,16 @@ async function checkFields(page, t, selector, label, colors, expectCount = 1) {
       const ranges = await fieldInfo(page, '#techAudioVolume, #techMusicVolume');
       t.ok(ranges.length === 2, '2 curseurs audio visibles');
       for (const r of ranges) t.ok(r.label && r.label.length > 1, 'curseur ' + r.id + ' nommé');
+      const sliders = await page.evaluate(() => [...document.querySelectorAll('#techAudioVolume,#techMusicVolume')].filter(e => e.getClientRects().length).map(e => { const r = e.getBoundingClientRect(); return { id: e.id, h: Math.round(r.height), name: e.getAttribute('aria-label') || '' }; }));
+      t.ok(sliders.length === 2 && sliders.every(x => x.h >= 44 && x.name), 'curseurs audio 44px nommés (' + JSON.stringify(sliders) + ')');
       await closeLayer(page);
 
-      // Sauvegardes : champ fichier nommé
+      // Sauvegardes : champ fichier nommé et normalisé
       await page.locator('.home-menu [data-act="backup"]').click(); await page.waitForTimeout(250);
       const fileLabel = await page.locator('#backupImportFile').evaluate(el => el.getAttribute('aria-label') || el.closest('label')?.innerText || '');
       t.ok(fileLabel.length > 2, 'champ fichier de sauvegarde nommé');
+      const fileIn = await page.locator('#backupImportFile').evaluate(el => { const r = el.getBoundingClientRect(), c = getComputedStyle(el), fb = getComputedStyle(el, '::file-selector-button'); return { h: Math.round(r.height), radius: c.borderRadius, btnRadius: fb.borderRadius }; });
+      t.ok(fileIn.h >= 44 && fileIn.radius === '10px' && fileIn.btnRadius === '10px', 'champ fichier sauvegarde 44px/10px (' + JSON.stringify(fileIn) + ')');
       await closeLayer(page);
 
       // Tutoriel : panneau et indice au-dessus du plateau

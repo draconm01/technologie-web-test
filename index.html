@@ -1383,8 +1383,7 @@ line-height:1.45}.home-footer>span:first-child{text-align:left;white-space:nowra
 .backup-actions{display:grid;gap:12px;align-items:stretch;margin:16px 0}
 .backup-import-label{display:block;cursor:pointer;text-align:center;font-weight:700;border:1px solid var(--line);border-radius:12px;padding:13px;color:var(--text);background:var(--panel2)}
 .backup-import-label:hover,.backup-import-label:focus-within{outline:2px solid var(--cyan);outline-offset:2px}
-#backupImportFile{width:100%;font-size:13px;color:var(--text);max-width:100%}
-#backupImportFile::file-selector-button{background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:8px 12px;margin-right:10px}
+
 
 
 /* : images de bases distinctes, sans changement des interactions */
@@ -3212,7 +3211,6 @@ body:before{
   padding:6px!important;
 }
 .opponent-option{
-  min-height:42px!important;
   padding:7px 9px!important;
   grid-template-columns:28px minmax(0,1fr) 20px!important;
   gap:7px!important;
@@ -3239,9 +3237,7 @@ body:before{
     padding:5px!important;
   }
   .opponent-option{
-    min-height:40px!important;
     padding:6px 8px!important;
-    border-radius:9px!important;
   }
   .opponent-option-sigil{
     font-size:17px!important;
@@ -8150,9 +8146,8 @@ html body #onlineOverlay{z-index:var(--ui-z-online);}
  padding:10px 12px;
 }
 #codexSearch::placeholder,#builderSearch::placeholder,#qaTestSearch::placeholder,#onlineCodeInput::placeholder{color:var(--ui-field-placeholder);opacity:1;}
-#techAudioVolume,#techMusicVolume{accent-color:var(--cyan);min-height:24px;vertical-align:middle;}
+#techAudioVolume,#techMusicVolume{accent-color:var(--cyan);height:var(--ui-control-min-h);min-height:var(--ui-control-min-h);vertical-align:middle;}
 #onlineAllowAi,#skipAttackConfirmation,#skipDefenseConfirmation{width:20px;height:20px;accent-color:var(--cyan);}
-#backupImportFile{font:inherit;color:var(--ui-field-text);max-width:100%;}
 /* Focus visible commun à tous les contrôles interactifs. */
 html body input:focus-visible,html body select:focus-visible,html body textarea:focus-visible,html body summary:focus-visible,html body a[href]:focus-visible{outline:3px solid var(--gold);outline-offset:2px;}
 html body .modal-close-x{min-width:var(--ui-tap-min);min-height:var(--ui-tap-min);}
@@ -8180,6 +8175,10 @@ html body #game .card-action-bar .btn,html body #game .card-action-bar .card-act
 html body .hand-slot > button.card-ability-control[data-act="abilityinfo"]::after{content:"";position:absolute;left:50%;top:50%;width:max(100%,var(--ui-control-min-h));height:var(--ui-control-min-h);transform:translate(-50%,-50%);}
 html body .card-color-guide,html body .energy-help{border-radius:var(--ui-control-radius);}
 html body .card-color-guide > summary,html body .energy-help > summary{min-height:var(--ui-control-min-h);border-radius:var(--ui-control-radius);}
+/* Vague 5 — gestion et finitions multijoueur. */
+html body #modal .opponent-select-menu .opponent-option{min-height:var(--ui-control-min-h);border-radius:var(--ui-control-radius);}
+html body #backupImportFile{display:block;width:100%;max-width:100%;min-height:var(--ui-field-min-h);padding:5px 8px;border:1px solid var(--ui-field-border);border-radius:var(--ui-field-radius);background:var(--ui-field-bg);color:var(--ui-field-text);font-family:var(--ui-font-ui);font-size:13px;line-height:1.2;}
+html body #backupImportFile::file-selector-button{min-height:32px;padding:6px 12px;margin-right:10px;border:1px solid var(--ui-field-border);border-radius:var(--ui-control-radius);background:transparent;color:var(--ui-field-text);font-family:inherit;font-size:13px;cursor:pointer;}
 </style><style id="candidat-ux-capacites">
 /* Fenêtre de capacité : titre et bouton « ✕ Fermer » standard sur la même ligne ; le bouton est remonté au niveau du kicker.
    Le bouton réutilise le composant standard .btn.sm.secondary-page-close-title. */
@@ -8407,11 +8406,11 @@ html[data-theme-effective="light"] .online-unit{background:#fff;color:#173043;bo
 .online-unit.selectable{cursor:pointer}
 .online-unit.selected{border-color:#5fe0ff;box-shadow:0 0 0 2px #5fe0ff66}
 .online-unit.attacker{border-color:#ff9a6b}
-.online-unit .online-unit-act{margin-top:5px;display:block;width:100%;font-size:11px;padding:4px 6px;border-radius:7px;border:1px solid #5d8ca4;background:#153a50;color:inherit;cursor:pointer;min-height:30px}
+.online-unit .online-unit-act{margin-top:5px;display:block;width:100%;font-size:12px;padding:8px;border-radius:10px;border:1px solid #5d8ca4;background:#153a50;color:inherit;cursor:pointer;min-height:44px}
 html[data-theme-effective="light"] .online-unit .online-unit-act{background:#eaf3f8}
 .online-unit .online-unit-act.on{border-color:#ffd166;background:#4a3b17;color:#ffe9ac}
 html[data-theme-effective="light"] .online-unit .online-unit-act.on{background:#fff0c2;color:#5a3f06}
-.online-base{display:flex;align-items:center;justify-content:space-between;gap:8px;border:1px dashed #467089;border-radius:10px;padding:8px 10px;font-size:12px;font-weight:800}
+.online-base{display:flex;align-items:center;justify-content:space-between;gap:8px;border:1px dashed #467089;border-radius:10px;padding:8px 10px;font-size:12px;font-weight:800;min-height:44px}
 .online-base.targetable{border-style:solid;border-color:#ffd166;box-shadow:0 0 0 2px #ffd16655;cursor:pointer}
 .online-mid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:12px}
 @media(max-width:760px){.online-mid{grid-template-columns:1fr}}
@@ -8442,7 +8441,7 @@ html[data-theme-effective="light"] .online-target-bar{background:#fff4d6;color:#
 .online-block-row{border:1px solid #3b6278;border-radius:10px;padding:8px;display:grid;gap:6px}
 html[data-theme-effective="light"] .online-block-row{border-color:#b9cfdd}
 .online-block-options{display:flex;flex-wrap:wrap;gap:6px}
-.online-block-opt{font-size:11px;padding:6px 8px;min-height:32px;border-radius:8px;border:1px solid #4a7891;background:#123247;color:inherit;cursor:pointer}
+.online-block-opt{font-size:12px;padding:8px 10px;min-height:44px;border-radius:10px;border:1px solid #4a7891;background:#123247;color:inherit;cursor:pointer}
 html[data-theme-effective="light"] .online-block-opt{background:#eaf3f8}
 .online-block-opt.on{border-color:#ffd166;background:#4a3b17;color:#ffe9ac}
 html[data-theme-effective="light"] .online-block-opt.on{background:#fff0c2;color:#5a3f06}
@@ -8460,7 +8459,7 @@ html[data-theme-effective="light"] .online-sep{border-color:#c4d8e4}
 @media (prefers-reduced-motion:reduce){.online-spinner{animation:none}}
 @media(max-width:700px){
   .online-overlay{padding:8px;padding-bottom:max(8px,env(safe-area-inset-bottom,0px))}
-  .online-panel{width:100%;max-height:calc(100vh - 16px);max-height:calc(100dvh - 16px);padding:16px;border-radius:16px}
+  .online-panel{width:100%;max-height:calc(100vh - 16px);max-height:calc(100dvh - 16px);padding:16px;border-radius:18px}
   .online-panel > .online-close-x{top:14px!important;right:16px!important}
   .online-head{padding-right:48px}
   .online-players{grid-template-columns:1fr}
@@ -8472,9 +8471,9 @@ html[data-theme-effective="light"] .online-sep{border-color:#c4d8e4}
 /* Phases C/D : partie rapide, repli IA, défis ouverts */
 .online-pseudo{display:block;font-size:20px;line-height:1.15;margin:2px 0 3px}
 .online-profile-box{border-color:#4a7891}
-.online-check{display:flex;align-items:center;gap:9px;font-size:13px;font-weight:750;line-height:1.35;margin:8px 0 2px;cursor:pointer;min-height:36px}
+.online-check{display:flex;align-items:center;gap:9px;font-size:13px;font-weight:750;line-height:1.35;margin:8px 0 2px;cursor:pointer;min-height:44px}
 .online-check input{width:20px;height:20px;accent-color:#45c6ee;flex:0 0 20px;margin:0}
-.online-btn-sm{min-height:38px;padding:7px 11px;font-size:12px}
+.online-btn-sm{min-height:44px;padding:7px 11px;font-size:12px}
 .online-challenge-list{display:grid;gap:7px;margin-top:6px}
 .online-challenge-item{display:flex;align-items:center;justify-content:space-between;gap:10px;border:1px solid #3b6278;border-radius:12px;padding:8px 10px;background:rgba(8,28,40,.35);flex-wrap:wrap}
 html[data-theme-effective="light"] .online-challenge-item{background:#f4f9fd;border-color:#b9cfdd}
