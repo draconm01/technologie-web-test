@@ -31,6 +31,16 @@ Version 1.0 — 26 décembre 2026. Ce document formalise le contrat commun aux p
 - Cible tactile : `--ui-tap-min` **44 px**. La croix de fermeture `.modal-close-x` a une cible minimale 44×44 px.
 - Police d'interface : `--ui-font-ui` (`system-ui, -apple-system, "Segoe UI", sans-serif`).
 
+### Actions et boutons (vague 2)
+- `--ui-control-radius` 10 px, `--ui-control-min-h` **44 px**, `--ui-control-font-size` 12 px, `--ui-control-font-weight` 800.
+- `.btn`, `.online-btn`, boutons qualité : hauteur minimale 44 px, rayon 10 px, transition uniforme (désactivée en `prefers-reduced-motion`).
+- `.home-info-tools-link` (Accueil) : 44 px minimum, rayon 10 px.
+- `.tg-pick` (Guide des factions) : 44 px minimum, rayon 10 px.
+- `.builder .counter button` (+/− Atelier) : **44×44 px**, rayon 8 px.
+- `.codex-card-action` : 44 px minimum.
+- `.hand-controls .btn` (tri de main) : 34 px visuels conservés, cible tactile 44 px via pseudo-élément `::after`.
+- Surcharges héritées retirées : sélecteurs morts `.topbar`, `.toolbar`, `.game-toolbar`, `.bottom-nav`, `.nav-bottom`, `.home-return`, `.deck-builder`, `.ency-filter`, `.ency-tab` (21 sélecteurs, 13 `!important`) ; malgré l'ajout de la vague 2, le HTML final perd 651 octets.
+
 ### Champs
 - Surface : `--ui-field-bg`, bordure `--ui-field-border`, texte `--ui-field-text`, placeholder `--ui-field-placeholder`.
 - Mode sombre par défaut : fond `#0a1d2a`, bordure `#456c82`, texte `#e8f7ff`, placeholder `#9fbace`.
@@ -97,7 +107,7 @@ Champs normalisés par la vague 1 : `#codexSearch`, `#builderSearch`, `#builderK
 |---|---|---|
 | 0. Contrat | ce document + suite de contrat d'interface | fait |
 | 1. Socle | tokens, z-index, champs/recherches/sélecteurs, focus, croix, cases/curseurs | fait |
-| 2. Formulaires | Encyclopédie, Atelier, Qualité, En ligne, Réglages, Sauvegardes | normalisé v1 (mêmes tokens) |
+| 2. Actions | `.btn`, actions du Guide, liens outils Accueil, steppers Atelier, actions Encyclopédie, cible tactile des tris ; nettoyage de surcharges héritées mortes | fait |
 | 3. Consultation | Guide, Encyclopédie, Règles, Découvrir, Charte, pages légales | conforme au socle (contrôles existants) |
 | 4. Gestion | Nouvelle partie, Atelier, Sauvegardes, Réglages, Qualité | conforme au socle |
 | 5. Jeu/tutoriels | plateau, main, barres, modales de confirmation, 6 tutoriels | contrôles validés ; normalisation visuelle progressive |
@@ -105,7 +115,7 @@ Champs normalisés par la vague 1 : `#codexSearch`, `#builderSearch`, `#builderK
 
 ## 9. Vérifications obligatoires
 
-- `qa/candidat/test_interface_contract.cjs` : tokens, hiérarchie z-index, styles de champs, labels accessibles, croix, focus et panneau tutoriel (3 profils).
+- `qa/candidat/test_interface_contract.cjs` : tokens, hiérarchie z-index, styles de champs, actions/boutons 44 px, labels accessibles, croix, focus et panneau tutoriel (3 profils, 378 vérifications).
 - `qa/candidat/test_all_pages_controls.cjs` : 26 parcours, 662 vérifications.
 - `qa/candidat/audit_tutoriels.cjs` : 30 parcours, 215 étapes, 0 alerte.
 - `qa/candidat/test_tuto2.cjs` : 25/25 étapes.

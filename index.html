@@ -4042,7 +4042,6 @@ html[data-theme-effective="light"] .nav-bottom button.active{
 html[data-theme-effective="light"] .modal,
 html[data-theme-effective="light"] .tg-modal,
 html[data-theme-effective="light"] .encyclopedia,
-html[data-theme-effective="light"] .deck-builder,
 html[data-theme-effective="light"] .practice-tutorial{
   background:linear-gradient(180deg,#f8fbfd,#edf4f8)!important;
   color:#17384e!important;
@@ -4136,24 +4135,6 @@ html[data-theme-effective="light"] [aria-pressed="true"]:not(.gold):not(.opponen
   box-shadow:0 0 0 2px rgba(44,141,168,.12)!important;
 }
 
-/* Barre de navigation / toolbar */
-html[data-theme-effective="light"] .topbar button,
-html[data-theme-effective="light"] .toolbar button,
-html[data-theme-effective="light"] .game-toolbar button,
-html[data-theme-effective="light"] .bottom-nav button,
-html[data-theme-effective="light"] .nav-bottom button,
-html[data-theme-effective="light"] .home-return button{
-  background:#e8f2f7!important;
-  border-color:#a9c3d2!important;
-  color:#17384e!important;
-}
-html[data-theme-effective="light"] .bottom-nav button.active,
-html[data-theme-effective="light"] .nav-bottom button.active{
-  background:#d4e9f3!important;
-  border-color:#2c8da8!important;
-  color:#103b51!important;
-}
-
 /* Guide / dictionnaire / accordéons */
 html[data-theme-effective="light"] .tg-jumps a,
 html[data-theme-effective="light"] .tg-jumps button{
@@ -4178,39 +4159,15 @@ html[data-theme-effective="light"] details summary{
 
 /* Encyclopédie */
 html[data-theme-effective="light"] .encyclopedia button,
-html[data-theme-effective="light"] .encyclopedia .btn,
-html[data-theme-effective="light"] .ency-filter,
-html[data-theme-effective="light"] .ency-tab{
+html[data-theme-effective="light"] .encyclopedia .btn{
   background:#eaf3f8!important;
   border-color:#a9c3d2!important;
   color:#17384e!important;
 }
-html[data-theme-effective="light"] .encyclopedia .active,
-html[data-theme-effective="light"] .ency-tab.active{
+html[data-theme-effective="light"] .encyclopedia .active{
   background:#d4eaf4!important;
   border-color:#2c8da8!important;
   color:#103b51!important;
-}
-
-/* Deck builder */
-html[data-theme-effective="light"] .deck-builder button,
-html[data-theme-effective="light"] .deck-builder .btn,
-html[data-theme-effective="light"] .deck-builder select,
-html[data-theme-effective="light"] .deck-builder input{
-  background:#f5f9fb!important;
-  border-color:#a9c3d2!important;
-  color:#17384e!important;
-}
-html[data-theme-effective="light"] .deck-builder .deck-summary,
-html[data-theme-effective="light"] .deck-builder .deck-footer,
-html[data-theme-effective="light"] .deck-builder .deck-actions{
-  background:#ffffff!important;
-  border-color:#b8ccd7!important;
-  color:#17384e!important;
-}
-html[data-theme-effective="light"] .deck-builder .deck-summary *,
-html[data-theme-effective="light"] .deck-builder .deck-footer *{
-  color:#17384e!important;
 }
 
 /* Règles / sauvegardes / tutoriel / réglages */
@@ -8174,6 +8131,7 @@ html body.ux1-immersive #ux1Title .turn-compact span{padding-inline:3px}
  --ui-tap-min:44px;--ui-font-ui:system-ui,-apple-system,"Segoe UI",sans-serif;
  --ui-field-radius:var(--ui-radius-md);--ui-field-min-h:var(--ui-tap-min);
  --ui-field-bg:#0a1d2a;--ui-field-border:#456c82;--ui-field-text:#e8f7ff;--ui-field-placeholder:#9fbace;
+ --ui-control-radius:10px;--ui-control-min-h:44px;--ui-control-font-size:12px;--ui-control-font-weight:800;
  --ui-z-board:1;--ui-z-sublayer:4;--ui-z-modal:10000;--ui-z-toast:10010;--ui-z-longpress:10020;--ui-z-turn-notice:10030;--ui-z-tutorial:11000;--ui-z-cue:11020;--ui-z-quality:2147483000;--ui-z-online:2147483600;
 }
 html[data-theme-effective="light"]{
@@ -8207,6 +8165,14 @@ html body #onlineOverlay{z-index:var(--ui-z-online);}
 /* Focus visible commun à tous les contrôles interactifs. */
 html body input:focus-visible,html body select:focus-visible,html body textarea:focus-visible,html body summary:focus-visible,html body a[href]:focus-visible{outline:3px solid var(--gold);outline-offset:2px;}
 html body .modal-close-x{min-width:var(--ui-tap-min);min-height:var(--ui-tap-min);}
+/* Vague 2 — actions secondaires et boutons normalisés. */
+.btn,.online-btn,.qa-catalog-overlay button.btn{border-radius:var(--ui-control-radius);min-height:var(--ui-control-min-h);font-size:var(--ui-control-font-size);font-weight:var(--ui-control-font-weight);transition:filter .12s ease,border-color .12s ease,background-color .12s ease,box-shadow .12s ease;}
+@media (prefers-reduced-motion:reduce){.btn,.online-btn{transition:none;}}
+#modal .home-modal .home-info-tools-link{min-height:var(--ui-control-min-h);border-radius:var(--ui-control-radius);}
+#modal .tg-picker .tg-pick{min-height:var(--ui-control-min-h);border-radius:var(--ui-control-radius);}
+html body .builder .counter button{min-width:var(--ui-control-min-h);min-height:var(--ui-control-min-h);border-radius:var(--ui-radius-sm);}
+html body .codex-card-action{min-height:var(--ui-control-min-h);}
+html body .hand-controls .btn::after{height:var(--ui-control-min-h);}
 </style><style id="candidat-ux-capacites">
 /* Fenêtre de capacité : titre et bouton « ✕ Fermer » standard sur la même ligne ; le bouton est remonté au niveau du kicker.
    Le bouton réutilise le composant standard .btn.sm.secondary-page-close-title. */

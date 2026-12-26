@@ -20,7 +20,7 @@ $env:QA_BASE_URL = "https://draconm01.github.io/technologie-web-test/index.html"
 
 | Script | Rôle | Résultat attendu |
 |---|---|---|
-| `test_interface_contract.cjs` | Contrat d'interface : tokens `--ui-*`, hiérarchie z-index, styles normalisés des champs, noms accessibles, croix 44×44, focus visible, panneau tutoriel. 3 profils (bureau clair/sombre, mobile clair). | `3/3` profils, `330` vérifications |
+| `test_interface_contract.cjs` | Contrat d'interface : tokens `--ui-*`, hiérarchie z-index, styles normalisés des champs et des actions/boutons (44 px), noms accessibles, croix 44×44, focus visible, panneau tutoriel. 3 profils (bureau clair/sombre, mobile clair). | `3/3` profils, `378` vérifications |
 | `test_all_pages_controls.cjs` | Toutes les pages, modales, boutons et champs : accueil, nouvelle partie, guide, encyclopédie, atelier des decks, sauvegardes, découverte, centre de tutoriels, règles, réglages, qualité, charte des couleurs, partie en cours, pages légales. Bureau 1366×900 et mobile 390×844. | `26/26` parcours, `662` vérifications, 0 erreur JS |
 | `audit_tutoriels.cjs` | Audit géométrique des 6 tutoriels interactifs (30 parcours : 6 modules × 5 profils) : cible visible, indice, recouvrement panneau, `elementFromPoint`, clic souris réel. | `30/30` parcours, `215` étapes, 0 blocage, 0 alerte |
 | `test_tuto2.cjs` | Recette ciblée du tutoriel 2 « Attaquer » (5 étapes × 5 profils) avec clics réels et progression. | `25/25` étapes |
