@@ -1,5 +1,14 @@
 # Journal des modifications
 
+## 26 décembre 2026 — normalisation des pages, vague 5 : gestion et finitions multijoueur
+- Commit produit `7de7418bb91e141261822b1f0cf4c943e1d9f421` ; SHA-256 du HTML publié `e98bde0a23b59de4962cfd5021a7edfc24f892db947291e75bb7091b82199f59` (3 367 956 octets Git LF ; fichier de travail Windows CRLF SHA-256 `6868ffd1a25299bb0e5010be8c3fa61a3ebd30a25421afff881be4610e6862fe`, 3 381 025 octets). Moteur encapsulé et Worker inchangés (`b911e2ba…`, `70a90386…`). Aucune règle de jeu modifiée.
+- **Nouvelle partie** : boutons ≥ 44 px nommés ; choix d'adversaire `.opponent-option` en 44 px / rayon 10 px (surcharges héritées 40/42 px et rayon 9 px retirées).
+- **Sauvegardes** : `#backupImportFile` aligné sur les tokens de champ (44 px / rayon 10 px / surface, bordure et texte du thème) ; bouton natif `::file-selector-button` en rayon 10 px dans la ligne de 44 px ; anciennes règles dupliquées retirées.
+- **Réglages** : curseurs audio `#techAudioVolume` / `#techMusicVolume` portés à **44 px de haut** (piste visuelle inchangée), boutons du groupe en 44 px / rayon 10 px.
+- **Multijoueur** (`online_client.css`) : ligne de case `.online-check` à 44 px (case 20 px), `.online-btn-sm` à 44 px, actions de partie `.online-unit-act` et `.online-block-opt` à 44 px / rayon 10 px, `.online-base` ≥ 44 px, panneau `.online-panel` rayon 18 px aussi sur mobile.
+- **Réduction des surcharges** : 3 `!important` retirés (`.opponent-option`) et règles héritées de sauvegarde centralisées ; compteur `!important` de la source : 2 627 → **2 624**.
+- Validation : contrat d'interface 3/3 profils, **507 vérifications** (local + direct) ; pages/boutons/champs 26/26, 662 vérifications (local + direct) ; audit des 6 tutoriels 30/30 (215 étapes, 0 alerte) ; `test_tuto2.cjs` 25/25 ; `playthrough` 8/8 ; smoke 2/2 ; fermeture 39/39 ; version/catalogue 16/16 ; défilement Qualité 5/5 ; grisage 4/4.
+
 ## 26 décembre 2026 — normalisation des pages, vague 4 : plateau, main, barres d'action et modales de partie
 - Commit produit `9dbd32e9dbd61574f7097b54cf0edad1cb39dfd8` ; SHA-256 du HTML publié `b6ed1768fa9c8c5b598392def1c1a15a14765a1056de3de395b16b5e3c2e9590` (3 367 522 octets Git LF ; fichier de travail Windows CRLF SHA-256 `47430703827147a7e254df267ffddf796e6c8ad6c0db9f50b83e67ca09ab7109`, 3 380 592 octets). Moteur encapsulé et Worker inchangés (`b911e2ba…`, `70a90386…`). Aucune règle de jeu modifiée.
 - Barre d'action `.card-action-bar` : panneau rayon 12 px sur bureau et mobile ; boutons `.btn` et `.card-action-mini` à 44 px / rayon 10 px. **6 `!important` hérités retirés** (hauteurs 30/32/36/38 px et rayons 12/11 px du panneau) et 4 déclarations dupliquées.
