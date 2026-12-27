@@ -1,5 +1,10 @@
 # Journal des modifications
 
+## 27 décembre 2026 - P1 V13 : ergonomie solo et harmonisation des libellés
+- Cartes en immersion proportionnelles, Journal repliable et plus lisible, conseil de phase principale, libellés Technologie, bases aux couleurs des factions et jauges de vie dans les deux modes solo. Illustrations et règles conservées.
+- SHA-256 HTML (Git LF) : 9f82a92b0ca771c054b3d0f103959492223d5f3669d12f5cb6fc7e266238cba3. Moteur régénéré ; huit parties simulées et flux de base identiques au témoin. Contrôles ciblés et limites dans PROJECT_STATE.md ; aucune recette globale ni déploiement Worker.
+
+
 ## 27 décembre 2026 - plein écran mobile : correction des zones sûres (téléphone 800×360) et stabilité de sélection
 - Commit produit `e86330cb0cea6a6aebf40a52e98bb660650070be` ; SHA-256 du HTML publié `6f7483b182763d01a7ef8e28dbdb649e1c7a998860f244a19519f91fa26e975f` (3 441 130 octets Git LF ; fichier de travail Windows CRLF SHA-256 `916d31ae5093143c1abc8ffc6b709b2245475ce35afd62a9ae96704ad4d703a8`, 3 454 201 octets). Moteur encapsulé (`b911e2ba…`) et Worker (`70a90386…`) inchangés. Aucune règle de jeu, sauvegarde ni protocole en ligne modifié.
 - **Cause du blocage sur téléphone réel** : en plein écran natif paysage, le navigateur mobile expose des zones sûres (encoche, barre de geste) : sur un écran 20:9 de 800×360 px CSS avec 24 px en haut et 24 px en bas, la sonde `ux1Useful()` du moteur encapsulé retirait ces insets et la hauteur utile tombait à 312 px, sous le seuil `h >= 320` du moteur. `ux1Layout()` refusait alors le mode et repliait la page en affichage normal, tandis que le plein écran natif restait actif et que le bouton affichait « Quitter le plein écran » — exactement la capture signalée. Les essais précédents en viewport mobile émulé sans insets ne reproduisaient pas ce cas ; il est maintenant reproduit en émulation CDP (`Emulation.setSafeAreaInsetsOverride`) et la nouvelle recette échoue sur l'ancienne build publiée `b4642f9`.

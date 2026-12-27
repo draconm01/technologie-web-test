@@ -1,3 +1,16 @@
+# TECHNOLOGIE - état de référence au 27 décembre 2026
+
+WEB45 (45 cartes), version affichée TECHNOLOGIE v4.5. Mise à jour P1 V13 autorisée par le propriétaire le 27 décembre. Référence antérieure main : f0341d74953a45aa95a784911fc541bee2d5bf50. SHA-256 du HTML produit (octets Git LF) : 9f82a92b0ca771c054b3d0f103959492223d5f3669d12f5cb6fc7e266238cba3. Moteur encapsulé régénéré depuis le HTML : b38895a2cb127b141cf1658161b09be0d721b22f5cb123714e7d22655a9a016e.
+
+- Solo : immersion mobile avec mise à l'échelle proportionnelle des cartes et du contenu, correction des boutons d'information flottants, journal repliable en haut, flèche à gauche, noms des joueurs sans répétition dans le texte, espaces corrigés.
+- Libellés utilisateur : Technologie remplace Réaction, validation de la défense personnalisée, invitation à laisser la technologie adverse s'activer lorsque le contexte s'y prête. Conseil de phase principale à droite en immersion et sous Votre main hors immersion.
+- Hors immersion : suppression des deux traits centraux, Journal sans ombre. Bases solo dans les deux modes : teintes selon faction, jauges de vie et compteurs d'énergie centrés ; illustrations conservées hors immersion.
+- Front en ligne : libellés Technologie et journal normalisés ; le Worker déployé, son protocole et sa configuration ne sont pas modifiés. Le moteur encapsulé est synchronisé dans le dépôt uniquement. Aucune modification de règles, de taille de deck ni de mécanisme de stockage n'est revendiquée.
+- Contrôles : 238 illustrations identiques et manifeste d'illustrations identique après normalisation des fins de ligne ; manifeste privé 241/241 avant intégration ; contrôles ciblés de l'affichage sur Chrome mobile émulé et recette utilisateur itérative sur téléphone. Le fichier public exact a été contrôlé sur 360x800, 320x640 et immersion 800x360. Flux moteur de base et huit parties simulées : mêmes résultats avant/après ; échappement des noms du journal corrigé et testé (ponctuation). Pas de recette globale multi-navigateurs ni de vérification complète du multijoueur réel au titre de cette mise à jour.
+- Gouvernance : les trois workflows de tests restent désactivés manuellement ; aucune action GitHub de test lancée. Déploiement Pages natif depuis main uniquement. Dépôt privé, Worker déployé et archives TX1-R2 non modifiés.
+
+## Historique - référence du 24 décembre 2026
+
 # TECHNOLOGIE — état de référence au 24 décembre 2026
 
 WEB45 (45 cartes), mise à jour produit du 24 décembre 2026 publiée à la même adresse. **Version affichée : TECHNOLOGIE v4.5.** Commit produit `ff8006d4ed3f1189b221860a1086ec45c94bdf6d` ; SHA-256 du HTML publié `cb4b7b6c239c0bf6c33982b207ad3001485f46414c2e6baf9db093a821cac331` (octets Git LF). Ce commit désigne les octets du produit, non le dernier commit documentaire.
