@@ -1,5 +1,8 @@
 # Recettes complémentaires TECHNOLOGIE (hors catalogue officiel)
 
+> **P1 V13 (27 décembre 2026).** Les tests et résultats décrits ci-dessous restent historiques et associés à leur build de référence. Consultez le [bilan V13](../../TEST_REPORT.md) pour les seuls contrôles exécutés sur cette version. Les huit parties moteur et le flux de base ont été rejoués, mais pas la suite complète ni les parcours WebSocket/Worker réel. Le catalogue embarqué est préservé ; l’adaptation des tests à l’immersion proportionnelle, au Journal, aux bases et aux nouveaux libellés reste à faire lors d’une qualification autorisée.
+
+
 Ces scripts sont les recettes de qualification complémentaires utilisées pour valider les fonctionnalités, les pages, les boutons et les champs du jeu. Ils complètent la suite officielle `tests/*.spec.cjs` (127 tests + smoke) sans modifier le catalogue embarqué dans l'application (160 tests / 37 fichiers).
 
 ## Prérequis

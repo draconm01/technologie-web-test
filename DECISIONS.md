@@ -1,4 +1,8 @@
-# Registre des décisions — état applicable au 24 décembre 2026
+# Registre des décisions - état applicable au 27 décembre 2026
+
+- 27/12 : P1 V13, améliorations d'interface solo et harmonisation des libellés, validées pour diffusion par le propriétaire. Mise à jour de main au commit produit `0a169fd2791f9a32f3e58fad66e9fbb2610bb833` ; SHA-256 HTML `9f82a92b0ca771c054b3d0f103959492223d5f3669d12f5cb6fc7e266238cba3` ; Pages natif réussi et vérifié. Dépôt privé et Worker déployé inchangés. Contrôles ciblés, aucune qualification globale revendiquée.
+- 27/12 : consolidation documentaire du dépôt public autorisée uniquement ; conserver strictement les octets du produit, les preuves historiques et les workflows de tests désactivés. Le catalogue intégré ne change pas dans ce lot.
+
 
 - 19/12 : livraison WEB45 locale dissociée de D02-A2 ; garanties locales standard ; migration automatique annulée.
 - 19/12 : autorisation Pages natif seulement, trois workflows de tests désactivés.

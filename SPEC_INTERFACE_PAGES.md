@@ -1,6 +1,23 @@
 # TECHNOLOGIE — Spécification du socle d'interface et de normalisation des pages
 
-Version 1.11 — 27 décembre 2026. Ce document formalise le contrat commun aux pages de l'application, les vagues de normalisation 1 à 5 (socle, actions, consultation, plateau/main, gestion/multijoueur), la page multijoueur dédiée, l’accès aux Règles, à l’Encyclopédie et aux fiches depuis cette page, l’inspection des cartes et unités en ligne, le mode plein écran partagé entre parties simples et multijoueur (cartes miniatures proportionnelles conservant leur design, barre d’action à droite et cartes réduites de moitié sur mobile, zones sûres des téléphones et sélection de carte stable), la réutilisation du terrain du jeu simple et le résumé de fin de partie. Il ne modifie aucune règle de jeu, sauvegarde, ni le protocole en ligne.
+Version 1.12 - 27 décembre 2026 (consolidation documentaire P1 V13). Ce document formalise le contrat commun aux pages de l'application, les vagues de normalisation 1 à 5 (socle, actions, consultation, plateau/main, gestion/multijoueur), la page multijoueur dédiée, l’accès aux Règles, à l’Encyclopédie et aux fiches depuis cette page, l’inspection des cartes et unités en ligne, le mode plein écran des parties simples et multijoueur (contrat P1 V13 pour le solo dans l’addendum et dispositions historiques pour le mode en ligne), la réutilisation du terrain du jeu simple et le résumé de fin de partie. Il ne modifie aucune règle de jeu, sauvegarde, ni le protocole en ligne.
+
+### Addendum P1 V13 - dispositions prioritaires
+
+Cet addendum précise le contrat du jeu simple après les évolutions du 27 décembre. Il prime sur la description historique des mini-cartes et des compteurs dans la section pleine écran v1.9 lorsque les deux diffèrent. Le mode en ligne conserve son propre agencement précédent ; seuls les libellés et la présentation textuelle de son journal sont harmonisés dans cette livraison.
+
+| Surface | Contrat P1 V13 (jeu simple) |
+|---|---|
+| Cartes en immersion | Même design et format que hors immersion ; dimensions naturelles mesurées puis transformation uniforme de la carte et de tout son contenu. Les dimensions visuelles occupées sont réservées dans la rangée ; taille recalculée selon l'espace disponible, sans agrandir au-delà de la taille naturelle. |
+| Infos et outils | Tiroir au-dessus des contrôles superposés des cartes ; aucun bouton d'information flottant au-dessus du tiroir. |
+| Journal immersif | Remplace les trois compteurs de la barre supérieure ; dernier événement dans le résumé, liste complète au dépliement ; flèche à gauche, orientée à droite fermé et vers le bas ouvert ; ouverture exclusive avec Infos et outils. |
+| Journal hors immersion | Titre Journal, présentation plane sans ombre ; chaque ligne identifie l'auteur (joueur, adversaire ou système), sans répéter inutilement son nom dans le message ; le formatage corrige les concaténations et conserve les données brutes. |
+| Phases principales I et II | Conseil « Posez une unité ou une installation, ou activez une technologie selon votre énergie disponible. » Dans le panneau de commandes en immersion ; sous Votre main hors immersion, indépendamment du repli du guide de tour. Absent pendant le combat. |
+| Fenêtre Technologie | Libellé utilisateur Technologie ; clé technique de phase et commandes du moteur préservées. Invitation « Laisser la technologie adversaire s'activer » lorsqu'une seule technologie adverse non neutralisée est en attente ; « Valider votre défense » pour valider l'attribution des bloqueurs. |
+| Zone centrale hors immersion | Traits horizontaux masqués ; zone et indice d'annulation de ciblage préservés. |
+| Bases | Couleur dérivée de la faction réelle de chaque camp, PV numériques et fine jauge proportionnelle, énergie et pastilles centrées. En immersion, panneaux compacts sans illustration ; hors immersion, illustrations conservées. Sélection/ciblage de soin et règles préservés. |
+
+Contrôles ciblés réalisés et limites dans [TEST_REPORT.md](TEST_REPORT.md). L'addendum ne constitue pas un nouveau GO de qualification générale.
 
 ## 1. Objet et non-objectifs
 

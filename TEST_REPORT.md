@@ -1,3 +1,33 @@
+# Rapport synthétique de qualification - WEB45 P1 V13, 27 décembre 2026
+
+## Référence produit et résultat
+
+- Commit produit : [`0a169fd2791f9a32f3e58fad66e9fbb2610bb833`](https://github.com/draconm01/technologie-web-test/commit/0a169fd2791f9a32f3e58fad66e9fbb2610bb833).
+- HTML Git LF et HTTPS public : `9f82a92b0ca771c054b3d0f103959492223d5f3669d12f5cb6fc7e266238cba3` (3 467 690 octets).
+- Moteur encapsulé Git LF : `b38895a2cb127b141cf1658161b09be0d721b22f5cb123714e7d22655a9a016e` (674 786 octets), généré à partir du HTML. Le Worker effectivement déployé n'a pas été modifié.
+- GitHub Pages : [déploiement natif réussi](https://github.com/draconm01/technologie-web-test/actions/runs/52154226984), HTTP 200 et empreinte HTML exacte. Aucun workflow de test personnalisé lancé.
+
+**Verdict : diffusion autorisée par le propriétaire, contrôles ciblés réussis. Pas de GO de qualification globale multi-navigateurs ni de validation complète du multijoueur réel.**
+
+| Contrôle | Résultat et portée |
+|---|---|
+| Candidat local V3-V13 | Recette itérative utilisateur sur téléphone et contrôles ciblés successifs, distincts du fichier public exact. |
+| HTML public exact | Chrome isolé, portrait 360x800 et 320x640, immersion paysage 800x360 : présentation des bases, jauges, illustrations classiques, dimensionnement et transition vers immersion ; aucune erreur JavaScript observée pendant ce parcours. |
+| Moteur encapsulé | Syntaxe Node.js vérifiée. Flux de base réussi et huit parties simulées : mêmes fins, vainqueurs, tours et compteurs avant/après. Ce n'est pas une preuve de parité exhaustive. |
+| Journal | Correction ciblée des échappements d'expressions régulières pour les noms contenant des caractères spéciaux, test de ponctuation réussi ; formatage d'affichage, pas une réécriture des sauvegardes. |
+| Médias et fichiers | 238 WebP identiques à la référence précédente ; manifeste média identique après normalisation des fins de ligne. Manifeste du candidat local vérifié 241/241 avant intégration. |
+| Publication | Main mis à jour en fast-forward, copie locale synchronisée ; Pages a servi le fichier exact. |
+
+## Catalogue et preuves historiques
+
+Le catalogue embarqué de 160 tests / 37 fichiers reflète la campagne du 24 décembre et les résultats antérieurs associés à leurs références. Son HTML n'est pas modifié pendant cette consolidation. Les scripts `tests/*.spec.cjs`, les recettes complémentaires, les fichiers de résultats et les rapports QA historiques sont préservés. La suite publique 127/127 + smoke 2/2, la parité 270/270 et les autres chiffres du 24 décembre ci-dessous ne sont pas des résultats V13. La suite historique 664 reste non concluante avec l'oracle V3.9.6 ; ne pas assimiler identifiants historiques et parcours natifs.
+
+À qualifier séparément selon mandat : suite fonctionnelle complète adaptée aux nouvelles interfaces et sélection en immersion, Firefox/Android et autres navigateurs réels, parcours multijoueur réel, puis catalogue embarqué actualisé avec preuves. Voir [NEXT_STEPS.md](NEXT_STEPS.md) et [qa/candidat/README.md](qa/candidat/README.md).
+
+---
+
+## Historique conservé : qualification du 24 décembre 2026
+
 # Rapport synthétique de qualification — WEB45, 24 décembre 2026
 
 WEB45 (45 cartes), mise à jour produit du 24 décembre 2026 publiée à la même adresse. **Version affichée : TECHNOLOGIE v4.5.** Commit produit `ff8006d4ed3f1189b221860a1086ec45c94bdf6d` ; SHA-256 du HTML publié `cb4b7b6c239c0bf6c33982b207ad3001485f46414c2e6baf9db093a821cac331` (octets Git LF, 3 277 682 octets). Ce commit désigne les octets du produit, non le dernier commit documentaire.

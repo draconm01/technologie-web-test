@@ -1,10 +1,19 @@
-# TECHNOLOGIE - WEB45 (45 cartes), mise à jour du 25 décembre 2026
+# TECHNOLOGIE - WEB45 (45 cartes), état au 27 décembre 2026
 
-Mise à jour produit du 24-27 décembre 2026, publiée à la même adresse. **Version affichée : TECHNOLOGIE v4.5.** Commit produit `e86330cb0cea6a6aebf40a52e98bb660650070be` ; SHA-256 du HTML publié `6f7483b182763d01a7ef8e28dbdb649e1c7a998860f244a19519f91fa26e975f` (octets Git LF, 3 441 130 octets). Ce commit désigne les octets du produit, non le dernier commit documentaire. Mode en ligne (partie rapide, salon privé par code, défis ouverts) : Worker `https://technologie-online.draconm01.workers.dev`.
+**Version affichée : TECHNOLOGIE v4.5 ; révision produit P1 V13.** Commit produit [`0a169fd2791f9a32f3e58fad66e9fbb2610bb833`](https://github.com/draconm01/technologie-web-test/commit/0a169fd2791f9a32f3e58fad66e9fbb2610bb833), SHA-256 du HTML public `9f82a92b0ca771c054b3d0f103959492223d5f3669d12f5cb6fc7e266238cba3` (3 467 690 octets Git LF). Ce commit désigne les octets du produit, non un commit documentaire ultérieur. Diffusion Pages vérifiée le 27 décembre ; Worker en ligne non redéployé (`https://technologie-online.draconm01.workers.dev`).
 
 [Jouer](https://draconm01.github.io/technologie-web-test/). L'accueil présente un écran de chargement puis le menu automatiquement.
 
-## Évolutions du 24-25 décembre 2026
+## Mise à jour P1 V13 du 27 décembre
+
+- Solo en immersion : adaptation proportionnelle des cartes et de toutes leurs informations à l'espace disponible, correction des commandes d'information, Journal dépliable (flèche à gauche, dernier événement en résumé) et conseil de phase principale.
+- Tous les libellés accessibles au joueur concernés par la fenêtre de réaction sont harmonisés vers « Technologie » ; « Valider votre défense » et « Laisser la technologie adversaire s'activer » dans le contexte approprié.
+- Hors immersion : conseil sous Votre main, suppression des traits centraux, Journal sans ombre. Les deux bases solo reprennent la couleur de leur faction, avec jauges de vie et valeurs d'énergie alignées ; illustrations conservées hors immersion.
+- Front en ligne : libellés et journal normalisés ; pas de déploiement du Worker ni de qualification complète du multijoueur réel pour P1 V13.
+- Contrôles ciblés et limites : voir [TEST_REPORT.md](TEST_REPORT.md). Le catalogue embarqué de 160 tests / 37 fichiers demeure historique, sans nouveau statut de réussite V13 attribué.
+
+## Historique des évolutions du 24 au 26 décembre 2026
+
 - **Tutoriels interactifs (25 décembre 2026)** : tutoriel 2 « Attaquer » corrigé (anneau doré et bulle sur la carte attaquante à l'étape 2/5 ; bouton « Passer la réaction » dégagé du panneau à l'étape 5/5 ; bulles ancrées au coin ou dans la carte). Audit des 6 tutoriels sur 5 profils (bureau/mobile, clair/sombre, 360×640) : corrections étendues au tutoriel 3 « Se défendre » (bouton « Passer la réaction » masqué sur mobile), au tutoriel 6 « Partie complète » (cibles hors écran sur mobile, panneau collant, bouton Terminer), au défilement interne mobile `.wrap` (tutoriels 1 et 5), à la bulle du tutoriel 4 « Capacités » placée à côté du badge et à la modale sur écran court, ainsi qu'aux bulles des tutoriels 3 et 6 et du tutoriel 5 (dans la carte, sous la réserve ou au coin du bouton). Aucune règle de jeu modifiée.
 - Audio globalement muet (échantillons conservés pour une réactivation ultérieure), capacités consultables via les badges intégrés aux cartes, fenêtre de capacité avec la croix de fermeture standard.
 - Fermeture uniforme (25 décembre 2026) : croix unique `×` (cible 44×44 px, boîte visuelle 40×40 px, glyphe 28 px) sur toutes les pages et modales, positionnée exactement comme dans « Qualité & développement » au coin haut droit du panneau (21 px du bord haut et 23 px du bord droit en vue large, 15/17 px sous 700 px de large) ; bouton texte `Fermer` conservé dans le pied de page ; confirmations branchées sur leur action `Annuler`.
@@ -25,7 +34,7 @@ Mise à jour produit du 24-27 décembre 2026, publiée à la même adresse. **Ve
 - scripts/verify-media.cjs et tests/ : contrôles existants, à utiliser selon un mandat de qualification.
 - [État actuel](PROJECT_STATE.md), [Décisions](DECISIONS.md), [Prochaines étapes](NEXT_STEPS.md), [Bilan de qualification](TEST_REPORT.md), [Journal](CHANGELOG.md), [Socle d'interface et normalisation des pages](SPEC_INTERFACE_PAGES.md).
 
-Les rapports QA_* de v2.10.3 constituent des archives historiques, non des résultats de la mise à jour du 24 décembre 2026. Les trois workflows de tests personnalisés restent désactivés ; Pages natif assure uniquement la diffusion autorisée.
+Les rapports QA_* de v2.10.3 constituent des archives historiques, non des résultats de P1 V13. Les trois workflows de tests personnalisés restent désactivés ; Pages natif assure uniquement la diffusion autorisée.
 
 ## Sauvegardes
 Les nouvelles parties utilisent 45 cartes. Aucune migration automatique de l'ancien stockage ; garder une exportation de secours avant tout changement d'origine. Une sauvegarde d'une autre origine n'est pas automatiquement récupérée.

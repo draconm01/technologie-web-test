@@ -1,6 +1,7 @@
 # Journal des modifications
 
 ## 27 décembre 2026 - P1 V13 : ergonomie solo et harmonisation des libellés
+- Commit produit `0a169fd2791f9a32f3e58fad66e9fbb2610bb833` ; déploiement Pages natif réussi, empreinte du HTML public vérifiée.
 - Cartes en immersion proportionnelles, Journal repliable et plus lisible, conseil de phase principale, libellés Technologie, bases aux couleurs des factions et jauges de vie dans les deux modes solo. Illustrations et règles conservées.
 - SHA-256 HTML (Git LF) : 9f82a92b0ca771c054b3d0f103959492223d5f3669d12f5cb6fc7e266238cba3. Moteur régénéré ; huit parties simulées et flux de base identiques au témoin. Contrôles ciblés et limites dans PROJECT_STATE.md ; aucune recette globale ni déploiement Worker.
 

@@ -1,5 +1,8 @@
 # TECHNOLOGIE — multijoueur en ligne (phases B, C et D)
 
+> **État P1 V13 (27 décembre 2026).** Le moteur encapsulé dans le dépôt a été régénéré à partir du HTML produit `0a169fd2791f9a32f3e58fad66e9fbb2610bb833` (SHA-256 `b38895a2cb127b141cf1658161b09be0d721b22f5cb123714e7d22655a9a016e`). Les libellés/journal du front sont compatibles avec les messages précédents. Aucun déploiement du Worker ni modification de son protocole/configuration n’a été effectué pour P1 V13. Les huit parties simulées et le flux moteur de base sont vérifiés en local ; la qualification des parcours en ligne réels reste séparée.
+
+
 Backend **Cloudflare Workers + Durable Objects** pour le mode deux joueurs humains.
 Le front statique reste `index.html` sur GitHub Pages ; il appelle le Worker déployé sur :
 
