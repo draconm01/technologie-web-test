@@ -14459,7 +14459,7 @@ function openCardInfoForLayer(c,unit){if(!c)return null;if(unit)openCardInfo(c,n
 window.TECHNOLOGIE_UI=Object.freeze({openSettings,rules,codexOpen,openCardInfo:openCardInfoForLayer,formatBattleLog,journalActorText,battleView:BATTLE_VIEW});
 // L'accueil est la première vue affichée. Le terrain est rendu à la demande
 // sur « Continuer ma partie » : aucun calcul d'affichage ni persist() au démarrage.
-WEB45.reveal();loadUiPrefs();applyUiPrefs();$('game').replaceChildren();deferredGameRender=true;openHome();WEB45.complete();if(WEB45.bootReceipt()?.importOperation)toast('Résultat historique relu, sans nouveau comptage.');
+WEB45.reveal();loadUiPrefs();applyUiPrefs();$('game').replaceChildren();deferredGameRender=true;openHome();WEB45.complete();window.dispatchEvent(new Event('technologie-ui-ready'));if(WEB45.bootReceipt()?.importOperation)toast('Résultat historique relu, sans nouveau comptage.');
 else if(WEB45.bootReceipt())toast('Dernier résultat vérifié par relecture, sans nouveau comptage.');
 })().catch(e=>WEB45.halt('Initialisation interrompue : '+String(e?.message||e)));</script>
 <script type="application/x-technologie-image" id="full-tk_bio" data-src="assets/art/full-tk_bio.webp"></script>
@@ -16563,7 +16563,7 @@ WEB45.ready.then(ok=>{if(!ok||!WEB45.active())return;
         return;
       }
       const onPage = location.hash === '#multijoueur';
-      if (onPage && !open) {
+      if (onPage && !open && window.TECHNOLOGIE_UI?.battleView) {
         if (e && e.type === 'popstate') e.stopImmediatePropagation();
         openPanel({ fromHistory: true });
       } else if (!onPage && open) {
@@ -16573,7 +16573,8 @@ WEB45.ready.then(ok=>{if(!ok||!WEB45.active())return;
     };
     window.addEventListener('popstate', syncLocation, true);
     window.addEventListener('hashchange', () => syncLocation(null));
-    if (location.hash === '#multijoueur') openPanel({ fromHistory: true });
+    if (window.TECHNOLOGIE_UI?.battleView) syncLocation(null);
+    else window.addEventListener('technologie-ui-ready', () => syncLocation(null), { once: true });
     if (!document.getElementById('onlineOverlay')) ensureDom();
   }
   window.TECHNOLOGIE_ONLINE = {
