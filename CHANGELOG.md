@@ -1,5 +1,8 @@
 # Journal — 28 décembre 2026, P1 V22
 
+> Complément V22.1 : le libellé de tri devient « Trier les cartes de la main : ». Seul le texte est modifié ; critères et comportement de tri inchangés. HTML SHA-256 `916d3c7f79117e419cee9000244fcc3e6c6ff78a5c42bd0c0ca24e3ec0895e9d`. Syntaxe vérifiée ; recette manuelle attendue.
+
+
 > Complément V22.1 : en thème clair, dans Infos et outils en immersion, le Journal reprend une surface plane sans ombre interne ni double bordure, avec titre harmonisé. Couleurs des joueurs, défilement, journal supérieur et thème sombre inchangés. HTML SHA-256 `eb74c0dde93cc80fcd15526ba55a4c385be11dc444303de484a0e8cd8e0d5971`. Contrôles statiques et syntaxe réussis ; recette manuelle attendue.
 
 
