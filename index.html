@@ -5486,8 +5486,8 @@ body .hand-slot .terrain-card .ct .card-info-placeholder {
   pointer-events:none!important;
 }
 /* L'information reste visible dans les deux mises en page. */
-body.ui-normal .hand-slot > button.card-info-control[data-act^="inspect"],
-body.ui-comfort .hand-slot > button.card-info-control[data-act^="inspect"] {visibility:visible!important;opacity:1!important;z-index:16!important}
+body.ui-normal .hand-slot > button.card-info-control:is([data-act^="inspect"],[data-online-action^="inspect-"]),
+body.ui-comfort .hand-slot > button.card-info-control:is([data-act^="inspect"],[data-online-action^="inspect-"]) {visibility:visible!important;opacity:1!important;z-index:16!important}
 
 /* ===== Source consolidée : tech--faction-visual-polish ===== */
 /* Finition ciblée : emblèmes V2 uniquement. Aucun changement de règles ou de cartes. */
@@ -6372,7 +6372,7 @@ html[data-theme-effective="dark"] body .hand-slot > button.card-ability-control[
   outline-color:#ffd36c!important;
 }
 /* La zone interactive fait 44x44 px, le cercle visible seulement 26x26 px. Centrage calculé sur l'espace réservé de 22 px dans chaque titre. */
-html body .hand-slot > button.card-info-control[data-act^="inspect"] {
+html body .hand-slot > button.card-info-control:is([data-act^="inspect"],[data-online-action^="inspect-"]) {
   appearance:none!important;
   -webkit-appearance:none!important;
   display:flex!important;
@@ -6392,7 +6392,7 @@ html body .hand-slot > button.card-info-control[data-act^="inspect"] {
   overflow:visible!important;
   -webkit-tap-highlight-color:transparent;
 }
-html body .hand-slot > button.card-info-control[data-act^="inspect"]::after {
+html body .hand-slot > button.card-info-control:is([data-act^="inspect"],[data-online-action^="inspect-"])::after {
   content:"ⓘ";
   box-sizing:border-box;
   display:grid;
@@ -6411,28 +6411,28 @@ html body .hand-slot > button.card-info-control[data-act^="inspect"]::after {
   box-shadow:0 2px 6px rgba(0,0,0,.2);
   pointer-events:none;
 }
-html[data-theme-effective="light"] body .hand-slot > button.card-info-control[data-act^="inspect"]::after {
+html[data-theme-effective="light"] body .hand-slot > button.card-info-control:is([data-act^="inspect"],[data-online-action^="inspect-"])::after {
   background:#e9f4f8;
   color:#164961;
   border-color:#86a8b8;
 }
-html body .hand-slot > button.card-info-control[data-act^="inspect"]:focus-visible {
+html body .hand-slot > button.card-info-control:is([data-act^="inspect"],[data-online-action^="inspect-"]):focus-visible {
   outline:2px solid #ca7b21!important;
   outline-offset:-2px!important;
 }
-html[data-theme-effective="dark"] body .hand-slot > button.card-info-control[data-act^="inspect"]:focus-visible {
+html[data-theme-effective="dark"] body .hand-slot > button.card-info-control:is([data-act^="inspect"],[data-online-action^="inspect-"]):focus-visible {
   outline-color:#ffd36c!important;
 }
-html body .hand-slot > button.card-info-control[data-act^="inspect"]:hover::after {
+html body .hand-slot > button.card-info-control:is([data-act^="inspect"],[data-online-action^="inspect-"]):hover::after {
   filter:brightness(1.1);
 }
 @media (prefers-reduced-motion: reduce){
-  html body .hand-slot > button.card-info-control[data-act^="inspect"]::after{transition:none!important}
+  html body .hand-slot > button.card-info-control:is([data-act^="inspect"],[data-online-action^="inspect-"])::after{transition:none!important}
 }
 
 /* ===== Source consolidée : tech--flat-info ===== */
 /* — finition visuelle des fiches de carte. La zone interactive de 44px reste entièrement indépendante de la carte. Le cercle est uniquement visuel et ne reçoit jamais les événements. */
-html body .hand-slot > button.card-info-control[data-act^="inspect"] {
+html body .hand-slot > button.card-info-control:is([data-act^="inspect"],[data-online-action^="inspect-"]) {
   background:transparent!important;
   background-image:none!important;
   border:0!important;
@@ -6448,7 +6448,7 @@ html body .hand-slot > button.card-info-control[data-act^="inspect"] {
 .hand-slot > .card-info-control[data-faction="spectre"] {--tech-info-accent:#bc6886}
 .hand-slot > .card-info-control[data-faction="biosyn"] {--tech-info-accent:#4b9e7c}
 .hand-slot > .card-info-control[data-faction="nexus"] {--tech-info-accent:#4899b8}
-html body .hand-slot > button.card-info-control[data-act^="inspect"]::after {
+html body .hand-slot > button.card-info-control:is([data-act^="inspect"],[data-online-action^="inspect-"])::after {
   content:"ⓘ";
   width:25px!important;
   height:25px!important;
@@ -6471,33 +6471,33 @@ html body .hand-slot > button.card-info-control[data-act^="inspect"]::after {
   pointer-events:none;
   transition:background-color .12s ease,border-color .12s ease,color .12s ease;
 }
-html[data-theme-effective="light"] body .hand-slot > button.card-info-control[data-act^="inspect"]::after {
+html[data-theme-effective="light"] body .hand-slot > button.card-info-control:is([data-act^="inspect"],[data-online-action^="inspect-"])::after {
   background:rgba(237,246,250,.80)!important;
   color:#285066!important;
   border-color:var(--tech-info-accent,#7397a8)!important;
 }
-html body .hand-slot > button.card-info-control[data-act^="inspect"]:hover::after {
+html body .hand-slot > button.card-info-control:is([data-act^="inspect"],[data-online-action^="inspect-"]):hover::after {
   background:rgba(22,62,81,.78)!important;
   color:#fff!important;
 }
-html[data-theme-effective="light"] body .hand-slot > button.card-info-control[data-act^="inspect"]:hover::after {
+html[data-theme-effective="light"] body .hand-slot > button.card-info-control:is([data-act^="inspect"],[data-online-action^="inspect-"]):hover::after {
   background:rgba(223,240,246,.95)!important;
   color:#174456!important;
 }
 /* Focus visible uniquement sur l'icône, pas sur un grand cadre flottant. */
-html body .hand-slot > button.card-info-control[data-act^="inspect"]:focus-visible {
+html body .hand-slot > button.card-info-control:is([data-act^="inspect"],[data-online-action^="inspect-"]):focus-visible {
   outline:0!important;
   box-shadow:none!important;
 }
-html body .hand-slot > button.card-info-control[data-act^="inspect"]:focus-visible::after {
+html body .hand-slot > button.card-info-control:is([data-act^="inspect"],[data-online-action^="inspect-"]):focus-visible::after {
   outline:2px solid #ffd36c!important;
   outline-offset:3px!important;
 }
-html[data-theme-effective="light"] body .hand-slot > button.card-info-control[data-act^="inspect"]:focus-visible::after {
+html[data-theme-effective="light"] body .hand-slot > button.card-info-control:is([data-act^="inspect"],[data-online-action^="inspect-"]):focus-visible::after {
   outline-color:#b66816!important;
 }
 @media (prefers-reduced-motion:reduce) {
-  html body .hand-slot > button.card-info-control[data-act^="inspect"]::after {transition:none!important}
+  html body .hand-slot > button.card-info-control:is([data-act^="inspect"],[data-online-action^="inspect-"])::after {transition:none!important}
 }
 
 /* ===== Source consolidée : v299-home-cta-specificity-lock ===== */
@@ -7377,7 +7377,7 @@ html[data-theme-effective="light"] #modal .secondary-page-modal .tg-jumps {
 
 /* ===== Source consolidée : tech--ultra-subtle-info ===== */
 /* : un seul repère typographique discret, sans double cercle. La zone interactive native 44x44 px, le focus visible et les événements restent inchangés. */
-html body .hand-slot > button.card-info-control[data-act^="inspect"]::after {
+html body .hand-slot > button.card-info-control:is([data-act^="inspect"],[data-online-action^="inspect-"])::after {
   content:"i"!important;
   width:23px!important;
   height:23px!important;
@@ -7394,29 +7394,29 @@ html body .hand-slot > button.card-info-control[data-act^="inspect"]::after {
   filter:none!important;
   opacity:1!important;
 }
-html[data-theme-effective="light"] body .hand-slot > button.card-info-control[data-act^="inspect"]::after {
+html[data-theme-effective="light"] body .hand-slot > button.card-info-control:is([data-act^="inspect"],[data-online-action^="inspect-"])::after {
   background:transparent!important;
   border-color:rgba(70,93,107,.14)!important;
   color:#71838e!important;
 }
-html[data-theme-effective="dark"] body .hand-slot > button.card-info-control[data-act^="inspect"]::after {
+html[data-theme-effective="dark"] body .hand-slot > button.card-info-control:is([data-act^="inspect"],[data-online-action^="inspect-"])::after {
   background:transparent!important;
   border-color:rgba(184,202,214,.18)!important;
   color:#aabac3!important;
 }
-html body .hand-slot > button.card-info-control[data-act^="inspect"]:hover::after,
-html body .hand-slot > button.card-info-control[data-act^="inspect"]:active::after {
+html body .hand-slot > button.card-info-control:is([data-act^="inspect"],[data-online-action^="inspect-"]):hover::after,
+html body .hand-slot > button.card-info-control:is([data-act^="inspect"],[data-online-action^="inspect-"]):active::after {
   background:rgba(119,143,158,.12)!important;
   border-color:rgba(115,139,152,.30)!important;
   color:#506f80!important;
 }
-html[data-theme-effective="dark"] body .hand-slot > button.card-info-control[data-act^="inspect"]:hover::after,
-html[data-theme-effective="dark"] body .hand-slot > button.card-info-control[data-act^="inspect"]:active::after {
+html[data-theme-effective="dark"] body .hand-slot > button.card-info-control:is([data-act^="inspect"],[data-online-action^="inspect-"]):hover::after,
+html[data-theme-effective="dark"] body .hand-slot > button.card-info-control:is([data-act^="inspect"],[data-online-action^="inspect-"]):active::after {
   background:rgba(140,164,180,.12)!important;
   color:#d2e0e7!important;
 }
 @media (forced-colors:active) {
-  html body .hand-slot > button.card-info-control[data-act^="inspect"]::after {
+  html body .hand-slot > button.card-info-control:is([data-act^="inspect"],[data-online-action^="inspect-"])::after {
     color:ButtonText!important;
     border-color:ButtonText!important;
     background:ButtonFace!important;
@@ -7990,7 +7990,7 @@ html body.ux1-immersive:not(.ux1-scale-cards):not(.ux1-real-cards) #game .hand-s
 html body.ux1-immersive:not(.ux1-scale-cards):not(.ux1-real-cards) #game .hand-slot > button.card .foot > span:last-child{display:none!important}
 html body.ux1-immersive:not(.ux1-scale-cards):not(.ux1-real-cards) #game .hand-slot > button.card .cost{font-size:10px!important;line-height:1!important;top:auto!important;left:2px!important;right:auto!important;bottom:2px!important;padding:2px!important;min-height:0!important;min-width:0!important}
 html body.ux1-immersive:not(.ux1-scale-cards):not(.ux1-real-cards) #game .hand-slot > button.card .unit-status{font-size:9px!important;top:2px!important;left:2px!important;right:auto!important;padding:1px 2px!important;z-index:4!important}
-html body.ux1-immersive:not(.ux1-scale-cards):not(.ux1-real-cards) #game .hand-slot > button.card-info-control[data-act^="inspect"]{position:static!important;inset:auto!important;display:grid!important;place-items:center!important;min-width:44px!important;width:44px!important;max-width:44px!important;min-height:44px!important;height:44px!important;max-height:44px!important;flex:0 0 44px!important;transform:none!important;border:1px solid #71869a!important;border-radius:8px!important;opacity:1!important}
+html body.ux1-immersive:not(.ux1-scale-cards):not(.ux1-real-cards) #game .hand-slot > button.card-info-control:is([data-act^="inspect"],[data-online-action^="inspect-"]){position:static!important;inset:auto!important;display:grid!important;place-items:center!important;min-width:44px!important;width:44px!important;max-width:44px!important;min-height:44px!important;height:44px!important;max-height:44px!important;flex:0 0 44px!important;transform:none!important;border:1px solid #71869a!important;border-radius:8px!important;opacity:1!important}
 html body.ux1-immersive:not(.ux1-scale-cards):not(.ux1-real-cards) #game .hand-slot > button.card-ability-control{display:none!important}
 html body.ux1-immersive #phaseSection{grid-column:1;grid-row:4;display:flex!important;flex-direction:row!important;gap:4px!important;align-items:stretch!important;height:auto!important;min-height:0!important;max-height:none!important;margin:0!important;padding:0!important;position:static!important;min-width:0!important;overflow:hidden!important}
 html body.ux1-immersive.ux1-b #phaseSection{grid-column:2;grid-row:2/4;flex-direction:column!important}
@@ -8011,7 +8011,7 @@ html body.ux1-immersive :is(button,summary):focus-visible{outline:2px solid #f5c
 html body.ux1-immersive #ux1Top #ux1Toggle{font-size:12px!important;padding:4px 8px!important}
 html[data-theme-effective] body.ux1-immersive:not(.ux1-scale-cards):not(.ux1-real-cards) #game .hand-slot,html body.ux1-immersive:not(.ux1-scale-cards):not(.ux1-real-cards) #game .hand-slot{flex-direction:row!important;flex-wrap:nowrap!important;align-content:center!important;justify-content:flex-start!important;align-items:center!important;transform:none!important;grid-template-columns:none!important;grid-template-rows:none!important;}
 html[data-theme-effective] body.ux1-immersive:not(.ux1-scale-cards):not(.ux1-real-cards) #game .hand-slot > button.card,html body.ux1-immersive:not(.ux1-scale-cards):not(.ux1-real-cards) #game .hand-slot > button.card{position:absolute!important;inset:0 auto 0 0!important;height:auto!important;min-height:44px!important;max-height:100%!important;align-self:stretch!important;}
-html[data-theme-effective] body.ux1-immersive:not(.ux1-scale-cards):not(.ux1-real-cards) #game .hand-slot > button.card-info-control[data-act^="inspect"],html body.ux1-immersive:not(.ux1-scale-cards):not(.ux1-real-cards) #game .hand-slot > button.card-info-control[data-act^="inspect"]{position:absolute!important;inset:50% 0 auto auto!important;transform:translateY(-50%)!important;left:auto!important;right:0!important;top:50%!important;bottom:auto!important;}
+html[data-theme-effective] body.ux1-immersive:not(.ux1-scale-cards):not(.ux1-real-cards) #game .hand-slot > button.card-info-control:is([data-act^="inspect"],[data-online-action^="inspect-"]),html body.ux1-immersive:not(.ux1-scale-cards):not(.ux1-real-cards) #game .hand-slot > button.card-info-control:is([data-act^="inspect"],[data-online-action^="inspect-"]){position:absolute!important;inset:50% 0 auto auto!important;transform:translateY(-50%)!important;left:auto!important;right:0!important;top:50%!important;bottom:auto!important;}
 html body.ux1-immersive:not(.ux1-scale-cards):not(.ux1-real-cards) #game .hand-slot > button.card .title-row strong{font-size:14px!important;letter-spacing:0!important}
 html body.ux1-immersive:not(.ux1-scale-cards):not(.ux1-real-cards) #game .hand-slot > button.card .foot{font-size:12px!important}
 html body.ux1-immersive:not(.ux1-scale-cards):not(.ux1-real-cards) #game .hand-slot > button.card .cost{z-index:5!important}
@@ -8036,7 +8036,7 @@ html body:not(.ux1-immersive) #game .hand-slot.ux1c-abilities > button.card {tra
 html[data-theme-effective] body:not(.ux1-immersive) #game .hand-slot.ux1c-abilities > button.card-ability-control[data-act="abilityinfo"] {font-size:11px!important;white-space:normal!important;text-align:center;overflow-wrap:anywhere;}
 
 /* Post-QA lot 1: interaction area, not visual icon; compact status spacing. */
-html body:not(.ux1-immersive) .hand-slot > button.card-info-control[data-act^="inspect"] {border-radius:0!important;}
+html body:not(.ux1-immersive) .hand-slot > button.card-info-control:is([data-act^="inspect"],[data-online-action^="inspect-"]) {border-radius:0!important;}
 html body.ux1-a #ux1Title {gap:4px;}
 html body.ux1-a #ux1Title .turn-compact {gap:3px;}
 html body.ux1-a #ux1Title .turn-compact span {padding-inline:3px;}
@@ -8245,8 +8245,8 @@ html body .phase-main > .phase-progress,html body .phase-main > .guide,html body
 .hand-title-head{display:inline-flex;align-items:center;gap:6px;min-width:0;}
 .section-title .tiny[hidden]{display:none!important;}
 html body.ux1-immersive #ux1Hand > .section-title .hand-hint-toggle{display:none!important;}
-html body:not(.ux1-immersive) #game > .section-title:has(.hand-turn-guidance){flex-wrap:wrap;}
-html body:not(.ux1-immersive) #game > .section-title > .hand-turn-guidance{display:block;flex:0 0 100%;width:100%;margin:1px 0 3px;padding:0;font-size:12px;font-weight:400;line-height:1.35;letter-spacing:normal;text-transform:none;color:var(--muted,var(--text));}
+html body:not(.ux1-immersive) #game > .section-title:has(.hand-turn-guidance),html:not(.online-immersive) #onlineOverlay .online-terrain > .section-title:has(.hand-turn-guidance){flex-wrap:wrap;}
+html body:not(.ux1-immersive) #game > .section-title > .hand-turn-guidance,html:not(.online-immersive) #onlineOverlay .online-terrain > .section-title > .hand-turn-guidance{display:block;flex:0 0 100%;width:100%;margin:1px 0 3px;padding:0;font-size:12px;font-weight:400;line-height:1.35;letter-spacing:normal;text-transform:none;color:var(--muted,var(--text));}
 html body.ux1-immersive #ux1Hand > .section-title > .hand-turn-guidance{display:none!important;}
 html body[data-training-step] .hand-turn-guidance,html body[data-training-step] .ux1-turn-guidance{display:none!important;}
 /* Position uniforme : toujours au-dessus de la barre jaune, jamais sur la cible. */
@@ -8471,7 +8471,7 @@ html[data-theme-effective="light"] .online-terrain .battlefield .base-station.fr
 .online-terrain .hand{gap:10px;min-height:0}
 .online-terrain .hand .card.online-card{cursor:pointer}
 .online-terrain .hand .card.online-card:disabled{cursor:not-allowed}
-.online-terrain .hand .card .ct p{-webkit-line-clamp:3;display:-webkit-box;-webkit-box-orient:vertical;overflow:hidden}
+
 .online-terrain .section-title{margin-top:2px}
 .online-terrain .online-zone{padding:10px 12px}
 .online-game-lower{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
@@ -8506,7 +8506,7 @@ html[data-theme-effective="light"] .online-result{background:linear-gradient(130
 html[data-theme-effective="light"] .online-result-stats span{background:#fff;border-color:#9cbccc}
 .online-result-stats strong{font-size:20px;line-height:1.1}
 .online-result-stats small{font-size:11px;opacity:.8;line-height:1.25}
-.online-inspect-btn{position:absolute;right:2px;top:52%;transform:translateY(-50%);width:44px;height:44px;min-width:44px;min-height:44px;padding:0;border:0;border-radius:50%;background:transparent;cursor:pointer;z-index:8;display:grid;place-items:center;touch-action:manipulation}
+.online-inspect-btn:not(.card-info-control){position:absolute;right:2px;top:52%;transform:translateY(-50%);width:44px;height:44px;min-width:44px;min-height:44px;padding:0;border:0;border-radius:50%;background:transparent;cursor:pointer;z-index:8;display:grid;place-items:center;touch-action:manipulation}
 .online-hand-slot,.online-unit{position:relative}
 .online-inspect-btn span{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;border:1px solid #5b889b;background:#16394c;color:#effbff;font-size:15px;font-weight:800;line-height:1;box-shadow:0 2px 6px #0003}
 html[data-theme-effective="light"] .online-inspect-btn span{background:#eaf4f8;color:#164961;border-color:#86a8b8}
@@ -8853,7 +8853,7 @@ html.online-immersive #onlineOverlay .online-battlefield .creatures .empty {
 
 /* ----- Emplacement de carte : format portrait compact, hauteur adaptative ----- */
 html body.ux1-immersive:not(.ux1-scale-cards) #game .hand-slot,
-html.online-immersive #onlineOverlay .hand-slot {
+html.online-immersive:not(.online-native-card-scale) #onlineOverlay .hand-slot {
   container-type: inline-size !important;
   position: relative !important;
   display: block !important;
@@ -8876,8 +8876,8 @@ html.online-immersive #onlineOverlay .hand-slot {
 /* ----- Carte miniature : design normal conservé, tous les éléments à l’intérieur ----- */
 html body.ux1-immersive:not(.ux1-scale-cards) #game .hand-slot > button.card,
 html body.ux1-immersive:not(.ux1-scale-cards) #game .hand-slot > button.terrain-card,
-html.online-immersive #onlineOverlay .hand-slot > button.card,
-html.online-immersive #onlineOverlay .hand-slot > button.terrain-card {
+html.online-immersive:not(.online-native-card-scale) #onlineOverlay .hand-slot > button.card,
+html.online-immersive:not(.online-native-card-scale) #onlineOverlay .hand-slot > button.terrain-card {
   position: relative !important;
   display: flex !important;
   flex-direction: column !important;
@@ -8903,8 +8903,8 @@ html.online-immersive #onlineOverlay .hand-slot > button.terrain-card {
 }
 html body.ux1-immersive:not(.ux1-scale-cards) #game .hand-slot > button.card > .art,
 html body.ux1-immersive:not(.ux1-scale-cards) #game .hand-slot > button.terrain-card > .art,
-html.online-immersive #onlineOverlay .hand-slot > button.card > .art,
-html.online-immersive #onlineOverlay .hand-slot > button.terrain-card > .art {
+html.online-immersive:not(.online-native-card-scale) #onlineOverlay .hand-slot > button.card > .art,
+html.online-immersive:not(.online-native-card-scale) #onlineOverlay .hand-slot > button.terrain-card > .art {
   display: block !important;
   position: relative !important;
   flex: 0 0 auto !important;
@@ -8923,14 +8923,14 @@ html.online-immersive #onlineOverlay .hand-slot > button.terrain-card > .art {
 }
 html body.ux1-immersive:not(.ux1-scale-cards) #game .hand-slot > button.card > .art :is(img, svg),
 html body.ux1-immersive:not(.ux1-scale-cards) #game .hand-slot > button.terrain-card > .art :is(img, svg),
-html.online-immersive #onlineOverlay .hand-slot > button.card > .art :is(img, svg),
-html.online-immersive #onlineOverlay .hand-slot > button.terrain-card > .art :is(img, svg) {
+html.online-immersive:not(.online-native-card-scale) #onlineOverlay .hand-slot > button.card > .art :is(img, svg),
+html.online-immersive:not(.online-native-card-scale) #onlineOverlay .hand-slot > button.terrain-card > .art :is(img, svg) {
   display: block !important; width: 100% !important; height: 100% !important; object-fit: cover !important;
 }
 html body.ux1-immersive:not(.ux1-scale-cards) #game .hand-slot > button.card > .ct,
 html body.ux1-immersive:not(.ux1-scale-cards) #game .hand-slot > button.terrain-card > .ct,
-html.online-immersive #onlineOverlay .hand-slot > button.card > .ct,
-html.online-immersive #onlineOverlay .hand-slot > button.terrain-card > .ct {
+html.online-immersive:not(.online-native-card-scale) #onlineOverlay .hand-slot > button.card > .ct,
+html.online-immersive:not(.online-native-card-scale) #onlineOverlay .hand-slot > button.terrain-card > .ct {
   display: flex !important;
   flex-direction: column !important;
   align-items: stretch !important;
@@ -8949,11 +8949,11 @@ html.online-immersive #onlineOverlay .hand-slot > button.terrain-card > .ct {
   box-sizing: border-box !important;
 }
 html body.ux1-immersive:not(.ux1-scale-cards) #game .hand-slot > button > .ct .title-row,
-html.online-immersive #onlineOverlay .hand-slot > button > .ct .title-row {
+html.online-immersive:not(.online-native-card-scale) #onlineOverlay .hand-slot > button > .ct .title-row {
   display: block !important; padding: 0 !important; margin: 0 !important; min-height: 0 !important;
 }
 html body.ux1-immersive:not(.ux1-scale-cards) #game .hand-slot > button > .ct .title-row strong,
-html.online-immersive #onlineOverlay .hand-slot > button > .ct .title-row strong {
+html.online-immersive:not(.online-native-card-scale) #onlineOverlay .hand-slot > button > .ct .title-row strong {
   display: -webkit-box !important;
   -webkit-line-clamp: 2 !important;
   -webkit-box-orient: vertical !important;
@@ -8969,9 +8969,9 @@ html.online-immersive #onlineOverlay .hand-slot > button > .ct .title-row strong
   overflow-wrap: anywhere !important;
 }
 html body.ux1-immersive:not(.ux1-scale-cards) #game .hand-slot > button > .ct .card-info-placeholder,
-html.online-immersive #onlineOverlay .hand-slot > button > .ct .card-info-placeholder { display: none !important; }
+html.online-immersive:not(.online-native-card-scale) #onlineOverlay .hand-slot > button > .ct .card-info-placeholder { display: none !important; }
 html body.ux1-immersive:not(.ux1-scale-cards) #game .hand-slot > button > .ct em,
-html.online-immersive #onlineOverlay .hand-slot > button > .ct em {
+html.online-immersive:not(.online-native-card-scale) #onlineOverlay .hand-slot > button > .ct em {
   display: block !important;
   font-size: 6.4cqw !important;
   line-height: 1.05 !important;
@@ -8983,7 +8983,7 @@ html.online-immersive #onlineOverlay .hand-slot > button > .ct em {
   min-height: 0 !important;
 }
 html body.ux1-immersive:not(.ux1-scale-cards) #game .hand-slot > button > .ct p,
-html.online-immersive #onlineOverlay .hand-slot > button > .ct p {
+html.online-immersive:not(.online-native-card-scale) #onlineOverlay .hand-slot > button > .ct p {
   display: -webkit-box !important;
   -webkit-line-clamp: 2 !important;
   -webkit-box-orient: vertical !important;
@@ -8997,7 +8997,7 @@ html.online-immersive #onlineOverlay .hand-slot > button > .ct p {
   min-height: 0 !important;
 }
 html body.ux1-immersive:not(.ux1-scale-cards) #game .hand-slot > button > .ct .ability-badges,
-html.online-immersive #onlineOverlay .hand-slot > button > .ct .ability-badges {
+html.online-immersive:not(.online-native-card-scale) #onlineOverlay .hand-slot > button > .ct .ability-badges {
   display: flex !important;
   flex-wrap: wrap !important;
   align-items: center !important;
@@ -9009,7 +9009,7 @@ html.online-immersive #onlineOverlay .hand-slot > button > .ct .ability-badges {
   min-height: 0 !important;
 }
 html body.ux1-immersive:not(.ux1-scale-cards) #game .hand-slot > button > .ct .ability-badge,
-html.online-immersive #onlineOverlay .hand-slot > button > .ct .ability-badge {
+html.online-immersive:not(.online-native-card-scale) #onlineOverlay .hand-slot > button > .ct .ability-badge {
   display: inline-flex !important;
   align-items: center !important;
   gap: 0.7cqw !important;
@@ -9025,12 +9025,12 @@ html.online-immersive #onlineOverlay .hand-slot > button > .ct .ability-badge {
   height: auto !important;
 }
 html body.ux1-immersive:not(.ux1-scale-cards) #game .hand-slot > button > .ct .ability-badge > span,
-html.online-immersive #onlineOverlay .hand-slot > button > .ct .ability-badge > span {
+html.online-immersive:not(.online-native-card-scale) #onlineOverlay .hand-slot > button > .ct .ability-badge > span {
   font-size: 5.6cqw !important; line-height: 1 !important; width: auto !important; height: auto !important;
   min-width: 0 !important; min-height: 0 !important;
 }
 html body.ux1-immersive:not(.ux1-scale-cards) #game .hand-slot > button > .ct .foot,
-html.online-immersive #onlineOverlay .hand-slot > button > .ct .foot {
+html.online-immersive:not(.online-native-card-scale) #onlineOverlay .hand-slot > button > .ct .foot {
   display: flex !important;
   align-items: center !important;
   justify-content: space-between !important;
@@ -9049,16 +9049,16 @@ html.online-immersive #onlineOverlay .hand-slot > button > .ct .foot {
   box-sizing: border-box !important;
 }
 html body.ux1-immersive:not(.ux1-scale-cards) #game .hand-slot > button > .ct .foot > span,
-html.online-immersive #onlineOverlay .hand-slot > button > .ct .foot > span {
+html.online-immersive:not(.online-native-card-scale) #onlineOverlay .hand-slot > button > .ct .foot > span {
   display: inline-flex !important; align-items: center !important; min-height: 0 !important; height: auto !important;
   line-height: 1.05 !important; white-space: nowrap !important;
 }
 html body.ux1-immersive:not(.ux1-scale-cards) #game .hand-slot > button > .ct .foot > span:last-child,
-html.online-immersive #onlineOverlay .hand-slot > button > .ct .foot > span:last-child { display: inline-flex !important; }
+html.online-immersive:not(.online-native-card-scale) #onlineOverlay .hand-slot > button > .ct .foot > span:last-child { display: inline-flex !important; }
 
 /* Coût et statut : pastilles dans l’illustration */
 html body.ux1-immersive:not(.ux1-scale-cards) #game .hand-slot > button > .cost,
-html.online-immersive #onlineOverlay .hand-slot > button > .cost {
+html.online-immersive:not(.online-native-card-scale) #onlineOverlay .hand-slot > button > .cost {
   position: absolute !important;
   top: 6cqw !important;
   right: 6cqw !important;
@@ -9080,7 +9080,7 @@ html.online-immersive #onlineOverlay .hand-slot > button > .cost {
   white-space: nowrap !important;
 }
 html body.ux1-immersive:not(.ux1-scale-cards) #game .hand-slot > button > .unit-status,
-html.online-immersive #onlineOverlay .hand-slot > button > .unit-status {
+html.online-immersive:not(.online-native-card-scale) #onlineOverlay .hand-slot > button > .unit-status {
   position: absolute !important;
   top: 6cqw !important;
   left: 6cqw !important;
@@ -9108,7 +9108,7 @@ html.online-immersive #onlineOverlay .hand-slot > button > .unit-status {
 
 /* Bouton ⓘ : cible 44×44 px, badge visuel 26 px, identique solo / en ligne */
 html body.ux1-immersive:not(.ux1-scale-cards) #game .hand-slot > button.card-info-control,
-html.online-immersive #onlineOverlay .hand-slot > button.online-inspect-btn {
+html.online-immersive:not(.online-native-card-scale) #onlineOverlay .hand-slot > button.online-inspect-btn {
   position: absolute !important;
   top: 30cqw !important;
   right: -2px !important;
@@ -9138,7 +9138,7 @@ html.online-immersive #onlineOverlay .hand-slot > button.online-inspect-btn {
   box-sizing: border-box !important;
 }
 html body.ux1-immersive:not(.ux1-scale-cards) #game .hand-slot > button.card-info-control::after,
-html.online-immersive #onlineOverlay .hand-slot > button.online-inspect-btn > span {
+html.online-immersive:not(.online-native-card-scale) #onlineOverlay .hand-slot > button.online-inspect-btn > span {
   box-sizing: border-box !important;
   display: grid !important;
   place-items: center !important;
@@ -9158,11 +9158,11 @@ html.online-immersive #onlineOverlay .hand-slot > button.online-inspect-btn > sp
 }
 html body.ux1-immersive:not(.ux1-scale-cards) #game .hand-slot > button.card-info-control::after { content: "ⓘ"; }
 html[data-theme-effective="light"] body.ux1-immersive:not(.ux1-scale-cards) #game .hand-slot > button.card-info-control::after,
-html.online-immersive[data-theme-effective="light"] #onlineOverlay .hand-slot > button.online-inspect-btn > span {
+html.online-immersive:not(.online-native-card-scale)[data-theme-effective="light"] #onlineOverlay .hand-slot > button.online-inspect-btn > span {
   background: #e9f4f8 !important; color: #164961 !important; border-color: #86a8b8 !important;
 }
 html body.ux1-immersive:not(.ux1-scale-cards) #game .hand-slot > button.card-info-control:focus-visible,
-html.online-immersive #onlineOverlay .hand-slot > button.online-inspect-btn:focus-visible {
+html.online-immersive:not(.online-native-card-scale) #onlineOverlay .hand-slot > button.online-inspect-btn:focus-visible {
   outline: 2px solid var(--gold, #f5ce70) !important; outline-offset: -2px !important; border-radius: 50% !important;
 }
 html body.ux1-immersive:not(.ux1-scale-cards) #game .hand-slot > button.card-ability-control { display: none !important; }
@@ -9258,7 +9258,7 @@ html body.ux1-immersive #phaseSection .card-action-bar {
      Plancher 70 px (45 × 70 px) : le contrôle de géométrie du plein écran solo exige des
      cartes et un bouton ⓘ d'au moins 44 px ; sur les grands mobiles la moitié exacte est atteinte. */
   html body.ux1-immersive:not(.ux1-scale-cards) #game .hand-slot,
-  html.online-immersive #onlineOverlay .hand-slot {
+  html.online-immersive:not(.online-native-card-scale) #onlineOverlay .hand-slot {
     height: clamp(70px, 50%, 96px) !important;
     max-height: 96px !important;
     min-width: 44px !important;
@@ -9272,7 +9272,7 @@ html body.ux1-immersive #phaseSection .card-action-bar {
   /* Bouton ⓘ discret en bas à droite de chaque carte : cible 44×44 px invisible pour la
      géométrie/le clavier, badge visuel proportionnel à la carte (18 cqw) et cliquable seul. */
   html body.ux1-immersive:not(.ux1-scale-cards) #game .hand-slot > button.card-info-control,
-  html.online-immersive #onlineOverlay .hand-slot > button.online-inspect-btn {
+  html.online-immersive:not(.online-native-card-scale) #onlineOverlay .hand-slot > button.online-inspect-btn {
     top: auto !important;
     left: auto !important;
     right: -14px !important;
@@ -9287,7 +9287,7 @@ html body.ux1-immersive #phaseSection .card-action-bar {
     pointer-events: none !important;
   }
   html body.ux1-immersive:not(.ux1-scale-cards) #game .hand-slot > button.card-info-control::after,
-  html.online-immersive #onlineOverlay .hand-slot > button.online-inspect-btn > span {
+  html.online-immersive:not(.online-native-card-scale) #onlineOverlay .hand-slot > button.online-inspect-btn > span {
     width: 18cqw !important;
     height: 18cqw !important;
     min-width: 0 !important;
@@ -9303,7 +9303,7 @@ html body.ux1-immersive #phaseSection .card-action-bar {
     pointer-events: auto !important;
   }
   html[data-theme-effective="light"] body.ux1-immersive:not(.ux1-scale-cards) #game .hand-slot > button.card-info-control::after,
-  html.online-immersive[data-theme-effective="light"] #onlineOverlay .hand-slot > button.online-inspect-btn > span {
+  html.online-immersive:not(.online-native-card-scale)[data-theme-effective="light"] #onlineOverlay .hand-slot > button.online-inspect-btn > span {
     background: rgba(233, 244, 248, .72) !important;
     color: #41657a !important;
     border-color: rgba(134, 168, 184, .5) !important;
@@ -9340,51 +9340,66 @@ html body.ux1-immersive #phaseSection .card-action-bar {
 /* Solo P1 : une seule carte, mêmes styles natifs ; transformation visuelle uniforme.
    Le navigateur compose la carte à sa dimension non immersive avant de la réduire.
    L'emplacement réserve les dimensions réellement peintes, sans modifier la typographie. */
-html body.ux1-immersive.ux1-scale-cards #game .hand-slot {
+html body.ux1-immersive.ux1-scale-cards #game .hand-slot,
+  html.online-immersive.online-native-card-scale #onlineOverlay .online-body .hand-slot {
   box-sizing:border-box!important; position:relative!important; display:block!important;
   flex:0 0 var(--ux1-scaled-w)!important; width:var(--ux1-scaled-w)!important;
   min-width:var(--ux1-scaled-w)!important;max-width:var(--ux1-scaled-w)!important;
   height:var(--ux1-scaled-h)!important;min-height:var(--ux1-scaled-h)!important;max-height:var(--ux1-scaled-h)!important;
   padding:0!important;margin:0!important;align-self:center!important;overflow:visible!important;
 }
-html body.ux1-immersive.ux1-scale-cards #game .hand-slot > button.card{
+html body.ux1-immersive.ux1-scale-cards #game .hand-slot > button.card,
+  html.online-immersive.online-native-card-scale #onlineOverlay .online-body .hand-slot > button.card {
   width:var(--ux1-base-w)!important;min-width:var(--ux1-base-w)!important;max-width:var(--ux1-base-w)!important;
   height:var(--ux1-base-h)!important;min-height:var(--ux1-base-h)!important;max-height:var(--ux1-base-h)!important;
   margin:0!important;box-sizing:border-box!important;position:absolute!important;
   top:0!important;left:0!important;right:auto!important;bottom:auto!important;
   transform-origin:top left!important;transform:scale(var(--ux1-card-scale,1))!important;transition:none!important;
 }
-html body.ux1-immersive.ux1-scale-cards #game .hand-slot > :is(button.card-info-control,button.card-ability-control){
+html body.ux1-immersive.ux1-scale-cards #game .hand-slot > :is(button.card-info-control,button.card-ability-control),
+  html.online-immersive.online-native-card-scale #onlineOverlay .online-body .hand-slot > :is(button.card-info-control,button.card-ability-control) {
   transform-origin:top left!important;transform:scale(var(--ux1-card-scale,1))!important;transition:none!important;
 }
-html body.ux1-immersive.ux1-scale-cards #game .hand-slot > button.card-info-control{
+html body.ux1-immersive.ux1-scale-cards #game .hand-slot > button.card-info-control,
+  html.online-immersive.online-native-card-scale #onlineOverlay .online-body .hand-slot > button.card-info-control {
   pointer-events:none!important;
 }
-html body.ux1-immersive.ux1-scale-cards #game .hand-slot > button.card-info-control::after{pointer-events:auto!important;}
-html body.ux1-immersive.ux1-scale-cards #game .hand-slot > button.card-ability-control{pointer-events:auto!important;}
+html body.ux1-immersive.ux1-scale-cards #game .hand-slot > button.card-info-control::after,
+  html.online-immersive.online-native-card-scale #onlineOverlay .online-body .hand-slot > button.card-info-control::after {pointer-events:auto!important;}
+html body.ux1-immersive.ux1-scale-cards #game .hand-slot > button.card-ability-control,
+  html.online-immersive.online-native-card-scale #onlineOverlay .online-body .hand-slot > button.card-ability-control {pointer-events:auto!important;}
 html body.ux1-immersive.ux1-scale-cards #phaseSection > .row button,
-html body.ux1-immersive.ux1-scale-cards #phaseSection .ux1-end button {
+html body.ux1-immersive.ux1-scale-cards #phaseSection .ux1-end button,
+  html.online-immersive.online-native-card-scale #onlineOverlay .online-phase > .online-phase-actions button,
+  html.online-immersive.online-native-card-scale #onlineOverlay .online-phase .ux1-end button {
   min-height:44px!important;min-width:44px!important;max-width:100%!important;
   white-space:normal!important;overflow-wrap:anywhere!important;box-sizing:border-box!important;
 }
 @media (max-height:560px) and (orientation:landscape){
-  html body.ux1-immersive.ux1-scale-cards #game{
+  html body.ux1-immersive.ux1-scale-cards #game,
+  html.online-immersive.online-native-card-scale #onlineOverlay .online-body {
     grid-template-columns:minmax(0,1fr) clamp(144px,24vw,240px)!important;
     grid-template-rows:44px minmax(0,1fr) minmax(0,1fr)!important;
   }
-  html body.ux1-immersive.ux1-scale-cards #phaseSection > .row{
+  html body.ux1-immersive.ux1-scale-cards #phaseSection > .row,
+  html.online-immersive.online-native-card-scale #onlineOverlay .online-phase > .online-phase-actions {
     flex-direction:column!important;align-items:stretch!important;overflow-x:hidden!important;overflow-y:auto!important;
   }
   html body.ux1-immersive.ux1-scale-cards #phaseSection .card-action-bar,
   html body.ux1-immersive.ux1-scale-cards #phaseSection .card-action-buttons,
-  html body.ux1-immersive.ux1-scale-cards #phaseSection .card-action-extra{
+  html body.ux1-immersive.ux1-scale-cards #phaseSection .card-action-extra,
+  html.online-immersive.online-native-card-scale #onlineOverlay .online-phase .card-action-bar,
+  html.online-immersive.online-native-card-scale #onlineOverlay .online-phase .card-action-buttons,
+  html.online-immersive.online-native-card-scale #onlineOverlay .online-phase .card-action-extra {
     min-width:0!important;max-width:100%!important;flex-wrap:wrap!important;
   }
-  html body.ux1-immersive.ux1-scale-cards #fieldSection.battlefield{
+  html body.ux1-immersive.ux1-scale-cards #fieldSection.battlefield,
+  html.online-immersive.online-native-card-scale #onlineOverlay .online-battlefield.battlefield {
     grid-template-columns:clamp(72px,12vw,96px) minmax(0,1fr) minmax(0,1fr)!important;
     grid-template-rows:minmax(0,1fr) minmax(0,1fr)!important;
   }
-  html body.ux1-immersive.ux1-scale-cards #fieldSection.battlefield:has(.target-prompt) .target-prompt{
+  html body.ux1-immersive.ux1-scale-cards #fieldSection.battlefield:has(.target-prompt) .target-prompt,
+  html.online-immersive.online-native-card-scale #onlineOverlay .online-battlefield.battlefield:has(.target-prompt) .target-prompt {
     position:absolute!important;top:2px!important;left:50%!important;transform:translateX(-50%)!important;
     width:max-content!important;max-width:calc(100% - 8px)!important;grid-row:auto!important;
   }
@@ -9392,99 +9407,105 @@ html body.ux1-immersive.ux1-scale-cards #phaseSection .ux1-end button {
 /* Solo P1 : le tiroir ouvert passe devant les controles de cartes (z-index 16). */
 html body.ux1-immersive #ux1Top:has(#ux1Info[open]){z-index:20!important}
 /* Solo immersion : journal compact dans la barre haute, sans modifier la taille des cartes. */
-html body.ux1-immersive #ux1Title{flex:0 1 auto;max-width:34%;min-width:0}
+html body.ux1-immersive #ux1Title,html.online-immersive #onlineOverlay .online-fs-title{flex:0 1 auto;max-width:34%;min-width:0}
 html body.ux1-immersive #ux1Title .turn-compact{display:none!important}
-html body.ux1-immersive #ux1Journal{position:static;flex:1 1 0;min-width:72px;margin:0}
-html body.ux1-immersive #ux1Journal > summary{width:100%;min-width:0!important;min-height:44px!important;max-height:44px;display:flex!important;justify-content:flex-start!important;gap:6px;padding:4px 8px;list-style:none;overflow:hidden;font-size:12px;line-height:1.15;white-space:nowrap}
-html body.ux1-immersive #ux1Journal > summary::-webkit-details-marker{display:none}
-html body.ux1-immersive #ux1JournalLabel{flex:none;font-weight:800}
-html body.ux1-immersive #ux1JournalPreview{flex:1 1 0;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:500;opacity:.85}
-html body.ux1-immersive #ux1Journal > summary::before{content:"▸";flex:none}
-html body.ux1-immersive #ux1Journal[open] > summary::before{content:"▾"}
-html body.ux1-immersive #ux1Top:has(#ux1Journal[open]){z-index:20!important}
-html body.ux1-immersive #ux1JournalPanel{position:absolute;top:48px;left:0;width:min(620px,96%);max-height:calc(var(--ux1-useful-height,360px) - 62px);overflow:auto;background:var(--panel,#142938);color:var(--text);border:1px solid #7693a8;border-radius:8px;padding:10px;box-shadow:0 6px 24px #0008;z-index:40;overscroll-behavior:contain;box-sizing:border-box}
-html body.ux1-immersive #ux1JournalPanel .log{max-height:none!important;height:auto!important;overflow:visible!important;margin:0!important;box-shadow:none!important}
-html[data-theme-effective="light"] body.ux1-immersive #ux1JournalPanel .log{background:#f7fbfd!important;background-image:none!important;border:1px solid #d2e0e7!important;color:#4f6d7f!important}
-html[data-theme-effective="light"] body.ux1-immersive #ux1JournalPanel .log p{background:transparent!important;border-bottom-color:#d5e0e6!important;color:#4f6d7f!important}
-html[data-theme-effective="light"] body.ux1-immersive #ux1JournalPanel .log .user{color:#087f86!important}
-html[data-theme-effective="light"] body.ux1-immersive #ux1JournalPanel .log .ai{color:#a94b61!important}
-html body.ux1-immersive #ux1JournalPanel:focus-visible,html body.ux1-immersive #ux1Journal > summary:focus-visible{outline:2px solid #f5ce70!important;outline-offset:-3px!important;}
+html body.ux1-immersive #ux1Journal,html.online-immersive #onlineOverlay #onlineJournal{position:static;flex:1 1 0;min-width:72px;margin:0}
+html body.ux1-immersive #ux1Journal > summary,html.online-immersive #onlineOverlay #onlineJournal > summary{width:100%;min-width:0!important;min-height:44px!important;max-height:44px;display:flex!important;justify-content:flex-start!important;gap:6px;padding:4px 8px;list-style:none;overflow:hidden;font-size:12px;line-height:1.15;white-space:nowrap}
+html body.ux1-immersive #ux1Journal > summary::-webkit-details-marker,html.online-immersive #onlineOverlay #onlineJournal > summary::-webkit-details-marker{display:none}
+html body.ux1-immersive #ux1JournalLabel,html.online-immersive #onlineOverlay #onlineJournalLabel{flex:none;font-weight:800}
+html body.ux1-immersive #ux1JournalPreview,html.online-immersive #onlineOverlay #onlineJournalPreview{flex:1 1 0;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:500;opacity:.85}
+html body.ux1-immersive #ux1Journal > summary::before,html.online-immersive #onlineOverlay #onlineJournal > summary::before{content:"▸";flex:none}
+html body.ux1-immersive #ux1Journal[open] > summary::before,html.online-immersive #onlineOverlay #onlineJournal[open] > summary::before{content:"▾"}
+html body.ux1-immersive #ux1Top:has(#ux1Journal[open]),html.online-immersive #onlineOverlay .online-game-meta:has(#onlineJournal[open]){z-index:20!important}
+html body.ux1-immersive #ux1JournalPanel,html.online-immersive #onlineOverlay #onlineJournalPanel{position:absolute;top:48px;left:0;width:min(620px,96%);max-height:calc(var(--ux1-useful-height,360px) - 62px);overflow:auto;background:var(--panel,#142938);color:var(--text);border:1px solid #7693a8;border-radius:8px;padding:10px;box-shadow:0 6px 24px #0008;z-index:40;overscroll-behavior:contain;box-sizing:border-box}
+html body.ux1-immersive #ux1JournalPanel .log,html.online-immersive #onlineOverlay #onlineJournalPanel .online-log{max-height:none!important;height:auto!important;overflow:visible!important;margin:0!important;box-shadow:none!important}
+html[data-theme-effective="light"] body.ux1-immersive #ux1JournalPanel .log,html.online-immersive[data-theme-effective="light"] #onlineOverlay #onlineJournalPanel .online-log{background:#f7fbfd!important;background-image:none!important;border:1px solid #d2e0e7!important;color:#4f6d7f!important}
+html[data-theme-effective="light"] body.ux1-immersive #ux1JournalPanel .log p,html.online-immersive[data-theme-effective="light"] #onlineOverlay #onlineJournalPanel .online-log .online-log-entry{background:transparent!important;border-bottom-color:#d5e0e6!important;color:#4f6d7f!important}
+html[data-theme-effective="light"] body.ux1-immersive #ux1JournalPanel .log .user,html.online-immersive[data-theme-effective="light"] #onlineOverlay #onlineJournalPanel .online-log .you{color:#087f86!important}
+html[data-theme-effective="light"] body.ux1-immersive #ux1JournalPanel .log .ai,html.online-immersive[data-theme-effective="light"] #onlineOverlay #onlineJournalPanel .online-log .opp{color:#a94b61!important}
+html body.ux1-immersive #ux1JournalPanel:focus-visible,html body.ux1-immersive #ux1Journal > summary:focus-visible,html.online-immersive #onlineOverlay #onlineJournalPanel:focus-visible,html.online-immersive #onlineOverlay #onlineJournal > summary:focus-visible{outline:2px solid #f5ce70!important;outline-offset:-3px!important;}
 
 /* Information de phase principale : visible sans recouvrir les cartes ni les commandes. */
-html body.ux1-immersive #phaseSection .ux1-turn-guidance{flex:0 0 auto;min-width:0;max-width:100%;margin:2px 0!important;padding:8px!important;box-sizing:border-box;border:1px solid var(--line,#7693a8);border-radius:8px;background:var(--panel2,#142938);color:var(--text);font-size:12px;line-height:1.35;white-space:normal!important;overflow-wrap:anywhere}
-html body.ux1-immersive.ux1-a #phaseSection .ux1-turn-guidance{width:min(220px,100%)}
+html body.ux1-immersive #phaseSection .ux1-turn-guidance,html.online-immersive #onlineOverlay .online-phase .ux1-turn-guidance{flex:0 0 auto;min-width:0;max-width:100%;margin:2px 0!important;padding:8px!important;box-sizing:border-box;border:1px solid var(--line,#7693a8);border-radius:8px;background:var(--panel2,#142938);color:var(--text);font-size:12px;line-height:1.35;white-space:normal!important;overflow-wrap:anywhere}
+html body.ux1-immersive.ux1-a #phaseSection .ux1-turn-guidance,html.online-immersive #onlineOverlay .online-body.online-fs-a .online-phase .ux1-turn-guidance{width:min(220px,100%)}
 /* Messages de phase regroupés dans le pied, immédiatement au-dessus de la fin de tour. */
-html body.ux1-immersive #phaseSection .ux1-end:has(>.ux1-turn-guidance){flex-direction:column;justify-content:flex-end;align-items:stretch;gap:4px}
-html body.ux1-immersive #phaseSection .ux1-end > .ux1-turn-guidance{width:100%;margin:0!important}
-@media (min-height:561px){html body.ux1-immersive.ux1-a #game:has(#phaseSection .ux1-end > .ux1-turn-guidance){grid-template-rows:44px minmax(0,1fr) minmax(64px,.48fr) minmax(48px,auto)!important}}
+html body.ux1-immersive #phaseSection .ux1-end:has(>.ux1-turn-guidance),html.online-immersive #onlineOverlay .online-phase .ux1-end:has(>.ux1-turn-guidance){flex-direction:column;justify-content:flex-end;align-items:stretch;gap:4px}
+html body.ux1-immersive #phaseSection .ux1-end > .ux1-turn-guidance,html.online-immersive #onlineOverlay .online-phase .ux1-end > .ux1-turn-guidance{width:100%;margin:0!important}
+@media (min-height:561px){html body.ux1-immersive.ux1-a #game:has(#phaseSection .ux1-end > .ux1-turn-guidance),html.online-immersive #onlineOverlay .online-body.online-fs-a:has(.online-phase .ux1-end > .ux1-turn-guidance){grid-template-rows:44px minmax(0,1fr) minmax(64px,.48fr) minmax(48px,auto)!important}}
+html.online-immersive #onlineOverlay .online-fs-hand .hand-turn-guidance{display:none!important}
+html.online-immersive #onlineOverlay .online-phase .ux1-end{display:flex;flex:0 0 auto;min-width:0;max-width:42%;align-items:stretch;justify-content:flex-end}
+html.online-immersive #onlineOverlay .online-body.online-fs-b .online-phase .ux1-end{max-width:none}
+html.online-immersive #onlineOverlay .online-phase .ux1-end button{width:100%!important}
+@media (max-height:560px) and (orientation:landscape){html.online-immersive #onlineOverlay .online-phase .ux1-end{width:100%;max-width:none!important}}
+html.online-immersive #onlineOverlay .online-fs-drawer > .online-stats{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px!important}
 /* Journal classique : une surface plane, sans ombre ni bordure interne double. */
-html body:not(.ux1-immersive) #logSection > .glass:first-child{box-shadow:none!important;background-image:none!important;}
-html body:not(.ux1-immersive) #logSection > .glass:first-child > .journal-heading{display:block;font-size:13px;font-weight:850;letter-spacing:.04em;text-transform:uppercase;margin:0 0 7px;text-shadow:none!important;}
-html body:not(.ux1-immersive) #logSection > .glass:first-child > .log{box-shadow:none!important;background:transparent!important;background-image:none!important;border:0!important;border-top:1px solid var(--line)!important;padding:0 4px 0 0;margin:0!important;scrollbar-width:thin;}
-html body:not(.ux1-immersive) #logSection > .glass:first-child > .log p{margin:0!important;padding:7px 0!important;line-height:1.4;background:none!important;box-shadow:none!important;text-shadow:none!important;}
-html body:not(.ux1-immersive) #logSection > .glass:first-child > .log p:last-child{border-bottom:0!important;}
+html body:not(.ux1-immersive) #logSection > .glass:first-child,html:not(.online-immersive) #onlineOverlay .online-log-zone{box-shadow:none!important;background-image:none!important;}
+html body:not(.ux1-immersive) #logSection > .glass:first-child > .journal-heading,html:not(.online-immersive) #onlineOverlay .online-log-zone > .journal-heading{display:block;font-size:13px;font-weight:850;letter-spacing:.04em;text-transform:uppercase;margin:0 0 7px;text-shadow:none!important;}
+html body:not(.ux1-immersive) #logSection > .glass:first-child > .log,html:not(.online-immersive) #onlineOverlay .online-log-zone > .log{box-shadow:none!important;background:transparent!important;background-image:none!important;border:0!important;border-top:1px solid var(--line)!important;padding:0 4px 0 0;margin:0!important;scrollbar-width:thin;}
+html body:not(.ux1-immersive) #logSection > .glass:first-child > .log p,html:not(.online-immersive) #onlineOverlay .online-log-zone > .log p{margin:0!important;padding:7px 0!important;line-height:1.4;background:none!important;box-shadow:none!important;text-shadow:none!important;}
+html body:not(.ux1-immersive) #logSection > .glass:first-child > .log p:last-child,html:not(.online-immersive) #onlineOverlay .online-log-zone > .log p:last-child{border-bottom:0!important;}
 /* Journal dans Infos et outils : meme surface claire que les autres panneaux. */
-html[data-theme-effective="light"] body.ux1-immersive #ux1Drawer #logSection > .glass:first-child > .journal-heading{display:block;text-transform:uppercase;margin:0 0 7px;text-shadow:none!important;}
-html[data-theme-effective="light"] body.ux1-immersive #ux1Drawer #logSection > .glass:first-child > .log{box-shadow:none!important;background:transparent!important;background-image:none!important;border:0!important;border-top:1px solid var(--line)!important;padding:0 4px 0 0;margin:0!important;scrollbar-width:thin;}
-html[data-theme-effective="light"] body.ux1-immersive #ux1Drawer #logSection > .glass:first-child > .log p{margin:0!important;padding:7px 0!important;line-height:1.4;background:none!important;box-shadow:none!important;text-shadow:none!important;}
-html[data-theme-effective="light"] body.ux1-immersive #ux1Drawer #logSection > .glass:first-child > .log p:last-child{border-bottom:0!important;}
+html[data-theme-effective="light"] body.ux1-immersive #ux1Drawer #logSection > .glass:first-child > .journal-heading,html.online-immersive[data-theme-effective="light"] #onlineOverlay .online-fs-drawer .online-log-zone > .journal-heading{display:block;text-transform:uppercase;margin:0 0 7px;text-shadow:none!important;}
+html[data-theme-effective="light"] body.ux1-immersive #ux1Drawer #logSection > .glass:first-child > .log,html.online-immersive[data-theme-effective="light"] #onlineOverlay .online-fs-drawer .online-log-zone > .log{box-shadow:none!important;background:transparent!important;background-image:none!important;border:0!important;border-top:1px solid var(--line)!important;padding:0 4px 0 0;margin:0!important;scrollbar-width:thin;}
+html[data-theme-effective="light"] body.ux1-immersive #ux1Drawer #logSection > .glass:first-child > .log p,html.online-immersive[data-theme-effective="light"] #onlineOverlay .online-fs-drawer .online-log-zone > .log p{margin:0!important;padding:7px 0!important;line-height:1.4;background:none!important;box-shadow:none!important;text-shadow:none!important;}
+html[data-theme-effective="light"] body.ux1-immersive #ux1Drawer #logSection > .glass:first-child > .log p:last-child,html.online-immersive[data-theme-effective="light"] #onlineOverlay .online-fs-drawer .online-log-zone > .log p:last-child{border-bottom:0!important;}
 /* P1 : panneaux des bases en immersion, couleurs issues de la faction. */
 /* P1 : declinaison classique, illustrations natives conservees. */
-html body:not(.ux1-immersive) #game #fieldSection.battlefield > .base-station{
+html body:not(.ux1-immersive) #game #fieldSection.battlefield > .base-station,html:not(.online-immersive) body #onlineOverlay .online-battlefield.battlefield > .base-station{
  --base-faction-line:var(--base-faction-accent);
  background:linear-gradient(145deg,color-mix(in srgb,var(--base-faction-accent) 15%,var(--panel2)),var(--panel2))!important;
  box-sizing:border-box!important;
 }
-html body:not(.ux1-immersive) #game #fieldSection.battlefield > .base-station:not(.healing-target){
+html body:not(.ux1-immersive) #game #fieldSection.battlefield > .base-station:not(.healing-target),html:not(.online-immersive) body #onlineOverlay .online-battlefield.battlefield > .base-station:not(.healing-target){
  border:1px solid color-mix(in srgb,var(--base-faction-line) 58%,transparent)!important;
  box-shadow:inset 4px 0 0 var(--base-faction-line)!important;
 }
-html[data-theme-effective="light"] body:not(.ux1-immersive) #game #fieldSection.battlefield > .base-station{
+html[data-theme-effective="light"] body:not(.ux1-immersive) #game #fieldSection.battlefield > .base-station,html:not(.online-immersive)[data-theme-effective="light"] body #onlineOverlay .online-battlefield.battlefield > .base-station{
  --base-faction-line:color-mix(in srgb,var(--base-faction-accent) 60%,#122c40);
  background:linear-gradient(145deg,color-mix(in srgb,var(--base-faction-accent) 23%,#fff),#f6fafc)!important;
  color:#173043!important;
 }
-html body:not(.ux1-immersive) #game #fieldSection.battlefield > .base-station .base-label{color:var(--base-faction-line)!important;letter-spacing:.04em!important;line-height:1.2!important;}
-html body:not(.ux1-immersive) #game #fieldSection.battlefield > .base-station .base-info strong{font-weight:900!important;}
-html body:not(.ux1-immersive) #game #fieldSection.battlefield > .base-station .base-life{display:block;font-variant-numeric:tabular-nums;line-height:1.2!important;}
-html body:not(.ux1-immersive) #game #fieldSection.battlefield > .base-station .base-life::after{content:"";display:block;width:100%;max-width:150px;height:4px;margin:4px 0 1px;border-radius:4px;background:linear-gradient(to right,var(--base-faction-line) 0%,var(--base-faction-line) var(--base-hp),color-mix(in srgb,var(--base-faction-line) 18%,transparent) var(--base-hp),color-mix(in srgb,var(--base-faction-line) 18%,transparent) 100%);}
-html body:not(.ux1-immersive) #game #fieldSection.battlefield > .base-station .base-instruction{flex:0 1 160px!important;max-width:42%!important;min-width:0!important;align-items:center!important;text-align:center!important;}
-html body:not(.ux1-immersive) #game #fieldSection.battlefield > .base-station .ux2b-hint{white-space:normal!important;overflow-wrap:anywhere;line-height:1.2!important;margin:0 0 5px;}
-html body:not(.ux1-immersive) #game #fieldSection.battlefield > .base-station .ux2b-metrics{justify-content:center!important;gap:3px!important;}
-html body:not(.ux1-immersive) #game #fieldSection.battlefield > .base-station .ux2b-energy{margin:0!important;}
-html body:not(.ux1-immersive) #game #fieldSection.battlefield > .base-station .base-energy-pips{justify-content:center!important;margin-top:3px!important;gap:2px!important;}
-html body:not(.ux1-immersive) #game #fieldSection.battlefield > .base-station .base-energy-pips:empty{display:none!important;}
-html body:not(.ux1-immersive) #game #fieldSection.battlefield > .base-station .base-energy-pips .energy-segment{height:4px!important;max-width:12px;box-shadow:none!important;}
-html body:not(.ux1-immersive) #game #fieldSection.battlefield > .base-station.healing-target{border:2px solid var(--gold)!important;box-shadow:0 0 0 2px color-mix(in srgb,var(--gold) 35%,transparent)!important;}
-html body.ux1-immersive #game #fieldSection.battlefield > .base-station{
+html body:not(.ux1-immersive) #game #fieldSection.battlefield > .base-station .base-label,html:not(.online-immersive) body #onlineOverlay .online-battlefield.battlefield > .base-station .base-label{color:var(--base-faction-line)!important;letter-spacing:.04em!important;line-height:1.2!important;}
+html body:not(.ux1-immersive) #game #fieldSection.battlefield > .base-station .base-info strong,html:not(.online-immersive) body #onlineOverlay .online-battlefield.battlefield > .base-station .base-info strong{font-weight:900!important;}
+html body:not(.ux1-immersive) #game #fieldSection.battlefield > .base-station .base-life,html:not(.online-immersive) body #onlineOverlay .online-battlefield.battlefield > .base-station .base-life{display:block;font-variant-numeric:tabular-nums;line-height:1.2!important;}
+html body:not(.ux1-immersive) #game #fieldSection.battlefield > .base-station .base-life::after,html:not(.online-immersive) body #onlineOverlay .online-battlefield.battlefield > .base-station .base-life::after{content:"";display:block;width:100%;max-width:150px;height:4px;margin:4px 0 1px;border-radius:4px;background:linear-gradient(to right,var(--base-faction-line) 0%,var(--base-faction-line) var(--base-hp),color-mix(in srgb,var(--base-faction-line) 18%,transparent) var(--base-hp),color-mix(in srgb,var(--base-faction-line) 18%,transparent) 100%);}
+html body:not(.ux1-immersive) #game #fieldSection.battlefield > .base-station .base-instruction,html:not(.online-immersive) body #onlineOverlay .online-battlefield.battlefield > .base-station .base-instruction{flex:0 1 160px!important;max-width:42%!important;min-width:0!important;align-items:center!important;text-align:center!important;}
+html body:not(.ux1-immersive) #game #fieldSection.battlefield > .base-station .ux2b-hint,html:not(.online-immersive) body #onlineOverlay .online-battlefield.battlefield > .base-station .ux2b-hint{white-space:normal!important;overflow-wrap:anywhere;line-height:1.2!important;margin:0 0 5px;}
+html body:not(.ux1-immersive) #game #fieldSection.battlefield > .base-station .ux2b-metrics,html:not(.online-immersive) body #onlineOverlay .online-battlefield.battlefield > .base-station .ux2b-metrics{justify-content:center!important;gap:3px!important;}
+html body:not(.ux1-immersive) #game #fieldSection.battlefield > .base-station .ux2b-energy,html:not(.online-immersive) body #onlineOverlay .online-battlefield.battlefield > .base-station .ux2b-energy{margin:0!important;}
+html body:not(.ux1-immersive) #game #fieldSection.battlefield > .base-station .base-energy-pips,html:not(.online-immersive) body #onlineOverlay .online-battlefield.battlefield > .base-station .base-energy-pips{justify-content:center!important;margin-top:3px!important;gap:2px!important;}
+html body:not(.ux1-immersive) #game #fieldSection.battlefield > .base-station .base-energy-pips:empty,html:not(.online-immersive) body #onlineOverlay .online-battlefield.battlefield > .base-station .base-energy-pips:empty{display:none!important;}
+html body:not(.ux1-immersive) #game #fieldSection.battlefield > .base-station .base-energy-pips .energy-segment,html:not(.online-immersive) body #onlineOverlay .online-battlefield.battlefield > .base-station .base-energy-pips .energy-segment{height:4px!important;max-width:12px;box-shadow:none!important;}
+html body:not(.ux1-immersive) #game #fieldSection.battlefield > .base-station.healing-target,html:not(.online-immersive) body #onlineOverlay .online-battlefield.battlefield > .base-station.healing-target{border:2px solid var(--gold)!important;box-shadow:0 0 0 2px color-mix(in srgb,var(--gold) 35%,transparent)!important;}
+html body.ux1-immersive #game #fieldSection.battlefield > .base-station,html.online-immersive body #onlineOverlay .online-battlefield.battlefield > .base-station{
  --base-faction-line:var(--base-faction-accent);
  background:linear-gradient(145deg,color-mix(in srgb,var(--base-faction-accent) 15%,var(--panel2)),var(--panel2))!important;
  border-radius:9px!important; padding:3px 4px!important; box-sizing:border-box!important;
 }
-html body.ux1-immersive #game #fieldSection.battlefield > .base-station:not(.healing-target){
+html body.ux1-immersive #game #fieldSection.battlefield > .base-station:not(.healing-target),html.online-immersive body #onlineOverlay .online-battlefield.battlefield > .base-station:not(.healing-target){
  border:1px solid color-mix(in srgb,var(--base-faction-line) 58%,transparent)!important;
  box-shadow:inset 3px 0 0 var(--base-faction-line)!important;
 }
-html[data-theme-effective="light"] body.ux1-immersive #game #fieldSection.battlefield > .base-station{
+html[data-theme-effective="light"] body.ux1-immersive #game #fieldSection.battlefield > .base-station,html.online-immersive[data-theme-effective="light"] body #onlineOverlay .online-battlefield.battlefield > .base-station{
  --base-faction-line:color-mix(in srgb,var(--base-faction-accent) 60%,#122c40);
  background:linear-gradient(145deg,color-mix(in srgb,var(--base-faction-accent) 23%,#fff),#f6fafc)!important;
  color:#173043!important;
 }
-html body.ux1-immersive #game #fieldSection.battlefield > .base-station .base-info{gap:1px!important;width:100%!important;flex:0 0 auto!important;line-height:1!important;}
-html body.ux1-immersive #game #fieldSection.battlefield > .base-station .base-info .base-label{font-size:8px!important;letter-spacing:.03em!important;line-height:1.15!important;white-space:nowrap!important;color:var(--base-faction-line)!important;}
-html body.ux1-immersive #game #fieldSection.battlefield > .base-station .base-info strong{font-size:12px!important;font-weight:900!important;line-height:1.08!important;letter-spacing:.015em!important;}
-html body.ux1-immersive #game #fieldSection.battlefield > .base-station .base-life{font-size:10px!important;line-height:1.1!important;width:100%;font-variant-numeric:tabular-nums;}
-html body.ux1-immersive #game #fieldSection.battlefield > .base-station .base-life::after{content:"";display:block;width:90%;height:3px;margin:2px auto 1px;border-radius:4px;background:linear-gradient(to right,var(--base-faction-line) 0%,var(--base-faction-line) var(--base-hp),color-mix(in srgb,var(--base-faction-line) 18%,transparent) var(--base-hp),color-mix(in srgb,var(--base-faction-line) 18%,transparent) 100%);}
-html body.ux1-immersive #game #fieldSection.battlefield > .base-station .ux2b-metrics{justify-content:center!important;gap:1px 3px!important;font-size:10px!important;line-height:1.1!important;}
-html body.ux1-immersive #game #fieldSection.battlefield > .base-station .ux2b-energy{margin:0!important;}
-html body.ux1-immersive #game #fieldSection.battlefield > .base-station .base-energy-pips{margin:1px 0 0!important;gap:1px!important;justify-content:center!important;}
-html body.ux1-immersive #game #fieldSection.battlefield > .base-station .base-energy-pips .energy-segment{flex-basis:4px;max-width:8px;height:3px!important;min-width:2px;box-shadow:none!important;}
+html body.ux1-immersive #game #fieldSection.battlefield > .base-station .base-info,html.online-immersive body #onlineOverlay .online-battlefield.battlefield > .base-station .base-info{gap:1px!important;width:100%!important;flex:0 0 auto!important;line-height:1!important;}
+html body.ux1-immersive #game #fieldSection.battlefield > .base-station .base-info .base-label,html.online-immersive body #onlineOverlay .online-battlefield.battlefield > .base-station .base-info .base-label{font-size:8px!important;letter-spacing:.03em!important;line-height:1.15!important;white-space:nowrap!important;color:var(--base-faction-line)!important;}
+html body.ux1-immersive #game #fieldSection.battlefield > .base-station .base-info strong,html.online-immersive body #onlineOverlay .online-battlefield.battlefield > .base-station .base-info strong{font-size:12px!important;font-weight:900!important;line-height:1.08!important;letter-spacing:.015em!important;}
+html body.ux1-immersive #game #fieldSection.battlefield > .base-station .base-life,html.online-immersive body #onlineOverlay .online-battlefield.battlefield > .base-station .base-life{font-size:10px!important;line-height:1.1!important;width:100%;font-variant-numeric:tabular-nums;}
+html body.ux1-immersive #game #fieldSection.battlefield > .base-station .base-life::after,html.online-immersive body #onlineOverlay .online-battlefield.battlefield > .base-station .base-life::after{content:"";display:block;width:90%;height:3px;margin:2px auto 1px;border-radius:4px;background:linear-gradient(to right,var(--base-faction-line) 0%,var(--base-faction-line) var(--base-hp),color-mix(in srgb,var(--base-faction-line) 18%,transparent) var(--base-hp),color-mix(in srgb,var(--base-faction-line) 18%,transparent) 100%);}
+html body.ux1-immersive #game #fieldSection.battlefield > .base-station .ux2b-metrics,html.online-immersive body #onlineOverlay .online-battlefield.battlefield > .base-station .ux2b-metrics{justify-content:center!important;gap:1px 3px!important;font-size:10px!important;line-height:1.1!important;}
+html body.ux1-immersive #game #fieldSection.battlefield > .base-station .ux2b-energy,html.online-immersive body #onlineOverlay .online-battlefield.battlefield > .base-station .ux2b-energy{margin:0!important;}
+html body.ux1-immersive #game #fieldSection.battlefield > .base-station .base-energy-pips,html.online-immersive body #onlineOverlay .online-battlefield.battlefield > .base-station .base-energy-pips{margin:1px 0 0!important;gap:1px!important;justify-content:center!important;}
+html body.ux1-immersive #game #fieldSection.battlefield > .base-station .base-energy-pips .energy-segment,html.online-immersive body #onlineOverlay .online-battlefield.battlefield > .base-station .base-energy-pips .energy-segment{flex-basis:4px;max-width:8px;height:3px!important;min-width:2px;box-shadow:none!important;}
 @media(max-height:345px){
- html body.ux1-immersive #game #fieldSection.battlefield > .base-station{padding:1px 3px!important;}
- html body.ux1-immersive #game #fieldSection.battlefield > .base-station .base-info{gap:0!important;}
- html body.ux1-immersive #game #fieldSection.battlefield > .base-station .base-info strong{font-size:10px!important;}
- html body.ux1-immersive #game #fieldSection.battlefield > .base-station .base-life,html body.ux1-immersive #game #fieldSection.battlefield > .base-station .ux2b-metrics{font-size:9px!important;}
- html body.ux1-immersive #game #fieldSection.battlefield > .base-station .base-life::after{height:2px;margin:1px auto;}
+ html body.ux1-immersive #game #fieldSection.battlefield > .base-station,html.online-immersive body #onlineOverlay .online-battlefield.battlefield > .base-station{padding:1px 3px!important;}
+ html body.ux1-immersive #game #fieldSection.battlefield > .base-station .base-info,html.online-immersive body #onlineOverlay .online-battlefield.battlefield > .base-station .base-info{gap:0!important;}
+ html body.ux1-immersive #game #fieldSection.battlefield > .base-station .base-info strong,html.online-immersive body #onlineOverlay .online-battlefield.battlefield > .base-station .base-info strong{font-size:10px!important;}
+ html body.ux1-immersive #game #fieldSection.battlefield > .base-station .base-life,html body.ux1-immersive #game #fieldSection.battlefield > .base-station .ux2b-metrics,html.online-immersive body #onlineOverlay .online-battlefield.battlefield > .base-station .base-life,html.online-immersive body #onlineOverlay .online-battlefield.battlefield > .base-station .ux2b-metrics{font-size:9px!important;}
+ html body.ux1-immersive #game #fieldSection.battlefield > .base-station .base-life::after,html.online-immersive body #onlineOverlay .online-battlefield.battlefield > .base-station .base-life::after{height:2px;margin:1px auto;}
 }
 
 </style><style id="v18-readable-faction-labels">
@@ -11800,7 +11821,7 @@ function alignCardOverlayControls(){
  document.querySelectorAll('.hand-slot').forEach(slot=>{
   const separate=slot.closest('#game')&&ux1cAbilities(slot);
   const box=slot.getBoundingClientRect();
-  const scaled=slot.closest('#game')&&document.body.classList.contains('ux1-scale-cards');
+  const scaled=(slot.closest('#game')&&document.body.classList.contains('ux1-scale-cards'))||(slot.closest('#onlineOverlay')&&document.documentElement.classList.contains('online-native-card-scale'));
   const scale=scaled?(Number(slot.style.getPropertyValue('--ux1-card-scale'))||1):1;
   const align=(control,marker)=>{
    if(!control||!marker)return;
@@ -11866,8 +11887,8 @@ function cardEffectText(c){
  return txt || original;
 }
 
-function handDisplayEntries(){if(!game)return [];const entries=game.p.hand.map((id,index)=>({id,index,c:C[id]}));const mode=uiPrefs.handSort||'arrival';if(mode==='cost')entries.sort((a,b)=>a.c.cost-b.c.cost||a.c.name.localeCompare(b.c.name,'fr'));else if(mode==='type')entries.sort((a,b)=>a.c.kind.localeCompare(b.c.kind)||a.c.cost-b.c.cost||a.c.name.localeCompare(b.c.name,'fr'));else if(mode==='name')entries.sort((a,b)=>a.c.name.localeCompare(b.c.name,'fr'));return entries}
-function handSortControls(){const mode=uiPrefs.handSort||'arrival';return `<div class="hand-controls" role="group" aria-label="Trier temporairement la main"><span class="tiny">Trier les cartes de la main :</span><button class="btn sm ${mode==='arrival'?'active':''}" data-act="handsort" aria-pressed="${mode==='arrival'}" data-value="arrival">Arrivée</button><button class="btn sm ${mode==='cost'?'active':''}" data-act="handsort" aria-pressed="${mode==='cost'}" data-value="cost">Coût</button><button class="btn sm ${mode==='type'?'active':''}" data-act="handsort" aria-pressed="${mode==='type'}" data-value="type">Type</button><button class="btn sm ${mode==='name'?'active':''}" data-act="handsort" aria-pressed="${mode==='name'}" data-value="name">Nom</button></div>`}
+function handDisplayEntries(){if(!game)return [];return BATTLE_VIEW.sortHand(game.p.hand.map((id,index)=>({id,index,c:C[id]})),BATTLE_VIEW.getHandSort())}
+function handSortControls(){return BATTLE_VIEW.handSortControls(BATTLE_VIEW.getHandSort())}
 
 /* Lot 2A — presentation helpers, no game state mutation. */
 function cardIsUnit(c){return c.kind==='unit'||c.kind==='token'}
@@ -11875,7 +11896,7 @@ function cardKindLabel(c){return c.kind==='token'?'Unité auxiliaire':c.kind==='
 function cardTypeLine(c){return cardIsUnit(c)?cardKindLabel(c).toUpperCase()+' · '+(c.branch||'Militaire'):c.kind==='module'?'INSTALLATION':isInstant(c)?'⚡ TECHNOLOGIE INSTANTANÉE':'TECHNOLOGIE'}
 function cardReadSummary(c){return c.id==='t8'?'Résumé : Défense seulement · jusqu’à 3 dégâts directs prévenus':cardIsUnit(c)?cardEffectText(c):c.text}
 function cardAvailabilityLabel(isExp,isInert){return isExp?'Énergie insuffisante':isInert?'Indisponible pendant cette fenêtre Technologie':'Sélection possible'}
-function cardHand(id,i){const c=C[id],isOn=(game?.phase==='reaction'?i===ui.pick:multiSelection().includes(i)),isExp=game&&avail(game.p)<c.cost,isInert=game?.phase==='reaction'&&(!isInstant(c)||(c.effect==='shield'&&!legalTech('p',c,null))),isDisabled=isExp||isInert;return `<div class="hand-slot"><button data-card-kind="${c.kind}" data-faction="${c.f}" class="card ${isOn?'selected':''} ${isDisabled?'art-muted':''}${isExp?' card-energy-unavailable':''}" data-act="hand" data-i="${i}" aria-pressed="${isOn}" ${isDisabled?'disabled aria-disabled="true"':''} title="${escape(c.text)}" aria-label="${escape(c.name+', '+cardTypeLine(c)+', coût '+c.cost+' énergie'+(cardIsUnit(c)?', '+c.atk+' attaque, '+c.hp+' points de vie':'')+', '+cardAvailabilityLabel(isExp,isInert))}"><div class="art">${artwork(c)||art(c)}</div><div class="cost" title="Coût en énergie électrique">⚡ ${c.cost}</div><div class="ct"><div class="title-row"><strong>${escape(c.name)}</strong><span class="card-info-placeholder" aria-hidden="true"></span></div><em>${escape(cardTypeLine(c))}</em><p>${escape(cardReadSummary(c))}</p>${cardIsUnit(c)?abilityBadges(c):''}<div class="foot"><span>${cardIsUnit(c)?`⚔ ${c.atk} · ♥ ${c.hp}`:'⚡'+c.cost}</span><span>${cardIsUnit(c)?'◈'+(c.ability?c.ability.split(',').length:''):c.kind==='module'?'⬡':'⚡'}</span></div></div></button><button type="button" class="card-info-control" data-faction="${c.f}" data-act="inspecthand" data-i="${i}" aria-label="Informations sur ${escape(c.name)}" title="Informations">ⓘ</button>${cardAbilityControls(c)}</div>`}
+function cardHand(id,i){const c=C[id],isOn=(game?.phase==='reaction'?i===ui.pick:multiSelection().includes(i)),isExp=game&&avail(game.p)<c.cost,isInert=game?.phase==='reaction'&&(!isInstant(c)||(c.effect==='shield'&&!legalTech('p',c,null))),isDisabled=isExp||isInert;return `<div class="hand-slot"><button data-card-kind="${c.kind}" data-faction="${c.f}" class="card ${isOn?'selected':''} ${isDisabled?'art-muted':''}${isExp?' card-energy-unavailable':''}" data-act="hand" data-i="${i}" aria-pressed="${isOn}" ${isDisabled?'disabled aria-disabled="true"':''} title="${escape(c.text)}" aria-label="${escape(c.name+', '+cardTypeLine(c)+', coût '+c.cost+' énergie'+(cardIsUnit(c)?', '+c.atk+' attaque, '+c.hp+' points de vie':'')+', '+cardAvailabilityLabel(isExp,isInert))}">${BATTLE_VIEW.cardFace({art:artwork(c)||art(c),cost:`<div class="cost" title="Coût en énergie électrique">⚡ ${c.cost}</div>`,name:escape(c.name),type:escape(cardTypeLine(c)),description:escape(cardReadSummary(c)),badges:cardIsUnit(c)?abilityBadges(c):'',left:cardIsUnit(c)?`⚔ ${c.atk} · ♥ ${c.hp}`:'⚡'+c.cost,right:cardIsUnit(c)?'◈'+(c.ability?c.ability.split(',').length:''):c.kind==='module'?'⬡':'⚡'})}</button><button type="button" class="card-info-control" data-faction="${c.f}" data-act="inspecthand" data-i="${i}" aria-label="Informations sur ${escape(c.name)}" title="Informations">ⓘ</button>${cardAbilityControls(c)}</div>`}
 
 function activeTargetCard(){if(!game||ui.pick===null||ui.cardReady!==true||!['main1','main2','reaction'].includes(game.phase))return null;const c=C[game.p.hand[ui.pick]];return c?.kind==='tech'?c:null}
 function targetingMode(){const c=activeTargetCard();return !!(c&&['strike','ping','boost','heal'].includes(c.effect))}
@@ -11894,14 +11915,7 @@ function uCard(u,w){
  const status=attack?'⚔ ATQ':assigned?'◆ BLOC':att?'⚠ ATQ':u.exhaust?'⌛ ENG.':arrivalLocked?'⌛ ARR.':'';
  const hp=Math.max(0,u.hp-u.dmg),power=atk(u,side(w));
  return `<div class="hand-slot terrain-slot"><button type="button" data-act="unit" data-team="${w}" data-uid="${u.uid}" data-card-kind="${c.kind}" data-faction="${c.f}" class="card smallcard terrain-card ${attack||selected||assigned||(ui.unitPick&&ui.unitPick.team===w&&ui.unitPick.uid===u.uid)?'marked':''} ${legalAttack?'attack-ready':(legalDef||legalAtt?'target':'')} ${techTarget?'tech-target-valid':''} ${u.exhaust?'tapped':''} ${arrivalLocked?'arrival-locked':''}" title="${escape(c.name+'·'+c.text)}" aria-label="${escape(c.name+', '+cardTypeLine(c)+', '+(w==='p'?'alliée':'adverse')+', coût '+c.cost+' énergie, '+power+' attaque, '+hp+' points de vie sur '+u.hp+(status?', '+(attack?'Attaquant sélectionné':assigned?'Bloqueur attribué':att?'Attaquant déclaré':u.exhaust?'Engagée':'Arrivée ce tour, attaque indisponible'):legalAttack?', Prête à attaquer':''))}">
- <div class="art">${artwork(c)||art(c)}</div>
- <span class="cost" title="Coût de la carte en énergie">⚡ ${c.cost}</span>
- ${status?`<span class="unit-status" aria-hidden="true">${status}</span>`:''}
- <div class="ct"><div class="title-row"><strong>${escape(c.name)}</strong><span class="card-info-placeholder" aria-hidden="true"></span></div><em>${escape(cardTypeLine(c))}</em>
- <p>${escape(cardEffectText(c))}</p>
- ${abilityBadges(c)}
- <div class="foot"><span>⚔ ${power} · ♥ ${hp}/${u.hp}</span><span>◈ ${c.ability?c.ability.split(',').length:''}</span></div>
- </div></button><button type="button" class="card-info-control" data-faction="${c.f}" data-act="inspectterrain" data-team="${w}" data-uid="${u.uid}" aria-label="Informations sur ${escape(c.name)}" title="Informations">ⓘ</button>${cardAbilityControls(c)}</div>`;
+ ${BATTLE_VIEW.cardFace({art:artwork(c)||art(c),cost:`<span class="cost" title="Coût de la carte en énergie">⚡ ${c.cost}</span>`,status:status?`<span class="unit-status" aria-hidden="true">${status}</span>`:'',name:escape(c.name),type:escape(cardTypeLine(c)),description:escape(cardEffectText(c)),badges:abilityBadges(c),left:`⚔ ${power} · ♥ ${hp}/${u.hp}`,right:`◈ ${c.ability?c.ability.split(',').length:''}`})}</button><button type="button" class="card-info-control" data-faction="${c.f}" data-act="inspectterrain" data-team="${w}" data-uid="${u.uid}" aria-label="Informations sur ${escape(c.name)}" title="Informations">ⓘ</button>${cardAbilityControls(c)}</div>`;
 }
 function stationArt(fid){const media=embeddedMediaNode('base',fid);if(media){const url=media.dataset.src||('data:image/webp;base64,'+media.textContent.trim());return '<img class="base-photo" alt="Base futuriste'+escape(FA[fid].short)+'" src="'+url+'" loading="lazy" decoding="async">'}const f=FA[fid];const c=f.color;const main=fid==='helios'
  ? `<path d="M20 84 27 50 63 32 83 17 101 32 137 50 143 84Z" fill="#193648" stroke="${c}" stroke-width="3"/><path d="M36 84V61L62 46H102L128 61V84" fill="#324b60" stroke="${c}" stroke-width="2"/><path d="M74 17V2M83 19 101 6" stroke="${c}" stroke-width="4"/><rect x="67" y="58" width="28" height="26" fill="#7dcedb" opacity=".65"/>`
@@ -11914,7 +11928,7 @@ function stationArt(fid){const media=embeddedMediaNode('base',fid);if(media){con
 /* V6-UX1 2B — projection UI en lecture seule ; aucun état métier ni préférence sauvegardée. */
 let ux2bEnergyOpen=false;
 function ux2bHealLegal(){const c=ui.pick!==null?C[game.p.hand[ui.pick]]:null;return !!(ui.cardReady===true&&['main1','main2','reaction'].includes(game.phase)&&c?.effect==='heal'&&c.cost<=avail(game.p)&&legalTech('p',c,{team:'p',base:true}));}
-function ux2bBaseMetrics(x,w){const who=w==='p'?'du joueur':'du Robot',n=avail(x),m=goldCapacity(x),s=x.shield||0;const pips=`<span class="energy-segments base-energy-pips" aria-hidden="true">${energyPipsHTML(x,w,Number.POSITIVE_INFINITY)}</span>`;return `<span class="ux2b-metrics">${s>0?`<span class="ux2b-shield" aria-label="Bouclier actif ${who} : ${s}">🛡 +${s}</span>`:''}<span class="ux2b-energy" aria-label="Énergie ${who} : ${n} disponibles, capacité permanente ${m}">⚡ ${n}/${m}</span>${pips}</span>`;}
+function ux2bBaseMetrics(x,w){return BATTLE_VIEW.baseMetrics({balance:avail(x),cap:goldCapacity(x),shield:x.shield||0,bonus:energyPipBonus(x,w),who:w==='p'?'du joueur':'du Robot'})}
 function ux2bPhase(){const p=game.phase,r=game.reaction||{};if(p==='main1')return ['Vous','Phase principale I',''];if(p==='main2')return ['Vous','Phase principale II',''];if(p==='select_attack')return ['Vous','Déclaration des attaquants',''];if(p==='block')return ['Robot','Déclaration des bloqueurs','Vous défendez'];if(p==='ai')return ['Robot',game.aiStage==='pre'?'Avant combat':game.aiStage==='post'?'Après combat':'Robot en cours',''];if(p==='reaction'){const suffix=r.after==='player_main'?(r.phase==='main2'?'principale II':r.phase==='main1'?'principale I':''):r.after==='player_attack'?'votre assaut':r.after==='ai_spell'?'technologie adverse':r.after==='ai_combat'?'assaut adverse':'';const camp=['player_main','player_attack'].includes(r.after)?'Vous':['ai_spell','ai_combat'].includes(r.after)?'Robot':'';return [camp,'Fenêtre Technologie'+(suffix?' · '+suffix:''),game.stack?.length?'À vous de valider les effets ou d’activer une technologie si possible':'À vous d’activer une technologie ou de passer'];}return ['',p==='finished'?'Fin de partie':'Phase en cours',''];}
 function ux2bPhaseTitle(){const [camp,phase,actor]=ux2bPhase();const prefix=`TOUR ${game.turn}${camp?' · '+camp.toUpperCase():''}`;const short=game.phase==='reaction'?'Technologie · À vous':game.phase==='block'?'Bloqueurs · Vous défendez':game.phase==='select_attack'?'Choix des attaquants':phase;return `<span class="ux2b-phase-full">${prefix} · ${escape(phase)}${actor?` <span class="ux2b-actor">— ${escape(actor)}</span>`:''}</span><span class="ux2b-phase-short" title="${escape(prefix+' · '+phase+(actor?' — '+actor:''))}"><span>${prefix}</span><span>${escape(short)}</span></span>`;}
 function ux2bReadyContext(w){return w==='p'?['main1','select_attack'].includes(game.phase):game.phase==='ai'&&game.aiStage==='pre';}
@@ -11926,8 +11940,126 @@ function ux2bModuleDetails(){return `<section class="glass ux2b-module-details">
 function ux2bForceEnergy(){return !!(fieldTraining||fieldTechnologyTraining);}
 function ux2bSyncEnergy(){const b=$('ux2bEnergyToggle'),panel=$('energySection');if(!b||!panel)return;const forced=ux2bForceEnergy(),open=forced||ux2bEnergyOpen;b.disabled=forced;b.setAttribute('aria-expanded',String(open));b.textContent='Détails de l’énergie'+(forced?' · tutoriel':'');if(!open&&panel.contains(document.activeElement))b.focus({preventScroll:true});panel.hidden=!open;}
 function ux2bBindEnergy(restoreFocus,helpOpen){const b=$('ux2bEnergyToggle');if(!b)return;ux2bSyncEnergy();b.addEventListener('click',()=>{if(ux2bForceEnergy())return;ux2bEnergyOpen=!ux2bEnergyOpen;ux2bSyncEnergy();});const help=$('energySection')?.querySelector('.energy-help');if(help)help.open=helpOpen;if(restoreFocus&&$('modal').classList.contains('hidden')){const dest=restoreFocus==='help'&&!$('energySection').hidden?help?.querySelector('summary'):b;if(ux1cUsable(dest))dest.focus({preventScroll:true});}}
-function baseStation(x,w){const friendly=w==='p',f=FA[x.fid];const selected=!!(friendly&&ui.pick!==null&&ui.cardReady===true&&['main1','main2','reaction'].includes(game.phase)&&C[game.p.hand[ui.pick]]?.effect==='heal');const heal=friendly&&ux2bHealLegal();const health=Math.max(0,Math.min(20,x.hp));const hint=selected?(heal?'Touchez pour réparer jusqu’à +4 PV':health===20?'Base intacte — 20/20 PV':'Soin indisponible'):(friendly?'Cible de Nano-réparation':'Objectif: réduire à 0 PV');const tag=friendly?'button':'div';const metrics=ux2bBaseMetrics(x,w);const label=`Base alliée ${f.short}, ${health} points de vie sur 20. Énergie ${avail(x)} disponibles, capacité permanente ${goldCapacity(x)}.${x.shield>0?' Bouclier actif : '+x.shield+'.':''} ${heal?'Touchez pour la réparer avec Nano-réparation.':selected?'Soin indisponible.':'Nano-réparation : base alliée.'}`;return `<${tag} ${friendly?'type="button" data-act="base"':''} class="base-station ${friendly?'friendly':''} ${heal?'healing-target':''}" style="-base-accent:${f.color};-base-bg:${f.dark};--base-faction-accent:${f.color};--base-hp:${health*5}%" ${friendly?'aria-label="'+escape(label)+'"':''}><span class="base-art">${stationArt(x.fid)}</span><span class="base-info"><span class="base-label">${friendly?'VOTRE BASE':'BASE ADVERSE'}</span><strong>${escape(f.short)}</strong><span class="base-life">♥ ${health} / 20 PV</span><span class="ux2b-compact-metrics">${metrics}</span></span><span class="base-instruction"><span class="ux2b-hint">${hint}</span>${metrics}</span></${tag}>` }
-function unitField(x,w){return `<section class="belt"><div class="belt-title"><span title="Terrain sans emplacements fixes">${w==='a'?'UNITÉS ENNEMIES':'VOS UNITÉS'} · ${x.units.length}</span>${ux2bCounts(x,w)}</div><div class="scroll-shell"><span class="scroll-indicator left hidden" data-scroll-indicator="left" aria-hidden="true">‹</span><div class="creatures" data-scrollbelt="${w}">${x.units.length?x.units.map(u=>uCard(u,w)).join(''):`<div class="empty">Aucune unité déployée · la zone grandit avec votre armée</div>`}</div><span class="scroll-indicator right hidden" data-scroll-indicator="right" aria-hidden="true">›</span></div><div class="board-icons">${ux2bModulePills(x)}</div></section>`}
+/* BATTLE_VIEW : structure commune, sans accès aux règles ni au transport.
+   Les adaptateurs solo/en ligne fournissent uniquement les contenus et attributs déjà autorisés. */
+const BATTLE_VIEW=Object.freeze({
+ energyPips(balance,cap,bonus,max=18){const visibleCap=Math.max(0,Math.min(cap,max));return Array.from({length:visibleCap},(_,i)=>'<span class="energy-segment '+(i<Math.min(balance,cap)?'on':'')+'" aria-hidden="true"></span>').join('')+(bonus&&balance>cap?'<span class="energy-segment temp" aria-hidden="true"></span>':'')},
+ baseMetrics({balance,cap,shield=0,bonus=false,who}){return '<span class="ux2b-metrics">'+(shield>0?'<span class="ux2b-shield" aria-label="Bouclier actif '+escape(who)+' : '+shield+'">🛡 +'+shield+'</span>':'')+'<span class="ux2b-energy" aria-label="Énergie '+escape(who)+' : '+balance+' disponibles, capacité permanente '+cap+'">⚡ '+balance+'/'+cap+'</span><span class="energy-segments base-energy-pips" aria-hidden="true">'+this.energyPips(balance,cap,bonus,Number.POSITIVE_INFINITY)+'</span></span>'},
+ journalRows(rows,online=false){
+  return rows.map(({actor,text,side})=>'<p class="'+(online?'online-log-entry '+(side==='user'?'you ':side==='ai'?'opp ':''):'')+(side||'')+'"><strong>'+escape(actor)+' :</strong> '+escape(text)+'</p>').join('');
+ },
+ mainGuidance:'Posez une unité ou une installation, ou activez une technologie selon votre énergie disponible.',
+ attackGuidance(ready){return ready?'Sélectionnez une ou plusieurs unités prêtes à attaquer.':'Aucune unité n’est prête à attaquer.'},
+ attackValidationLabel(count){return count?'Valider le(s) attaquant(s)':'Valider sans unité(s)'},
+ phaseGuidance(phase,ready){return phase==='select_attack'?this.attackGuidance(ready):['main1','main2'].includes(phase)?this.mainGuidance:''},
+ commandFooter(endButton,hintText){
+  const end=document.createElement('div');end.className='ux1-end';
+  if(endButton)end.append(endButton);
+  if(hintText){const hint=document.createElement('p');hint.className='ux1-turn-guidance';hint.setAttribute('role','note');hint.textContent=hintText;end.prepend(hint);}
+  return end;
+ },
+ layoutModes({w,h,viewportHeight,active}){
+  if(!active||w<=h||w<320||h<180)return [];
+  return viewportHeight<=560?['b']:(w>=800?['b','a']:['a','b']);
+ },
+ measureCards(root){
+  return [...root.querySelectorAll('.hand-slot')].map(slot=>{const card=slot.querySelector(':scope > button.card');return {slot,w:card?.offsetWidth||slot.offsetWidth,h:card?.offsetHeight||slot.offsetHeight}}).filter(x=>x.w>0&&x.h>0);
+ },
+ setupScale(sizes){
+  for(const {slot,w,h} of sizes){slot.style.setProperty('--ux1-base-w',w+'px');slot.style.setProperty('--ux1-base-h',h+'px');slot.style.setProperty('--ux1-scaled-w',w+'px');slot.style.setProperty('--ux1-scaled-h',h+'px');slot.style.setProperty('--ux1-card-scale','1')}
+ },
+ scaleFactor(w,h,width,height){return Math.min(1,Math.max(1,height)/h,Math.max(1,width)/w)},
+ fitCards(sizes,scrollerSelector){
+  for(const {slot,w,h} of sizes){
+   const sc=slot.closest(scrollerSelector);if(!sc)continue;
+   const c=getComputedStyle(sc);
+   const height=sc.clientHeight-parseFloat(c.paddingTop||0)-parseFloat(c.paddingBottom||0)-2;
+   const width=sc.clientWidth-parseFloat(c.paddingLeft||0)-parseFloat(c.paddingRight||0)-2;
+   const scale=this.scaleFactor(w,h,width,height);
+   slot.style.setProperty('--ux1-card-scale',String(scale));
+   slot.style.setProperty('--ux1-scaled-w',(w*scale)+'px');slot.style.setProperty('--ux1-scaled-h',(h*scale)+'px');
+  }
+ },
+ geometryOK({root,field,hand,phase,row,endButton}){
+  if(!root||!field||!hand||!phase)return false;
+  const r=root.getBoundingClientRect(),inside=e=>{const b=e.getBoundingClientRect();return b.width>0&&b.height>0&&b.left>=r.left-2&&b.right<=r.right+2&&b.top>=r.top-2&&b.bottom<=r.bottom+2};
+  if(![field,hand,phase,...field.querySelectorAll('.creatures'),...field.querySelectorAll('.base-station')].every(inside))return false;
+  for(const sc of [...field.querySelectorAll('.creatures'),hand]){
+   const sr=sc.getBoundingClientRect();
+   for(const slot of sc.querySelectorAll('.hand-slot')){
+    const act=slot.querySelector(':scope > .card');if(!act)continue;
+    const b=act.getBoundingClientRect();
+    if(b.width<=0||b.height<=0||b.top<sr.top-3||b.bottom>sr.bottom+3)return false;
+   }
+  }
+  if(endButton&&!inside(endButton))return false;
+  if(row){const rr=row.getBoundingClientRect();for(const btn of row.querySelectorAll('button')){
+   if(!btn.getClientRects().length)continue;const b=btn.getBoundingClientRect();
+   if(b.width<43.9||b.height<43.9||b.width>rr.width+2)return false;
+  }}
+  return true;
+ },
+ journalControl({prefix,info,previewText,source,open=false,drawerOpen=false,canEscape=()=>true,summaryId=''}){
+  const journal=document.createElement('details');journal.id=prefix;
+  const summary=document.createElement('summary');summary.className='btn';if(summaryId)summary.id=summaryId;summary.setAttribute('aria-label','Agrandir ou réduire le journal');
+  const label=document.createElement('span');label.id=prefix+'Label';label.textContent='Journal';
+  const preview=document.createElement('span');preview.id=prefix+'Preview';preview.textContent=previewText||'Aucun événement';preview.setAttribute('aria-hidden','true');
+  summary.append(label,preview);
+  const panel=document.createElement('div');panel.id=prefix+'Panel';panel.setAttribute('role','region');panel.setAttribute('aria-label','Journal de bataille');panel.tabIndex=0;
+  if(source)panel.append(source.cloneNode(true));else{const empty=document.createElement('p');empty.textContent='Aucun événement';panel.append(empty);}
+  journal.append(summary,panel);journal.open=!drawerOpen&&!!open;
+  journal.addEventListener('toggle',()=>{if(journal.open)info.open=false;else if(panel.contains(document.activeElement))summary.focus({preventScroll:true});});
+  info.addEventListener('toggle',()=>{if(info.open)journal.open=false;});
+  journal.addEventListener('keydown',e=>{if(e.key==='Escape'&&journal.open&&canEscape()){e.preventDefault();e.stopPropagation();journal.open=false;summary.focus({preventScroll:true});}});
+  return journal;
+ },
+ journalWidth(top,phase){
+  if(!top||!phase)return null;
+  const r=top.getBoundingClientRect(),width=phase.getBoundingClientRect().left-r.left;
+  return width>0&&width<r.width?width:null;
+ },
+ alignJournal(top,phase,panel){
+  if(!panel)return;
+  const width=this.journalWidth(top,phase);panel.style.width=width===null?'':width+'px';
+ },
+ cardFace({art,cost,status='',name,type,description,badges='',left,right}){
+  return '<div class="art">'+art+'</div>'+cost+status+'<div class="ct"><div class="title-row"><strong>'+name+'</strong><span class="card-info-placeholder" aria-hidden="true"></span></div><em>'+type+'</em><p>'+description+'</p>'+badges+'<div class="foot"><span>'+left+'</span><span>'+right+'</span></div></div>';
+ },
+ baseFace({art,label,name,life,metrics,hint,instructionMetrics=''}){
+  return '<span class="base-art">'+art+'</span><span class="base-info"><span class="base-label">'+label+'</span><strong>'+name+'</strong><span class="base-life">'+life+'</span><span class="ux2b-compact-metrics">'+metrics+'</span></span><span class="base-instruction"><span class="ux2b-hint">'+hint+'</span>'+instructionMetrics+'</span>';
+ },
+ handSortOptions:Object.freeze([Object.freeze(['arrival','Arrivée']),Object.freeze(['cost','Coût']),Object.freeze(['type','Type']),Object.freeze(['name','Nom'])]),
+ sortHand(entries,mode){
+  const copy=entries.slice();
+  if(mode==='cost')copy.sort((a,b)=>a.c.cost-b.c.cost||a.c.name.localeCompare(b.c.name,'fr'));
+  else if(mode==='type')copy.sort((a,b)=>a.c.kind.localeCompare(b.c.kind)||a.c.cost-b.c.cost||a.c.name.localeCompare(b.c.name,'fr'));
+  else if(mode==='name')copy.sort((a,b)=>a.c.name.localeCompare(b.c.name,'fr'));
+  return copy;
+ },
+ handSortControls(mode,online=false){
+  const action=online?'data-online-action':'data-act';
+  return '<div class="hand-controls" role="group" aria-label="Trier temporairement la main"><span class="tiny">Trier les cartes de la main :</span>'+this.handSortOptions.map(([value,label])=>'<button class="btn sm '+(mode===value?'active':'')+'" '+action+'="handsort" aria-pressed="'+(mode===value)+'" data-value="'+value+'">'+label+'</button>').join('')+'</div>';
+ },
+ getHandSort(){return uiPrefs.handSort||'arrival'},
+ setHandSort(mode){if(!this.handSortOptions.some(([value])=>value===mode))return false;uiPrefs.handSort=mode;saveUiPrefs();return true},
+ field({attrs='',before='',opponentBase,opponentBelt,center,playerBelt,playerBase}){
+  return '<div'+attrs+'>'+before+opponentBase+opponentBelt+center+playerBelt+playerBase+'</div>';
+ },
+ belt({attrs='',title,counts,scrollAttrs='',left='',cards,right='',tail=''}){
+  return '<section'+attrs+'><div class="belt-title">'+title+counts+'</div><div class="scroll-shell">'+left+'<div'+scrollAttrs+'>'+cards+'</div>'+right+'</div>'+tail+'</section>';
+ },
+ immersiveNodes({titleAttrs={},drawerAttrs={},detailsAttrs={},handAttrs={},handTag='div',titleLabel,titleNodes=[],handTitle,hand}){
+  const element=(tag,attrs)=>{const el=document.createElement(tag);for(const [key,value] of Object.entries(attrs))el.setAttribute(key,value);return el};
+  const title=element('div',{...titleAttrs,role:'region','aria-label':titleLabel});title.append(...titleNodes.filter(Boolean));
+  const details=element('details',detailsAttrs),summary=element('summary',{class:'btn'}),drawer=element('div',drawerAttrs);
+  summary.textContent='Infos et outils';details.append(summary,drawer);
+  const handWrap=element(handTag,handAttrs);if(handTitle)handWrap.append(handTitle);if(hand)handWrap.append(hand);
+  return {title,details,summary,drawer,handWrap};
+ }
+});
+/* END BATTLE_VIEW */
+function baseStation(x,w){const friendly=w==='p',f=FA[x.fid];const selected=!!(friendly&&ui.pick!==null&&ui.cardReady===true&&['main1','main2','reaction'].includes(game.phase)&&C[game.p.hand[ui.pick]]?.effect==='heal');const heal=friendly&&ux2bHealLegal();const health=Math.max(0,Math.min(20,x.hp));const hint=selected?(heal?'Touchez pour réparer jusqu’à +4 PV':health===20?'Base intacte — 20/20 PV':'Soin indisponible'):(friendly?'Cible de Nano-réparation':'Objectif: réduire à 0 PV');const tag=friendly?'button':'div';const metrics=ux2bBaseMetrics(x,w);const label=`Base alliée ${f.short}, ${health} points de vie sur 20. Énergie ${avail(x)} disponibles, capacité permanente ${goldCapacity(x)}.${x.shield>0?' Bouclier actif : '+x.shield+'.':''} ${heal?'Touchez pour la réparer avec Nano-réparation.':selected?'Soin indisponible.':'Nano-réparation : base alliée.'}`;return `<${tag} ${friendly?'type="button" data-act="base"':''} class="base-station ${friendly?'friendly':''} ${heal?'healing-target':''}" style="-base-accent:${f.color};-base-bg:${f.dark};--base-faction-accent:${f.color};--base-hp:${health*5}%" ${friendly?'aria-label="'+escape(label)+'"':''}>${BATTLE_VIEW.baseFace({art:stationArt(x.fid),label:friendly?'VOTRE BASE':'BASE ADVERSE',name:escape(f.short),life:`♥ ${health} / 20 PV`,metrics,hint,instructionMetrics:metrics})}</${tag}>` }
+function unitField(x,w){return BATTLE_VIEW.belt({attrs:' class="belt"',title:`<span title="Terrain sans emplacements fixes">${w==='a'?'UNITÉS ENNEMIES':'VOS UNITÉS'} · ${x.units.length}</span>`,counts:ux2bCounts(x,w),scrollAttrs:` class="creatures" data-scrollbelt="${w}"`,left:`<span class="scroll-indicator left hidden" data-scroll-indicator="left" aria-hidden="true">‹</span>`,cards:`${x.units.length?x.units.map(u=>uCard(u,w)).join(''):`<div class="empty">Aucune unité déployée · la zone grandit avec votre armée</div>`}`,right:`<span class="scroll-indicator right hidden" data-scroll-indicator="right" aria-hidden="true">›</span>`,tail:`<div class="board-icons">${ux2bModulePills(x)}</div>`})}
 let battleLogSpacingPatterns=null;
 function formatBattleLog(message){
  let t=String(message??'');
@@ -11973,11 +12105,11 @@ function battleJournalText(entry){return journalActorText(energyHistoryText(entr
 function battleJournalLine(entry){return battleJournalActor(entry)+' : '+battleJournalText(entry);}
 function energyHistoryTextLegacy(message){return String(message).replace('Fenêtre de réaction: jouez une technologie ⚡ instantanée ou passez.','Fenêtre Technologie : activez une technologie ⚡ instantanée ou passez sans technologie.').replace('Le Robot a répondu: vous pouvez réagir à son tour.','Le Robot a activé une technologie : vous pouvez en activer une à votre tour.').replace(/🪙/g,'⚡').replace(/pièces d[’']or/gi,'unités d’énergie').replace(/\bor\b/gi,'énergie').replace(/\bpièces?\b/gi,match=>match.toLowerCase()==='pièce'?'unité':'unités')}
 function energyPipBonus(x,w){return (w==='a'&&((x.turns===1&&game?.secondSeatBonusV2527===true)||game?.secondSeatCarryActiveV2D===true))?1:0;}
-function energyPipsHTML(x,w,max=18){const balance=avail(x),cap=goldCapacity(x),bonus=energyPipBonus(x,w);const visibleCap=Math.max(0,Math.min(cap,max));return Array.from({length:visibleCap},(_,i)=>`<span class="energy-segment ${i<Math.min(balance,cap)?'on':''}" aria-hidden="true"></span>`).join('')+(bonus&&balance>cap?'<span class="energy-segment temp" aria-hidden="true"></span>':'');}
+function energyPipsHTML(x,w,max=18){return BATTLE_VIEW.energyPips(avail(x),goldCapacity(x),energyPipBonus(x,w),max)}
 function resource(x,w){const balance=avail(x),cap=goldCapacity(x),bonus=energyPipBonus(x,w);const who=w==='p'?'VOUS':'ROBOT';const segments=energyPipsHTML(x,w,18);return `<div class="glass treasury" role="group" aria-label="Énergie ${w==='p'?'du joueur':'du Robot'}: ${balance} disponibles sur ${cap} de capacité maximale"><div class="treasury-top"><b>${who}</b><span class="treasury-growth" title="Capacité maximale augmentée de 1 à chaque nouveau tour">+1 ⚡ / tour</span></div><div class="treasury-value"><span class="goldvalue">⚡ ${balance} / ${cap}</span></div><div class="energy-segments" aria-label="${balance} énergie disponible sur ${cap}">${segments}</div>${cap>18?`<span class="tiny">+ ${cap-18} segment(s) non affiché(s)</span>`:''}${bonus?'<span class="treasury-bonus">Bonus temporaire : +1 ⚡</span>':''}<span class="treasury-unit">disponible / maximum</span></div>`}
-function attackSelectionGuidance(){return game.p.units.some(u=>canAttack(u,game.p))?'Sélectionnez une ou plusieurs unités prêtes à attaquer.':'Aucune unité n’est prête à attaquer.';}
+function attackSelectionGuidance(){return BATTLE_VIEW.attackGuidance(game.p.units.some(u=>canAttack(u,game.p)))}
 function guidance(){if(game.phase==='reaction')return (canReturnToAttackersFromReaction()?'Vous pouvez revenir au choix des attaquants avant d’activer une technologie.':canReturnToDefenseFromReaction()?'Vous pouvez revenir aux bloqueurs avant d’activer une technologie.':'')+'Consultez les effets et cibles des technologies en attente (bouton « Voir la fiche »), puis activez une technologie ⚡ ou choisissez « '+ux1ReactionLabel()+' » pour poursuivre. Les effets se résolvent du plus récent au plus ancien.';
- if(['main1','main2'].includes(game.phase))return `Posez une unité ou une installation, ou activez une technologie selon votre énergie disponible. Au début du prochain tour, la réserve se recharge et sa capacité augmente de +1. ${game.phase==='main2'&&game.emptyAttackConfirmed?'Aucun attaquant: retour possible vers la déclaration des attaquants.':''}${ui.pick!==null?'Choisissez une cible ou annulez.':''}`;
+ if(['main1','main2'].includes(game.phase))return `${BATTLE_VIEW.mainGuidance} Au début du prochain tour, la réserve se recharge et sa capacité augmente de +1. ${game.phase==='main2'&&game.emptyAttackConfirmed?'Aucun attaquant: retour possible vers la déclaration des attaquants.':''}${ui.pick!==null?'Choisissez une cible ou annulez.':''}`;
  if(game.phase==='select_attack')return attackSelectionGuidance()+' Vous pouvez revenir à la phase principale I lorsque zéro attaquant est sélectionné.';
  if(game.phase==='block')return `Le Robot attaque avec ${game.pendingAttack.length} unité(s). Sélectionnez un défenseur puis un attaquant. Vous pouvez annuler la dernière attribution avant la validation. Une fenêtre Technologie suivra la validation de la défense.`;
  return ''}
@@ -11987,7 +12119,7 @@ function quickEndActionButton(){
 }
 function ux1ReactionLabel(){const stack=game?.stack||[],n=stack.length;return n===0?'Passer sans technologie':n===1?(stack[0].owner==='a'&&!stack[0].countered?'Laisser la technologie adversaire s’activer':'Valider l’effet'):`Valider les effets (${n})`}
 function actions(){if(game.phase==='main1')return `<button class="btn gold" data-act="combat">⚔ Passer au combat</button>${quickEndActionButton()}${ui.pick!==null?'<button class="btn" data-act="cancel">Annuler cible</button>':''}${game.turn===1&&game.p.gold===1&&!game.p.units.length&&!game.p.mods.length?'<button class="btn sm" data-act="mulligan">Nouvelle main</button>':''}`;
- if(game.phase==='select_attack')return `<button class="btn gold" data-act="attack">⚔ ${ui.attackers.length?'Valider le(s) attaquant(s)':'Valider sans unité(s)'}</button>${quickEndActionButton()}<button class="btn" data-act="allattack">Tous les attaquants</button><button type="button" class="btn" data-act="clearattack" ${ui.attackers.length?'':'disabled'}>Désélectionner les attaquants</button><button class="btn" data-act="backattack" ${ui.attackers.length?'disabled title="Désélectionnez toutes les unités pour revenir"':''}>↶ Retour à la phase principale I</button>`;
+ if(game.phase==='select_attack')return `<button class="btn gold" data-act="attack">⚔ ${BATTLE_VIEW.attackValidationLabel(ui.attackers.length)}</button>${quickEndActionButton()}<button class="btn" data-act="allattack">Tous les attaquants</button><button type="button" class="btn" data-act="clearattack" ${ui.attackers.length?'':'disabled'}>Désélectionner les attaquants</button><button class="btn" data-act="backattack" ${ui.attackers.length?'disabled title="Désélectionnez toutes les unités pour revenir"':''}>↶ Retour à la phase principale I</button>`;
  if(game.phase==='main2')return `<button class="btn gold" data-act="end">Terminer mon tour</button>${game.emptyAttackConfirmed?'<button class="btn" data-act="backmain2">↶ Retour à la déclaration des attaquants</button>':''}${ui.pick!==null?'<button class="btn" data-act="cancel">Annuler cible</button>':''}`;
  if(game.phase==='block')return `<button class="btn gold" data-act="resolve">🛡 Valider votre défense</button><button class="btn" data-act="autoblock">Proposer une défense</button><button type="button" class="btn" data-act="undoblock" aria-label="Annuler la dernière attribution de défense" ${ui.blockHistory?.length?'':'disabled title="Aucune attribution à annuler"'}>↶ Annuler la dernière attribution</button><button class="btn" data-act="clearblocks">Effacer les blocages</button>`;
  if(game.phase==='reaction')return `<button class="btn gold" data-act="resolveReact">⚡ ${ux1ReactionLabel()}</button>${game.reaction?.after==='player_attack'?`<button type="button" class="btn" data-act="backattackreaction" ${canReturnToAttackersFromReaction()?'':'disabled title="Une technologie a déjà été activée ou résolue"'}>↶ Retour au choix des attaquants</button>`:''}${game.reaction?.after==='ai_combat'?`<button type="button" class="btn" data-act="backdefensereaction" ${canReturnToDefenseFromReaction()?'':'disabled title="Une technologie a déjà été activée ou résolue"'}>↶ Retour à la défense</button>`:''}${quickEndActionButton()}${ui.pick!==null?'<button class="btn" data-act="cancel">Annuler cible</button>':''}`;
@@ -12163,64 +12295,19 @@ function ux1Remember(){const active=document.activeElement;return {active,key:ux
 function ux1Restore(view){if(!view)return;const hand=$('handSection');if(hand)hand.scrollLeft=view.hand;for(const [id,left] of view.belts){const e=document.querySelector(`[data-scrollbelt="${id}"]`);if(e)e.scrollLeft=left}const row=document.querySelector('#phaseSection>.row');if(row){row.scrollLeft=view.command;row.scrollTop=view.commandY}const journalPanel=$('ux1JournalPanel');if(journalPanel&&$('ux1Journal')?.open)journalPanel.scrollTop=view.journalY||0;if(!$('modal').classList.contains('hidden'))return;if(ux1cFocus(view.active))return;const dest=ux1cFind(view.key);if(ux1cFocus(dest))return;if(view.key&&(view.immersive||view.active?.closest?.('#game'))){ux1cFocus($('game').querySelector('#phaseSection .row button:not([disabled])'))||ux1cFocus(ux1EnsureToggle());}}
 
 function ux1Useful(){const v=window.visualViewport,w=Math.floor(Math.min(innerWidth,v?.width||innerWidth)),h=Math.floor(Math.min(innerHeight,v?.height||innerHeight));const probe=document.createElement('div');probe.style.cssText='position:fixed;visibility:hidden;padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)';document.body.append(probe);const c=getComputedStyle(probe),x=parseFloat(c.paddingLeft)+parseFloat(c.paddingRight),y=parseFloat(c.paddingTop)+parseFloat(c.paddingBottom);probe.remove();return {w:w-x,h:h-y}}
-function ux1JournalControl(view,info){
- const journal=document.createElement('details');journal.id='ux1Journal';
- const summary=document.createElement('summary');summary.className='btn';summary.setAttribute('aria-label','Agrandir ou réduire le journal');
- const label=document.createElement('span');label.id='ux1JournalLabel';label.textContent='Journal';
- const preview=document.createElement('span');preview.id='ux1JournalPreview';preview.textContent=game.log?.length?battleJournalLine(game.log[0]):'Aucun événement';preview.setAttribute('aria-hidden','true');
- summary.append(label,preview);
- const panel=document.createElement('div');panel.id='ux1JournalPanel';panel.setAttribute('role','region');panel.setAttribute('aria-label','Journal de bataille');panel.tabIndex=0;
- const source=document.querySelector('#logSection .log');if(source)panel.append(source.cloneNode(true));else{const empty=document.createElement('p');empty.textContent='Aucun événement';panel.append(empty);}
- journal.append(summary,panel);journal.open=!view?.drawer&&!!view?.journal;
- journal.addEventListener('toggle',()=>{if(journal.open)info.open=false;else if(panel.contains(document.activeElement))summary.focus({preventScroll:true});});
- info.addEventListener('toggle',()=>{if(info.open)journal.open=false;});
- journal.addEventListener('keydown',e=>{if(e.key==='Escape'&&journal.open&&$('modal').classList.contains('hidden')){e.preventDefault();e.stopPropagation();journal.open=false;summary.focus({preventScroll:true});}});
- return journal;
-}
-function ux1Pack(mode,view,h){const g=$('game'),field=$('fieldSection'),phase=$('phaseSection'),main=phase.querySelector('.phase-main'),row=phase.querySelector(':scope>.row'),mast=document.querySelector('.mast'),mastRow=mast.querySelector(':scope>.row'),hand=$('handSection');const nodes=[...g.children],phaseNodes=[...phase.children],mainNodes=[...main.children],rowNodes=[...row.children];const cardSizes=[...g.querySelectorAll('.hand-slot')].map(slot=>{const card=slot.querySelector(':scope > button.card');return {slot,w:card?.offsetWidth||slot.offsetWidth,h:card?.offsetHeight||slot.offsetHeight}}).filter(x=>x.w>0&&x.h>0);
+function ux1JournalControl(view,info){return BATTLE_VIEW.journalControl({prefix:'ux1Journal',info,previewText:game.log?.length?battleJournalLine(game.log[0]):'',source:document.querySelector('#logSection .log'),open:view?.journal,drawerOpen:view?.drawer,canEscape:()=>$('modal').classList.contains('hidden')})}
+function ux1Pack(mode,view,h){const g=$('game'),field=$('fieldSection'),phase=$('phaseSection'),main=phase.querySelector('.phase-main'),row=phase.querySelector(':scope>.row'),mast=document.querySelector('.mast'),mastRow=mast.querySelector(':scope>.row'),hand=$('handSection');const nodes=[...g.children],phaseNodes=[...phase.children],mainNodes=[...main.children],rowNodes=[...row.children];const cardSizes=BATTLE_VIEW.measureCards(g);
  ux1LayoutState={game:g,field,phase,main,row,mast,mastRow,nodes,phaseNodes,mainNodes,rowNodes,mode,cardSizes};document.body.classList.add('ux1-immersive','ux1-'+mode,'ux1-real-cards','ux1-scale-cards');
- for(const {slot,w,h} of cardSizes){slot.style.setProperty('--ux1-base-w',w+'px');slot.style.setProperty('--ux1-base-h',h+'px');slot.style.setProperty('--ux1-scaled-w',w+'px');slot.style.setProperty('--ux1-scaled-h',h+'px');slot.style.setProperty('--ux1-card-scale','1')}document.body.style.setProperty('--ux1-useful-height',h+'px');const top=document.createElement('div');top.id='ux1Top';const title=document.createElement('div');title.id='ux1Title';title.setAttribute('role','region');title.setAttribute('aria-label','Tour et phase');title.append(main.querySelector('.phase-title'),main.querySelector('.turn-compact'));const details=document.createElement('details');details.id='ux1Info';const summary=document.createElement('summary');summary.className='btn';summary.textContent='Infos et outils';const drawer=document.createElement('div');drawer.id='ux1Drawer';details.append(summary,drawer);const toggle=ux1EnsureToggle();ux1LayoutState.toggle=toggle;const journal=ux1JournalControl(view,details);top.append(title,journal,details,toggle);const handWrap=document.createElement('section');handWrap.id='ux1Hand';handWrap.setAttribute('aria-label','Votre main');const handTitle=nodes.find(e=>e.classList.contains('section-title'));if(handTitle)handWrap.append(handTitle);handWrap.append(hand);const end=document.createElement('div');end.className='ux1-end';const endButton=row.querySelector('[data-act="end"],[data-act="quickend"]');if(endButton)end.append(endButton);const selected=nodes.find(e=>e.classList.contains('card-action-bar'));if(selected)row.prepend(selected);if(['main1','main2','select_attack'].includes(game.phase)){const hint=document.createElement('p');hint.className='ux1-turn-guidance';hint.setAttribute('role','note');hint.textContent=game.phase==='select_attack'?attackSelectionGuidance():'Posez une unité ou une installation, ou activez une technologie selon votre énergie disponible.';end.prepend(hint);}phase.replaceChildren(row,end);const extras=nodes.filter(e=>![field,phase,hand,handTitle,selected].includes(e));const pile=extras.find(e=>e.classList.contains('reaction-panel'));if(pile)summary.textContent='Pile · '+(game.stack?.length||0)+' / Infos';drawer.append(main,...extras,mastRow);g.replaceChildren(top,field,handWrap,phase);const topRect=top.getBoundingClientRect(),phaseLeft=phase.getBoundingClientRect().left,journalWidth=phaseLeft-topRect.left;if(journalWidth>0&&journalWidth<topRect.width)journal.querySelector('#ux1JournalPanel').style.width=journalWidth+'px';details.open=!!view?.drawer;details.addEventListener('toggle',()=>{if(!details.open&&drawer.contains(document.activeElement))summary.focus({preventScroll:true})});summary.addEventListener('keydown',e=>{if(e.key==='Escape'){details.open=false;summary.focus();e.stopPropagation()}});drawer.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('modal').classList.contains('hidden')){e.preventDefault();e.stopPropagation();details.open=false;summary.focus()}});ux1Restore(view);}
+ BATTLE_VIEW.setupScale(cardSizes);document.body.style.setProperty('--ux1-useful-height',h+'px');const top=document.createElement('div');top.id='ux1Top';const handTitle=nodes.find(e=>e.classList.contains('section-title'));const {title,details,summary,drawer,handWrap}=BATTLE_VIEW.immersiveNodes({titleAttrs:{id:'ux1Title'},drawerAttrs:{id:'ux1Drawer'},detailsAttrs:{id:'ux1Info'},handAttrs:{id:'ux1Hand','aria-label':'Votre main'},handTag:'section',titleLabel:'Tour et phase',titleNodes:[main.querySelector('.phase-title'),main.querySelector('.turn-compact')],handTitle,hand});const toggle=ux1EnsureToggle();ux1LayoutState.toggle=toggle;const journal=ux1JournalControl(view,details);top.append(title,journal,details,toggle);const endButton=row.querySelector('[data-act="end"],[data-act="quickend"]');const selected=nodes.find(e=>e.classList.contains('card-action-bar'));if(selected)row.prepend(selected);const end=BATTLE_VIEW.commandFooter(endButton,BATTLE_VIEW.phaseGuidance(game.phase,game.p.units.some(u=>canAttack(u,game.p))));phase.replaceChildren(row,end);const extras=nodes.filter(e=>![field,phase,hand,handTitle,selected].includes(e));const pile=extras.find(e=>e.classList.contains('reaction-panel'));if(pile)summary.textContent='Pile · '+(game.stack?.length||0)+' / Infos';drawer.append(main,...extras,mastRow);g.replaceChildren(top,field,handWrap,phase);BATTLE_VIEW.alignJournal(top,phase,journal.querySelector('#ux1JournalPanel'));details.open=!!view?.drawer;details.addEventListener('toggle',()=>{if(!details.open&&drawer.contains(document.activeElement))summary.focus({preventScroll:true})});summary.addEventListener('keydown',e=>{if(e.key==='Escape'){details.open=false;summary.focus();e.stopPropagation()}});drawer.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('modal').classList.contains('hidden')){e.preventDefault();e.stopPropagation();details.open=false;summary.focus()}});ux1Restore(view);}
 // P1 : chaque rangée détermine l'échelle uniforme, jamais une seconde maquette.
-function ux1FitCards(){
- if(!ux1LayoutState)return;
- for(const {slot,w,h} of ux1LayoutState.cardSizes){
-  const sc=slot.closest('.creatures,#handSection');if(!sc)continue;
-  const c=getComputedStyle(sc);
-  const height=Math.max(1,sc.clientHeight-parseFloat(c.paddingTop||0)-parseFloat(c.paddingBottom||0)-2);
-  const width=Math.max(1,sc.clientWidth-parseFloat(c.paddingLeft||0)-parseFloat(c.paddingRight||0)-2);
-  const scale=Math.min(1,height/h,width/w);
-  slot.style.setProperty('--ux1-card-scale',String(scale));
-  slot.style.setProperty('--ux1-scaled-w',(w*scale)+'px');slot.style.setProperty('--ux1-scaled-h',(h*scale)+'px');
- }
- alignCardOverlayControls();
-}
-function ux1GeometryOK(){
- const g=$('game'),f=$('fieldSection'),h=$('handSection'),p=$('phaseSection');if(!g||!f||!h||!p)return false;
- const r=g.getBoundingClientRect(),inside=e=>{const b=e.getBoundingClientRect();return b.width>0&&b.height>0&&b.left>=r.left-2&&b.right<=r.right+2&&b.top>=r.top-2&&b.bottom<=r.bottom+2};
- if(![f,h,p,...f.querySelectorAll('.creatures'),...f.querySelectorAll('.base-station')].every(inside))return false;
- for(const sc of [...f.querySelectorAll('.creatures'),h]){
-  const sr=sc.getBoundingClientRect();
-  for(const slot of sc.querySelectorAll('.hand-slot')){
-   const act=slot.querySelector(':scope > .card');if(!act)continue;
-   const b=act.getBoundingClientRect();
-   if(b.width<=0||b.height<=0||b.top<sr.top-3||b.bottom>sr.bottom+3)return false;
-  }
- }
- const end=p.querySelector('.ux1-end button');if(end&&!inside(end))return false;
- const row=p.querySelector(':scope>.row'),rr=row.getBoundingClientRect();
- for(const btn of row.querySelectorAll('button')){
-  if(!btn.getClientRects().length)continue;const b=btn.getBoundingClientRect();
-  if(b.width<43.9||b.height<43.9||b.width>rr.width+2)return false;
- }
- return true;
-}
+function ux1FitCards(){if(!ux1LayoutState)return;BATTLE_VIEW.fitCards(ux1LayoutState.cardSizes,'.creatures,#handSection');alignCardOverlayControls();}
+function ux1GeometryOK(){const root=$('game'),field=$('fieldSection'),hand=$('handSection'),phase=$('phaseSection');return BATTLE_VIEW.geometryOK({root,field,hand,phase,row:phase?.querySelector(':scope>.row'),endButton:phase?.querySelector('.ux1-end button')})}
 function ux1RealCardsTry(){ux1FitCards();return ux1GeometryOK();}
 let ux1LastFailure='';
 function ux1Layout(restoreView=null){
  const view=restoreView||ux1Remember();const {w,h}=ux1Useful();
  const allowed=ux1Wanted&&game&&$('fieldSection')&&game.phase!=='finished'&&!ux1TrainingActive()&&w>h&&w>=320&&h>=180;
- const mobileShort=innerHeight<=560;
- const modes=allowed?(mobileShort?['b']:(w>=800?['b','a']:['a','b'])):[];
+ const modes=BATTLE_VIEW.layoutModes({w,h,viewportHeight:innerHeight,active:allowed});
  ux1Unpack();ux1UpdateToggle();
  if(!allowed){
   alignCardOverlayControls();ux1Restore(view);
@@ -12254,7 +12341,7 @@ function handHintCollapsed(){return handHintCollapsedState;}
 function setHandHintCollapsed(v){handHintCollapsedState=!!v;}
 function handHintToggleHTML(){const collapsed=handHintCollapsed();return `<button type="button" id="handHintToggle" class="btn sm hand-hint-toggle disclosure-arrow-toggle" data-act="handhint" aria-controls="handHint" aria-expanded="${collapsed?'false':'true'}" aria-label="${collapsed?'Afficher l’aide de la main':'Masquer l’aide de la main'}" title="${collapsed?'Afficher l’aide de la main':'Masquer l’aide de la main'}">${collapsed?'▸':'▾'}</button>`;}
 document.addEventListener('click',e=>{const btn=e.target.closest?.('[data-act="handhint"]');if(!btn)return;e.preventDefault();const collapsed=!handHintCollapsed();setHandHintCollapsed(collapsed);const hint=document.getElementById('handHint');if(hint)hint.hidden=collapsed;btn.setAttribute('aria-expanded',String(!collapsed));btn.setAttribute('aria-label',collapsed?'Afficher l’aide de la main':'Masquer l’aide de la main');btn.setAttribute('title',collapsed?'Afficher l’aide de la main':'Masquer l’aide de la main');btn.textContent=collapsed?'▸':'▾';});
-function show(options={}){if(game?.phase==='finished'&&!v02Training()&&!v02Reports.has(game)){v02FinishView(game,options);return;}const ux2bRestoreFocus=document.activeElement?.id==='ux2bEnergyToggle'?'toggle':document.activeElement?.matches('#energySection .energy-help > summary')?'help':null;const ux2bHelpOpen=!!document.querySelector('#energySection .energy-help')?.open;const ux1View=ux1Remember();ux1Unpack();if(!game||!['main1','main2'].includes(game.phase))ui.multiPicks=[];const oldField=$('fieldSection');if(oldField)oldField.querySelectorAll('.fx-block-layer,.fx-beam-layer').forEach(el=>el.remove());document.body.classList.toggle('ui-target-selected',ui.pick!==null||ui.blockUnit!==null||ui.unitPick!==null);const fxPrevious=fxSnapshot;const previousHandScroll=$('handSection')?.scrollLeft||0;if(!game){$('game').innerHTML=`<div class="glass" style="text-align:center;padding:40px"><h1>CONQUÊTE DE L’ÉNERGIE</h1><p>Science-fiction tactique, ${DECK_SIZE} cartes, énergie électrique rechargée avec +1 de capacité par tour et terrain sans limites.</p><button data-act="new" class="btn gold">Commencer</button></div>`;openHome();return}const p=game.p,a=game.a,phaseMap={main1:'PHASE PRINCIPALE I',select_attack:'DÉCLARATION DES ATTAQUANTS',main2:'PHASE PRINCIPALE II',block:'DÉCLARATION DES BLOQUEURS',reaction:'FENÊTRE TECHNOLOGIE',ai:'TOUR ADVERSE',finished:'FIN DE PARTIE'};$('game').innerHTML=`<div class="stats" id="basesSection"><button type="button" class="glass stat base-summary ${ux2bHealLegal()?'healing-target':''}" data-act="base" aria-label="Base ${escape(FA[p.fid].short)}, ${p.hp} points de vie sur 20. ${ux2bHealLegal()?'Cliquez pour soigner avec Nano-réparation.':'Nano-réparation : base alliée.'}"><div><div class="tiny">VOTRE BASE · ${FA[p.fid].short}</div><strong class="life">♥ ${p.hp} / 20 PV</strong></div><div class="tiny">🖐 ${p.hand.length} en main<br>🃏 ${p.deck.length} en pioche</div></button><div class="glass stat enemy"><div><div class="tiny">BASE ADVERSE · ${FA[a.fid].short}</div><strong class="life">♥ ${a.hp} / 20 PV</strong></div><div class="tiny">🖐 ${a.hand.length} en main<br>🃏 ${a.deck.length} en pioche</div></div></div><div class="phase" id="phaseSection"><div class="phase-main">${phaseCollapseToggleHTML()}<div class="phase-title">${ux2bPhaseTitle()}</div>${phaseProgress()}<div class="guide" id="phaseGuide"${phaseCollapsed()?' hidden':''}>${escape(guidance())}</div><div class="turn-compact" id="phaseCompact"${phaseCollapsed()?' hidden':''}><span>⚡ ${avail(p)}/${goldCapacity(p)}</span><span>🖐 ${p.hand.length}</span><span aria-label="${p.units.filter(u=>!u.exhaust).length} unités non engagées">▣ ${p.units.filter(u=>!u.exhaust).length} non eng.</span></div></div><div class="row">${actions()}</div></div>${stackUI()}<div class="battlefield ${targetingMode?'targeting-mode':''}" id="fieldSection"><div id="combatFx" class="combat-fx" aria-hidden="true"></div>${targetPrompt()?`<div class="target-prompt" role="status">${escape(targetPrompt())}</div>`:''}${baseStation(a,'a')}${unitField(a,'a')}<div class="central" data-act="fieldempty"><div class="field-empty-cancel-hint">Touchez ici pour annuler la sélection</div></div>${unitField(p,'p')}${baseStation(p,'p')}</div><section class="ux2b-energy-panel" aria-label="Détails de l’énergie"><button type="button" class="btn" id="ux2bEnergyToggle" aria-controls="energySection" aria-expanded="false">Détails de l’énergie</button><div class="economy" id="energySection" hidden>${resource(p,'p')}${resource(a,'a')}<details class="energy-help"><summary>Comprendre l’énergie ⚡</summary><p>La capacité maximale augmente de +1 au début de votre tour. Votre réserve se recharge entièrement à chaque tour ; les cartes jouées dépensent leur coût. Le second joueur peut recevoir un bonus temporaire au premier tour.</p></details></div></section><div class="section-title"><span class="hand-title-head">${handHintToggleHTML()}<span>VOTRE MAIN · ${p.hand.length} CARTES</span></span><span class="tiny" id="handHint"${handHintCollapsed()?' hidden':''}>Touchez plusieurs cartes pour les sélectionner · touchez à nouveau pour retirer</span>${['main1','main2'].includes(game.phase)?'<span class="hand-turn-guidance" role="note">Posez une unité ou une installation, ou activez une technologie selon votre énergie disponible.</span>':game.phase==='select_attack'?'<span class="hand-turn-guidance" role="note">'+escape(attackSelectionGuidance())+'</span>':''}</div>${ui.pick!==null&&ui.cardReady===true&&C[p.hand[ui.pick]]?.effect==='heal'?`<div class="quick-heal"><span>🔧 Nano-réparation sélectionnée · Base ${p.hp}/20 PV${ux2bHealLegal()?'':' · Soin indisponible'}</span><button type="button" class="btn ${ux2bHealLegal()?'gold':''}" data-act="base">${ux2bHealLegal()?'♥ Soigner ma base':'Vérifier le soin'}</button></div>`:''}${cardPaletteLegend()}${handSortControls()}<div class="hand" id="handSection">${p.hand.length?handDisplayEntries().map(e=>cardHand(e.id,e.index)).join(''):'<div class="empty">Votre main est vide</div>'}</div>${selectedCardActionBar()}<div class="lower" id="logSection"><div class="glass"><b class="tiny journal-heading">Journal</b><div class="log">${game.log.map(q=>`<p class="${q.who==='p'?'user':q.who==='a'?'ai':''}"><strong>${escape(battleJournalActor(q))} :</strong> ${escape(battleJournalText(q))}</p>`).join('')}</div></div><div class="glass"><b class="tiny">INFORMATIONS STRATÉGIQUES</b><p class="help">Lorsque vous jouez une carte, son coût est soustrait de votre énergie disponible. Au début de votre prochain tour, votre réserve est totalement rechargée et sa capacité augmente de 1 unité d’énergie. Exemple : tour 3 = 3 ⚡, achat de 2 = 1 ⚡, tour 4 = 4 ⚡. Les unités survivent d’un tour à l’autre.</p><p class="help">Compétences : <b>Vol</b>, <b>Blindage</b>, <b>Anti-aérien</b>, <b>Rapidité</b>, <b>Percée</b>, <b>Furtivité</b>, <b>Détection</b>, <b>Commandement</b>, <b>Régénération</b>, <b>Sabotage</b> et <b>Réplication</b>.</p><div class="row"><button class="btn sm" data-act="guide">📖 Guide & choix de faction</button><span class="pill">🏆 ${saved.stats.win} victoires</span><span class="pill">✖ ${saved.stats.loss} défaites</span></div></div></div>${ux2bModuleDetails()}`;placeHandToolsBelowHand();if($('handSection'))$('handSection').scrollLeft=previousHandScroll;ux1Layout(ux1View);ux2bBindEnergy(ux2bRestoreFocus,ux2bHelpOpen);alignCardOverlayControls();if(ux1View.key&&!ux1cUsable(document.activeElement))ux1Restore(ux1View);fxAfterRender(fxPrevious);playCardFxAfterRender();bindScrollIndicators();performPendingRecenter();if(pendingCombatFx){const cue=pendingCombatFx;pendingCombatFx=null;requestAnimationFrame(()=>showCombatFx(cue))}deferredGameRender=false;if(game.phase==='finished'&&!options.suppressFinishedDialog)finishedModal();if(!options.skipPersist)persist()}
+function show(options={}){if(game?.phase==='finished'&&!v02Training()&&!v02Reports.has(game)){v02FinishView(game,options);return;}const ux2bRestoreFocus=document.activeElement?.id==='ux2bEnergyToggle'?'toggle':document.activeElement?.matches('#energySection .energy-help > summary')?'help':null;const ux2bHelpOpen=!!document.querySelector('#energySection .energy-help')?.open;const ux1View=ux1Remember();ux1Unpack();if(!game||!['main1','main2'].includes(game.phase))ui.multiPicks=[];const oldField=$('fieldSection');if(oldField)oldField.querySelectorAll('.fx-block-layer,.fx-beam-layer').forEach(el=>el.remove());document.body.classList.toggle('ui-target-selected',ui.pick!==null||ui.blockUnit!==null||ui.unitPick!==null);const fxPrevious=fxSnapshot;const previousHandScroll=$('handSection')?.scrollLeft||0;if(!game){$('game').innerHTML=`<div class="glass" style="text-align:center;padding:40px"><h1>CONQUÊTE DE L’ÉNERGIE</h1><p>Science-fiction tactique, ${DECK_SIZE} cartes, énergie électrique rechargée avec +1 de capacité par tour et terrain sans limites.</p><button data-act="new" class="btn gold">Commencer</button></div>`;openHome();return}const p=game.p,a=game.a,phaseMap={main1:'PHASE PRINCIPALE I',select_attack:'DÉCLARATION DES ATTAQUANTS',main2:'PHASE PRINCIPALE II',block:'DÉCLARATION DES BLOQUEURS',reaction:'FENÊTRE TECHNOLOGIE',ai:'TOUR ADVERSE',finished:'FIN DE PARTIE'};$('game').innerHTML=`<div class="stats" id="basesSection"><button type="button" class="glass stat base-summary ${ux2bHealLegal()?'healing-target':''}" data-act="base" aria-label="Base ${escape(FA[p.fid].short)}, ${p.hp} points de vie sur 20. ${ux2bHealLegal()?'Cliquez pour soigner avec Nano-réparation.':'Nano-réparation : base alliée.'}"><div><div class="tiny">VOTRE BASE · ${FA[p.fid].short}</div><strong class="life">♥ ${p.hp} / 20 PV</strong></div><div class="tiny">🖐 ${p.hand.length} en main<br>🃏 ${p.deck.length} en pioche</div></button><div class="glass stat enemy"><div><div class="tiny">BASE ADVERSE · ${FA[a.fid].short}</div><strong class="life">♥ ${a.hp} / 20 PV</strong></div><div class="tiny">🖐 ${a.hand.length} en main<br>🃏 ${a.deck.length} en pioche</div></div></div><div class="phase" id="phaseSection"><div class="phase-main">${phaseCollapseToggleHTML()}<div class="phase-title">${ux2bPhaseTitle()}</div>${phaseProgress()}<div class="guide" id="phaseGuide"${phaseCollapsed()?' hidden':''}>${escape(guidance())}</div><div class="turn-compact" id="phaseCompact"${phaseCollapsed()?' hidden':''}><span>⚡ ${avail(p)}/${goldCapacity(p)}</span><span>🖐 ${p.hand.length}</span><span aria-label="${p.units.filter(u=>!u.exhaust).length} unités non engagées">▣ ${p.units.filter(u=>!u.exhaust).length} non eng.</span></div></div><div class="row">${actions()}</div></div>${stackUI()}${BATTLE_VIEW.field({attrs:` class="battlefield ${targetingMode?'targeting-mode':''}" id="fieldSection"`,before:`<div id="combatFx" class="combat-fx" aria-hidden="true"></div>${targetPrompt()?`<div class="target-prompt" role="status">${escape(targetPrompt())}</div>`:''}`,opponentBase:baseStation(a,'a'),opponentBelt:unitField(a,'a'),center:`<div class="central" data-act="fieldempty"><div class="field-empty-cancel-hint">Touchez ici pour annuler la sélection</div></div>`,playerBelt:unitField(p,'p'),playerBase:baseStation(p,'p')})}<section class="ux2b-energy-panel" aria-label="Détails de l’énergie"><button type="button" class="btn" id="ux2bEnergyToggle" aria-controls="energySection" aria-expanded="false">Détails de l’énergie</button><div class="economy" id="energySection" hidden>${resource(p,'p')}${resource(a,'a')}<details class="energy-help"><summary>Comprendre l’énergie ⚡</summary><p>La capacité maximale augmente de +1 au début de votre tour. Votre réserve se recharge entièrement à chaque tour ; les cartes jouées dépensent leur coût. Le second joueur peut recevoir un bonus temporaire au premier tour.</p></details></div></section><div class="section-title"><span class="hand-title-head">${handHintToggleHTML()}<span>VOTRE MAIN · ${p.hand.length} CARTES</span></span><span class="tiny" id="handHint"${handHintCollapsed()?' hidden':''}>Touchez plusieurs cartes pour les sélectionner · touchez à nouveau pour retirer</span>${['main1','main2'].includes(game.phase)?'<span class="hand-turn-guidance" role="note">'+escape(BATTLE_VIEW.mainGuidance)+'</span>':game.phase==='select_attack'?'<span class="hand-turn-guidance" role="note">'+escape(attackSelectionGuidance())+'</span>':''}</div>${ui.pick!==null&&ui.cardReady===true&&C[p.hand[ui.pick]]?.effect==='heal'?`<div class="quick-heal"><span>🔧 Nano-réparation sélectionnée · Base ${p.hp}/20 PV${ux2bHealLegal()?'':' · Soin indisponible'}</span><button type="button" class="btn ${ux2bHealLegal()?'gold':''}" data-act="base">${ux2bHealLegal()?'♥ Soigner ma base':'Vérifier le soin'}</button></div>`:''}${cardPaletteLegend()}${handSortControls()}<div class="hand" id="handSection">${p.hand.length?handDisplayEntries().map(e=>cardHand(e.id,e.index)).join(''):'<div class="empty">Votre main est vide</div>'}</div>${selectedCardActionBar()}<div class="lower" id="logSection"><div class="glass"><b class="tiny journal-heading">Journal</b><div class="log">${BATTLE_VIEW.journalRows(game.log.map(q=>({side:q.who==='p'?'user':q.who==='a'?'ai':'',actor:battleJournalActor(q),text:battleJournalText(q)})))}</div></div><div class="glass"><b class="tiny">INFORMATIONS STRATÉGIQUES</b><p class="help">Lorsque vous jouez une carte, son coût est soustrait de votre énergie disponible. Au début de votre prochain tour, votre réserve est totalement rechargée et sa capacité augmente de 1 unité d’énergie. Exemple : tour 3 = 3 ⚡, achat de 2 = 1 ⚡, tour 4 = 4 ⚡. Les unités survivent d’un tour à l’autre.</p><p class="help">Compétences : <b>Vol</b>, <b>Blindage</b>, <b>Anti-aérien</b>, <b>Rapidité</b>, <b>Percée</b>, <b>Furtivité</b>, <b>Détection</b>, <b>Commandement</b>, <b>Régénération</b>, <b>Sabotage</b> et <b>Réplication</b>.</p><div class="row"><button class="btn sm" data-act="guide">📖 Guide & choix de faction</button><span class="pill">🏆 ${saved.stats.win} victoires</span><span class="pill">✖ ${saved.stats.loss} défaites</span></div></div></div>${ux2bModuleDetails()}`;placeHandToolsBelowHand();if($('handSection'))$('handSection').scrollLeft=previousHandScroll;ux1Layout(ux1View);ux2bBindEnergy(ux2bRestoreFocus,ux2bHelpOpen);alignCardOverlayControls();if(ux1View.key&&!ux1cUsable(document.activeElement))ux1Restore(ux1View);fxAfterRender(fxPrevious);playCardFxAfterRender();bindScrollIndicators();performPendingRecenter();if(pendingCombatFx){const cue=pendingCombatFx;pendingCombatFx=null;requestAnimationFrame(()=>showCombatFx(cue))}deferredGameRender=false;if(game.phase==='finished'&&!options.suppressFinishedDialog)finishedModal();if(!options.skipPersist)persist()}
 function toast(t){const el=$('toast');el.textContent=t;el.classList.remove('hidden');clearTimeout(toast.time);toast.time=setTimeout(()=>el.classList.add('hidden'),2600)}
 /* Navigation : un seul état dérivé du DOM, sans observateur global. */
 let homeNavigation=false,buildingHome=false;
@@ -14364,10 +14451,10 @@ window.addEventListener('popstate',e=>{
 });
 try{if(!history.state?.techUi)history.pushState({techUi:true},'')}catch{}
 
-document.addEventListener('click',e=>dispatch(e));document.addEventListener('change',e=>{if(e.target?.id==='backupImportFile')return importBackup(e.target.files?.[0],e.target);if(e.target?.id==='builderKind'){builderKind=e.target.value;return builder()}if(e.target?.id==='builderSort'){builderSort=e.target.value;return builder()}});document.addEventListener('input',e=>{if(e.target?.id==='builderSearch')return builderLiveSearch(e.target.value)});function dispatch(e){const b=e.target.closest('[data-act]');if(!b)return;if(longPressTriggered){longPressTriggered=false;return}let op=b.dataset.act;if(op==='modalclose')op=b.dataset.closeAct||'close';if(op==='fieldempty'){if(ui.pick!==null||ui.blockUnit!==null||ui.unitPick!==null){ui.pick=null;ui.cardReady=false;ui.blockUnit=null;ui.unitPick=null;haptic('tap');return game?.phase==='block'?showPreserveCombatView():show()}return}if(op==='handsort'){uiPrefs.handSort=b.dataset.value||'arrival';saveUiPrefs();return show()}if(op==='closelongzoom')return closeLongPressZoom();if(op==='settings')return openSettings();if(op==='quality')return openQuality();if(op==='qualityrecent')return qualityRecentSuiteDetails(b.dataset.id);if(op==='qualitysuite')return qualitySuiteDetails(b.dataset.id);if(op==='qualitycheck')return qualityCheckNow();if(op==='qualitytrainingcheck')return qualityTrainingCheckNow();if(op==='combatconfirm')return setCombatConfirmation(b.dataset.confirm,b.dataset.value==='true');if(op==='setpref'){const key=b.dataset.key;let value=b.dataset.value;if(value==='true'||value==='false')value=value==='true';return setUiPref(key,value)}if(op==='togglefx')return toggleFx();if(op==='jump'){const target=document.getElementById(b.dataset.target);if(target){const mainJump=target.id==='handSection';const scrollTarget=mainJump?(document.querySelector('#game > .hand-controls')||document.querySelector('.hand-controls')||target):target;scrollTarget.scrollIntoView({behavior:window.matchMedia?.('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:mainJump?'end':'start'});}return}if(op==='inspectstack')return inspectStackEffect(Number(b.dataset.sid));if(op==='abilityinfo')return showAbilityInfo(b.dataset.ability);if(op==='inspecthand')return inspectHand(Number(b.dataset.i));if(op==='inspectterrain'){const team=b.dataset.team,uid=Number(b.dataset.uid);const unit=game&&side(team).units.find(x=>x.uid===uid);if(!unit)return;return openCardInfo(C[unit.id],team,unit)}if(op==='codex')return codexOpen();if(op==='codexfaction'){if(FA[b.dataset.id]){codexFaction=b.dataset.id;codexRender()}return}if(op==='codexfilter'){if(['all','unit','tech','module'].includes(b.dataset.id)){codexCategory=b.dataset.id;codexRender()}return}if(op==='codexdetail')return codexDetail(b.dataset.id);if(op==='codexback')return codexRender();if(op==='codexhome')return openHome();if(op==='contextreturn')return returnToNavigationOrigin();if(op==='home'){if(isSecondaryModalControl(b))return returnToNavigationOrigin();return openHome()}if(op==='discovery')return openDiscovery(0);if(op==='discoverystep')return openDiscovery(Number(b.dataset.i));if(op==='traininghub')return openTrainingHub();if(op==='trainingmodule')return launchTrainingModule(b.dataset.id);if(op==='tutorial')return openTrainingHub();if(op==='tutorialstep')return openTutorial(Number(b.dataset.i));if(op==='practiceact')return doTutorialAction();if(op==='tutorialnext'){if(!practicePassed.has(practiceStep))return toast('Effectuez l’action avant de continuer.');return openTutorial(practiceStep+1)}if(op==='guide')return factionGuide();if(op==='unitcolors')return openUnitColorCharter();if(op==='tgstyle'){if(TG_RECOMMENDATIONS[b.dataset.id]){tgStyle=b.dataset.id;tgUpdateRecommendation()}return}if(op==='tglevel'){if(['beginner','advanced'].includes(b.dataset.id)){tgLevel=b.dataset.id;tgUpdateRecommendation()}return}if(op==='guidechoose'){if(FA[b.dataset.id]){chosen=b.dataset.id;openStart()}return}if(op==='legal')return openLegalCenter();if(op==='legalnotice')return openLegalNotice();if(op==='privacy')return openPrivacy();if(op==='terms')return openTerms();if(op==='credits')return openCredits();if(op==='sales')return openSales();if(op==='rules')return rules();if(op==='resume'){if(isSecondaryModalControl(b))return returnToNavigationOrigin();if(!game)return openHome();return resumeGameFromHome()}if(op==='close')return returnToNavigationOrigin();if(op==='new')return openStart();if(op==='start')return requestStartGame();if(op==='startconfirm')return openGame();if(op==='startcancel')return openStart();if(op==='aidifficulty')return setAiDifficulty(b.dataset.id);if(op==='backup')return openBackup();if(op==='backup-source')return exportV03Archive(false);if(op==='backup-previous')return exportV03Archive(true);if(op==='backup-export')return exportBackup();if(op==='backup-commit')return commitBackupImport(b);if(op==='backup-cancel'){invalidateBackupImport();return openBackup()}if(op==='faction'){if(!FA[b.dataset.id])return;chosen=b.dataset.id;for(const item of $('modal').querySelectorAll('[data-act="faction"]')){const selected=item.dataset.id===chosen;item.classList.toggle('active',selected);item.setAttribute('aria-pressed',String(selected))}refreshOpponentChoice();return}if(op==='opponentmode'){opponentMode=b.dataset.mode==='manual'?'manual':'random';refreshOpponentChoice();return}if(op==='opponentpicker'){const menu=$('opponentFactionMenu'),btn=$('opponentFactionButton');if(menu){const opening=menu.classList.contains('hidden');menu.classList.toggle('hidden',!opening);btn?.setAttribute('aria-expanded',String(opening))}return}if(op==='opponentpick'){if(FA[b.dataset.id]){opponentChosen=b.dataset.id;refreshOpponentChoice();$('opponentFactionMenu')?.classList.add('hidden');$('opponentFactionButton')?.setAttribute('aria-expanded','false')}return}if(op==='builder')return builder();if(op==='deckminus'||op==='deckplus'||op==='deckreset')return updateDeck(op==='deckreset'?'reset':op==='deckplus'?'plus':'minus',b.dataset.id);if(op==='deckdone'){if(!deckValid(deckFor(chosen),chosen))return toast('Deck non conforme.');const label='Deck enregistré pour'+FA[chosen].short+'.';returnToNavigationOrigin();return toast(label)}if(op==='hand')return chooseCard(Number(b.dataset.i));if(op==='playselected')return playSelectedCard();if(op==='playgroup')return playSelectedGroup();if(op==='cancelselected'){clearHandSelection();return show()}if(op==='backattackreaction')return returnToAttackersFromReaction();if(op==='backdefensereaction')return returnToDefenseFromReaction();if(op==='resolveReact')return resolveReaction();if(op==='unit')return chooseUnit(b.dataset.team,Number(b.dataset.uid));if(op==='base')return hitBase();if(op==='cancel'){clearHandSelection();return show()}if(op==='cancelunitselect'){ui.unitPick=null;return show()}if(op==='inspectunit'){if(ui.unitPick){ui.inspect={team:ui.unitPick.team,uid:ui.unitPick.uid};return modalInspect()}return}if(op==='combat')return prepareAttack();if(op==='backattack')return backFromAttack();if(op==='backmain2')return backFromEmptyAttack();if(op==='attack')return askAttackConfirmation();if(op==='cancelattack')return hideModal();if(op==='confirmattack')return confirmAttackDialog();if(op==='clearattack'){if(!game||game.phase!=='select_attack')return;ui.attackers=[];return showPreserveCombatView()}if(op==='allattack'){if(!game||game.phase!=='select_attack')return;ui.attackers=game.p.units.filter(u=>canAttack(u,game.p)).map(u=>u.uid);return showPreserveCombatView()}if(op==='quickend'||op==='end')return askQuickEndTurn();if(op==='cancelquickend'){quickEndTurnSnapshot=null;return hideModal()}if(op==='confirmquickend')return confirmQuickEndTurn();if(op==='resolve')return askDefenseConfirmation();if(op==='canceldefense')return hideModal();if(op==='confirmdefense')return confirmDefenseDialog();if(op==='autoblock')return autoBlockPlayer();if(op==='undoblock')return undoDefenseAttribution();if(op==='clearblocks')return clearDefenseAssignments();if(op==='mulligan')return mulligan()}
+document.addEventListener('click',e=>dispatch(e));document.addEventListener('change',e=>{if(e.target?.id==='backupImportFile')return importBackup(e.target.files?.[0],e.target);if(e.target?.id==='builderKind'){builderKind=e.target.value;return builder()}if(e.target?.id==='builderSort'){builderSort=e.target.value;return builder()}});document.addEventListener('input',e=>{if(e.target?.id==='builderSearch')return builderLiveSearch(e.target.value)});function dispatch(e){const b=e.target.closest('[data-act]');if(!b)return;if(longPressTriggered){longPressTriggered=false;return}let op=b.dataset.act;if(op==='modalclose')op=b.dataset.closeAct||'close';if(op==='fieldempty'){if(ui.pick!==null||ui.blockUnit!==null||ui.unitPick!==null){ui.pick=null;ui.cardReady=false;ui.blockUnit=null;ui.unitPick=null;haptic('tap');return game?.phase==='block'?showPreserveCombatView():show()}return}if(op==='handsort'){if(BATTLE_VIEW.setHandSort(b.dataset.value||'arrival'))return show();return}if(op==='closelongzoom')return closeLongPressZoom();if(op==='settings')return openSettings();if(op==='quality')return openQuality();if(op==='qualityrecent')return qualityRecentSuiteDetails(b.dataset.id);if(op==='qualitysuite')return qualitySuiteDetails(b.dataset.id);if(op==='qualitycheck')return qualityCheckNow();if(op==='qualitytrainingcheck')return qualityTrainingCheckNow();if(op==='combatconfirm')return setCombatConfirmation(b.dataset.confirm,b.dataset.value==='true');if(op==='setpref'){const key=b.dataset.key;let value=b.dataset.value;if(value==='true'||value==='false')value=value==='true';return setUiPref(key,value)}if(op==='togglefx')return toggleFx();if(op==='jump'){const target=document.getElementById(b.dataset.target);if(target){const mainJump=target.id==='handSection';const scrollTarget=mainJump?(document.querySelector('#game > .hand-controls')||document.querySelector('.hand-controls')||target):target;scrollTarget.scrollIntoView({behavior:window.matchMedia?.('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:mainJump?'end':'start'});}return}if(op==='inspectstack')return inspectStackEffect(Number(b.dataset.sid));if(op==='abilityinfo')return showAbilityInfo(b.dataset.ability);if(op==='inspecthand')return inspectHand(Number(b.dataset.i));if(op==='inspectterrain'){const team=b.dataset.team,uid=Number(b.dataset.uid);const unit=game&&side(team).units.find(x=>x.uid===uid);if(!unit)return;return openCardInfo(C[unit.id],team,unit)}if(op==='codex')return codexOpen();if(op==='codexfaction'){if(FA[b.dataset.id]){codexFaction=b.dataset.id;codexRender()}return}if(op==='codexfilter'){if(['all','unit','tech','module'].includes(b.dataset.id)){codexCategory=b.dataset.id;codexRender()}return}if(op==='codexdetail')return codexDetail(b.dataset.id);if(op==='codexback')return codexRender();if(op==='codexhome')return openHome();if(op==='contextreturn')return returnToNavigationOrigin();if(op==='home'){if(isSecondaryModalControl(b))return returnToNavigationOrigin();return openHome()}if(op==='discovery')return openDiscovery(0);if(op==='discoverystep')return openDiscovery(Number(b.dataset.i));if(op==='traininghub')return openTrainingHub();if(op==='trainingmodule')return launchTrainingModule(b.dataset.id);if(op==='tutorial')return openTrainingHub();if(op==='tutorialstep')return openTutorial(Number(b.dataset.i));if(op==='practiceact')return doTutorialAction();if(op==='tutorialnext'){if(!practicePassed.has(practiceStep))return toast('Effectuez l’action avant de continuer.');return openTutorial(practiceStep+1)}if(op==='guide')return factionGuide();if(op==='unitcolors')return openUnitColorCharter();if(op==='tgstyle'){if(TG_RECOMMENDATIONS[b.dataset.id]){tgStyle=b.dataset.id;tgUpdateRecommendation()}return}if(op==='tglevel'){if(['beginner','advanced'].includes(b.dataset.id)){tgLevel=b.dataset.id;tgUpdateRecommendation()}return}if(op==='guidechoose'){if(FA[b.dataset.id]){chosen=b.dataset.id;openStart()}return}if(op==='legal')return openLegalCenter();if(op==='legalnotice')return openLegalNotice();if(op==='privacy')return openPrivacy();if(op==='terms')return openTerms();if(op==='credits')return openCredits();if(op==='sales')return openSales();if(op==='rules')return rules();if(op==='resume'){if(isSecondaryModalControl(b))return returnToNavigationOrigin();if(!game)return openHome();return resumeGameFromHome()}if(op==='close')return returnToNavigationOrigin();if(op==='new')return openStart();if(op==='start')return requestStartGame();if(op==='startconfirm')return openGame();if(op==='startcancel')return openStart();if(op==='aidifficulty')return setAiDifficulty(b.dataset.id);if(op==='backup')return openBackup();if(op==='backup-source')return exportV03Archive(false);if(op==='backup-previous')return exportV03Archive(true);if(op==='backup-export')return exportBackup();if(op==='backup-commit')return commitBackupImport(b);if(op==='backup-cancel'){invalidateBackupImport();return openBackup()}if(op==='faction'){if(!FA[b.dataset.id])return;chosen=b.dataset.id;for(const item of $('modal').querySelectorAll('[data-act="faction"]')){const selected=item.dataset.id===chosen;item.classList.toggle('active',selected);item.setAttribute('aria-pressed',String(selected))}refreshOpponentChoice();return}if(op==='opponentmode'){opponentMode=b.dataset.mode==='manual'?'manual':'random';refreshOpponentChoice();return}if(op==='opponentpicker'){const menu=$('opponentFactionMenu'),btn=$('opponentFactionButton');if(menu){const opening=menu.classList.contains('hidden');menu.classList.toggle('hidden',!opening);btn?.setAttribute('aria-expanded',String(opening))}return}if(op==='opponentpick'){if(FA[b.dataset.id]){opponentChosen=b.dataset.id;refreshOpponentChoice();$('opponentFactionMenu')?.classList.add('hidden');$('opponentFactionButton')?.setAttribute('aria-expanded','false')}return}if(op==='builder')return builder();if(op==='deckminus'||op==='deckplus'||op==='deckreset')return updateDeck(op==='deckreset'?'reset':op==='deckplus'?'plus':'minus',b.dataset.id);if(op==='deckdone'){if(!deckValid(deckFor(chosen),chosen))return toast('Deck non conforme.');const label='Deck enregistré pour'+FA[chosen].short+'.';returnToNavigationOrigin();return toast(label)}if(op==='hand')return chooseCard(Number(b.dataset.i));if(op==='playselected')return playSelectedCard();if(op==='playgroup')return playSelectedGroup();if(op==='cancelselected'){clearHandSelection();return show()}if(op==='backattackreaction')return returnToAttackersFromReaction();if(op==='backdefensereaction')return returnToDefenseFromReaction();if(op==='resolveReact')return resolveReaction();if(op==='unit')return chooseUnit(b.dataset.team,Number(b.dataset.uid));if(op==='base')return hitBase();if(op==='cancel'){clearHandSelection();return show()}if(op==='cancelunitselect'){ui.unitPick=null;return show()}if(op==='inspectunit'){if(ui.unitPick){ui.inspect={team:ui.unitPick.team,uid:ui.unitPick.uid};return modalInspect()}return}if(op==='combat')return prepareAttack();if(op==='backattack')return backFromAttack();if(op==='backmain2')return backFromEmptyAttack();if(op==='attack')return askAttackConfirmation();if(op==='cancelattack')return hideModal();if(op==='confirmattack')return confirmAttackDialog();if(op==='clearattack'){if(!game||game.phase!=='select_attack')return;ui.attackers=[];return showPreserveCombatView()}if(op==='allattack'){if(!game||game.phase!=='select_attack')return;ui.attackers=game.p.units.filter(u=>canAttack(u,game.p)).map(u=>u.uid);return showPreserveCombatView()}if(op==='quickend'||op==='end')return askQuickEndTurn();if(op==='cancelquickend'){quickEndTurnSnapshot=null;return hideModal()}if(op==='confirmquickend')return confirmQuickEndTurn();if(op==='resolve')return askDefenseConfirmation();if(op==='canceldefense')return hideModal();if(op==='confirmdefense')return confirmDefenseDialog();if(op==='autoblock')return autoBlockPlayer();if(op==='undoblock')return undoDefenseAttribution();if(op==='clearblocks')return clearDefenseAssignments();if(op==='mulligan')return mulligan()}
 document.addEventListener('click',e=>{const a=e.target?.closest?.('#modal .tg-jumps a[href^="#"]');if(!a)return;const target=document.getElementById(a.getAttribute('href').slice(1));if(!target)return;e.preventDefault();target.scrollIntoView({behavior:window.matchMedia?.('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});});
 function openCardInfoForLayer(c,unit){if(!c)return null;if(unit)openCardInfo(c,null,unit);else openCardInfo(c);const host=$('modal');const wrong=host?.querySelector(':scope > .home-modal.info-card-modal');if(wrong)wrong.classList.remove('info-card-modal');const layer=host?.querySelector(':scope > .home-secondary-layer > .modal');if(layer)layer.classList.add('info-card-modal');return layer;}
-window.TECHNOLOGIE_UI=Object.freeze({openSettings,rules,codexOpen,openCardInfo:openCardInfoForLayer,formatBattleLog,journalActorText});
+window.TECHNOLOGIE_UI=Object.freeze({openSettings,rules,codexOpen,openCardInfo:openCardInfoForLayer,formatBattleLog,journalActorText,battleView:BATTLE_VIEW});
 // L'accueil est la première vue affichée. Le terrain est rendu à la demande
 // sur « Continuer ma partie » : aucun calcul d'affichage ni persist() au démarrage.
 WEB45.reveal();loadUiPrefs();applyUiPrefs();$('game').replaceChildren();deferredGameRender=true;openHome();WEB45.complete();if(WEB45.bootReceipt()?.importOperation)toast('Résultat historique relu, sans nouveau comptage.');
@@ -14729,6 +14816,7 @@ WEB45.ready.then(ok=>{if(!ok||!WEB45.active())return;
     allowAi: true,
     codeInput: '',
     selectedHand: null,
+    attackChoice: false,
     attackSel: new Set(),
     blocks: {},
     matchStats: null,
@@ -14773,7 +14861,7 @@ WEB45.ready.then(ok=>{if(!ok||!WEB45.active())return;
     local.screen = 'home';
     local.loading = false;
     local.error = '';
-    local.selectedHand = null;
+    local.selectedHand = null;local.attackChoice=false;
     local.attackSel = new Set();
     local.blocks = {};
     saveSession();
@@ -14974,23 +15062,30 @@ WEB45.ready.then(ok=>{if(!ok||!WEB45.active())return;
   function onlineImmersiveActive() {
     return document.documentElement.classList.contains('online-immersive');
   }
-  function onlineImmersiveTextBlocked() {
-    return !!(document.body && (document.body.classList.contains('ui-text-large') || document.body.classList.contains('ui-text-xlarge')));
-  }
-  function onlineImmersiveAllowed() {
-    if (!onlineImmersiveWanted || !open || !overlay || overlay.classList.contains('hidden') || !view || !view.game || view.game.phase === 'finished') return false;
-    if (onlineImmersiveTextBlocked()) return false;
-    const w = window.innerWidth, h = window.innerHeight;
-    return w > h && w >= 560 && h >= 320;
-  }
-  function onlineImmersiveMode() {
-    return window.innerWidth >= 800 && window.innerHeight >= 360 ? 'b' : 'a';
-  }
-  function setOnlineFsModeClass() {
+  function onlineLayoutModes(){const {w,h}=ux1Useful();return window.TECHNOLOGIE_UI.battleView.layoutModes({w,h,viewportHeight:innerHeight,active:!!(onlineImmersiveWanted&&open&&overlay&&!overlay.classList.contains('hidden')&&view?.game&&view.game.phase!=='finished')});}
+  function onlineImmersiveAllowed(){return onlineLayoutModes().length>0;}
+  function onlineImmersiveMode(){return onlineLayoutModes()[0]||'a';}
+  function setOnlineFsModeClass(mode=onlineImmersiveMode()) {
     if (!body) return;
-    const b = onlineImmersiveMode() === 'b';
-    body.classList.toggle('online-fs-b', b);
-    body.classList.toggle('online-fs-a', !b);
+    body.classList.toggle('online-fs-b', mode==='b');
+    body.classList.toggle('online-fs-a', mode==='a');
+  }
+  function fitOnlineCards(){
+    if(!body||!onlineImmersiveActive())return false;
+    const root=document.documentElement,battleView=window.TECHNOLOGIE_UI.battleView;
+    // Measure the native portrait card before applying one proportional transformation.
+    root.classList.remove('online-immersive','online-native-card-scale');
+    const cardSizes=battleView.measureCards(body);
+    root.classList.add('online-immersive','online-native-card-scale');
+    battleView.setupScale(cardSizes);
+    for(const mode of onlineLayoutModes()){
+      setOnlineFsModeClass(mode);
+      battleView.fitCards(cardSizes,'.creatures,.hand');
+      alignCardOverlayControls();
+      const field=body.querySelector('.online-battlefield'),hand=body.querySelector('.hand'),phase=body.querySelector('.online-phase');
+      if(battleView.geometryOK({root:body,field,hand,phase,row:phase?.querySelector('.online-phase-actions'),endButton:phase?.querySelector('[data-online-action="end-turn"]')})){alignOnlineJournal();return true;}
+    }
+    return false;
   }
   function updateOnlineImmersiveButton() {
     if (!body) return;
@@ -15008,6 +15103,7 @@ WEB45.ready.then(ok=>{if(!ok||!WEB45.active())return;
     if (!meta || !terrain || meta.classList.contains('online-fs-packed')) return;
     const status = meta.querySelector('.online-status');
     const players = meta.querySelector('.online-players-line');
+    const stats=terrain.querySelector(':scope > .online-stats');
     const quitBtn = meta.querySelector('.online-quit');
     const fullBtn = meta.querySelector('.online-fullscreen-btn');
     const disconnect = meta.querySelector(':scope > .online-row');
@@ -15017,42 +15113,35 @@ WEB45.ready.then(ok=>{if(!ok||!WEB45.active())return;
     const battlefield = terrain.querySelector(':scope > .battlefield');
     const sectionTitle = terrain.querySelector(':scope > .section-title');
     const hand = terrain.querySelector(':scope > .hand');
+    const hintText=sectionTitle?.querySelector('.hand-turn-guidance')?.textContent||'';
+    const phase=terrain.querySelector(':scope > .online-phase');
+    const phaseRow=phase?.querySelector('.online-phase-actions');
+    const handSort = terrain.querySelector(':scope > .hand-controls');
 
-    const title = document.createElement('div');
-    title.className = 'online-fs-title';
-    title.setAttribute('role', 'region');
-    title.setAttribute('aria-label', 'Tour et salon');
-    if (status) title.append(status);
-
-    const details = document.createElement('details');
-    details.className = 'online-fs-info';
-    const summary = document.createElement('summary');
-    summary.className = 'btn';
-    summary.textContent = 'Infos et outils';
-    const drawer = document.createElement('div');
-    drawer.className = 'online-fs-drawer';
+    const {title,details,summary,drawer,handWrap:handBlock}=window.TECHNOLOGIE_UI.battleView.immersiveNodes({titleAttrs:{class:'online-fs-title'},drawerAttrs:{class:'online-fs-drawer'},detailsAttrs:{class:'online-fs-info'},handAttrs:{class:'online-fs-hand'},titleLabel:'Tour et salon',titleNodes:[status],handTitle:sectionTitle,hand});
     if (players) drawer.append(players);
+    if(stats)drawer.append(stats);
+    if (handSort) drawer.append(handSort);
     if (lower) drawer.append(lower);
     let autoOpen = false;
     if (blockZone) { drawer.append(blockZone); autoOpen = true; }
     if (disconnect) { drawer.append(disconnect); autoOpen = true; }
     if (quitBtn) drawer.append(quitBtn);
-    details.append(summary, drawer);
     details.open = autoOpen;
 
-    meta.replaceChildren(title, details);
+    const logSource=lower?.querySelector('.online-log');
+    const journal=window.TECHNOLOGIE_UI.battleView.journalControl({prefix:'onlineJournal',info:details,previewText:logSource?.firstElementChild?.textContent,source:logSource,drawerOpen:autoOpen,summaryId:'onlineJournalSummary',canEscape:()=>document.getElementById('modal')?.classList.contains('hidden')});
+    meta.replaceChildren(title, journal, details);
     if (fullBtn) meta.append(fullBtn);
 
-    const handBlock = document.createElement('div');
-    handBlock.className = 'online-fs-hand';
-    if (sectionTitle) handBlock.append(sectionTitle);
-    if (hand) handBlock.append(hand);
     terrain.append(handBlock);
-
+    if(phaseRow){const end=window.TECHNOLOGIE_UI.battleView.commandFooter(phaseRow.querySelector('[data-online-action="end-turn"]'),hintText);if(end.childElementCount)phase.append(end);}
     if (targetBar && battlefield) battlefield.append(targetBar);
     meta.classList.add('online-fs-packed');
     setOnlineFsModeClass();
+    alignOnlineJournal();
   }
+  function alignOnlineJournal(){const meta=body?.querySelector('.online-fs-packed');if(!meta)return;meta.style.setProperty('--ux1-useful-height',ux1Useful().h+'px');window.TECHNOLOGIE_UI.battleView.alignJournal(meta,body.querySelector('.online-phase'),meta.querySelector('#onlineJournalPanel'));}
   function releaseOnlineNative() {
     onlineImmersiveEpoch++;
     if (onlineImmersiveOwnLock) {
@@ -15072,7 +15161,7 @@ WEB45.ready.then(ok=>{if(!ok||!WEB45.active())return;
   function cancelOnlineImmersive(releaseNative, restoreScroll, skipRender) {
     onlineImmersiveWanted = false;
     if (releaseNative) releaseOnlineNative();
-    document.documentElement.classList.remove('online-immersive');
+    document.documentElement.classList.remove('online-immersive','online-native-card-scale');
     if (body) body.classList.remove('online-fs-a', 'online-fs-b');
     const packed = !!(body && body.querySelector('.online-game-meta.online-fs-packed'));
     if (!skipRender && packed && open && overlay && !overlay.classList.contains('hidden')) {
@@ -15097,19 +15186,21 @@ WEB45.ready.then(ok=>{if(!ok||!WEB45.active())return;
         onlineImmersiveSavedScroll = overlay.scrollTop || 0;
         try { overlay.scrollTop = 0; } catch {}
       }
-      root.classList.add('online-immersive');
+      root.classList.add('online-immersive','online-native-card-scale');
       setOnlineFsModeClass();
       packOnlineFullscreenDom();
+      if(!fitOnlineCards()){cancelOnlineImmersive(true,true,false);flash('Espace utile insuffisant pour l’immersion.',false);return;}
       updateOnlineImmersiveButton();
       if (prevFocus) restoreOnlineFocus(prevFocus);
     } else if (!allowed && active) {
-      root.classList.remove('online-immersive');
+      root.classList.remove('online-immersive','online-native-card-scale');
       if (body) body.classList.remove('online-fs-a', 'online-fs-b');
       updateOnlineImmersiveButton();
       if (body && body.querySelector('.online-game-meta.online-fs-packed')) render();
     } else if (allowed && active) {
       setOnlineFsModeClass();
       if (body && !body.querySelector('.online-game-meta.online-fs-packed')) packOnlineFullscreenDom();
+      if(!fitOnlineCards()){cancelOnlineImmersive(true,true,false);flash('Espace utile insuffisant pour l’immersion.',false);return;}
       updateOnlineImmersiveButton();
     } else {
       updateOnlineImmersiveButton();
@@ -15154,10 +15245,9 @@ WEB45.ready.then(ok=>{if(!ok||!WEB45.active())return;
     if (onlineImmersiveWanted) { cancelOnlineImmersive(true, true, false); return; }
     if (!view || !view.game || view.game.phase === 'finished') { flash('Le plein écran est disponible en partie uniquement.', false); return; }
     if (onlineImmersivePending || onlineImmersiveExiting) { flash('La sortie du plein écran est en cours. Réessayez.', false); return; }
-    if (onlineImmersiveTextBlocked()) { flash('Plein écran compact indisponible avec le texte agrandi : repassez à la taille normale dans Réglages.', false); return; }
     const mobile = onlineImmersiveDevice();
-    const dimsOK = window.innerWidth > window.innerHeight && window.innerWidth >= 560 && window.innerHeight >= 320;
-    if (!mobile && !dimsOK) { flash('Espace insuffisant : passez la fenêtre en paysage (largeur ≥ 560 px) pour le plein écran.', false); return; }
+    const {w,h}=ux1Useful();const dimsOK=window.TECHNOLOGIE_UI.battleView.layoutModes({w,h,viewportHeight:innerHeight,active:true}).length>0;
+    if (!mobile && !dimsOK) { flash('Espace insuffisant : passez la fenêtre en paysage pour le plein écran.', false); return; }
     onlineImmersiveWanted = true;
     if (mobile) {
       enterOnlineNativeFullscreen().catch(() => { if (onlineImmersiveWanted) flash('Rotation automatique indisponible. Tournez votre téléphone en paysage.', false); });
@@ -15271,7 +15361,7 @@ WEB45.ready.then(ok=>{if(!ok||!WEB45.active())return;
         local.screen = 'state';
         local.loading = false;
         local.error = '';
-        local.selectedHand = null;
+        local.selectedHand = null;local.attackChoice=false;
         local.attackSel = new Set();
         local.blocks = {};
         render();
@@ -15590,10 +15680,15 @@ WEB45.ready.then(ok=>{if(!ok||!WEB45.active())return;
   function render() {
     if (!overlay || !open || !body) return;
     const previousFocus = document.activeElement && body.contains(document.activeElement) ? onlineFocusSelector(document.activeElement) : '';
+    const priorDrawerOpen = !!body.querySelector('.online-fs-info[open]');
+    const priorJournalOpen=!!body.querySelector('#onlineJournal[open]'),journalScroll=body.querySelector('#onlineJournalPanel')?.scrollTop||0;
     const prevHand = body.querySelector('.hand');
     const handScroll = prevHand ? prevHand.scrollLeft : 0;
     renderScreen();
     syncOnlineImmersive();
+    if(!onlineImmersiveActive())alignCardOverlayControls();
+    if (priorDrawerOpen) { const nextDrawer = body.querySelector('.online-fs-info'); if(nextDrawer)nextDrawer.open=true; }
+    else if(priorJournalOpen&&!body.querySelector('.online-fs-info[open]')){const nextJournal=body.querySelector('#onlineJournal');if(nextJournal){nextJournal.open=true;nextJournal.querySelector('#onlineJournalPanel').scrollTop=journalScroll;}}
     if (handScroll) {
       const nextHand = body.querySelector('.hand');
       if (nextHand) nextHand.scrollLeft = handScroll;
@@ -15809,7 +15904,7 @@ WEB45.ready.then(ok=>{if(!ok||!WEB45.active())return;
   }
   function isCardPlayable(card, g) {
     if (!card || !g) return false;
-    if (g.phase === 'finished') return false;
+    if (g.phase === 'finished' || (local.attackChoice && g.canAttack)) return false;
     if (g.phase === 'reaction') {
       return !!(g.reaction && g.reaction.isPriority && card.kind === 'tech' && card.instant && card.cost <= g.you.gold);
     }
@@ -15830,7 +15925,7 @@ WEB45.ready.then(ok=>{if(!ok||!WEB45.active())return;
   // Terrain et main : mêmes classes et même rendu visuel que la partie simple.
   function unitHtml(unit, side, g, v, selectedCard) {
     const targetable = !!(selectedCard && validTargetFor(selectedCard, unit, side));
-    const canSelectAttack = side === 'self' && g.canAttack && unit.canAttack && !selectedCard;
+    const canSelectAttack = side === 'self' && local.attackChoice && g.canAttack && unit.canAttack && !selectedCard;
     const selectedAttack = side === 'self' && local.attackSel.has(unit.uid);
     const fid = side === 'self' ? g.you.faction : g.opp.faction;
     const action = targetable
@@ -15848,14 +15943,8 @@ WEB45.ready.then(ok=>{if(!ok||!WEB45.active())return;
       (selectedAttack ? ', attaquant sélectionné' : targetable ? ', cible valide' : unit.exhaust ? ', engagée' : canSelectAttack ? ', prête à attaquer' : '');
     const abilities = abilityList(unit.ability);
     const card = '<button type="button" class="' + cls + '" data-card-kind="' + esc(unit.kind || 'unit') + '" data-card-id="' + esc(unit.id || '') + '" data-faction="' + esc(fid || 'neutral') + '" data-uid="' + unit.uid + '"' + action + (action ? '' : ' tabindex="-1" aria-disabled="true"') + ' title="' + esc(unit.name + ' — ' + (unit.text || '')) + '" aria-label="' + esc(label) + '">' +
-        '<div class="art">' + cardArtImage(unit.id, unit.name) + '</div>' +
-        '<span class="cost" title="Coût de la carte en énergie">⚡ ' + unit.cost + '</span>' +
-        (status ? '<span class="unit-status" aria-hidden="true">' + status + '</span>' : '') +
-        '<div class="ct"><div class="title-row"><strong>' + esc(unit.name) + '</strong><span class="card-info-placeholder" aria-hidden="true"></span></div>' +
-        '<em>' + esc(type) + '</em><p>' + esc(unit.text || '') + '</p>' + abilityBadges(unit.ability) +
-        '<div class="foot"><span>⚔ ' + unit.atk + ' · ♥ ' + unit.hp + '/' + unit.hpMax + '</span><span>' + (abilities.length ? '◈' + abilities.length : '') + '</span></div></div>' +
-      '</button>';
-    const inspect = '<button type="button" class="online-inspect-btn" data-online-action="inspect-unit" data-side="' + side + '" data-uid="' + unit.uid + '" aria-label="Informations sur ' + esc(unit.name) + '" title="Informations"><span aria-hidden="true">ⓘ</span></button>';
+        window.TECHNOLOGIE_UI.battleView.cardFace({art:cardArtImage(unit.id, unit.name),cost:'<span class="cost" title="Coût de la carte en énergie">⚡ ' + unit.cost + '</span>',status:(status ? '<span class="unit-status" aria-hidden="true">' + status + '</span>' : ''),name:esc(unit.name),type:esc(type),description:esc(unit.text || ''),badges:abilityBadges(unit.ability),left:'⚔ ' + unit.atk + ' · ♥ ' + unit.hp + '/' + unit.hpMax + '',right:'' + (abilities.length ? '◈' + abilities.length : '') + ''}) + '</button>';
+    const inspect = '<button type="button" class="card-info-control online-inspect-btn" data-online-action="inspect-unit" data-side="' + side + '" data-uid="' + unit.uid + '" aria-label="Informations sur ' + esc(unit.name) + '" title="Informations">ⓘ</button>';
     return '<div class="hand-slot terrain-slot online-unit' + (selectedAttack ? ' selected' : '') + '">' + card + inspect + '</div>';
   }
 
@@ -15864,29 +15953,24 @@ WEB45.ready.then(ok=>{if(!ok||!WEB45.active())return;
     const engaged = units.filter((u) => u.exhaust).length;
     const ready = units.filter((u) => u.canAttack && !u.exhaust).length;
     const title = side === 'opp' ? ('UNITÉS ENNEMIES · ' + units.length) : ('VOS UNITÉS · ' + units.length);
-    const counts = side === 'opp' ? (engaged + ' NON ENGAGÉES') : ((units.length - engaged) + ' NON ENGAGÉES · ' + ready + ' PRÊTES À ATTAQUER');
-    return '<section class="belt online-belt"><div class="belt-title"><span>' + title + '</span><span class="tiny">' + counts + '</span></div>' +
-      '<div class="scroll-shell"><div class="creatures">' +
-      (units.length ? units.map((u) => unitHtml(u, side, g, v, selectedCard)).join('') : '<div class="empty">Aucune unité déployée · la zone grandit avec votre armée</div>') +
-      '</div></div></section>';
+    const counts = side === 'opp' ? ((units.length-engaged) + ' NON ENGAGÉES') : ((units.length - engaged) + ' NON ENGAGÉES · ' + ready + ' PRÊTES À ATTAQUER');
+    const modules=new Map();for(const mod of x.mods||[]){const key=mod.id;const item=modules.get(key)||{name:mod.name||key,count:0};item.count++;modules.set(key,item);}const pills=[...modules.values()].map(mod=>'<span class="pill">⚙ '+esc(mod.name)+' ×'+mod.count+'</span>').join('');
+    return window.TECHNOLOGIE_UI.battleView.belt({attrs:' class="belt online-belt"',title:'<span>' + title + '</span>',counts:'<span class="tiny">' + counts + '</span>',scrollAttrs:' class="creatures"',cards:(units.length ? units.map((u) => unitHtml(u, side, g, v, selectedCard)).join('') : '<div class="empty">Aucune unité déployée · la zone grandit avec votre armée</div>') ,tail:'<div class="board-icons">'+pills+'</div>'});
   }
 
   function baseHtml(side, player, g, selectedCard) {
     const fid = side === 'self' ? g.you.faction : g.opp.faction;
     const f = factionMeta(fid);
     const friendly = side === 'self';
+    const health=Math.max(0,Math.min(20,player.hp));
+    const metrics=window.TECHNOLOGIE_UI.battleView.baseMetrics({balance:player.gold,cap:player.goldMax,shield:player.shield||0,bonus:player.gold>player.goldMax,who:friendly?'du joueur':'de l’adversaire'});
     const targetable = !!(selectedCard && selectedCard.effect === 'heal' && friendly && player.hp < 20);
     const tag = targetable ? 'button' : 'div';
     const attrs = targetable ? ' type="button" data-online-action="target-base" data-side="self"' : '';
     const cls = 'base-station' + (friendly ? ' friendly' : '') + (targetable ? ' healing-target targetable' : '');
     const hint = targetable ? 'Touchez pour réparer jusqu’à +4 PV' : (friendly ? 'Cible de Nano-réparation' : 'Objectif : réduire à 0 PV');
-    return '<' + tag + attrs + ' class="' + cls + '" style="--base-accent:' + f.color + ';--base-bg:' + f.dark + '">' +
-      '<span class="base-art"><img class="base-photo" src="' + esc(baseArtSrc(fid)) + '" alt=""></span>' +
-      '<span class="base-info"><span class="base-label">' + (friendly ? 'VOTRE BASE' : 'BASE ADVERSE') + '</span><strong>' + esc(f.short || f.name || fid) + '</strong>' +
-      '<span class="base-life">♥ ' + Math.max(0, Math.min(20, player.hp)) + ' / 20 PV' + (player.shield ? ' · 🛡 ' + player.shield : '') + '</span>' +
-      '<span class="ux2b-compact-metrics"><span class="ux2b-metrics"><span class="ux2b-energy">⚡ ' + player.gold + '/' + player.goldMax + '</span></span></span></span>' +
-      '<span class="base-instruction"><span class="ux2b-hint">' + hint + '</span></span>' +
-    '</' + tag + '>';
+    return '<' + tag + attrs + ' class="' + cls + '" style="--base-accent:' + f.color + ';--base-bg:' + f.dark + ';--base-faction-accent:' + f.color + ';--base-hp:' + (health*5) + '%">' +
+      window.TECHNOLOGIE_UI.battleView.baseFace({art:'<img class="base-photo" src="' + esc(baseArtSrc(fid)) + '" alt="">',label:friendly ? 'VOTRE BASE' : 'BASE ADVERSE',name:esc(f.short || f.name || fid),life:'♥ ' + health + ' / 20 PV' + '',metrics,hint,instructionMetrics:metrics}) + '</' + tag + '>';
   }
 
   function renderStats(g) {
@@ -15922,7 +16006,7 @@ WEB45.ready.then(ok=>{if(!ok||!WEB45.active())return;
 
   function renderHand(g) {
     if (!g.you.hand || !g.you.hand.length) return '<div class="online-hint">Votre main est vide.</div>';
-    return g.you.hand.map((card, index) => {
+    return window.TECHNOLOGIE_UI.battleView.sortHand(g.you.hand.map((c,index)=>({c,index})),window.TECHNOLOGIE_UI.battleView.getHandSort()).map(({c:card,index}) => {
       const playable = isCardPlayable(card, g);
       const selected = local.selectedHand === index;
       const isUnit = card.kind === 'unit' || card.kind === 'token';
@@ -15935,13 +16019,8 @@ WEB45.ready.then(ok=>{if(!ok||!WEB45.active())return;
       const footLeft = isUnit ? '⚔ ' + card.atk + ' · ♥ ' + card.hp : '⚡' + card.cost;
       const footRight = isUnit ? (abilities.length ? '◈' + abilities.length : '') : (card.kind === 'module' ? '⬡' : '⚡');
       const cardHtml = '<button type="button" class="' + cls + '" data-online-action="play-card" data-index="' + index + '" data-card-kind="' + esc(card.kind) + '" data-card-id="' + esc(card.id || '') + '" data-faction="' + esc(card.faction || 'neutral') + '" aria-pressed="' + String(selected) + '"' + (playable ? '' : ' disabled aria-disabled="true"') + ' title="' + esc(onlineTechnologyText(card.text)) + '" aria-label="' + esc(label) + '">' +
-        '<div class="art">' + cardArtImage(card.id, card.name) + '</div>' +
-        '<div class="cost" title="Coût de la carte en énergie">⚡ ' + card.cost + '</div>' +
-        '<div class="ct"><div class="title-row"><strong>' + esc(card.name) + '</strong><span class="card-info-placeholder" aria-hidden="true"></span></div>' +
-        '<em>' + esc(type) + '</em><p>' + esc(onlineTechnologyText(card.text)) + '</p>' + (isUnit ? abilityBadges(card.ability) : '') +
-        '<div class="foot"><span>' + footLeft + '</span><span>' + footRight + '</span></div></div>' +
-      '</button>';
-      const inspect = '<button type="button" class="online-inspect-btn" data-online-action="inspect-hand" data-index="' + index + '" aria-label="Informations sur ' + esc(card.name) + '" title="Informations"><span aria-hidden="true">ⓘ</span></button>';
+        window.TECHNOLOGIE_UI.battleView.cardFace({art:cardArtImage(card.id, card.name),cost:'<div class="cost" title="Coût de la carte en énergie">⚡ ' + card.cost + '</div>',name:esc(card.name),type:esc(type),description:esc(onlineTechnologyText(card.text)),badges:isUnit ? abilityBadges(card.ability) : '',left:footLeft,right:footRight}) + '</button>';
+      const inspect = '<button type="button" class="card-info-control online-inspect-btn" data-online-action="inspect-hand" data-index="' + index + '" aria-label="Informations sur ' + esc(card.name) + '" title="Informations">ⓘ</button>';
       return '<div class="hand-slot online-hand-slot">' + cardHtml + inspect + '</div>';
     }).join('');
   }
@@ -16005,6 +16084,11 @@ WEB45.ready.then(ok=>{if(!ok||!WEB45.active())return;
     let selectedCard = local.selectedHand != null ? g.you.hand[local.selectedHand] : null;
     if (selectedCard && !isCardPlayable(selectedCard, g)) { local.selectedHand = null; selectedCard = null; }
     const finished = g.phase === 'finished';
+    if(!g.canAttack){local.attackChoice=false;local.attackSel.clear();}
+    else if(local.attackChoice){const legal=new Set(g.you.units.filter(u=>u.canAttack).map(u=>u.uid));local.attackSel=new Set([...local.attackSel].filter(uid=>legal.has(uid)));}
+    const displayPhase=local.attackChoice&&g.canAttack?'select_attack':g.phase;
+    const battleView=window.TECHNOLOGIE_UI.battleView;
+    const hintText=g.canAct?battleView.phaseGuidance(displayPhase,g.you.units.some(u=>u.canAttack)):'';
     const status = (() => {
       if (finished) return 'Partie terminée';
       if (g.phase === 'reaction') {
@@ -16012,7 +16096,7 @@ WEB45.ready.then(ok=>{if(!ok||!WEB45.active())return;
         return 'Fenêtre Technologie - ' + who;
       }
       if (g.phase === 'block') return g.blocking && g.blocking.defenderSeat === v.yourSeat ? 'Phase de défense - à vous de bloquer' : 'Phase de défense - en attente des blocages adverses';
-      return (g.yourTurn ? 'À vous de jouer' : 'Au tour de ' + oppMeta.pseudo) + ' - Tour ' + g.turn + ' · ' + (g.phase === 'main1' ? 'phase principale I' : 'phase principale II');
+      return (g.yourTurn ? 'À vous de jouer' : 'Au tour de ' + oppMeta.pseudo) + ' - Tour ' + g.turn + ' · ' + (displayPhase === 'select_attack' ? 'Choix des attaquants' : g.phase === 'main1' ? 'phase principale I' : 'phase principale II');
     })();
     const disconnectNotice = (!finished && oppMeta && oppMeta.connected === false)
       ? '<div class="online-row"><div class="online-pill warn">⚠ Adversaire déconnecté' + (oppMeta.disconnectedAt ? ' depuis ' + Math.max(0, Math.round((Date.now() - oppMeta.disconnectedAt) / 1000)) + ' s' : '') + ' - reconnexion possible</div>' +
@@ -16033,11 +16117,14 @@ WEB45.ready.then(ok=>{if(!ok||!WEB45.active())return;
     if (!finished) {
       if ((g.phase === 'main1' || g.phase === 'main2') && g.canAct) {
         if (g.canAttack) {
-          phaseActions += '<button type="button" class="btn gold" data-online-action="declare-attack" ' + (local.attackSel.size ? '' : 'disabled') + '>⚔ Déclarer l’attaque' + (local.attackSel.size ? ' (' + local.attackSel.size + ')' : '') + '</button>' +
-            '<button type="button" class="btn" data-online-action="pass-combat">Passer le combat</button>';
+          if(!local.attackChoice)phaseActions+='<button type="button" class="btn gold" data-online-action="choose-attack">⚔ Passer au combat</button>';
+          else phaseActions+='<button type="button" class="btn gold" data-online-action="'+(local.attackSel.size?'declare-attack':'pass-combat')+'">⚔ '+battleView.attackValidationLabel(local.attackSel.size)+'</button>'+
+            '<button type="button" class="btn" data-online-action="all-attack">Tous les attaquants</button>'+
+            '<button type="button" class="btn" data-online-action="clear-attack" '+(local.attackSel.size?'':'disabled')+'>Désélectionner les attaquants</button>'+
+            '<button type="button" class="btn" data-online-action="back-attack">Retour à la phase principale I</button>';
         }
-        phaseActions += '<button type="button" class="btn' + (g.canAttack ? '' : ' gold') + '" data-online-action="end-turn">⏭ Fin de tour</button>';
-        if (g.canMulligan) phaseActions += '<button type="button" class="btn sm" data-online-action="mulligan">Nouvelle main</button>';
+        phaseActions += '<button type="button" class="btn' + (g.canAttack ? '' : ' gold') + '" data-online-action="end-turn">✓ Terminer mon tour</button>';
+        if (g.canMulligan&&!local.attackChoice) phaseActions += '<button type="button" class="btn sm" data-online-action="mulligan">Nouvelle main</button>';
       } else if (g.phase === 'reaction' && g.reaction && g.reaction.isPriority) {
         phaseActions += '<button type="button" class="btn gold" data-online-action="pass-reaction">Passer sans technologie</button>';
       }
@@ -16050,8 +16137,8 @@ WEB45.ready.then(ok=>{if(!ok||!WEB45.active())return;
         ).join('') + '</div>'
       : '';
 
-    const logHtml = '<div class="online-zone online-log-zone"><h4>📜 Journal</h4><div class="online-log">' +
-      (g.log && g.log.length ? g.log.slice(0, 14).map((entry) => '<div class="online-log-entry ' + (entry.who === 'you' ? 'you' : entry.who === 'opp' ? 'opp' : '') + '">' + '<strong>' + esc(entry.who === 'you' ? (youMeta.pseudo || 'Vous') : entry.who === 'opp' ? (oppMeta.pseudo || 'Adversaire') : 'Système') + ' :</strong> ' + esc(onlineJournalText(entry)) + '</div>').join('') : '<div class="online-hint">Aucun événement.</div>') +
+    const logHtml = '<div class="online-zone online-log-zone glass"><b class="tiny journal-heading">Journal</b><div class="log online-log">' +
+      (g.log && g.log.length ? battleView.journalRows(g.log.slice(0,35).map(entry=>({side:entry.who==='you'?'user':entry.who==='opp'?'ai':'',actor:entry.who==='you'?(youMeta.pseudo||'Vous'):entry.who==='opp'?(oppMeta.pseudo||'Adversaire'):'Système',text:onlineJournalText(entry)})),true) : '<div class="online-hint">Aucun événement.</div>') +
       '</div></div>';
 
     let resultHtml = '';
@@ -16077,7 +16164,7 @@ WEB45.ready.then(ok=>{if(!ok||!WEB45.active())return;
         '<div class="online-row">' + remBtn + '<button type="button" class="online-btn online-btn-danger" data-online-action="leave-finished">Quitter le salon</button></div></div>';
     }
 
-    const phaseName = g.phase === 'main1' ? 'Phase principale I' : g.phase === 'main2' ? 'Phase principale II' :
+    const phaseName = displayPhase === 'select_attack' ? 'Choix des attaquants' : g.phase === 'main1' ? 'Phase principale I' : g.phase === 'main2' ? 'Phase principale II' :
       g.phase === 'block' ? 'Phase de défense' : g.phase === 'reaction' ? 'Fenêtre Technologie' :
       g.phase === 'finished' ? 'Partie terminée' : 'Partie en cours';
     const actor = g.yourTurn ? 'VOUS' : (oppMeta.pseudo || 'Adversaire');
@@ -16111,16 +16198,11 @@ WEB45.ready.then(ok=>{if(!ok||!WEB45.active())return;
           (phaseActions ? '<div class="online-phase-actions">' + phaseActions + '</div>' : '') +
         '</div>' +
         targetBar +
-        '<div class="battlefield online-battlefield">' +
-          baseHtml('opp', g.opp, g, selectedCard) +
-          fieldBelt('opp', g.opp, g, v, selectedCard) +
-          '<div class="central" aria-hidden="true"></div>' +
-          fieldBelt('self', g.you, g, v, selectedCard) +
-          baseHtml('self', g.you, g, selectedCard) +
-        '</div>' +
+        window.TECHNOLOGIE_UI.battleView.field({attrs:' class="battlefield online-battlefield"',opponentBase:baseHtml('opp', g.opp, g, selectedCard),opponentBelt:fieldBelt('opp', g.opp, g, v, selectedCard),center:'<div class="central" aria-hidden="true"></div>',playerBelt:fieldBelt('self', g.you, g, v, selectedCard),playerBase:baseHtml('self', g.you, g, selectedCard)}) +
         renderBlockZone(g, v) +
         '<div class="section-title"><span>VOTRE MAIN · ' + g.you.hand.length + ' CARTES</span><span class="tiny">' +
-          (g.phase === 'reaction' ? 'Technologies instantanées uniquement' : 'Touchez une carte pour la jouer') + '</span></div>' +
+          (g.phase === 'reaction' ? 'Technologies instantanées uniquement' : 'Touchez une carte pour la jouer') + '</span>'+(hintText?'<span class="hand-turn-guidance" role="note">'+esc(hintText)+'</span>':'')+'</div>' +
+        window.TECHNOLOGIE_UI.battleView.handSortControls(window.TECHNOLOGIE_UI.battleView.getHandSort(),true) +
         '<section class="hand online-side is-you" aria-label="Votre main">' + renderHand(g) + '</section>' +
         (stackHtml || logHtml ? '<div class="online-game-lower">' + stackHtml + logHtml + '</div>' : '') +
       '</div>' +
@@ -16184,7 +16266,8 @@ WEB45.ready.then(ok=>{if(!ok||!WEB45.active())return;
     if (!target) return;
     const action = target.dataset.onlineAction;
     e.preventDefault();
-    if (action === 'open-settings') { openOnlineSettings(); return; }
+    if (action === 'handsort') { if (view?.game && window.TECHNOLOGIE_UI.battleView.setHandSort(target.dataset.value)) render(); return; }
+      if (action === 'open-settings') { openOnlineSettings(); return; }
     if (action === 'open-rules') { openOnlineRules(); return; }
     if (action === 'open-codex') { openOnlineCodex(); return; }
     if (action === 'abandon-session') {
@@ -16313,9 +16396,14 @@ WEB45.ready.then(ok=>{if(!ok||!WEB45.active())return;
       sendAction({ type: 'playCard', handIndex: index, target: { kind: 'base', side: target.dataset.side || 'self' } });
       return;
     }
+    if(action==='choose-attack'){if(!g.canAttack)return;local.attackChoice=true;local.attackSel.clear();local.selectedHand=null;render();return;}
+    if(action==='back-attack'){local.attackChoice=false;local.attackSel.clear();render();return;}
+    if(action==='all-attack'){if(!g.canAttack||!local.attackChoice)return;local.attackSel=new Set(g.you.units.filter(u=>u.canAttack).map(u=>u.uid));render();return;}
+    if(action==='clear-attack'){local.attackSel.clear();render();return;}
     if (action === 'toggle-attack') {
+      if(!g.canAttack||!local.attackChoice)return;
       const uid = Number(target.dataset.uid);
-      if (!Number.isSafeInteger(uid)) return;
+      if (!Number.isSafeInteger(uid)||!g.you.units.some(u=>u.uid===uid&&u.canAttack)) return;
       if (local.attackSel.has(uid)) local.attackSel.delete(uid);
       else local.attackSel.add(uid);
       local.selectedHand = null;
@@ -16323,15 +16411,15 @@ WEB45.ready.then(ok=>{if(!ok||!WEB45.active())return;
       return;
     }
     if (action === 'declare-attack') {
-      if (!local.attackSel.size) return;
+      if (!g.canAttack||!local.attackChoice||!local.attackSel.size) return;
       const attackers = [...local.attackSel];
-      local.attackSel = new Set();
+      local.attackSel = new Set();local.attackChoice=false;
       if (view && view.game) { const stats = ensureMatchStats(view.game); stats.attacks += 1; saveMatchStats(stats); }
       sendAction({ type: 'declareAttack', attackers });
       return;
     }
-    if (action === 'pass-combat') { local.attackSel = new Set(); sendAction({ type: 'passCombat' }); return; }
-    if (action === 'end-turn') { local.selectedHand = null; local.attackSel = new Set(); sendAction({ type: 'endTurn' }); return; }
+    if (action === 'pass-combat') { if(!g.canAttack||!local.attackChoice)return;if(!window.confirm('Aucune unité n’est sélectionnée. Voulez-vous passer le combat sans attaquer ?'))return;local.attackChoice=false;local.attackSel = new Set(); sendAction({ type: 'passCombat' }); return; }
+    if (action === 'end-turn') { local.attackChoice=false;local.selectedHand = null; local.attackSel = new Set(); sendAction({ type: 'endTurn' }); return; }
     if (action === 'mulligan') { sendAction({ type: 'mulligan' }); return; }
     if (action === 'pass-reaction') { local.selectedHand = null; sendAction({ type: 'passReaction' }); return; }
     if (action === 'assign-block') {
@@ -16446,6 +16534,8 @@ WEB45.ready.then(ok=>{if(!ok||!WEB45.active())return;
       if (e.key === 'Escape') {
         if (overlay && overlay.classList.contains('online-under-settings')) return;
         e.preventDefault();
+        const fsJournal=body&&body.querySelector('#onlineJournal[open]');
+        if(fsJournal){fsJournal.open=false;fsJournal.querySelector('summary')?.focus({preventScroll:true});return;}
         const fsInfo = body && body.querySelector('.online-fs-info[open]');
         if (fsInfo) {
           fsInfo.open = false;

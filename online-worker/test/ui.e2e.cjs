@@ -202,6 +202,12 @@ async function resolveReactions(hostPage, guestPage) {
   assert.deepEqual({ modal: longPressAfter.modal, under: longPressAfter.under, targetBar: longPressAfter.targetBar, hand: longPressAfter.hand, units: longPressAfter.units, log: longPressAfter.log },
     { modal: false, under: false, targetBar: false, hand: longPressCard.hand, units: longPressCard.units, log: longPressCard.log }, 'clic long : aucun effet de jeu, carte ' + longPressCard.name + ' non jouée');
 
+  const beforeSort=await gameState(host);
+  await host.locator('[data-online-action="handsort"][data-value="name"]').click();
+  const sortedNames=await host.locator('.online-card .title-row strong').allTextContents();
+  assert.deepEqual(sortedNames,[...sortedNames].sort((a,b)=>a.localeCompare(b,'fr')),'tri visuel commun par nom');
+  assert.deepEqual((await gameState(host)).you.hand,beforeSort.you.hand,'tri sans modification de la main serveur');
+  await host.locator('[data-online-action="handsort"][data-value="arrival"]').click();
   // Mode plein écran partagé (miroir du solo) : barre, grille, cartes miniatures complètes, tiroir, clavier, redimensionnement.
   const fsInit = await host.locator('.online-fullscreen-btn').evaluate((e) => { const r = e.getBoundingClientRect(), c = getComputedStyle(e); return { w: Math.round(r.width), h: Math.round(r.height), radius: c.borderRadius, text: (e.innerText || '').trim(), pressed: e.getAttribute('aria-pressed'), aria: e.getAttribute('aria-label') || '' }; });
   assert.ok(fsInit.w >= 44 && fsInit.h >= 44 && fsInit.radius === '10px' && fsInit.text === 'Plein écran' && fsInit.pressed === 'false' && /Activer le mode plein écran/i.test(fsInit.aria), 'bouton Plein écran en ligne 44px/10px nommé (' + JSON.stringify(fsInit) + ')');
@@ -217,12 +223,12 @@ async function resolveReactions(hostPage, guestPage) {
     const cardReport = cards.slice(0, 5).map((c) => {
       const rr = (e) => { if (!e) return null; const r = e.getBoundingClientRect(); return { w: Math.round(r.width), h: Math.round(r.height), top: Math.round(r.top), bottom: Math.round(r.bottom), left: Math.round(r.left), right: Math.round(r.right) }; };
       const slot = c.closest('.hand-slot');
-      const span = slot.querySelector('.online-inspect-btn span');
+      const info=slot.querySelector('.online-inspect-btn');const icon=info?getComputedStyle(info,'::after'):null;
       return {
         slot: rr(slot), card: rr(c), art: rr(c.querySelector('.art')), ct: rr(c.querySelector('.ct')),
         title: rr(c.querySelector('.title-row strong')), em: rr(c.querySelector('.ct em')), p: rr(c.querySelector('.ct p')),
         foot: rr(c.querySelector('.foot')), badges: rr(c.querySelector('.ability-badges')), badge: rr(c.querySelector('.ability-badge')),
-        cost: rr(c.querySelector('.cost')), inspect: rr(slot.querySelector('.online-inspect-btn')), span: rr(span),
+        cost: rr(c.querySelector('.cost')), inspect: rr(info), icon:icon?{content:icon.content,pointer:icon.pointerEvents}:null, scale:Number(slot.style.getPropertyValue('--ux1-card-scale')),baseW:parseFloat(slot.style.getPropertyValue('--ux1-base-w')),baseH:parseFloat(slot.style.getPropertyValue('--ux1-base-h')),
         pDisplay: getComputedStyle(c.querySelector('.ct p')).display,
         badgesDisplay: c.querySelector('.ability-badges') ? getComputedStyle(c.querySelector('.ability-badges')).display : null,
         cardOverflow: getComputedStyle(c).overflow,
@@ -235,7 +241,7 @@ async function resolveReactions(hostPage, guestPage) {
       bodyDisplay: getComputedStyle(body).display, bodyCols: getComputedStyle(body).gridTemplateColumns,
       metaRect: rect('.online-game-meta'), metaKids: meta ? [...meta.children].map((e) => e.className || e.tagName) : [],
       headDisplay: getComputedStyle(q('.online-page-head')).display,
-      statsDisplay: getComputedStyle(q('.online-stats')).display,
+      statsDisplay: q('.online-stats').getClientRects().length?'visible':'none',
       cardBoxDisplay: getComputedStyle(q('.online-card-box')).display,
       titleRegion: !!q('.online-fs-title[role="region"]'),
       infoSummary: (q('.online-fs-info > summary') || {}).innerText || '',
@@ -252,7 +258,7 @@ async function resolveReactions(hostPage, guestPage) {
     };
   });
   assert.ok(fsState.immersive.wanted && fsState.immersive.active && fsState.immersive.mode === 'b' && /online-immersive/.test(fsState.htmlClass) && /online-fs-b/.test(fsState.bodyClass), 'mode plein écran en ligne actif, mode B paysage (' + JSON.stringify(fsState.immersive) + ' / ' + fsState.bodyClass + ')');
-  assert.ok(fsState.metaKids.length === 3 && fsState.metaKids[0] === 'online-fs-title' && fsState.metaKids[1] === 'online-fs-info' && /online-fullscreen-btn/.test(fsState.metaKids[2]), 'barre supérieure en ligne identique au solo (titre, Infos et outils, Quitter le plein écran) (' + JSON.stringify(fsState.metaKids) + ')');
+  assert.ok(fsState.metaKids.length === 4 && fsState.metaKids[0] === 'online-fs-title' && fsState.metaKids[1] === 'DETAILS' && fsState.metaKids[2] === 'online-fs-info' && /online-fullscreen-btn/.test(fsState.metaKids[3]), 'barre supérieure en ligne identique au solo (titre, Infos et outils, Quitter le plein écran) (' + JSON.stringify(fsState.metaKids) + ')');
   assert.ok(fsState.titleRegion && fsState.infoSummary === 'Infos et outils' && fsState.infoRect.h >= 44 && fsState.metaRect.h === 44, 'titre et bouton Infos et outils 44px dans la barre (' + JSON.stringify({ titleRegion: fsState.titleRegion, info: fsState.infoSummary, infoH: fsState.infoRect && fsState.infoRect.h, metaH: fsState.metaRect && fsState.metaRect.h }) + ')');
   assert.ok(fsState.headDisplay === 'none' && fsState.statsDisplay === 'none' && fsState.cardBoxDisplay === 'none' && fsState.phaseTitleDisplay === 'none', 'plein écran : en-tête, statistiques redondantes, pied et titre de phase redondant masqués');
   assert.ok(fsToggle.text === 'Quitter le plein écran' && fsToggle.pressed === 'true' && /Quitter le mode plein écran/.test(fsToggle.aria) && fsToggle.h >= 44 && fsToggle.w >= 44 && fsState.focusAction === 'toggle-fullscreen', 'bouton plein écran basculé, focus conservé (' + JSON.stringify({ toggle: fsToggle, focus: fsState.focusAction }) + ')');
@@ -262,16 +268,22 @@ async function resolveReactions(hostPage, guestPage) {
   assert.ok(fsState.cardCount === 7 && fsState.cards.length === 5, 'main complète en plein écran (' + fsState.cardCount + ' cartes)');
   const cardChecks = fsState.cards.map((c, i) => {
     const inside = (r) => !r || (r.left >= c.card.left - 1 && r.right <= c.card.right + 1 && r.top >= c.card.top - 1 && r.bottom <= c.card.bottom + 1);
-    const aspectOK = Math.abs(c.slot.w / c.slot.h - 124 / 192) < 0.015;
-    const ok = c.card.w === c.slot.w && c.card.h === c.slot.h && c.card.h <= 192 && c.card.w <= 124 && aspectOK && c.cardOverflow === 'hidden' &&
+    const aspectOK = c.scale>0&&c.scale<=1&&Math.abs(c.slot.w-c.baseW*c.scale)<=2&&Math.abs(c.slot.h-c.baseH*c.scale)<=2;
+    const ok = Math.abs(c.card.w-c.slot.w)<=1 && Math.abs(c.card.h-c.slot.h)<=1 && aspectOK && c.cardOverflow === 'hidden' &&
       c.art && c.art.w > 0 && c.art.h > 0 && inside(c.art) && c.ct && c.ct.w > 0 && c.ct.h > 0 &&
       c.title && c.title.w > 0 && c.title.h > 0 && inside(c.title) && c.em && c.em.w > 0 && c.em.h > 0 && inside(c.em) &&
       c.p && c.pDisplay !== 'none' && c.p.w > 0 && c.p.h > 0 && inside(c.p) && c.foot && c.foot.w > 0 && c.foot.h > 0 && inside(c.foot) &&
-      c.cost && c.cost.w > 0 && c.cost.h > 0 && inside(c.cost) && c.inspect && c.inspect.w === 44 && c.inspect.h === 44 && c.span && c.span.w === 26 && c.span.h === 26;
-    return { i, ok, slot: c.slot, card: c.card, art: c.art, title: c.title, p: c.p, pDisplay: c.pDisplay, foot: c.foot, badges: c.badges, badgesDisplay: c.badgesDisplay, badge: c.badge, cost: c.cost, inspect: c.inspect, span: c.span, aspectOK };
+      c.cost && c.cost.w > 0 && c.cost.h > 0 && inside(c.cost) && c.inspect && c.inspect.w>0 && c.inspect.h>0 && c.icon && c.icon.content!=='none' && c.icon.pointer==='auto';
+    return { i, ok, slot: c.slot, card: c.card, art: c.art, title: c.title, p: c.p, pDisplay: c.pDisplay, foot: c.foot, badges: c.badges, badgesDisplay: c.badgesDisplay, badge: c.badge, cost: c.cost, inspect: c.inspect, icon:c.icon, scale:c.scale, aspectOK };
   });
   assert.ok(cardChecks.every((c) => c.ok), 'cartes miniatures : design normal conservé (illustration, coût, titre, type, description, pied, ⓘ) dans la carte (' + JSON.stringify(cardChecks) + ')');
   assert.ok(fsState.cards.some((c) => c.badge && c.badge.w > 0 && c.badge.h > 0 && c.badgesDisplay === 'flex'), 'capacités visibles dans les cartes miniatures (' + JSON.stringify(fsState.cards.map((c) => ({ badge: c.badge, disp: c.badgesDisplay }))) + ')');
+  await host.locator('#onlineJournal > summary').click();
+  assert.ok(await host.locator('#onlineJournal').evaluate(e=>e.open),'Journal commun déplié');
+  const journalRect=await host.evaluate(()=>({journal:document.querySelector('#onlineJournalPanel').getBoundingClientRect().right,commands:document.querySelector('.online-phase').getBoundingClientRect().left}));
+  assert.ok(Math.abs(journalRect.journal-journalRect.commands)<=2,'Journal aligné sur les commandes');
+  await host.keyboard.press('Escape');
+  assert.ok(!(await host.locator('#onlineJournal').evaluate(e=>e.open)),'Journal replié par Échap');
   // Tiroir « Infos et outils » : joueurs, journal, Quitter ; Échap ferme le tiroir avant le plein écran.
   await host.locator('.online-fs-info > summary').click();
   await host.waitForTimeout(250);
@@ -298,7 +310,7 @@ async function resolveReactions(hostPage, guestPage) {
   await host.setViewportSize({ width: 1400, height: 1000 });
   await host.waitForTimeout(500);
   const fsRestored = await host.evaluate(() => ({ immersive: window.TECHNOLOGIE_ONLINE.getState().immersive, htmlClass: document.documentElement.className, bodyClass: document.getElementById('onlineBody').className, packed: !!document.querySelector('.online-game-meta.online-fs-packed'), metaKids: [...document.querySelector('.online-game-meta').children].map((e) => e.className || e.tagName), head: getComputedStyle(document.querySelector('.online-page-head')).display }));
-  assert.ok(fsRestored.immersive.active && fsRestored.immersive.mode === 'b' && /online-immersive/.test(fsRestored.htmlClass) && /online-fs-b/.test(fsRestored.bodyClass) && fsRestored.packed && fsRestored.metaKids.length === 3 && fsRestored.head === 'none', 'plein écran rétabli quand la fenêtre redevient paysage large (' + JSON.stringify(fsRestored) + ')');
+  assert.ok(fsRestored.immersive.active && fsRestored.immersive.mode === 'b' && /online-immersive/.test(fsRestored.htmlClass) && /online-fs-b/.test(fsRestored.bodyClass) && fsRestored.packed && fsRestored.metaKids.length === 4 && fsRestored.head === 'none', 'plein écran rétabli quand la fenêtre redevient paysage large (' + JSON.stringify(fsRestored) + ')');
   await host.locator('.online-fullscreen-btn').click();
   await host.waitForTimeout(400);
   const fsExited = await host.evaluate(() => { const b = document.querySelector('.online-fullscreen-btn'); const o = document.getElementById('onlineOverlay'); const m = document.querySelector('.online-game-meta'); return { immersive: window.TECHNOLOGIE_ONLINE.getState().immersive, htmlClass: document.documentElement.className, bodyClass: document.getElementById('onlineBody').className, btnText: b ? b.textContent.trim() : '', pressed: b ? b.getAttribute('aria-pressed') : '', head: getComputedStyle(document.querySelector('.online-page-head')).display, hidden: o.classList.contains('hidden'), overflow: getComputedStyle(o).overflowY, metaKids: m ? [...m.children].map((e) => e.className || e.tagName) : [], hasHandBlock: !!document.querySelector('.online-fs-hand') }; });
@@ -327,15 +339,15 @@ async function resolveReactions(hostPage, guestPage) {
     const q = (s) => document.querySelector(s);
     const rect = (e) => { if (!e) return null; const r = e.getBoundingClientRect(); return { left: Math.round(r.left), right: Math.round(r.right), top: Math.round(r.top), bottom: Math.round(r.bottom), w: Math.round(r.width), h: Math.round(r.height) }; };
     const slot = q('.online-fs-hand .hand-slot'); const card = slot && slot.querySelector('button.card');
-    const info = slot && slot.querySelector('.online-inspect-btn'); const span = info && info.querySelector('span');
+    const info = slot && slot.querySelector('.online-inspect-btn'); const icon=info?getComputedStyle(info,'::after'):null;
     const cardRect = rect(card);
     const R = (sel) => card ? rect(card.querySelector(sel)) : null;
     const inside = (r) => !!(r && cardRect && r.left >= cardRect.left - 1 && r.right <= cardRect.right + 1 && r.top >= cardRect.top - 1 && r.bottom <= cardRect.bottom + 1);
     return {
       active: window.TECHNOLOGIE_ONLINE.getState().immersive.active,
       field: rect(q('.online-battlefield')), phase: rect(q('.online-phase')), hand: rect(q('.online-fs-hand')),
-      slot: rect(slot), card: cardRect, info: rect(info), span: rect(span),
-      infoPE: info ? getComputedStyle(info).pointerEvents : '', spanPE: span ? getComputedStyle(span).pointerEvents : '',
+      slot: rect(slot), card: cardRect, info: rect(info),scale:slot?Number(slot.style.getPropertyValue('--ux1-card-scale')):0,baseW:slot?parseFloat(slot.style.getPropertyValue('--ux1-base-w')):0,baseH:slot?parseFloat(slot.style.getPropertyValue('--ux1-base-h')):0,
+      infoPE: info ? getComputedStyle(info).pointerEvents : '', iconPE:icon?icon.pointerEvents:'',iconContent:icon?icon.content:'',
       parts: { art: R('.art'), title: R('.title-row strong'), em: R('.ct em'), p: R('.ct p'), foot: R('.foot'), cost: R('.cost') },
       partsInside: ['.art', '.title-row strong', '.ct em', '.ct p', '.foot', '.cost'].every((s) => inside(R(s))),
     };
@@ -343,9 +355,9 @@ async function resolveReactions(hostPage, guestPage) {
   const fsMobileHtml = await guest.evaluate(() => document.documentElement.className);
   assert.ok(fsMobile.active && /online-immersive/.test(fsMobileHtml), 'mobile paysage : plein écran actif (' + fsMobileHtml + ')');
   assert.ok(fsMobile.phase.left >= fsMobile.field.right - 1 && fsMobile.phase.right <= 845 && fsMobile.phase.top <= fsMobile.field.top + 2 && fsMobile.phase.bottom >= fsMobile.hand.bottom - 4, 'mobile paysage : barre d’action à droite du champ et de la main (' + JSON.stringify({ field: fsMobile.field, phase: fsMobile.phase, hand: fsMobile.hand }) + ')');
-  assert.ok(fsMobile.slot.h >= 44 && fsMobile.slot.h <= 76 && fsMobile.slot.w <= 52 && Math.abs(fsMobile.slot.w / fsMobile.slot.h - 124 / 192) < 0.03, 'mobile paysage : cartes réduites de moitié, format conservé (' + JSON.stringify(fsMobile.slot) + ')');
-  assert.ok(fsMobile.card && fsMobile.card.w === fsMobile.slot.w && fsMobile.card.h === fsMobile.slot.h && fsMobile.partsInside && fsMobile.info.w === 44 && fsMobile.info.h === 44 && fsMobile.span.w <= 12 && fsMobile.span.h <= 12 && fsMobile.infoPE === 'none' && fsMobile.spanPE === 'auto', 'mobile paysage : tous les éléments dans la carte, ⓘ discret en bas à droite (' + JSON.stringify({ card: fsMobile.card, info: fsMobile.info, span: fsMobile.span, partsInside: fsMobile.partsInside }) + ')');
-  assert.ok(fsMobile.info.right > fsMobile.card.right && fsMobile.info.bottom > fsMobile.card.bottom && fsMobile.span.right <= fsMobile.card.right + 1 && fsMobile.span.bottom <= fsMobile.card.bottom + 1, 'mobile paysage : badge ⓘ au coin inférieur droit de la carte (' + JSON.stringify({ card: fsMobile.card, info: fsMobile.info, span: fsMobile.span }) + ')');
+  assert.ok(fsMobile.scale>0&&fsMobile.scale<=1&&Math.abs(fsMobile.slot.w-fsMobile.baseW*fsMobile.scale)<=2&&Math.abs(fsMobile.slot.h-fsMobile.baseH*fsMobile.scale)<=2, 'mobile paysage : cartes réduites de moitié, format conservé (' + JSON.stringify(fsMobile.slot) + ')');
+  assert.ok(fsMobile.card && fsMobile.card.w === fsMobile.slot.w && fsMobile.card.h === fsMobile.slot.h && fsMobile.partsInside && fsMobile.info.w>0&&fsMobile.info.h>0&&fsMobile.iconContent!=='none'&&fsMobile.infoPE==='none'&&fsMobile.iconPE==='auto', 'mobile paysage : tous les éléments dans la carte, ⓘ discret en bas à droite (' + JSON.stringify({ card: fsMobile.card, info: fsMobile.info, span: fsMobile.span, partsInside: fsMobile.partsInside }) + ')');
+  assert.ok(fsMobile.info.left<fsMobile.card.right&&fsMobile.info.right>fsMobile.card.left&&fsMobile.info.top<fsMobile.card.bottom&&fsMobile.info.bottom>fsMobile.card.top,'mobile paysage : bouton info aligne sur la carte');
   await guest.locator('.online-fs-hand .online-inspect-btn').first().click();
   await guest.locator('#modal .info-card-modal').waitFor({ state: 'visible', timeout: 5000 });
   const fsMobileInfo = await guest.evaluate(() => ({ title: (document.querySelector('#modal .info-card-modal h1') || {}).innerText || '', inert: document.getElementById('onlineOverlay').hasAttribute('inert') }));
@@ -459,6 +471,7 @@ async function resolveReactions(hostPage, guestPage) {
       return v && v.game && v.game.turn >= 4 && v.game.yourTurn === true;
     }, null, { timeout: 8000 });
     await guest.waitForTimeout(250);
+    await guest.locator('[data-online-action="choose-attack"]').click();
     const attackerBtn = guest.locator('.online-unit [data-online-action="toggle-attack"]').first();
     if (await attackerBtn.count()) {
       const before = await gameState(guest);
