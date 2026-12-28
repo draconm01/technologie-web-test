@@ -507,7 +507,15 @@ async function resolveReactions(hostPage, guestPage) {
   await guest.reload({ waitUntil: 'load' });
   await guest.locator('#onlineOverlay:not(.hidden)').waitFor({ state: 'visible', timeout: 8000 });
   assert.equal(await guest.evaluate(() => location.hash), '#multijoueur', 'URL dédiée conservée au rechargement');
-  await guest.locator('.online-side.is-you .online-card').first().waitFor({ state: 'visible', timeout: 12000 });
+  try { await guest.locator('.online-side.is-you .online-card').first().waitFor({ state: 'visible', timeout: 12000 }); }
+  catch (err) {
+    console.error('Reconnexion diagnostic:', JSON.stringify(await guest.evaluate(() => {
+      const s=window.TECHNOLOGIE_ONLINE?.getState();
+      return {screen:s?.screen,status:s?.view?.status,session:!!s?.session,phase:s?.view?.game?.phase,hand:s?.view?.game?.you?.hand?.length,immersive:s?.immersive,ui:!!window.TECHNOLOGIE_UI?.battleView,body:document.querySelector('#onlineBody')?.innerText?.slice(0,350),cards:document.querySelectorAll('.online-card').length};
+    })), errors);
+    await guest.screenshot({path:OUT+'/online_e2e_reconnect_failure.png'});
+    throw err;
+  }
   const resumed = await guest.evaluate(() => window.TECHNOLOGIE_ONLINE.getState());
   assert.equal(resumed.view.status, 'playing');
   assert.ok(resumed.view.game.turn >= 3);
