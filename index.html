@@ -280,10 +280,10 @@ body.ui-high-contrast .btn{border-width:2px}
  body.ui-normal .hand .hand-slot,body.ui-normal .creatures .hand-slot{min-width:min(52vw,205px)}
 }
 @media(min-width:751px){.scroll-indicator{display:none!important}}
-@media (prefers-color-scheme:light){
- html:not([data-theme-choice="dark"]) .setting-card{background:#f7fbfd;border-color:#a7c1d0}html:not([data-theme-choice="dark"]) .setting-card p{color:#527084}
- html:not([data-theme-choice="dark"]) .scroll-indicator{background:#f7fbfddd;color:#21485f}
-}
+
+ html[data-theme-effective="light"] .setting-card{background:#f7fbfd;border-color:#a7c1d0}html[data-theme-effective="light"] .setting-card p{color:#527084}
+ html[data-theme-effective="light"] .scroll-indicator{background:#f7fbfddd;color:#21485f}
+
 
 
 
@@ -318,9 +318,9 @@ body.ui-high-contrast .btn{border-width:2px}
  .combat-summary{gap:5px}.combat-summary span{min-height:52px;padding:6px}.combat-summary b{font-size:16px}
  .builder{display:block!important}.builder>div+div{margin-top:10px}.builder-toolbar{top:0}.builder-count-sticky{top:66px}
 }
-@media (prefers-color-scheme:light){
- html:not([data-theme-choice="dark"]) .longpress-zoom-card{background:#f8fcff;border-color:#8fb3c6}html:not([data-theme-choice="dark"]) .builder-toolbar{background:#f8fcfff2}html:not([data-theme-choice="dark"]) .builder-toolbar input,html:not([data-theme-choice="dark"]) .builder-toolbar select{background:#fff;color:#173043}html:not([data-theme-choice="dark"]) .builder-count-sticky{background:#eef7fbf2}
-}
+
+ html[data-theme-effective="light"] .longpress-zoom-card{background:#f8fcff;border-color:#8fb3c6}html[data-theme-effective="light"] .builder-toolbar{background:#f8fcfff2}html[data-theme-effective="light"] .builder-toolbar input,html[data-theme-effective="light"] .builder-toolbar select{background:#fff;color:#173043}html[data-theme-effective="light"] .builder-count-sticky{background:#eef7fbf2}
+
 
 .card-action-bar{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:18;width:min(720px,calc(100% - 24px));display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;border:1px solid #4f8199;background:#081b29f2;backdrop-filter:blur(14px);box-shadow:0 10px 34px #0009}
 .card-action-bar .card-action-info{min-width:0;display:flex;flex-direction:column;gap:2px}
@@ -329,7 +329,7 @@ body.ui-high-contrast .btn{border-width:2px}
 .card-action-bar .card-action-buttons{display:flex;gap:7px;flex:0 0 auto}
 .card.selected{outline:3px solid #ffcf75!important;outline-offset:2px;box-shadow:0 0 22px #ffcf7566!important;transform:translateY(-2px)}
 @media(max-width:750px){.card-action-bar{left:8px;right:8px;bottom:72px;transform:none;width:auto;padding:9px 10px}.card-action-bar .card-action-info span{display:none}.card-action-bar .card-action-info .energy-preview{display:inline-flex!important}.card-action-bar .btn{padding:9px 12px}.wrap:has(.card-action-bar){padding-bottom:165px}}
-@media (prefers-color-scheme:light){html:not([data-theme-choice="dark"]) .card-action-bar{background:#f7fbfdf5;border-color:#9cbccc;box-shadow:0 8px 28px #314a5a33}html:not([data-theme-choice="dark"]) .card-action-bar .card-action-info span{color:#587386}}
+html[data-theme-effective="light"] .card-action-bar{background:#f7fbfdf5;border-color:#9cbccc;box-shadow:0 8px 28px #314a5a33}html[data-theme-effective="light"] .card-action-bar .card-action-info span{color:#587386}
 .combat-fx{position:absolute;inset:0;pointer-events:none;z-index:8;opacity:0;display:grid;place-items:center}
 .combat-fx.active{animation:combatShimmer 1.02s ease-out both}
 .combat-fx.active::before{content:"";position:absolute;left:-30%;top:44%;width:160%;height:5px;background:linear-gradient(90deg,transparent,#91ebff,white,#5acbfa,transparent);transform:rotate(-12deg);box-shadow:0 0 18px #79ecff;animation:combatLaser .75s ease-out forwards}
@@ -1196,8 +1196,8 @@ line-height:1.45}.home-footer>span:first-child{text-align:left;white-space:nowra
 
 
 /* TECHNOLOGIE — Thème automatique : suit le mode clair/sombre de l'OS. Pas de préférence enregistrée ni de bascule manuelle : CSS prend en charge l'initialisation et les changements de l'OS tant que la page est ouverte. Aucune transformation d'image, aucun changement de règles. */
-@media (prefers-color-scheme: light){
-  html:not([data-theme-choice="dark"]){
+
+  html[data-theme-effective="light"]{
     color-scheme: light;
     --bg:#f3f7fc;
     --panel:#ffffff;
@@ -1212,168 +1212,168 @@ line-height:1.45}.home-footer>span:first-child{text-align:left;white-space:nowra
     --card-elevation:0 7px 21px #41597020;
     --touch-accent:#006c92;
   }
-  html:not([data-theme-choice="dark"]) body{
+  html[data-theme-effective="light"] body{
     background:radial-gradient(ellipse at 8% -10%,#d1ebfa,transparent 45%),
                radial-gradient(ellipse at 95% 35%,#e5e3fc,transparent 46%),var(--bg);
     color:var(--text);
   }
   /* Navigation, terrain, statistiques et zones de jeu. */
-  html:not([data-theme-choice="dark"]) .brand{filter:none}
-  html:not([data-theme-choice="dark"]) .mast,html:not([data-theme-choice="dark"]) .section-title{color:var(--text)}
-  html:not([data-theme-choice="dark"]) .tiny,html:not([data-theme-choice="dark"]) .muted,html:not([data-theme-choice="dark"]) .status,html:not([data-theme-choice="dark"]) .footer{color:var(--muted)}
-  html:not([data-theme-choice="dark"]) .glass,html:not([data-theme-choice="dark"]) .economy .glass{background:#ffffffec;border-color:#b7ccdc;box-shadow:0 4px 16px #35506a0c}
-  html:not([data-theme-choice="dark"]) .stats .stat .life{color:#087f98}
-  html:not([data-theme-choice="dark"]) .stats .stat.enemy .life{color:#b43756}
-  html:not([data-theme-choice="dark"]) .btn{background:#e9f2f9;border-color:#a6c0d1;color:#193c51}
-  html:not([data-theme-choice="dark"]) .btn:hover:not(:disabled){filter:brightness(.975)}
-  html:not([data-theme-choice="dark"]) .btn.primary{background:linear-gradient(120deg,#9ae9fa,#53c1e9);color:#073149;border-color:#44afcc}
-  html:not([data-theme-choice="dark"]) .btn.danger{background:#fff0f1;color:#94394c;border-color:#d8a5ad}
-  html:not([data-theme-choice="dark"]) .pill{background:#e8f3fa;border-color:#afcbdc;color:#244d64}
-  html:not([data-theme-choice="dark"]) .pill.goldpill{background:#dff4fa;border-color:#84c8dd;color:#145b76}
-  html:not([data-theme-choice="dark"]) .phase{background:linear-gradient(130deg,#edfaff,#e2f3fb);border-color:#90c2d4;color:#163a51}
-  html:not([data-theme-choice="dark"]) .phase .guide{color:#48687d}
-  html:not([data-theme-choice="dark"]) .battlefield{background:linear-gradient(150deg,#e9f3fb,#f7fbfe);border-color:#b0c8d8}
-  html:not([data-theme-choice="dark"]) .belt-title{color:#355e74}
-  html:not([data-theme-choice="dark"]) .creatures{background:#edf5fb;border-color:#a5bfce}
+  html[data-theme-effective="light"] .brand{filter:none}
+  html[data-theme-effective="light"] .mast,html[data-theme-effective="light"] .section-title{color:var(--text)}
+  html[data-theme-effective="light"] .tiny,html[data-theme-effective="light"] .muted,html[data-theme-effective="light"] .status,html[data-theme-effective="light"] .footer{color:var(--muted)}
+  html[data-theme-effective="light"] .glass,html[data-theme-effective="light"] .economy .glass{background:#ffffffec;border-color:#b7ccdc;box-shadow:0 4px 16px #35506a0c}
+  html[data-theme-effective="light"] .stats .stat .life{color:#087f98}
+  html[data-theme-effective="light"] .stats .stat.enemy .life{color:#b43756}
+  html[data-theme-effective="light"] .btn{background:#e9f2f9;border-color:#a6c0d1;color:#193c51}
+  html[data-theme-effective="light"] .btn:hover:not(:disabled){filter:brightness(.975)}
+  html[data-theme-effective="light"] .btn.primary{background:linear-gradient(120deg,#9ae9fa,#53c1e9);color:#073149;border-color:#44afcc}
+  html[data-theme-effective="light"] .btn.danger{background:#fff0f1;color:#94394c;border-color:#d8a5ad}
+  html[data-theme-effective="light"] .pill{background:#e8f3fa;border-color:#afcbdc;color:#244d64}
+  html[data-theme-effective="light"] .pill.goldpill{background:#dff4fa;border-color:#84c8dd;color:#145b76}
+  html[data-theme-effective="light"] .phase{background:linear-gradient(130deg,#edfaff,#e2f3fb);border-color:#90c2d4;color:#163a51}
+  html[data-theme-effective="light"] .phase .guide{color:#48687d}
+  html[data-theme-effective="light"] .battlefield{background:linear-gradient(150deg,#e9f3fb,#f7fbfe);border-color:#b0c8d8}
+  html[data-theme-effective="light"] .belt-title{color:#355e74}
+  html[data-theme-effective="light"] .creatures{background:#edf5fb;border-color:#a5bfce}
   html[data-theme-effective="light"] .empty,html[data-theme-effective="light"] .central{color:#405f73}
-  html:not([data-theme-choice="dark"]) .central:before,html:not([data-theme-choice="dark"]) .central:after{background:#b0c5d2}
-  html:not([data-theme-choice="dark"]) .smallcard{background:#f5f9fd;border-color:#9fbacb;color:var(--text)}
-  html:not([data-theme-choice="dark"]) .smallcard .unit-body{background:linear-gradient(#f8fbfe,#e8f1f8)}
-  html:not([data-theme-choice="dark"]) .smallcard .unit-body strong,html:not([data-theme-choice="dark"]) .smallcard .unit-body .ministat{color:#193749}
-  html:not([data-theme-choice="dark"]) .smallcard .unit-status{background:var(--ui-status-bg);color:var(--ui-status-text)}
-  html:not([data-theme-choice="dark"]) .module{background:#e1eef7;border-color:#adc4d3;color:#19455a}
-  html:not([data-theme-choice="dark"]) .card{background:#fff;border-color:#adc4d4;color:#183247}
-  html:not([data-theme-choice="dark"]) .card .ct em{color:#466d83}
-  html:not([data-theme-choice="dark"]) .card .ct p{color:#3b596d}
-  html:not([data-theme-choice="dark"]) .card .foot,html:not([data-theme-choice="dark"]) .hand-slot .card .foot,html:not([data-theme-choice="dark"]) .battlefield .terrain-card .foot{border-color:#c0d3e1;color:#1e3b4c}
-  html:not([data-theme-choice="dark"]) .hand-slot .card,html:not([data-theme-choice="dark"]) .battlefield .terrain-card{background:linear-gradient(165deg,#ffffff,#ecf4fb);border-color:#a8c1d3;color:#1d394d}
-  html:not([data-theme-choice="dark"]) .hand-slot .card .ct strong,html:not([data-theme-choice="dark"]) .battlefield .terrain-card .ct strong{color:#173c52}
-  html:not([data-theme-choice="dark"]) .hand-slot .card .ct em,html:not([data-theme-choice="dark"]) .battlefield .terrain-card .ct em{color:#24657e}
-  html:not([data-theme-choice="dark"]) .hand-slot .card .ct p,html:not([data-theme-choice="dark"]) .battlefield .terrain-card .ct p{color:#3a5d70}
-  html:not([data-theme-choice="dark"]) .hand-slot .card .art,html:not([data-theme-choice="dark"]) .battlefield .terrain-card .art,html:not([data-theme-choice="dark"]) .inspect-preview{border-color:#aac3d3}
-  html:not([data-theme-choice="dark"]) .log{color:#476779}
-  html:not([data-theme-choice="dark"]) .log p{border-color:#d2e0e9}
-  html:not([data-theme-choice="dark"]) .log .user{color:#057f81}
-  html:not([data-theme-choice="dark"]) .log .ai{color:#b14154}
-  html:not([data-theme-choice="dark"]) .base-station{background:linear-gradient(112deg,color-mix(in srgb,var(--base-accent) 13%,white),#f2f7fc 76%);box-shadow:inset 0 0 20px #8da7b21b;color:#173043}
-  html:not([data-theme-choice="dark"]) .base-station .base-instruction{color:#405f72}
-  html:not([data-theme-choice="dark"]) .base-station .base-info .base-label{color:color-mix(in srgb,var(--base-accent) 68%,#142c43)}
-  html:not([data-theme-choice="dark"]) .base-station .base-art{background:#e7f1fa}
-  html:not([data-theme-choice="dark"]) .base-help{color:#795321}
-  html:not([data-theme-choice="dark"]) .quick-heal{background:#fff6e7;border-color:#d4ac62;color:#6f4c22}
-  html:not([data-theme-choice="dark"]) .quicknav{background:linear-gradient(180deg,var(--ui-nav-bg1),var(--ui-nav-bg2));border-color:var(--ui-nav-border);box-shadow:var(--ui-nav-shadow)}
-  html:not([data-theme-choice="dark"]) .quicknav button{background:#ffffff;border-color:#b5c9d8;color:#24475e}
-  html:not([data-theme-choice="dark"]) .quicknav button:active{background:#d0eaf7}
-  html:not([data-theme-choice="dark"]) .treasury{background:#e3f4fb;border-color:#a3c5d8}
-  html:not([data-theme-choice="dark"]) .goldvalue{color:#146c90;text-shadow:none}
+  html[data-theme-effective="light"] .central:before,html[data-theme-effective="light"] .central:after{background:#b0c5d2}
+  html[data-theme-effective="light"] .smallcard{background:#f5f9fd;border-color:#9fbacb;color:var(--text)}
+  html[data-theme-effective="light"] .smallcard .unit-body{background:linear-gradient(#f8fbfe,#e8f1f8)}
+  html[data-theme-effective="light"] .smallcard .unit-body strong,html[data-theme-effective="light"] .smallcard .unit-body .ministat{color:#193749}
+  html[data-theme-effective="light"] .smallcard .unit-status{background:var(--ui-status-bg);color:var(--ui-status-text)}
+  html[data-theme-effective="light"] .module{background:#e1eef7;border-color:#adc4d3;color:#19455a}
+  html[data-theme-effective="light"] .card{background:#fff;border-color:#adc4d4;color:#183247}
+  html[data-theme-effective="light"] .card .ct em{color:#466d83}
+  html[data-theme-effective="light"] .card .ct p{color:#3b596d}
+  html[data-theme-effective="light"] .card .foot,html[data-theme-effective="light"] .hand-slot .card .foot,html[data-theme-effective="light"] .battlefield .terrain-card .foot{border-color:#c0d3e1;color:#1e3b4c}
+  html[data-theme-effective="light"] .hand-slot .card,html[data-theme-effective="light"] .battlefield .terrain-card{background:linear-gradient(165deg,#ffffff,#ecf4fb);border-color:#a8c1d3;color:#1d394d}
+  html[data-theme-effective="light"] .hand-slot .card .ct strong,html[data-theme-effective="light"] .battlefield .terrain-card .ct strong{color:#173c52}
+  html[data-theme-effective="light"] .hand-slot .card .ct em,html[data-theme-effective="light"] .battlefield .terrain-card .ct em{color:#24657e}
+  html[data-theme-effective="light"] .hand-slot .card .ct p,html[data-theme-effective="light"] .battlefield .terrain-card .ct p{color:#3a5d70}
+  html[data-theme-effective="light"] .hand-slot .card .art,html[data-theme-effective="light"] .battlefield .terrain-card .art,html[data-theme-effective="light"] .inspect-preview{border-color:#aac3d3}
+  html[data-theme-effective="light"] .log{color:#476779}
+  html[data-theme-effective="light"] .log p{border-color:#d2e0e9}
+  html[data-theme-effective="light"] .log .user{color:#057f81}
+  html[data-theme-effective="light"] .log .ai{color:#b14154}
+  html[data-theme-effective="light"] .base-station{background:linear-gradient(112deg,color-mix(in srgb,var(--base-accent) 13%,white),#f2f7fc 76%);box-shadow:inset 0 0 20px #8da7b21b;color:#173043}
+  html[data-theme-effective="light"] .base-station .base-instruction{color:#405f72}
+  html[data-theme-effective="light"] .base-station .base-info .base-label{color:color-mix(in srgb,var(--base-accent) 68%,#142c43)}
+  html[data-theme-effective="light"] .base-station .base-art{background:#e7f1fa}
+  html[data-theme-effective="light"] .base-help{color:#795321}
+  html[data-theme-effective="light"] .quick-heal{background:#fff6e7;border-color:#d4ac62;color:#6f4c22}
+  html[data-theme-effective="light"] .quicknav{background:linear-gradient(180deg,var(--ui-nav-bg1),var(--ui-nav-bg2));border-color:var(--ui-nav-border);box-shadow:var(--ui-nav-shadow)}
+  html[data-theme-effective="light"] .quicknav button{background:#ffffff;border-color:#b5c9d8;color:#24475e}
+  html[data-theme-effective="light"] .quicknav button:active{background:#d0eaf7}
+  html[data-theme-effective="light"] .treasury{background:#e3f4fb;border-color:#a3c5d8}
+  html[data-theme-effective="light"] .goldvalue{color:#146c90;text-shadow:none}
 
   /* Modales, panneaux, dialogues, pile des réactions, bases. */
-  html:not([data-theme-choice="dark"]) .overlay{background:#263b5270}
-  html:not([data-theme-choice="dark"]) .modal{background:linear-gradient(145deg,#ffffff,#edf5fc);border-color:#9dbdd1;box-shadow:0 18px 70px #152c4052;color:#183347}
-  html:not([data-theme-choice="dark"]) .modal h1,html:not([data-theme-choice="dark"]) .modal h2{color:#163248}
-  html:not([data-theme-choice="dark"]) .kicker{color:#087b94}
-  html:not([data-theme-choice="dark"]) .help{color:#365c72}
-  html:not([data-theme-choice="dark"]) .faction{background:linear-gradient(140deg,color-mix(in srgb,var(--accent) 13%,#fff),#f2f7fb);border-color:#aac3d6;color:#193549}
-  html:not([data-theme-choice="dark"]) .faction small{color:#466476}
-  html:not([data-theme-choice="dark"]) .faction.active{outline:none}
-  html:not([data-theme-choice="dark"]) .catline{background:#f0f7fb;border-color:#bed3e1;color:#1b3f54}
-  html:not([data-theme-choice="dark"]) .catline small{color:#587588}
-  html:not([data-theme-choice="dark"]) .counter button{background:#dceef7;border-color:#a2bfcd;color:#19374c}
-  html:not([data-theme-choice="dark"]) .attack-confirm-option,html:not([data-theme-choice="dark"]) .reaction-panel{background:#edf6fb;border-color:#b6ccda;color:#203f54}
-  html:not([data-theme-choice="dark"]) .attack-dialog .hint{color:#476479}
-  html:not([data-theme-choice="dark"]) .reaction-head{color:#165b77}
-  html:not([data-theme-choice="dark"]) .reaction-head span{color:#5f7183}
-  html:not([data-theme-choice="dark"]) .reaction-stack li{background:#ffffff;border-color:#b9cddd;color:#193549}
-  html:not([data-theme-choice="dark"]) .reaction-stack li.enemy-effect{background:#fff4f4}
-  html:not([data-theme-choice="dark"]) .reaction-stack li>span,html:not([data-theme-choice="dark"]) .react-effect-order{color:#087c9d}
-  html:not([data-theme-choice="dark"]) .reaction-stack li>small,html:not([data-theme-choice="dark"]) .react-effect-owner{color:#537084}
-  html:not([data-theme-choice="dark"]) .react-effect-description,html:not([data-theme-choice="dark"]) .react-effect-target{color:#274d62}
-  html:not([data-theme-choice="dark"]) .react-quick{border-color:#c0d2df}
-  html:not([data-theme-choice="dark"]) .react-quick>strong{color:#144b6c}
-  html:not([data-theme-choice="dark"]) .react-effect-detail{background:#e5f3fa;color:#16506b;border-color:#9bc2d4}
-  html:not([data-theme-choice="dark"]) .turn-notice{background:#edf7fc;border-color:#81bfd4;box-shadow:0 12px 30px #183b5840}
-  html:not([data-theme-choice="dark"]) .turn-notice.player{background:#e1f7fb;border-color:#5bb3c9}
-  html:not([data-theme-choice="dark"]) .turn-notice.opponent{background:#fff0f3;border-color:#d2a2b0}
-  html:not([data-theme-choice="dark"]) .turn-notice-skip{color:#16374c}
-  html:not([data-theme-choice="dark"]) .turn-notice-symbol,html:not([data-theme-choice="dark"]) .turn-notice.player .turn-notice-title{color:#06728c}
-  html:not([data-theme-choice="dark"]) .turn-notice.opponent .turn-notice-title,html:not([data-theme-choice="dark"]) .turn-notice.opponent .turn-notice-symbol{color:#9c3153}
-  html:not([data-theme-choice="dark"]) .turn-notice-eyebrow,html:not([data-theme-choice="dark"]) .turn-notice-description{color:#567387}
-  html:not([data-theme-choice="dark"]) .ai-pass-notice{background:#e8f7fb;border-color:#70b7cb;box-shadow:0 12px 30px #183b5840}
-  html:not([data-theme-choice="dark"]) .ai-pass-notice strong{color:#08738c}
-  html:not([data-theme-choice="dark"]) .ai-pass-notice span{color:#496b7d}
+  html[data-theme-effective="light"] .overlay{background:#263b5270}
+  html[data-theme-effective="light"] .modal{background:linear-gradient(145deg,#ffffff,#edf5fc);border-color:#9dbdd1;box-shadow:0 18px 70px #152c4052;color:#183347}
+  html[data-theme-effective="light"] .modal h1,html[data-theme-effective="light"] .modal h2{color:#163248}
+  html[data-theme-effective="light"] .kicker{color:#087b94}
+  html[data-theme-effective="light"] .help{color:#365c72}
+  html[data-theme-effective="light"] .faction{background:linear-gradient(140deg,color-mix(in srgb,var(--accent) 13%,#fff),#f2f7fb);border-color:#aac3d6;color:#193549}
+  html[data-theme-effective="light"] .faction small{color:#466476}
+  html[data-theme-effective="light"] .faction.active{outline:none}
+  html[data-theme-effective="light"] .catline{background:#f0f7fb;border-color:#bed3e1;color:#1b3f54}
+  html[data-theme-effective="light"] .catline small{color:#587588}
+  html[data-theme-effective="light"] .counter button{background:#dceef7;border-color:#a2bfcd;color:#19374c}
+  html[data-theme-effective="light"] .attack-confirm-option,html[data-theme-effective="light"] .reaction-panel{background:#edf6fb;border-color:#b6ccda;color:#203f54}
+  html[data-theme-effective="light"] .attack-dialog .hint{color:#476479}
+  html[data-theme-effective="light"] .reaction-head{color:#165b77}
+  html[data-theme-effective="light"] .reaction-head span{color:#5f7183}
+  html[data-theme-effective="light"] .reaction-stack li{background:#ffffff;border-color:#b9cddd;color:#193549}
+  html[data-theme-effective="light"] .reaction-stack li.enemy-effect{background:#fff4f4}
+  html[data-theme-effective="light"] .reaction-stack li>span,html[data-theme-effective="light"] .react-effect-order{color:#087c9d}
+  html[data-theme-effective="light"] .reaction-stack li>small,html[data-theme-effective="light"] .react-effect-owner{color:#537084}
+  html[data-theme-effective="light"] .react-effect-description,html[data-theme-effective="light"] .react-effect-target{color:#274d62}
+  html[data-theme-effective="light"] .react-quick{border-color:#c0d2df}
+  html[data-theme-effective="light"] .react-quick>strong{color:#144b6c}
+  html[data-theme-effective="light"] .react-effect-detail{background:#e5f3fa;color:#16506b;border-color:#9bc2d4}
+  html[data-theme-effective="light"] .turn-notice{background:#edf7fc;border-color:#81bfd4;box-shadow:0 12px 30px #183b5840}
+  html[data-theme-effective="light"] .turn-notice.player{background:#e1f7fb;border-color:#5bb3c9}
+  html[data-theme-effective="light"] .turn-notice.opponent{background:#fff0f3;border-color:#d2a2b0}
+  html[data-theme-effective="light"] .turn-notice-skip{color:#16374c}
+  html[data-theme-effective="light"] .turn-notice-symbol,html[data-theme-effective="light"] .turn-notice.player .turn-notice-title{color:#06728c}
+  html[data-theme-effective="light"] .turn-notice.opponent .turn-notice-title,html[data-theme-effective="light"] .turn-notice.opponent .turn-notice-symbol{color:#9c3153}
+  html[data-theme-effective="light"] .turn-notice-eyebrow,html[data-theme-effective="light"] .turn-notice-description{color:#567387}
+  html[data-theme-effective="light"] .ai-pass-notice{background:#e8f7fb;border-color:#70b7cb;box-shadow:0 12px 30px #183b5840}
+  html[data-theme-effective="light"] .ai-pass-notice strong{color:#08738c}
+  html[data-theme-effective="light"] .ai-pass-notice span{color:#496b7d}
 
   /* Encyclopédie, fiches et badges — photos non altérées. */
-  html:not([data-theme-choice="dark"]) .codex-faction{background:#edf5fa;border-color:#b1c9d8;color:#28475d}
-  html[data-theme-effective="light"] .codex-search,html:not([data-theme-choice="dark"]) .opponent-manual select{background:#ffffff;border-color:#9dbaca;color:#183d52}
-  html:not([data-theme-choice="dark"]) .codex-filter{background:#e6f1f8;border-color:#adc8d7;color:#25485d}
-  html[data-theme-effective="light"] .codex-summary,html:not([data-theme-choice="dark"]) .encyclopedia .codex-intro{color:#49687b}
-  html:not([data-theme-choice="dark"]) .encyclopedia .codex-card,html:not([data-theme-choice="dark"]) .codex-card{background:#ffffff;border-color:#afc7d7;color:#1a374a;box-shadow:0 4px 15px #27495f1b}
-  html:not([data-theme-choice="dark"]) .codex-card-title{color:#16394f}
-  html:not([data-theme-choice="dark"]) .codex-card-type,html:not([data-theme-choice="dark"]) .codex-card-sub,html:not([data-theme-choice="dark"]) .codex-cap-summary{color:#476679}
-  html:not([data-theme-choice="dark"]) .codex-capabilities{border-color:#c2d4df}
-  html:not([data-theme-choice="dark"]) .codex-cap-heading{color:#43647a}
-  html:not([data-theme-choice="dark"]) .codex-cap-tag{background:#dff3f7;color:#12546a;border-color:#88b9ca}
-  html:not([data-theme-choice="dark"]) .codex-cap-none,html:not([data-theme-choice="dark"]) .codex-note{color:#5b7282}
-  html:not([data-theme-choice="dark"]) .codex-card-action{color:#06738f}
-  html:not([data-theme-choice="dark"]) .codex-empty{color:#476d82;border-color:#acc6d7}
-  html:not([data-theme-choice="dark"]) .encyclopedia .codex-headbar,html:not([data-theme-choice="dark"]) .encyclopedia.codex-detail .codex-detail-nav{background:linear-gradient(180deg,#f7fbfe 87%,#ecf6fcea);border-color:#b9d0de;box-shadow:0 5px 12px #18394e1b}
-  html:not([data-theme-choice="dark"]) .encyclopedia.codex-detail .codex-detail-actions{background:linear-gradient(0deg,#f3f9fe 90%,#f3f9feed);border-color:#b9cddd;box-shadow:0 -6px 12px #173a521a}
-  html:not([data-theme-choice="dark"]) .encyclopedia.codex-detail .codex-desc{color:#345a70}
-  html:not([data-theme-choice="dark"]) .encyclopedia .codex-card-art{border-color:#acc4d2;box-shadow:0 2px 8px #24435d1c}
-  html:not([data-theme-choice="dark"]) .codex-detail .codex-bigart,html:not([data-theme-choice="dark"]) .encyclopedia.codex-detail .codex-bigart{border-color:#acc5d6}
-  html:not([data-theme-choice="dark"]) .encyclopedia .codex-card-art img,html:not([data-theme-choice="dark"]) .encyclopedia.codex-detail .codex-bigart img{filter:none!important}
-  html:not([data-theme-choice="dark"]) .hand-slot .card .cost,html:not([data-theme-choice="dark"]) .battlefield .terrain-card .cost,html:not([data-theme-choice="dark"]) .encyclopedia .codex-card-price{
+  html[data-theme-effective="light"] .codex-faction{background:#edf5fa;border-color:#b1c9d8;color:#28475d}
+  html[data-theme-effective="light"] .codex-search,html[data-theme-effective="light"] .opponent-manual select{background:#ffffff;border-color:#9dbaca;color:#183d52}
+  html[data-theme-effective="light"] .codex-filter{background:#e6f1f8;border-color:#adc8d7;color:#25485d}
+  html[data-theme-effective="light"] .codex-summary,html[data-theme-effective="light"] .encyclopedia .codex-intro{color:#49687b}
+  html[data-theme-effective="light"] .encyclopedia .codex-card,html[data-theme-effective="light"] .codex-card{background:#ffffff;border-color:#afc7d7;color:#1a374a;box-shadow:0 4px 15px #27495f1b}
+  html[data-theme-effective="light"] .codex-card-title{color:#16394f}
+  html[data-theme-effective="light"] .codex-card-type,html[data-theme-effective="light"] .codex-card-sub,html[data-theme-effective="light"] .codex-cap-summary{color:#476679}
+  html[data-theme-effective="light"] .codex-capabilities{border-color:#c2d4df}
+  html[data-theme-effective="light"] .codex-cap-heading{color:#43647a}
+  html[data-theme-effective="light"] .codex-cap-tag{background:#dff3f7;color:#12546a;border-color:#88b9ca}
+  html[data-theme-effective="light"] .codex-cap-none,html[data-theme-effective="light"] .codex-note{color:#5b7282}
+  html[data-theme-effective="light"] .codex-card-action{color:#06738f}
+  html[data-theme-effective="light"] .codex-empty{color:#476d82;border-color:#acc6d7}
+  html[data-theme-effective="light"] .encyclopedia .codex-headbar,html[data-theme-effective="light"] .encyclopedia.codex-detail .codex-detail-nav{background:linear-gradient(180deg,#f7fbfe 87%,#ecf6fcea);border-color:#b9d0de;box-shadow:0 5px 12px #18394e1b}
+  html[data-theme-effective="light"] .encyclopedia.codex-detail .codex-detail-actions{background:linear-gradient(0deg,#f3f9fe 90%,#f3f9feed);border-color:#b9cddd;box-shadow:0 -6px 12px #173a521a}
+  html[data-theme-effective="light"] .encyclopedia.codex-detail .codex-desc{color:#345a70}
+  html[data-theme-effective="light"] .encyclopedia .codex-card-art{border-color:#acc4d2;box-shadow:0 2px 8px #24435d1c}
+  html[data-theme-effective="light"] .codex-detail .codex-bigart,html[data-theme-effective="light"] .encyclopedia.codex-detail .codex-bigart{border-color:#acc5d6}
+  html[data-theme-effective="light"] .encyclopedia .codex-card-art img,html[data-theme-effective="light"] .encyclopedia.codex-detail .codex-bigart img{filter:none!important}
+  html[data-theme-effective="light"] .hand-slot .card .cost,html[data-theme-effective="light"] .battlefield .terrain-card .cost,html[data-theme-effective="light"] .encyclopedia .codex-card-price{
     /* The existing compact steel-blue badge stays consistent on both themes. */
     color:#f8fdff;
   }
 
   /* Guide des factions : profils, niveaux, recommandations et dictionnaire. */
-  html:not([data-theme-choice="dark"]) .tg-modal .tg-intro,html:not([data-theme-choice="dark"]) .tg-modal .tg-section p,html:not([data-theme-choice="dark"]) .tg-modal .tg-faction p{color:#3b5c71}
-  html:not([data-theme-choice="dark"]) .tg-jumps a{background:var(--tg-nav-btn-bg);color:var(--tg-nav-btn-text);border-color:var(--tg-nav-btn-border)}
-  html:not([data-theme-choice="dark"]) .tg-faction{background:linear-gradient(145deg,#ffffff,#f2f7fc);border-color:#b3c9d8;border-left-color:var(--tg-color)}
-  html:not([data-theme-choice="dark"]) .tg-faction p b,html:not([data-theme-choice="dark"]) .tg-specialities strong{color:#123e55}
-  html:not([data-theme-choice="dark"]) .tg-faction-title small{color:color-mix(in srgb,var(--tg-color) 73%,#173e54)}
-  html:not([data-theme-choice="dark"]) .tg-metrics span{background:#e9f2f8;color:#2f5469;border-color:#b9cddb}
-  html:not([data-theme-choice="dark"]) .tg-metrics span b{color:#1a3f52}
-  html:not([data-theme-choice="dark"]) .tg-section{background:#f7fbfe;border-color:#b5cad8}
-  html:not([data-theme-choice="dark"]) .tg-section h2,html:not([data-theme-choice="dark"]) .tg-results strong{color:#163d53}
-  html:not([data-theme-choice="dark"]) .tg-term{background:#eaf4fa;border-color:#b8d0de}
-  html:not([data-theme-choice="dark"]) .tg-term summary{color:#1b526a}
-  html:not([data-theme-choice="dark"]) .tg-term[open] summary{border-color:#b8d0de}
-  html:not([data-theme-choice="dark"]) .tg-footnote,html:not([data-theme-choice="dark"]) .tg-difficulty-explainer{color:#4f6b7d}
-  html:not([data-theme-choice="dark"]) .tg-level,html:not([data-theme-choice="dark"]) .tg-level strong,html:not([data-theme-choice="dark"]) .tg-specialities{color:#30566d}
-  html:not([data-theme-choice="dark"]) .tg-level .tg-stars{color:#006e8c}
-  html:not([data-theme-choice="dark"]) .tg-guide-note{background:#e8f4f9;border-color:#b7d0dd;color:#315c70}
-  html:not([data-theme-choice="dark"]) .tg-recommender{background:linear-gradient(150deg,#eaf5fb,#ffffff);border-color:#adc8d8}
-  html:not([data-theme-choice="dark"]) .tg-question{color:#274d64}
-  html:not([data-theme-choice="dark"]) .tg-pick{background:#ffffff;border-color:#aac5d5;color:#254d63}
+  html[data-theme-effective="light"] .tg-modal .tg-intro,html[data-theme-effective="light"] .tg-modal .tg-section p,html[data-theme-effective="light"] .tg-modal .tg-faction p{color:#3b5c71}
+  html[data-theme-effective="light"] .tg-jumps a{background:var(--tg-nav-btn-bg);color:var(--tg-nav-btn-text);border-color:var(--tg-nav-btn-border)}
+  html[data-theme-effective="light"] .tg-faction{background:linear-gradient(145deg,#ffffff,#f2f7fc);border-color:#b3c9d8;border-left-color:var(--tg-color)}
+  html[data-theme-effective="light"] .tg-faction p b,html[data-theme-effective="light"] .tg-specialities strong{color:#123e55}
+  html[data-theme-effective="light"] .tg-faction-title small{color:color-mix(in srgb,var(--tg-color) 73%,#173e54)}
+  html[data-theme-effective="light"] .tg-metrics span{background:#e9f2f8;color:#2f5469;border-color:#b9cddb}
+  html[data-theme-effective="light"] .tg-metrics span b{color:#1a3f52}
+  html[data-theme-effective="light"] .tg-section{background:#f7fbfe;border-color:#b5cad8}
+  html[data-theme-effective="light"] .tg-section h2,html[data-theme-effective="light"] .tg-results strong{color:#163d53}
+  html[data-theme-effective="light"] .tg-term{background:#eaf4fa;border-color:#b8d0de}
+  html[data-theme-effective="light"] .tg-term summary{color:#1b526a}
+  html[data-theme-effective="light"] .tg-term[open] summary{border-color:#b8d0de}
+  html[data-theme-effective="light"] .tg-footnote,html[data-theme-effective="light"] .tg-difficulty-explainer{color:#4f6b7d}
+  html[data-theme-effective="light"] .tg-level,html[data-theme-effective="light"] .tg-level strong,html[data-theme-effective="light"] .tg-specialities{color:#30566d}
+  html[data-theme-effective="light"] .tg-level .tg-stars{color:#006e8c}
+  html[data-theme-effective="light"] .tg-guide-note{background:#e8f4f9;border-color:#b7d0dd;color:#315c70}
+  html[data-theme-effective="light"] .tg-recommender{background:linear-gradient(150deg,#eaf5fb,#ffffff);border-color:#adc8d8}
+  html[data-theme-effective="light"] .tg-question{color:#274d64}
+  html[data-theme-effective="light"] .tg-pick{background:#ffffff;border-color:#aac5d5;color:#254d63}
   html[data-theme-effective="light"] .tg-results{background:#e8f6fc;border-color:#afd0df}
-  html:not([data-theme-choice="dark"]) .tg-results .tg-reason{color:#3c6176}
+  html[data-theme-effective="light"] .tg-results .tg-reason{color:#3c6176}
 
   /* Accueil et choix d'adversaire (ouverture sur Android). */
-  html:not([data-theme-choice="dark"]) .home-modal{background:linear-gradient(150deg,#f7fbfe,#edf5fb);border-color:#9ec3d6}
-  html:not([data-theme-choice="dark"]) .home-hero{background:radial-gradient(ellipse at 92% 13%,#b3e2f1,transparent 55%),linear-gradient(130deg,#dff4fb,#f0f8fd 78%);border-color:#a7d1e2}
-  html:not([data-theme-choice="dark"]) .home-kicker{color:#0b6781}
-  html:not([data-theme-choice="dark"]) .home-title{color:#10364e}
-  html:not([data-theme-choice="dark"]) .home-title span{color:#007993}
-  html:not([data-theme-choice="dark"]) .home-subtitle{color:#42657a}
-  html:not([data-theme-choice="dark"]) .home-pill{background:#d8eff8;color:#18546a;border-color:#a5c9da}
-  html:not([data-theme-choice="dark"]) .home-resume:disabled{background:#e1eaf1;color:#6d8291;border-color:#b4c9d6}
-  html:not([data-theme-choice="dark"]) .home-resume:disabled small{color:#667d8c}
-  html:not([data-theme-choice="dark"]) .home-caption{color:#557185}
-  html:not([data-theme-choice="dark"]) .home-menu button{background:linear-gradient(130deg,#ffffff,#e6f2f9);border-color:#afc9d9;color:#16364e}
-  html:not([data-theme-choice="dark"]) .home-menu button:hover{background:#dff1fa;border-color:#67a8c2}
-  html:not([data-theme-choice="dark"]) .home-menu-ico{background:#dceff8;border-color:#add0df;color:#1b6480}
-  html:not([data-theme-choice="dark"]) .home-menu button small{color:#4b697e}
-  html:not([data-theme-choice="dark"]) .home-message,html:not([data-theme-choice="dark"]) .home-footer{color:#4f6879}
-  html:not([data-theme-choice="dark"]) .home-return .btn{background:#e3f0f7;border-color:#abc5d4}
-  html:not([data-theme-choice="dark"]) .home-tutorial .glass strong{color:#12637c}
-  html:not([data-theme-choice="dark"]) .opponent-picker{background:linear-gradient(145deg,#f6fbfe,#eaf4fa);border-color:#aac8d8;color:#1a3b51}
-  html:not([data-theme-choice="dark"]) .opponent-title{color:#17657b}
-  html:not([data-theme-choice="dark"]) .opponent-description,html:not([data-theme-choice="dark"]) .opponent-hint,html:not([data-theme-choice="dark"]) .opponent-manual label{color:#4a667a}
-  html:not([data-theme-choice="dark"]) .opponent-mode{background:#ffffff;color:#244a60;border-color:#abc9d6}
-  html:not([data-theme-choice="dark"]) .opponent-mode.active{background:linear-gradient(120deg,#b7edfa,#7dd6f0);border-color:#2b94ba;color:#0d3a51;box-shadow:0 0 0 1px #63b7d25c}
-}
+  html[data-theme-effective="light"] .home-modal{background:linear-gradient(150deg,#f7fbfe,#edf5fb);border-color:#9ec3d6}
+  html[data-theme-effective="light"] .home-hero{background:radial-gradient(ellipse at 92% 13%,#b3e2f1,transparent 55%),linear-gradient(130deg,#dff4fb,#f0f8fd 78%);border-color:#a7d1e2}
+  html[data-theme-effective="light"] .home-kicker{color:#0b6781}
+  html[data-theme-effective="light"] .home-title{color:#10364e}
+  html[data-theme-effective="light"] .home-title span{color:#007993}
+  html[data-theme-effective="light"] .home-subtitle{color:#42657a}
+  html[data-theme-effective="light"] .home-pill{background:#d8eff8;color:#18546a;border-color:#a5c9da}
+  html[data-theme-effective="light"] .home-resume:disabled{background:#e1eaf1;color:#6d8291;border-color:#b4c9d6}
+  html[data-theme-effective="light"] .home-resume:disabled small{color:#667d8c}
+  html[data-theme-effective="light"] .home-caption{color:#557185}
+  html[data-theme-effective="light"] .home-menu button{background:linear-gradient(130deg,#ffffff,#e6f2f9);border-color:#afc9d9;color:#16364e}
+  html[data-theme-effective="light"] .home-menu button:hover{background:#dff1fa;border-color:#67a8c2}
+  html[data-theme-effective="light"] .home-menu-ico{background:#dceff8;border-color:#add0df;color:#1b6480}
+  html[data-theme-effective="light"] .home-menu button small{color:#4b697e}
+  html[data-theme-effective="light"] .home-message,html[data-theme-effective="light"] .home-footer{color:#4f6879}
+  html[data-theme-effective="light"] .home-return .btn{background:#e3f0f7;border-color:#abc5d4}
+  html[data-theme-effective="light"] .home-tutorial .glass strong{color:#12637c}
+  html[data-theme-effective="light"] .opponent-picker{background:linear-gradient(145deg,#f6fbfe,#eaf4fa);border-color:#aac8d8;color:#1a3b51}
+  html[data-theme-effective="light"] .opponent-title{color:#17657b}
+  html[data-theme-effective="light"] .opponent-description,html[data-theme-effective="light"] .opponent-hint,html[data-theme-effective="light"] .opponent-manual label{color:#4a667a}
+  html[data-theme-effective="light"] .opponent-mode{background:#ffffff;color:#244a60;border-color:#abc9d6}
+  html[data-theme-effective="light"] .opponent-mode.active{background:linear-gradient(120deg,#b7edfa,#7dd6f0);border-color:#2b94ba;color:#0d3a51;box-shadow:0 0 0 1px #63b7d25c}
+
 
 
 /* — écrans de sauvegarde portable, thème système conservé. */
@@ -1431,16 +1431,16 @@ line-height:1.45}.home-footer>span:first-child{text-align:left;white-space:nowra
 .card-color-section+.card-color-section{margin-top:11px;padding-top:9px;border-top:1px solid var(--line)}
 .card-color-section-title{display:block;font-size:11px;font-weight:800;color:var(--muted)}
 .card-color-section .card-color-key{margin-top:6px}
-@media (prefers-color-scheme: light){
- html:not([data-theme-choice="dark"]) [data-card-kind="unit"][data-faction="helios"]{--card-hue:#00819c;--card-hue-text:#006983}
- html:not([data-theme-choice="dark"]) [data-card-kind="unit"][data-faction="nyx"]{--card-hue:#8655c1;--card-hue-text:#6e369f}
- html:not([data-theme-choice="dark"]) [data-card-kind="unit"][data-faction="synode"]{--card-hue:#ad7a11;--card-hue-text:#805500}
- html:not([data-theme-choice="dark"]) [data-card-kind="unit"][data-faction="spectre"]{--card-hue:#bf3d69;--card-hue-text:#a1234f}
- html:not([data-theme-choice="dark"]) [data-card-kind="unit"][data-faction="biosyn"]{--card-hue:#158a5a;--card-hue-text:#096c47}
- html:not([data-theme-choice="dark"]) [data-card-kind="unit"][data-faction="nexus"]{--card-hue:#2e66c7;--card-hue-text:#20539d}
- html:not([data-theme-choice="dark"]) [data-card-kind="tech"]{--card-hue:#c87412;--card-hue-text:#8f5304}
- html:not([data-theme-choice="dark"]) [data-card-kind="module"]{--card-hue:#6a7c8b;--card-hue-text:#485b6b}
-}
+
+ html[data-theme-effective="light"] [data-card-kind="unit"][data-faction="helios"]{--card-hue:#00819c;--card-hue-text:#006983}
+ html[data-theme-effective="light"] [data-card-kind="unit"][data-faction="nyx"]{--card-hue:#8655c1;--card-hue-text:#6e369f}
+ html[data-theme-effective="light"] [data-card-kind="unit"][data-faction="synode"]{--card-hue:#ad7a11;--card-hue-text:#805500}
+ html[data-theme-effective="light"] [data-card-kind="unit"][data-faction="spectre"]{--card-hue:#bf3d69;--card-hue-text:#a1234f}
+ html[data-theme-effective="light"] [data-card-kind="unit"][data-faction="biosyn"]{--card-hue:#158a5a;--card-hue-text:#096c47}
+ html[data-theme-effective="light"] [data-card-kind="unit"][data-faction="nexus"]{--card-hue:#2e66c7;--card-hue-text:#20539d}
+ html[data-theme-effective="light"] [data-card-kind="tech"]{--card-hue:#c87412;--card-hue-text:#8f5304}
+ html[data-theme-effective="light"] [data-card-kind="module"]{--card-hue:#6a7c8b;--card-hue-text:#485b6b}
+
 
 /* — effets légers du terrain, sans animation vidéo ni impact sur les règles */
 .battlefield{position:relative;isolation:isolate}
@@ -1526,12 +1526,12 @@ img[data-art-id]{background:radial-gradient(ellipse at center,#284659 0%,#0c1f31
  .card-detail{font-size:12px}
  .practice-chip{font-size:11px;padding:9px}
 }
-@media (prefers-color-scheme:light){
- html:not([data-theme-choice="dark"]) .practice-chip{background:#e2eff7;color:#12364c;border-color:#7bafc4}
- html:not([data-theme-choice="dark"]) .practice-unit{border-color:#14849c}html:not([data-theme-choice="dark"]) .practice-opponent{border-color:#b85963}html:not([data-theme-choice="dark"]) .practice-tech{border-color:#c6812b}
- html:not([data-theme-choice="dark"]) .practice-result{color:#186b86}
- html:not([data-theme-choice="dark"]) img[data-art-id]{background:radial-gradient(ellipse at center,#c5dfea 0%,#edf8fc 70%)}
-}
+
+ html[data-theme-effective="light"] .practice-chip{background:#e2eff7;color:#12364c;border-color:#7bafc4}
+ html[data-theme-effective="light"] .practice-unit{border-color:#14849c}html[data-theme-effective="light"] .practice-opponent{border-color:#b85963}html[data-theme-effective="light"] .practice-tech{border-color:#c6812b}
+ html[data-theme-effective="light"] .practice-result{color:#186b86}
+ html[data-theme-effective="light"] img[data-art-id]{background:radial-gradient(ellipse at center,#c5dfea 0%,#edf8fc 70%)}
+
 @media(prefers-reduced-motion:reduce){.practice-board *,.energy-help,.card-detail{transition:none!important;animation:none!important}}
 
 /* CANDIDATE ÉQUILIBRAGE COMPLEXITÉ PUBLICATION — centre juridique sans traceur tiers. */
@@ -5158,26 +5158,26 @@ font-size:15px;
 line-height:1;
 user-select:none}
 html[data-theme-effective="light"] #modal .home-modal .home-info-tools,
-html:not([data-theme-choice="dark"]):not([data-theme-effective="dark"]) #modal .home-modal .home-info-tools {
+html[data-theme-effective="light"]:not([data-theme-effective="dark"]) #modal .home-modal .home-info-tools {
   color:#4f6e80;
   border-top-color:#c4d6e1;
 }
 html[data-theme-effective="light"] #modal .home-modal .home-info-tools-link,
-html:not([data-theme-choice="dark"]):not([data-theme-effective="dark"]) #modal .home-modal .home-info-tools-link {
+html[data-theme-effective="light"]:not([data-theme-effective="dark"]) #modal .home-modal .home-info-tools-link {
   color:#285d77;
   text-decoration-color:rgba(40,93,119,.50);
 }
 html[data-theme-effective="light"] #modal .home-modal .home-info-tools-link:hover,
-html:not([data-theme-choice="dark"]):not([data-theme-effective="dark"]) #modal .home-modal .home-info-tools-link:hover {
+html[data-theme-effective="light"]:not([data-theme-effective="dark"]) #modal .home-modal .home-info-tools-link:hover {
   background:rgba(27,124,165,.10);
   color:#15465f;
 }
 html[data-theme-effective="light"] #modal .home-modal .home-info-tools-link:focus-visible,
-html:not([data-theme-choice="dark"]):not([data-theme-effective="dark"]) #modal .home-modal .home-info-tools-link:focus-visible {
+html[data-theme-effective="light"]:not([data-theme-effective="dark"]) #modal .home-modal .home-info-tools-link:focus-visible {
   outline-color:#087fa5;
 }
 html[data-theme-effective="light"] #modal .home-modal .home-info-tools-separator,
-html:not([data-theme-choice="dark"]):not([data-theme-effective="dark"]) #modal .home-modal .home-info-tools-separator {color:#7798a9;}
+html[data-theme-effective="light"]:not([data-theme-effective="dark"]) #modal .home-modal .home-info-tools-separator {color:#7798a9;}
 @media (max-width:560px) {
   #modal .home-modal .home-info-tools { margin:0 17px 10px; }
   #modal .home-modal .home-info-tools-link { font-size:11.5px; }
@@ -5589,10 +5589,10 @@ body[data-training-step="0"] #basesSection > .base-summary[data-act="base"]{outl
 @media(max-width:600px){#tech37-training{font-size:13px;padding:10px 12px;bottom:max(8px,env(safe-area-inset-bottom))}#tech37-training p{margin:4px 0}}
 
 /* Respect du thème sélectionné : pas de panneau sombre en mode clair. */
-html:not([data-theme-choice="dark"]) #tech37-training{background:#f8fcff;color:#193c51;border-color:#78b5c7;box-shadow:0 10px 28px #35506a30}
-html:not([data-theme-choice="dark"]) #tech37-training p{color:#193c51}
-html:not([data-theme-choice="dark"]) #tech37-training small{color:#48677b}
-html:not([data-theme-choice="dark"]) #tech37-training button{background:#e9f2f9;color:#193c51;border-color:#a6c0d1}
+html[data-theme-effective="light"] #tech37-training{background:#f8fcff;color:#193c51;border-color:#78b5c7;box-shadow:0 10px 28px #35506a30}
+html[data-theme-effective="light"] #tech37-training p{color:#193c51}
+html[data-theme-effective="light"] #tech37-training small{color:#48677b}
+html[data-theme-effective="light"] #tech37-training button{background:#e9f2f9;color:#193c51;border-color:#a6c0d1}
 
 /* — indication ciblée, animée et accessible sur le plateau réel. */
 body[data-training-step] .tech37c-focus{position:relative;isolation:isolate;outline:3px solid #e8ad29;outline-offset:3px;border-radius:10px;box-shadow:0 0 0 5px rgba(255,201,57,.16)}
@@ -5604,6 +5604,15 @@ body[data-training-step] .tech37c-focus::after{content:"Touchez ici ↓";positio
 /* Éviter la double surbrillance historique : la cible réelle est déterminée par JS. */
 body[data-training-step="0"] #basesSection > .base-summary[data-act="base"]:not(.tech37c-focus){outline:none;box-shadow:none}
 
+/* Correctif V14 : bulle indépendante pour la carte de la main au tutoriel 1. */
+body[data-training-step="2"] #handSection .tech37c-focus::after{content:none!important;}
+#tech37-first-card-cue{
+ position:fixed;z-index:11020;pointer-events:none;box-sizing:border-box;
+ padding:4px 9px;border:1px solid #ba8111;border-radius:999px;
+ background:#ffe69a;color:#40300a;box-shadow:0 2px 8px #0003;
+ font:700 12px/1.3 system-ui,sans-serif;white-space:nowrap;
+}
+@media(max-width:600px){#tech37-first-card-cue{font-size:12px;padding:4px 8px}}
 /* ===== Source consolidée : tech37e-layout ===== */
 /* La fenêtre ne doit plus couvrir les cartes ou les commandes : panneau dans le flux. */
 body:has(#tech37-training) #tech37-training{position:relative;bottom:auto;left:auto;right:auto;z-index:10;max-width:720px;width:calc(100% - 24px);margin:12px auto;box-sizing:border-box}
@@ -7061,25 +7070,25 @@ html[data-theme-effective="light"] body #modal .faction[data-id="spectre"]{--fac
 html[data-theme-effective="light"] body #modal .faction[data-id="biosyn"]{--faction-light-1:#e3f6ed;--faction-light-2:#f4fbf8;--faction-light-active:#d6f0e4;--faction-light-border:#82c6a4;--faction-light-accent:#237a55;--faction-light-ink:#245b45}
 html[data-theme-effective="light"] body #modal .faction[data-id="nexus"]{--faction-light-1:#e4f1fb;--faction-light-2:#f4f9fd;--faction-light-active:#d8eaf7;--faction-light-border:#8eb8d7;--faction-light-accent:#316fa0;--faction-light-ink:#285572}
 
-@media (prefers-color-scheme:light){
-  html:not([data-theme-choice="dark"]) body #modal .faction{
+
+  html[data-theme-effective="light"] body #modal .faction{
     position:relative!important;overflow:hidden!important;
     background:linear-gradient(145deg,color-mix(in srgb,color-mix(in srgb,var(--accent) 45%,#91a0ad) 27%,#eef3f6),color-mix(in srgb,color-mix(in srgb,var(--accent) 45%,#91a0ad) 12%,#f7fafc))!important;
     border-color:var(--faction-light-border,#b7ccd8)!important;
     box-shadow:inset 4px 0 0 color-mix(in srgb,var(--accent) 72%,#496b7d),0 4px 12px rgba(42,73,91,.05)!important;
     color:#17384b!important;
   }
-  html:not([data-theme-choice="dark"]) body #modal .faction .sigil{color:var(--faction-light-accent,#317d95)!important}
-  html:not([data-theme-choice="dark"]) body #modal .faction strong{color:var(--faction-light-ink,#17384b)!important}
-  html:not([data-theme-choice="dark"]) body #modal .faction small{color:#3f5f70!important}
-  html:not([data-theme-choice="dark"]) body #modal .faction.active{outline:none!important;background:linear-gradient(145deg,color-mix(in srgb,var(--accent) 16%,#ffffff),color-mix(in srgb,var(--accent) 6%,#f8fbfd))!important}
-  html:not([data-theme-choice="dark"]) body #modal .faction[data-id="helios"]{--faction-light-1:#e2f7fc;--faction-light-2:#f2fbfd;--faction-light-active:#d4f2f9;--faction-light-border:#82c9d9;--faction-light-accent:#1687a2;--faction-light-ink:#17536a}
-  html:not([data-theme-choice="dark"]) body #modal .faction[data-id="nyx"]{--faction-light-1:#f0e8fa;--faction-light-2:#faf6fd;--faction-light-active:#e8dcf6;--faction-light-border:#b59ad5;--faction-light-accent:#8051ad;--faction-light-ink:#5b3d77}
-  html:not([data-theme-choice="dark"]) body #modal .faction[data-id="synode"]{--faction-light-1:#fbf3d9;--faction-light-2:#fffaf0;--faction-light-active:#f7e9bd;--faction-light-border:#d6bb69;--faction-light-accent:#9b7413;--faction-light-ink:#69500f}
-  html:not([data-theme-choice="dark"]) body #modal .faction[data-id="spectre"]{--faction-light-1:#fae8ef;--faction-light-2:#fff6f9;--faction-light-active:#f5dbe5;--faction-light-border:#dc9ab1;--faction-light-accent:#ad3f65;--faction-light-ink:#773047}
-  html:not([data-theme-choice="dark"]) body #modal .faction[data-id="biosyn"]{--faction-light-1:#e3f6ed;--faction-light-2:#f4fbf8;--faction-light-active:#d6f0e4;--faction-light-border:#82c6a4;--faction-light-accent:#237a55;--faction-light-ink:#245b45}
-  html:not([data-theme-choice="dark"]) body #modal .faction[data-id="nexus"]{--faction-light-1:#e4f1fb;--faction-light-2:#f4f9fd;--faction-light-active:#d8eaf7;--faction-light-border:#8eb8d7;--faction-light-accent:#316fa0;--faction-light-ink:#285572}
-}
+  html[data-theme-effective="light"] body #modal .faction .sigil{color:var(--faction-light-accent,#317d95)!important}
+  html[data-theme-effective="light"] body #modal .faction strong{color:var(--faction-light-ink,#17384b)!important}
+  html[data-theme-effective="light"] body #modal .faction small{color:#3f5f70!important}
+  html[data-theme-effective="light"] body #modal .faction.active{outline:none!important;background:linear-gradient(145deg,color-mix(in srgb,var(--accent) 16%,#ffffff),color-mix(in srgb,var(--accent) 6%,#f8fbfd))!important}
+  html[data-theme-effective="light"] body #modal .faction[data-id="helios"]{--faction-light-1:#e2f7fc;--faction-light-2:#f2fbfd;--faction-light-active:#d4f2f9;--faction-light-border:#82c9d9;--faction-light-accent:#1687a2;--faction-light-ink:#17536a}
+  html[data-theme-effective="light"] body #modal .faction[data-id="nyx"]{--faction-light-1:#f0e8fa;--faction-light-2:#faf6fd;--faction-light-active:#e8dcf6;--faction-light-border:#b59ad5;--faction-light-accent:#8051ad;--faction-light-ink:#5b3d77}
+  html[data-theme-effective="light"] body #modal .faction[data-id="synode"]{--faction-light-1:#fbf3d9;--faction-light-2:#fffaf0;--faction-light-active:#f7e9bd;--faction-light-border:#d6bb69;--faction-light-accent:#9b7413;--faction-light-ink:#69500f}
+  html[data-theme-effective="light"] body #modal .faction[data-id="spectre"]{--faction-light-1:#fae8ef;--faction-light-2:#fff6f9;--faction-light-active:#f5dbe5;--faction-light-border:#dc9ab1;--faction-light-accent:#ad3f65;--faction-light-ink:#773047}
+  html[data-theme-effective="light"] body #modal .faction[data-id="biosyn"]{--faction-light-1:#e3f6ed;--faction-light-2:#f4fbf8;--faction-light-active:#d6f0e4;--faction-light-border:#82c6a4;--faction-light-accent:#237a55;--faction-light-ink:#245b45}
+  html[data-theme-effective="light"] body #modal .faction[data-id="nexus"]{--faction-light-1:#e4f1fb;--faction-light-2:#f4f9fd;--faction-light-active:#d8eaf7;--faction-light-border:#8eb8d7;--faction-light-accent:#316fa0;--faction-light-ink:#285572}
+
 
 /* ===== Source consolidée : v2939-guide-faction-light-colors ===== */
 /* CANDIDATE ÉQUILIBRAGE COMPLEXITÉ — Guide des 6 factions : identité colorée en thème clair. Chaque carte utilise sa variable --tg-color déjà présente dans le HTML. */
@@ -7155,8 +7164,8 @@ html[data-theme-effective="dark"] body #modal .tg-faction .tg-stars{
 }
 
 /* Même rendu quand “Système” suit un OS clair avant/pendant l'initialisation JS. */
-@media (prefers-color-scheme:light){
-  html:not([data-theme-choice="dark"]) body #modal .tg-faction{
+
+  html[data-theme-effective="light"] body #modal .tg-faction{
     background:linear-gradient(145deg,color-mix(in srgb,color-mix(in srgb,var(--tg-color) 45%,#91a0ad) 27%,#eef3f6),color-mix(in srgb,color-mix(in srgb,var(--tg-color) 45%,#91a0ad) 12%,#f7fafc))!important;
     border-color:color-mix(in srgb,var(--tg-color) 42%,#b5c8d3)!important;
     border-left:5px solid color-mix(in srgb,var(--tg-color) 68%,#496b7d)!important;
@@ -7164,12 +7173,12 @@ html[data-theme-effective="dark"] body #modal .tg-faction .tg-stars{
       background:linear-gradient(145deg,color-mix(in srgb,var(--tg-color) 16%,#ffffff),color-mix(in srgb,var(--tg-color) 6%,#f8fbfd))!important;
     }
   }
-  html:not([data-theme-choice="dark"]) body #modal .tg-faction > summary,
-  html:not([data-theme-choice="dark"]) body #modal .tg-faction .tg-faction-summary{
+  html[data-theme-effective="light"] body #modal .tg-faction > summary,
+  html[data-theme-effective="light"] body #modal .tg-faction .tg-faction-summary{
     background:transparent!important;
     background-image:none!important;
   }
-}
+
 
 /* ===== Source consolidée : tech-navigation-layers-2951 ===== */
 /* Navigation — niveaux d'empilement déclarés en un point. Remplace le contrôleur MutationObserver supprimé, sans toucher au moteur. */
@@ -7491,15 +7500,15 @@ html[data-theme-effective] #handSection button.card[aria-pressed="true"]{transfo
 html[data-theme-effective] #handSection button.card[aria-pressed="true"] .title-row strong::before{content:none!important;}
 
 /* Secours si le thème système clair est rendu avant l'initialisation JS. */
-@media (prefers-color-scheme:light){
-  html:not([data-theme-choice="dark"]) #handSection button.card[aria-pressed="true"],
-  html:not([data-theme-choice="dark"]) .battlefield .terrain-card.marked[data-card-kind]{
+
+  html[data-theme-effective="light"] #handSection button.card[aria-pressed="true"],
+  html[data-theme-effective="light"] .battlefield .terrain-card.marked[data-card-kind]{
     border-color:var(--tg-nav-btn-active-border,#2F9AB8)!important;
     box-shadow:0 0 0 2px color-mix(in srgb,var(--tg-nav-btn-active-border,#2F9AB8) 18%,transparent),
                0 0 22px color-mix(in srgb,var(--tg-nav-btn-active-border,#2F9AB8) 28%,transparent),
                var(--card-elev,0 6px 18px rgba(0,0,0,.18))!important;
   }
-}
+
 
 /* ===== Source consolidée : -hand-hover-controls-sync ===== */
 /* Test manuel v3 — synchronise les contrôles frères avec le déplacement visuel de la carte au survol. Cosmétique/accessibilité uniquement : aucun changement de règles, données, événements ou logique de jeu. */
@@ -8036,9 +8045,14 @@ html body.ux1-a #ux1Title .turn-compact {flex:0 0 auto;min-width:max-content;}
 }
 /* Le panneau du tutoriel complet reste collant en portrait étroit : le recentrage mobile s'en sert comme limite haute pour garder la cible visible sous lui. */
 /* Sur les écrans mobiles courts, la modale de capacité descend sous le panneau du tutoriel. */
-@media (max-width:600px) and (max-height:700px) {
- body[data-training-step^="abilities-"] #modal .modal {position:relative;top:16px;}
+body[data-training-step^="abilities-"] #modal[data-kind="abilityInfo"]{
+ top:var(--training-ability-modal-top,0px)!important;
+ bottom:0!important;padding:8px!important;
 }
+body[data-training-step^="abilities-"] #modal[data-kind="abilityInfo"] .modal{
+ position:relative;top:0!important;max-height:100%!important;min-height:0!important;overflow-y:auto!important;
+}
+body.training-ability-modal-only[data-training-step^="abilities-"] #tech37-training{display:none!important;}
 
 
 /* 2A POST-QA 1 UX-01: state and type have separate layout regions. */
@@ -8227,6 +8241,14 @@ html body.ux1-immersive #ux1Hand > .section-title .hand-hint-toggle{display:none
 html body:not(.ux1-immersive) #game > .section-title:has(.hand-turn-guidance){flex-wrap:wrap;}
 html body:not(.ux1-immersive) #game > .section-title > .hand-turn-guidance{display:block;flex:0 0 100%;width:100%;margin:1px 0 3px;padding:0;font-size:12px;font-weight:400;line-height:1.35;letter-spacing:normal;text-transform:none;color:var(--muted,var(--text));}
 html body.ux1-immersive #ux1Hand > .section-title > .hand-turn-guidance{display:none!important;}
+html body[data-training-step] .hand-turn-guidance,html body[data-training-step] .ux1-turn-guidance{display:none!important;}
+/* Position uniforme : toujours au-dessus de la barre jaune, jamais sur la cible. */
+html body[data-training-step] .tech37c-focus::after{top:-33px!important;left:50%!important;right:auto!important;transform:translateX(-50%)!important;}
+/* Réserver le bandeau nécessaire seulement lorsqu'un repère guide la ligne. */
+body[data-training-step] #handSection:has(.tech37c-focus[data-act="hand"],.tech37-technology-focus.card){margin-top:29px!important;}
+body[data-training-step] #phaseSection > .row:has(.tech37c-focus){margin-top:29px!important;}
+body[data-training-step] #energySection:has(.tech37c-focus,.tech37-technology-focus){margin-top:29px!important;}
+
 @media (max-width:750px){.hand-title-head{gap:5px;}}
 </style><style id="candidat-fleches-disclosure">
 /* Flèches d'agrandissement/réduction uniques : même glyphe, même bouton 44x44 (cible tactile), même apparence discrète 28x28 et même hauteur utile de 28 px. */
@@ -8421,7 +8443,7 @@ html[data-theme-effective="light"] .online-flash.ok{color:#17643e}
 .online-base-summary .life{display:block}
 .online-base-summary .tiny{line-height:1.35}
 html[data-theme-effective="light"] .online-stats .online-base-summary:not(.enemy){background:linear-gradient(130deg,#edfaff,#e2f3fb)!important;background-image:linear-gradient(130deg,#edfaff,#e2f3fb)!important;border-color:#b7ccdc!important;color:#17384e!important;box-shadow:0 4px 16px #35506a0c!important}
-html[data-theme-effective="light"] .online-stats .online-base-summary:not(.enemy) .tiny{color:#647887!important}
+html[data-theme-effective="light"] .online-stats .online-base-summary:not(.enemy) .tiny{color:#4d6576!important}
 .online-phase{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:10px 12px}
 .online-phase .phase-title{flex:1 1 220px;min-width:0;font-size:13px;font-weight:950;letter-spacing:.05em;color:inherit}
 .online-phase-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
@@ -9445,7 +9467,39 @@ html body.ux1-immersive #game #fieldSection.battlefield > .base-station .base-en
  html body.ux1-immersive #game #fieldSection.battlefield > .base-station .base-life::after{height:2px;margin:1px auto;}
 }
 
-</style></head><body><div class="wrap"><header class="mast"><div><div class="brand">◈ TECHNO<b>LOGIE</b></div><div class="tiny">CONQUÊTE DE L’ÉNERGIE · SIX FACTIONS · NEXUS EN ESSAI · ILLUSTRATIONS 4:3</div></div><div class="row"><button class="btn sm" data-act="home" type="button" aria-label="Retour à l’accueil">⌂ Accueil</button><button class="btn sm" data-act="new">↻ Nouvelle partie</button>
+</style><style id="v18-readable-faction-labels">
+/* Keep faction accents on frames and artwork; darken small text in the light palette. */
+html[data-theme-effective="light"] body #modal .tg-faction :is(.tg-faction-toggle,.tg-stars) {
+ color:color-mix(in srgb,var(--tg-color) 25%,#17384e)!important;
+}
+html[data-theme-effective="light"] body #modal .tg-faction .tg-faction-title small {
+ color:color-mix(in srgb,var(--tg-color) 25%,#284d61)!important;
+}
+html[data-theme-effective="light"] body:not(.ux1-immersive) #game #fieldSection.battlefield > .base-station .base-info .base-label,
+html[data-theme-effective="light"] body.ux1-immersive #game #fieldSection.battlefield > .base-station .base-info .base-label {
+ color:color-mix(in srgb,var(--base-faction-accent) 25%,#122c40)!important;
+}
+html[data-theme-effective="light"] body #onlineOverlay .base-station .base-info .base-label {
+ color:color-mix(in srgb,var(--base-accent) 25%,#122c40)!important;
+}
+body:has(#modal:not(.hidden)) #turnNotice,
+body:has(.qa-catalog-overlay) #turnNotice,
+body:has(#tech37-training:not(.hidden)) #turnNotice {visibility:hidden!important;}
+</style><style id="v19-theme-contrast">html[data-theme-effective="light"] .qa-test pre{background:#edf4f8;color:#17384e}html[data-theme-effective="light"] .qa-test pre code{color:#17384e;background:transparent}</style>
+<style id="v20-gradient-text-contrast">
+/* Preserve faction identity and layout; strengthen only the small labels on tinted gradients. */
+html[data-theme-effective="light"] body #modal .tg-faction .tg-faction-title small {color:color-mix(in srgb,var(--tg-color) 12%,#17384e)!important;}
+html[data-theme-effective="dark"] body #modal .tg-faction .tg-faction-title small,
+html[data-theme-effective="dark"] body #modal .tg-faction .tg-faction-toggle,
+html[data-theme-effective="dark"] body #modal .tg-faction .tg-stars {color:color-mix(in srgb,var(--tg-color) 60%,#f1f8ff)!important;}
+html[data-theme-effective="light"] .home-stats,html[data-theme-effective="light"] .home-footer,html[data-theme-effective="light"] .home-note {color:#465f70!important;}
+html[data-theme-effective="light"] #onlineOverlay .online-kicker {color:#05647b!important;}
+html[data-theme-effective="light"] #modal .kicker {color:#05647b!important;}
+html[data-theme-effective="light"] #modal .opponent-manual .opponent-option-copy small {color:#405968!important;}
+html[data-theme-effective="light"] body #game #fieldSection.battlefield > .base-station .ux2b-hint {color:#465f70!important;}
+</style>
+<style id="v21-nyx-card-type-contrast">/* Keep the faction hue on borders and symbols; lighten only small violet type text. */html[data-theme-effective="dark"] [data-card-kind="unit"][data-faction="nyx"]{--card-hue-text:#c6a5f2}</style>
+</head><body><div class="wrap"><header class="mast"><div><div class="brand">◈ TECHNO<b>LOGIE</b></div><div class="tiny">CONQUÊTE DE L’ÉNERGIE · SIX FACTIONS · NEXUS EN ESSAI · ILLUSTRATIONS 4:3</div></div><div class="row"><button class="btn sm" data-act="home" type="button" aria-label="Retour à l’accueil">⌂ Accueil</button><button class="btn sm" data-act="new">↻ Nouvelle partie</button>
 <button class="btn sm" type="button" data-act="codex">📚 Encyclopédie</button><button id="rulesBtn" class="btn sm" data-act="rules">📖 Règles</button><button class="btn sm" data-act="builder">🛠️ Deck</button><button class="btn sm" type="button" id="effectsBtn" title="Animations : cartes jouées, déploiement, technologies, tirs, blocages et destruction — désactivables" data-act="togglefx" aria-label="Activer ou désactiver les effets visuels de combat">✨ Effets ON</button><button class="btn sm settings-shortcut" type="button" data-act="settings" aria-label="Ouvrir les réglages">⚙ Réglages</button></div></header><nav class="quicknav" aria-label="Navigation rapide du jeu"><button type="button" data-act="jump" data-target="phaseSection">◉ Tour</button><button type="button" data-act="jump" data-target="fieldSection">⚔ Terrain</button><button type="button" data-act="jump" data-target="handSection">▣ Main</button><button type="button" data-act="jump" data-target="logSection">☰ Journal</button><button type="button" data-act="codex">📚 Cartes</button></nav><main id="game"><section class="glass" id="startupFallback"><strong>TECHNOLOGIE — Chargement du jeu…</strong><p class="startup-fallback-note">Si ce message reste affiché et que les boutons sont inactifs, le navigateur n’exécute pas le JavaScript de ce fichier local. Ouvre le fichier HTML dans Chrome ou dans un navigateur compatible avec JavaScript.</p></section></main><div class="footer">TECHNOLOGIE · jouable hors ligne · sauvegarde locale sur cet appareil
 <div class="legal-links" aria-label="Informations légales"><button type="button" data-act="legal">⚖ Centre juridique</button><button type="button" data-act="privacy">Confidentialité</button><button type="button" data-act="terms">CGU</button><button type="button" data-act="credits">Crédits & licences</button><button type="button" data-act="sales">CGV / Vente</button></div></div></div><div id="modal" class="overlay hidden"></div><div id="longpressZoom" class="longpress-zoom hidden" aria-hidden="true"></div><div id="toast" class="toast hidden" role="status" aria-live="polite" aria-atomic="true"></div><div id="turnNotice" class="turn-notice hidden" role="status" aria-live="polite" aria-atomic="true"><div class="turn-notice-skip"><span class="turn-notice-symbol" aria-hidden="true">◈</span><span class="turn-notice-copy"><span class="turn-notice-eyebrow" id="turnNoticeRound"></span><span class="turn-notice-title" id="turnNoticeTitle"></span><span class="turn-notice-description" id="turnNoticeSubtitle"></span></span></div></div><div id="aiPassNotice" class="ai-pass-notice hidden" role="status" aria-live="assertive" aria-atomic="true"><span class="ai-pass-icon" aria-hidden="true">🛡</span><strong>AUCUNE ATTAQUE</strong><span>L’adversaire n’attaque pas ce tour.<br>La phase de défense est passée automatiquement.</span></div>
 <script type="application/x-technologie-image" id="base-helios" data-src="assets/art/base-helios.webp"></script>
@@ -9685,6 +9739,15 @@ html body.ux1-immersive #game #fieldSection.battlefield > .base-station .base-en
 @keyframes web45LoadingSpin{to{transform:rotate(360deg)}}
 @media (prefers-reduced-motion:reduce){#web45gate.web45-loading .web45-loading-spinner{animation:none}}
 @media (forced-colors:active){#web45gate.web45-loading .web45-loading-spinner{border-color:CanvasText;border-top-color:Highlight}#web45gate.web45-loading .web45-loading-emblem{border-color:CanvasText;box-shadow:none}}
+
+/* V17: lisibilite du cout et du reste en energie en theme clair. */
+html[data-theme-effective="light"] .card-action-bar .card-action-info>.energy-preview strong{color:#73500d!important;}
+/* Reserve interactive exclusivement pendant les etapes guidees. WebKit mobile emet alors le clic tactile. */
+#energySection >.treasury:first-child.tech37c-focus,#energySection >.treasury:first-child.tech37-technology-focus{cursor:pointer!important;touch-action:manipulation;}
+
+#web45-game-status{position:fixed;left:50%;bottom:calc(58px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:12000;max-width:calc(100% - 24px);width:max-content;margin:0;padding:7px 12px;border:1px solid #6b95a9;border-radius:8px;color:#f0f8ff;background:#142439;font:600 13px/1.35 system-ui,sans-serif;pointer-events:none;box-shadow:0 2px 6px #0003;text-align:center;}
+html[data-theme-effective="light"] #web45-game-status{color:#173f56;background:#edf6fb;border-color:#86a8b8;}
+@media (forced-colors:active){#web45-game-status{color:CanvasText;background:Canvas;border-color:CanvasText;box-shadow:none;}}
 </style>
 <script id="web45-rc01-settings">
 /* WEB45 RC01-PREF · autorité IndexedDB pour les préférences, sans accès à head. */
@@ -10124,14 +10187,32 @@ const WEB45 = (()=>{'use strict';
  }
  function halt(msg){
   if(dead)return;
+  clearGameSaveFeedback();
   dead=true;running=false;stopLock();resolveReady(false);
   const p=panel('TECHNOLOGIE — Accès interrompu',msg+' Aucun rejeu, effacement ou remplacement automatique.');
   button(p,'Recharger pour relire',()=>location.reload());
+ }
+ let gameSaveFeedbackTimer=null;
+ function clearGameSaveFeedback(){
+  if(gameSaveFeedbackTimer!==null){window.clearTimeout(gameSaveFeedbackTimer);gameSaveFeedbackTimer=null;}
+  document.getElementById('web45-game-status')?.remove();
+ }
+ function gameSaveFeedback(waiting){
+  let node=document.getElementById('web45-game-status');
+  if(!waiting&&!node)return;
+  if(gameSaveFeedbackTimer!==null){window.clearTimeout(gameSaveFeedbackTimer);gameSaveFeedbackTimer=null;}
+  if(!node){
+   node=document.createElement('p');node.id='web45-game-status';node.setAttribute('role','status');
+   node.setAttribute('aria-live','polite');node.setAttribute('aria-atomic','true');document.body.appendChild(node);
+  }
+  node.textContent=waiting?'Enregistrement en cours. Veuillez patienter.':'Enregistrement termin\u00e9. Vous pouvez r\u00e9essayer.';
+  if(!waiting)gameSaveFeedbackTimer=window.setTimeout(clearGameSaveFeedback,1400);
  }
  function guarded(fn){return function(...args){if(active())return fn.apply(this,args);};}
  for(const event of ['click','dblclick','keydown','keyup','input','change','pointerdown','pointerup','touchstart','touchend','contextmenu','submit','popstate']){
   window.addEventListener(event,e=>{
    if(e.target?.closest?.('#web45gate')||(active()&&!pending&&!prefsBusyOrPending()))return;
+   if(active()&&pending&&!importing&&e.target?.closest?.('[data-act],button,[role="button"]')&&(['click','pointerdown','touchstart'].includes(event)||(event==='keydown'&&['Enter',' '].includes(e.key))))gameSaveFeedback(true);
    e.preventDefault();e.stopImmediatePropagation();
   },{capture:true,passive:false});
  }
@@ -10216,6 +10297,7 @@ const WEB45 = (()=>{'use strict';
   }
   head=outcome.head;
   pending=!!latest;
+  if(!pending)gameSaveFeedback(false);
   job.resolve(outcome);
   if(latest){scheduled=true;queueMicrotask(drain);}
  }
@@ -10280,6 +10362,7 @@ const WEB45 = (()=>{'use strict';
   preview:bytes=>authority.prepare(bytes),
   commit:async(ticket,preview)=>{
    if(!current(ticket))return {status:'REFUSED'};
+   clearGameSaveFeedback();
    tickets.delete(ticket);pending=true;importing=true;
    let out;
    try{out=await authority.restore(head,crypto.randomUUID(),preview);}
@@ -12277,6 +12360,7 @@ function hideModal(){
  const host=$('modal');if(!host)return;
  const origin=navigationFocus.game,key=navigationFocus.ux1c;
  const restoreAbilityCue=host.dataset.kind==='abilityInfo'&&fieldAbilityTraining?.awaitingClose;
+ if(host.dataset.kind==='abilityInfo'){document.body.classList.remove('training-ability-modal-only');host.style.removeProperty('--training-ability-modal-top');}
  if(restoreAbilityCue)fieldAbilityTraining.awaitingClose=false;
  host.classList.add('hidden');host.replaceChildren();host.dataset.kind='';
  navigationFocus.home=null;navigationFocus.game=null;navigationFocus.ux1c=null;
@@ -12731,16 +12815,40 @@ let fieldTraining=null;
 function trainingScroller(el){const wrap=el?.closest?.('.wrap');return wrap&&wrap.scrollHeight>wrap.clientHeight+1&&['auto','scroll'].includes(getComputedStyle(wrap).overflowY)?wrap:null}
 function trainingScrollBy(el,delta){if(!delta)return;const sc=trainingScroller(el);if(sc)sc.scrollTop+=delta;else window.scrollBy({top:delta,behavior:'instant'})}
 function trainingFitDelta(target,panelBottom){
-  const safeTop=8,topLimit=Math.min(window.innerHeight*.48,Math.max(safeTop,panelBottom||0)+42);
+  const safeTop=8,topLimit=Math.max(safeTop,panelBottom||0)+38;
   const navBox=document.querySelector('.quicknav')?.getBoundingClientRect();
   const bottomLimit=navBox&&navBox.height>0&&navBox.top>0?navBox.top-10:window.innerHeight-Math.max(64,Math.min(120,window.innerHeight*.14));
   const rect=target.getBoundingClientRect(),avail=Math.max(1,bottomLimit-topLimit);let delta=0;
-  if(rect.height>avail){const minTop=Math.max(safeTop,panelBottom||0)+8;if(rect.top<minTop)delta=rect.top-minTop;else if(rect.bottom>bottomLimit)delta=rect.bottom-bottomLimit;}
+  if(rect.height>avail){if(Math.abs(rect.top-topLimit)>1)delta=rect.top-topLimit;}
   else if(rect.top<topLimit)delta=rect.top-topLimit;
   else if(rect.bottom>bottomLimit)delta=rect.bottom-bottomLimit;
   return {delta,topLimit,bottomLimit};
 }
+function trainingPositionAbove(target,cue){
+ if(!target?.isConnected||!cue)return;
+ const r=target.getBoundingClientRect(),cr=cue.getBoundingClientRect(),panel=document.getElementById('tech37-training')?.getBoundingClientRect();
+ const left=Math.max(8,Math.min(innerWidth-cr.width-8,(r.left+r.right-cr.width)/2));
+ const top=r.top-cr.height-6;
+ cue.textContent='Touchez ici ↓';
+ cue.style.left=Math.round(left)+'px';cue.style.top=Math.floor(top)+'px';
+ cue.style.visibility=r.bottom>0&&r.top<innerHeight&&r.right>0&&r.left<innerWidth&&top>=0&&(!panel||target.closest('#modal')||top>=panel.bottom-1)?'visible':'hidden';
+}
+let firstTrainingCueFrame=0;
+function trainingFirstCardCue(){
+ const target=fieldTraining?.step===2&&ui.pick!==0?document.querySelector('#handSection [data-act="hand"][data-i="0"].tech37c-focus'):null;
+ let cue=document.getElementById('tech37-first-card-cue');
+ if(!target){cue?.remove();return}
+ if(!cue){cue=document.createElement('span');cue.id='tech37-first-card-cue';cue.textContent='Touchez ici ↓';cue.setAttribute('aria-hidden','true');document.body.appendChild(cue)}
+ trainingPositionAbove(target,cue);
+}
+function trainingFirstCardSchedule(){
+ if(firstTrainingCueFrame)return;
+ firstTrainingCueFrame=requestAnimationFrame(()=>{firstTrainingCueFrame=0;trainingFirstCardCue()});
+}
+window.addEventListener('resize',trainingFirstCardSchedule,{passive:true});
+document.addEventListener('scroll',trainingFirstCardSchedule,true);
 function trainingFocus(){
+  document.getElementById('tech37-first-card-cue')?.remove();
   document.querySelectorAll('.tech37c-focus').forEach(el=>el.classList.remove('tech37c-focus'));
   if(!fieldTraining||fieldTraining.step>=3)return;
   const n=fieldTraining.step;
@@ -12762,12 +12870,13 @@ function trainingFocus(){
     const p=document.getElementById('tech37-training')?.getBoundingClientRect();
     const fit=trainingFitDelta(target,p?Math.max(safeTop,p.bottom):0);
     if(Math.abs(fit.delta)>1&&round<5){trainingScrollBy(target,fit.delta);requestAnimationFrame(()=>settle(round+1));}
+    else trainingFirstCardSchedule();
   };
-  const r=target.getBoundingClientRect();
-  if(r.top<topLimit||r.bottom>bottomLimit){
-    target.scrollIntoView({block:'center',inline:'nearest',behavior:'instant'});
+  const r=target.getBoundingClientRect(),hand=target.closest('#handSection')?.getBoundingClientRect();
+  if(r.top<topLimit||r.bottom>bottomLimit||(hand&&(r.left<hand.left||r.right>hand.right))){
+    target.scrollIntoView({block:'center',inline:'center',behavior:'instant'});
     requestAnimationFrame(()=>settle(0));
-  }
+  }else trainingFirstCardSchedule();
 }
 function trainingPanel(){
   if(!fieldTraining)return;
@@ -12787,6 +12896,7 @@ function trainingPanel(){
 function trainingExit(){
   if(!fieldTraining)return;
   const old=fieldTraining;fieldTraining=null;
+  document.getElementById('tech37-first-card-cue')?.remove();
   document.body.removeAttribute('data-training-step');
   document.querySelectorAll('.tech37c-focus').forEach(el=>el.classList.remove('tech37c-focus'));
   document.getElementById('tech37-training')?.remove();
@@ -12859,14 +12969,7 @@ function attackTrainingPlaceCue(target){
     cue=document.createElement('span');cue.id='tech37-attack-cue';cue.textContent='Touchez ici ↓';cue.setAttribute('aria-hidden','true');
     document.body.appendChild(cue);
   }
-  const r=target.getBoundingClientRect(),panel=document.getElementById('tech37-training');
-  const panelRect=panel?.getBoundingClientRect();
-  const safeTop=Math.max(8,Number.parseFloat(getComputedStyle(document.documentElement).getPropertyValue('-sat'))||8);
-  const panelBottom=panelRect?Math.max(safeTop,panelRect.bottom):safeTop;
-  const cr=cue.getBoundingClientRect();
-  const left=Math.max(8,Math.min(window.innerWidth-cr.width-8,r.left+r.width/2-cr.width/2));
-  const top=Math.max(panelBottom+6,r.top+10);
-  cue.style.left=`${Math.round(left)}px`;cue.style.top=`${Math.round(top)}px`;
+  trainingPositionAbove(target,cue);
 }
 function attackTrainingScheduleCue(){
   if(attackTrainingCueFrame)return;
@@ -12892,7 +12995,7 @@ function attackTrainingFocus(){
   const panelRect=panel?.getBoundingClientRect();
   const safeTop=Math.max(8,Number.parseFloat(getComputedStyle(document.documentElement).getPropertyValue('-sat'))||8);
   const panelBottom=panelRect ? Math.max(safeTop,panelRect.bottom) : 85;
-  const topLimit=Math.min(window.innerHeight*.48,panelBottom+42);
+  const topLimit=panelBottom+38;
   const bottomLimit=window.innerHeight-Math.max(64,Math.min(120,window.innerHeight*.14));
   document.documentElement.style.setProperty('-tech37-training-offset',`${Math.ceil(topLimit)}px`);
   const wrap=target.closest('.wrap');
@@ -12902,11 +13005,11 @@ function attackTrainingFocus(){
     if(!fieldAttackTraining||!target.isConnected)return;
     const p=document.getElementById('tech37-training')?.getBoundingClientRect();
     const pBottom=p?Math.max(safeTop,p.bottom):safeTop;
-    const curTop=Math.min(window.innerHeight*.48,pBottom+42);
+    const curTop=pBottom+38;
     const curBottom=window.innerHeight-Math.max(64,Math.min(120,window.innerHeight*.14));
     const rect=target.getBoundingClientRect();
     let delta=0;
-    if(rect.top<curTop)delta=rect.top-curTop;
+    if(rect.height>curBottom-curTop||rect.top<curTop)delta=rect.top-curTop;
     else if(rect.bottom>curBottom)delta=rect.bottom-curBottom;
     if(Math.abs(delta)>1&&round<5){scrollByDelta(delta);requestAnimationFrame(()=>settle(round+1));return;}
     if(cardTarget&&fieldAttackTraining.step===1)requestAnimationFrame(()=>attackTrainingPlaceCue(target));
@@ -13034,14 +13137,7 @@ function defenseTrainingPlaceCue(target){
     cue=document.createElement('span');cue.id='tech37-defense-cue';cue.textContent='Touchez ici ↓';cue.setAttribute('aria-hidden','true');
     document.body.appendChild(cue);
   }
-  const r=target.getBoundingClientRect(),panel=document.getElementById('tech37-training');
-  const panelRect=panel?.getBoundingClientRect();
-  const safeTop=Math.max(8,Number.parseFloat(getComputedStyle(document.documentElement).getPropertyValue('-sat'))||8);
-  const panelBottom=panelRect?Math.max(safeTop,panelRect.bottom):safeTop;
-  const cr=cue.getBoundingClientRect();
-  const left=Math.max(8,Math.min(window.innerWidth-cr.width-8,r.left+r.width/2-cr.width/2));
-  const top=Math.max(panelBottom+6,r.top+10);
-  cue.style.left=`${Math.round(left)}px`;cue.style.top=`${Math.round(top)}px`;
+  trainingPositionAbove(target,cue);
 }
 function defenseTrainingScheduleCue(){
   if(defenseTrainingCueFrame)return;
@@ -13067,7 +13163,7 @@ function defenseTrainingFocus(){
   const panelRect=panel?.getBoundingClientRect();
   const safeTop=Math.max(8,Number.parseFloat(getComputedStyle(document.documentElement).getPropertyValue('-sat'))||8);
   const panelBottom=panelRect?Math.max(safeTop,panelRect.bottom):85;
-  const topLimit=Math.min(window.innerHeight*.48,panelBottom+42);
+  const topLimit=panelBottom+38;
   const navTop=document.querySelector('.quicknav')?.getBoundingClientRect().top;
   const bottomLimit=Number.isFinite(navTop)?navTop-10:window.innerHeight-Math.max(64,Math.min(120,window.innerHeight*.14));
   document.documentElement.style.setProperty('-tech37-training-offset',`${Math.ceil(topLimit)}px`);
@@ -13075,8 +13171,10 @@ function defenseTrainingFocus(){
     if(!fieldDefenseTraining||!target.isConnected)return;
     const p=document.getElementById('tech37-training')?.getBoundingClientRect();
     const fit=trainingFitDelta(target,p?Math.max(safeTop,p.bottom):0);
-    if(Math.abs(fit.delta)>1&&round<5){
-      trainingScrollBy(target,fit.delta);
+    const cardRect=target.getBoundingClientRect(),clearTop=(p?.bottom||safeTop)+38;
+    const delta=cardTarget&&cardRect.top<clearTop?cardRect.top-clearTop:fit.delta;
+    if(Math.abs(delta)>0.5&&round<7){
+      trainingScrollBy(target,delta);
       requestAnimationFrame(()=>settle(round+1));
       return;
     }
@@ -13209,6 +13307,16 @@ function abilitiesTrainingMarker(step=abilitiesTrainingCurrent()){
  return slot.classList.contains('ux1c-abilities')?control:[...slot.querySelectorAll('[data-ability-marker]')].find(x=>x.dataset.abilityMarker===step.ability)||null;
 }
 let abilitiesTrainingCueFrame=0;
+function layoutTrainingAbilityModal(){
+ const host=document.getElementById('modal'),panel=document.getElementById('tech37-training');
+ if(!fieldAbilityTraining?.awaitingClose||host?.dataset.kind!=='abilityInfo'||!panel)return;
+ document.body.classList.remove('training-ability-modal-only');
+ const pr=panel.getBoundingClientRect(),top=Math.max(0,Math.ceil(pr.bottom)+8);
+ const modalOnly=innerHeight-top<230;
+ document.body.classList.toggle('training-ability-modal-only',modalOnly);
+ host.style.setProperty('--training-ability-modal-top',(modalOnly?0:top)+'px');
+}
+window.addEventListener('resize',layoutTrainingAbilityModal,{passive:true});
 function abilitiesTrainingClearFocus(){
  document.querySelectorAll('.tech37c-focus').forEach(el=>el.classList.remove('tech37c-focus'));
  document.querySelectorAll('.tech37-ability-control-focus').forEach(el=>el.classList.remove('tech37-ability-control-focus'));
@@ -13218,18 +13326,7 @@ function abilitiesTrainingPlaceCue(control){
  if(!fieldAbilityTraining||fieldAbilityTraining.step>=ABILITY_TRAINING_STEPS.length||fieldAbilityTraining.awaitingClose||!control?.isConnected)return;
  let cue=document.getElementById('tech37-ability-cue');
  if(!cue){cue=document.createElement('span');cue.id='tech37-ability-cue';cue.textContent='Touchez ici ↓';cue.setAttribute('aria-hidden','true');document.body.appendChild(cue)}
- const r=control.getBoundingClientRect(),panel=document.getElementById('tech37-training'),panelRect=panel?.getBoundingClientRect();
- const safeTop=Math.max(8,Number.parseFloat(getComputedStyle(document.documentElement).getPropertyValue('-sat'))||8);
- const panelBottom=panelRect?Math.max(safeTop,panelRect.bottom):safeTop;
- const cr=cue.getBoundingClientRect();
- let left=Math.max(8,Math.min(window.innerWidth-cr.width-8,r.left+r.width/2-cr.width/2));
- let top=r.top+(r.height-cr.height)/2;
- const rightLeft=r.right+8,leftLeft=r.left-8-cr.width;
- if(rightLeft+cr.width<=window.innerWidth-8)left=rightLeft;
- else if(leftLeft>=8)left=leftLeft;
- else top=Math.max(panelBottom+6,r.top-cr.height-7);
- top=Math.max(panelBottom+6,Math.min(window.innerHeight-cr.height-8,top));
- cue.style.left=`${Math.round(left)}px`;cue.style.top=`${Math.round(top)}px`;
+ trainingPositionAbove(control,cue);
 }
 function abilitiesTrainingScheduleCue(){
  if(abilitiesTrainingCueFrame)return;
@@ -13248,10 +13345,10 @@ function abilitiesTrainingFocus(){
  const panel=document.getElementById('tech37-training'),panelRect=panel?.getBoundingClientRect();
  const safeTop=Math.max(8,Number.parseFloat(getComputedStyle(document.documentElement).getPropertyValue('-sat'))||8);
  const panelBottom=panelRect?Math.max(safeTop,panelRect.bottom):85;
- const topLimit=Math.min(window.innerHeight*.48,panelBottom+42);
+ const topLimit=panelBottom+38;
  const bottomLimit=window.innerHeight-Math.max(64,Math.min(120,window.innerHeight*.14));
  document.documentElement.style.setProperty('-tech37-training-offset',`${Math.ceil(topLimit)}px`);
- if(control.closest('.ux1c-abilities')){const sc=control.closest('.creatures,#handSection'),sr=sc?.getBoundingClientRect(),initial=control.getBoundingClientRect();if(sr&&(initial.left<sr.left+2||initial.right>sr.right-2))control.closest('.hand-slot').scrollIntoView({block:'nearest',inline:'start',behavior:'instant'});const wrap=control.closest('.wrap'),wr=wrap?.getBoundingClientRect(),low=panelBottom+8,high=Math.min(window.innerHeight-8,wr?.bottom||window.innerHeight)-8;const cr=control.getBoundingClientRect();if(cr.top<low||cr.bottom>high){const delta=cr.top+cr.height/2-(low+high)/2;if(wrap&&wrap.scrollHeight>wrap.clientHeight+1&&['auto','scroll'].includes(getComputedStyle(wrap).overflowY))wrap.scrollBy({top:delta,behavior:'instant'});else window.scrollBy({top:delta,behavior:'instant'});}control.classList.add('tech37-ability-control-focus');requestAnimationFrame(()=>abilitiesTrainingPlaceCue(control));return;}
+ if(control.closest('.ux1c-abilities')){const sc=control.closest('.creatures,#handSection'),sr=sc?.getBoundingClientRect(),initial=control.getBoundingClientRect();if(sr&&(initial.left<sr.left+2||initial.right>sr.right-2))control.closest('.hand-slot').scrollIntoView({block:'nearest',inline:'start',behavior:'instant'});const wrap=control.closest('.wrap'),wr=wrap?.getBoundingClientRect(),low=panelBottom+38,high=Math.min(window.innerHeight-8,wr?.bottom||window.innerHeight)-8;const cr=control.getBoundingClientRect();if(cr.top<low||cr.bottom>high){const delta=cr.top+cr.height/2-(low+high)/2;if(wrap&&wrap.scrollHeight>wrap.clientHeight+1&&['auto','scroll'].includes(getComputedStyle(wrap).overflowY))wrap.scrollBy({top:delta,behavior:'instant'});else window.scrollBy({top:delta,behavior:'instant'});}control.classList.add('tech37-ability-control-focus');requestAnimationFrame(()=>abilitiesTrainingPlaceCue(control));return;}
  const slot=marker.closest('.hand-slot')||marker,r=slot.getBoundingClientRect();
  if(r.top<topLimit||r.bottom>bottomLimit||r.left<8||r.right>window.innerWidth-8){
    marker.scrollIntoView({block:'center',inline:'center',behavior:'instant'});
@@ -13260,7 +13357,7 @@ function abilitiesTrainingFocus(){
    else if(after.bottom>bottomLimit){trainingScrollBy(marker,after.bottom-bottomLimit);}
  }
  control.classList.add('tech37-ability-control-focus');
- requestAnimationFrame(()=>abilitiesTrainingPlaceCue(control));
+ requestAnimationFrame(()=>{const p=document.getElementById('tech37-training')?.getBoundingClientRect(),r=control.getBoundingClientRect(),limit=(p?.bottom||8)+38;if(r.top<limit){trainingScrollBy(control,r.top-limit);requestAnimationFrame(()=>abilitiesTrainingPlaceCue(control))}else abilitiesTrainingPlaceCue(control)});
 }
 function abilitiesTrainingPanel(){
  if(!fieldAbilityTraining)return;
@@ -13304,7 +13401,7 @@ document.addEventListener('click',function abilitiesTrainingCapture(e){
  if(fieldAbilityTraining.step>=ABILITY_TRAINING_STEPS.length){e.preventDefault();e.stopImmediatePropagation();return}
  const step=abilitiesTrainingCurrent();
  if(b?.dataset.act==='abilityinfo'&&b.dataset.ability===step?.ability){
-   fieldAbilityTraining.awaitingClose=true;abilitiesTrainingClearFocus();
+   fieldAbilityTraining.awaitingClose=true;abilitiesTrainingClearFocus();requestAnimationFrame(layoutTrainingAbilityModal);
    // Laisser le gestionnaire standard ouvrir la fenêtre showAbilityInfo() avec la description centrale inchangée.
    return;
  }
@@ -13340,16 +13437,7 @@ function technologyTrainingPlaceCue(control){
   if(!fieldTechnologyTraining||fieldTechnologyTraining.step>=5||!control?.isConnected)return;
   let cue=document.getElementById('tech37-technology-cue');
   if(!cue){cue=document.createElement('span');cue.id='tech37-technology-cue';cue.textContent='Touchez ici ↓';cue.setAttribute('aria-hidden','true');document.body.appendChild(cue)}
-  const r=control.getBoundingClientRect(),panel=document.getElementById('tech37-training'),panelRect=panel?.getBoundingClientRect();
-  const safeTop=Math.max(8,Number.parseFloat(getComputedStyle(document.documentElement).getPropertyValue('-sat'))||8);
-  const panelBottom=panelRect?Math.max(safeTop,panelRect.bottom):safeTop;
-  const cr=cue.getBoundingClientRect();
-  const isCard=control.matches('.card'),isTreasury=control.matches('.treasury');
-  let left=Math.max(8,Math.min(window.innerWidth-cr.width-8,r.left+r.width/2-cr.width/2)),top;
-  if(isCard){top=Math.max(panelBottom+6,r.top+10);}
-  else if(isTreasury){top=r.bottom+4;if(top+cr.height>window.innerHeight-72)top=Math.max(panelBottom+6,r.top+10);}
-  else{left=Math.max(8,Math.min(window.innerWidth-cr.width-8,r.right-cr.width-4));top=Math.max(panelBottom+6,r.top-13);}
-  cue.style.left=`${Math.round(left)}px`;cue.style.top=`${Math.round(top)}px`;
+  trainingPositionAbove(control,cue);
 }
 function technologyTrainingScheduleCue(){
   if(technologyTrainingCueFrame)return;
@@ -13368,7 +13456,7 @@ function technologyTrainingFocus(){
   const panel=document.getElementById('tech37-training'),panelRect=panel?.getBoundingClientRect();
   const safeTop=Math.max(8,Number.parseFloat(getComputedStyle(document.documentElement).getPropertyValue('-sat'))||8);
   const panelBottom=panelRect?Math.max(safeTop,panelRect.bottom):85;
-  const topLimit=Math.min(window.innerHeight*.48,panelBottom+42);
+  const topLimit=panelBottom+38;
   const navTop=document.querySelector('.quicknav')?.getBoundingClientRect().top;
   const bottomLimit=Number.isFinite(navTop)?navTop-10:window.innerHeight-Math.max(64,Math.min(120,window.innerHeight*.14));
   document.documentElement.style.setProperty('-tech37-training-offset',`${Math.ceil(topLimit)}px`);
@@ -13429,6 +13517,33 @@ function technologyTrainingStart(){
   ui.pick=null;ui.cardReady=false;ui.multiPicks=[];ui.attackers=[];ui.blockUnit=null;ui.blocks={};ui.blockHistory=[];ui.unitPick=null;
   show();technologyTrainingPanel();
 }
+// Mobile WebKit may deliver touchstart/end without a compatibility click on
+// the non-button treasury. Convert only a stationary single-finger guided tap
+// into the existing click path; keep scrolling, other controls and game gate intact.
+let guidedTreasuryTap=null;
+const guidedTreasuryStep=()=>fieldTraining?.step===1?'first-energy':
+  fieldTechnologyTraining?.step===0?'technology-enter':fieldTechnologyTraining?.step===4?'technology-return':null;
+const guidedTreasuryTarget=el=>el?.closest?.('#energySection >.treasury:first-child.tech37c-focus,#energySection >.treasury:first-child.tech37-technology-focus');
+window.addEventListener('touchstart',e=>{
+  guidedTreasuryTap=null;
+  const st=guidedTreasuryStep(),target=guidedTreasuryTarget(e.target);
+  if(!st||!target||e.touches.length!==1)return;
+  const t=e.touches[0];guidedTreasuryTap={st,target,id:t.identifier,x:t.clientX,y:t.clientY,time:performance.now()};
+},{capture:true,passive:true});
+window.addEventListener('touchmove',e=>{
+  const g=guidedTreasuryTap,t=g&&Array.from(e.touches).find(t=>t.identifier===g.id);
+  if(g&&(!t||e.touches.length!==1||Math.hypot(t.clientX-g.x,t.clientY-g.y)>12))guidedTreasuryTap=null;
+},{capture:true,passive:true});
+window.addEventListener('touchcancel',()=>{guidedTreasuryTap=null;},{capture:true,passive:true});
+window.addEventListener('touchend',e=>{
+  const g=guidedTreasuryTap;guidedTreasuryTap=null;
+  if(!g||!e.cancelable||e.touches.length||performance.now()-g.time>700||guidedTreasuryStep()!==g.st||!g.target.isConnected)return;
+  const t=Array.from(e.changedTouches).find(t=>t.identifier===g.id);
+  if(!t||Math.hypot(t.clientX-g.x,t.clientY-g.y)>12||guidedTreasuryTarget(document.elementFromPoint(t.clientX,t.clientY))!==g.target)return;
+  e.preventDefault();e.stopImmediatePropagation();
+  g.target.click();
+},{capture:true,passive:false});
+
 document.addEventListener('click',function technologyTrainingCapture(e){
   const b=e.target.closest?.('[data-act]'),energy=e.target.closest?.('#energySection >.treasury:first-child');
   if(b?.dataset.act==='technologytrainingstart'){e.preventDefault();e.stopImmediatePropagation();technologyTrainingStart();return}
@@ -13495,13 +13610,7 @@ function fullGameTrainingPlaceCue(target){
   if(!fieldFullGameTraining||!fullGameTrainingCardStep()||!target?.isConnected)return;
   let cue=document.getElementById('tech37-fullgame-cue');
   if(!cue){cue=document.createElement('span');cue.id='tech37-fullgame-cue';cue.textContent='Touchez ici ↓';cue.setAttribute('aria-hidden','true');document.body.appendChild(cue)}
-  const r=target.getBoundingClientRect(),panel=document.getElementById('tech37-training'),panelRect=panel?.getBoundingClientRect();
-  const safeTop=Math.max(8,Number.parseFloat(getComputedStyle(document.documentElement).getPropertyValue('-sat'))||8);
-  const panelBottom=panelRect?Math.max(safeTop,panelRect.bottom):safeTop;
-  const cr=cue.getBoundingClientRect();
-  const left=Math.max(8,Math.min(window.innerWidth-cr.width-8,r.left+r.width/2-cr.width/2));
-  const top=Math.max(panelBottom+6,r.top+10);
-  cue.style.left=`${Math.round(left)}px`;cue.style.top=`${Math.round(top)}px`;
+  trainingPositionAbove(target,cue);
 }
 function fullGameTrainingScheduleCue(){
   if(fullGameTrainingCueFrame)return;
@@ -13525,7 +13634,7 @@ function fullGameTrainingFocus(){
   const panel=document.getElementById('tech37-training'),panelRect=panel?.getBoundingClientRect();
   const safeTop=Math.max(8,Number.parseFloat(getComputedStyle(document.documentElement).getPropertyValue('-sat'))||8);
   const panelBottom=panelRect?Math.max(safeTop,panelRect.bottom):85;
-  const topLimit=Math.min(window.innerHeight*.48,panelBottom+42);
+  const topLimit=panelBottom+38;
   const navBox=document.querySelector('.quicknav')?.getBoundingClientRect();
   const bottomLimit=navBox&&navBox.height>0?navBox.top-10:window.innerHeight-24;
   document.documentElement.style.setProperty('-tech37-training-offset',`${Math.ceil(topLimit)}px`);
@@ -14415,15 +14524,15 @@ WEB45.ready.then(ok=>{if(!ok||!WEB45.active())return;
 
     return `<div class="qa-catalog">
       <div class="qa-summary">
-        <div><span>Référence testée</span><strong>${esc(c.gameVersion||'TECHNOLOGIE')}</strong></div>
-        <div><span>Tests détectés</span><strong>${c.total}</strong></div>
+        <div><span>Référence de l'instantané historique</span><strong>${esc(c.gameVersion||'TECHNOLOGIE')}</strong></div>
+        <div><span>Registre permanent</span><strong>820 identifiants · 818 contrôles distincts</strong></div><div><span>Contrôles du registre</span><strong>156 Web · 662 moteur instrumenté</strong></div><div><span>Tests de l'ancien catalogue</span><strong>${c.total}</strong></div>
         <div><span>Fichiers de tests</span><strong>${c.files.length}</strong></div>
         <div><span>Navigateur</span><strong>${esc(c.browser||'Chromium')}</strong></div>
         <div><span>Référence</span><strong>${esc(c.reference||'reference/TECHNOLOGIE.html')}</strong></div>
         <div><span>Catalogue généré</span><strong>${c.generatedAt?esc(c.generatedAt):'Non synchronisé'}</strong></div>
       </div>
       <label class="qa-search">🔎 <input id="qaTestSearch" type="search" placeholder="Rechercher un test, un fichier, un objectif…" autocomplete="off"></label>
-      <div class="qa-note">Les statuts proviennent uniquement d'un résultat d'exécution automatisée importé par le générateur. Sans preuve d'exécution : <strong>Non exécuté</strong>.</div>
+      <div class="qa-note">Le registre permanent est distinct de cet instantané historique du catalogue. Les nouveaux tests complémentaires et les résultats de la qualification du candidat exact sont conservés dans le dépôt et le rapport de recette. Les statuts ci-dessous se rapportent uniquement à l'instantané daté, jamais au candidat courant. Sans preuve d'exécution : <strong>Non exécuté</strong>. Les sources historiques privées ne sont pas incluses.</div>
       <div id="qaTestFiles">${filesHtml}</div>
     </div>`;
   }

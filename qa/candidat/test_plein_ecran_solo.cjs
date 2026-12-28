@@ -1,107 +1,26 @@
-// Recette ciblée : plein écran solo mobile en paysage avec zones sûres (haut + bas).
-// Reproduit le téléphone 800×360 (type 20:9) dont les insets de sécurité ramenaient
-// la hauteur utile sous 320 px et repliaient le plein écran en page normale.
-const { chromium } = require('./_playwright.cjs');
-const assert = require('node:assert/strict');
-const CHROME = process.env.CHROME_PATH || 'C:/Program Files/Google/Chrome/Application/chrome.exe';
-const BASE = process.env.QA_BASE_URL || 'http://127.0.0.1:8006/index.html';
-
-(async () => {
-  const browser = await chromium.launch({ executablePath: CHROME, headless: true, args: ['--autoplay-policy=no-user-gesture-required'] });
-  const ctx = await browser.newContext({
-    viewport: { width: 800, height: 360 },
-    deviceScaleFactor: 3,
-    isMobile: true,
-    hasTouch: true,
-    colorScheme: 'light',
-    userAgent: 'Mozilla/5.0 (Linux; Android 13; SM-G991B) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Mobile Safari/537.36',
-  });
-  const page = await ctx.newPage();
-  const errors = [];
-  page.on('pageerror', (e) => errors.push(e.message));
-  page.on('console', (m) => { if (m.type() === 'error' && !/favicon|status of 404/.test(m.text())) errors.push(m.text()); });
-
-  let safeAreaEmulated = false;
-  try {
-    const cdp = await ctx.newCDPSession(page);
-    await cdp.send('Emulation.setSafeAreaInsetsOverride', { insets: { top: 24, bottom: 24, left: 0, right: 0 } });
-    safeAreaEmulated = true;
-  } catch (e) {
-    // Navigateur sans émulation des zones sûres : la recette reste valable sans insets.
-  }
-
-  await page.goto(BASE, { waitUntil: 'load' });
-  await page.locator('.home-modal .home-menu').waitFor({ state: 'visible', timeout: 20000 });
-  await page.locator('.home-modal [data-act="new"]').first().tap();
-  await page.locator('.secondary-page-modal [data-act="faction"]').first().tap();
-  await page.locator('.secondary-page-modal [data-act="start"]').tap();
-  await page.waitForTimeout(1400);
-
-  const toggle = page.locator('#ux1Toggle');
-  await toggle.scrollIntoViewIfNeeded();
-  await toggle.tap();
-  await page.waitForTimeout(700);
-
-  const state = await page.evaluate(() => {
-    const q = (s) => document.querySelector(s);
-    const rect = (e) => { if (!e) return null; const r = e.getBoundingClientRect(); return { left: Math.round(r.left), right: Math.round(r.right), top: Math.round(r.top), bottom: Math.round(r.bottom), w: Math.round(r.width), h: Math.round(r.height) }; };
-    const slot = q('#handSection .hand-slot');
-    const info = slot && slot.querySelector('.card-info-control');
-    const badgeStyle = info ? getComputedStyle(info, '::after') : null;
-    const wrap = q('.wrap');
-    return {
-      active: document.body.classList.contains('ux1-immersive'),
-      realCards: document.body.classList.contains('ux1-real-cards'),
-      cls: document.body.className,
-      toggle: q('#ux1Toggle')?.textContent,
-      wrap: rect(wrap), game: rect(q('#game')), field: rect(q('#fieldSection')), hand: rect(q('#handSection')), phase: rect(q('#phaseSection')),
-      slot: rect(slot), info: rect(info),
-      infoPE: info ? getComputedStyle(info).pointerEvents : '',
-      badgeW: badgeStyle ? parseFloat(badgeStyle.width) : 0,
-      badgeH: badgeStyle ? parseFloat(badgeStyle.height) : 0,
-      wrapInsetTop: wrap ? Math.round(wrap.getBoundingClientRect().top) : null,
-    };
-  });
-
-  assert.ok(state.active && state.realCards, 'plein écran solo actif avec zones sûres (' + state.cls + ')');
-  assert.equal(state.toggle, 'Quitter le plein écran');
-  assert.ok(state.phase.left >= state.field.right - 1 && state.phase.right <= state.wrap.right + 1, 'barre d\'action à droite du champ (' + JSON.stringify({ field: state.field, phase: state.phase, wrap: state.wrap }) + ')');
-  assert.ok(state.phase.top <= state.field.top + 2 && state.phase.bottom >= state.hand.bottom - 4, 'colonne d\'action sur la hauteur champ + main (' + JSON.stringify({ field: state.field, hand: state.hand, phase: state.phase }) + ')');
-  assert.ok(state.slot && state.slot.h >= 44 && state.slot.h <= 96 && state.slot.w >= 44 && Math.abs(state.slot.w / state.slot.h - 124 / 192) < 0.03, 'carte réduite au format portrait (' + JSON.stringify(state.slot) + ')');
-  assert.ok(state.info && state.info.w === 44 && state.info.h === 44 && state.infoPE === 'none' && state.badgeW <= 12 && state.badgeH <= 12 && state.badgeW > 0, 'ⓘ discret 44×44 px, badge réduit (' + JSON.stringify({ info: state.info, badgeW: state.badgeW, badgeH: state.badgeH }) + ')');
-
-  let selected = null;
-  const card = page.locator('#handSection .hand-slot > button.card:not([disabled])').first();
-  if (await card.count()) {
-    await card.tap();
-    await page.waitForTimeout(350);
-    selected = await page.evaluate(() => {
-      const q = (s) => document.querySelector(s);
-      const rect = (e) => { if (!e) return null; const r = e.getBoundingClientRect(); return { left: Math.round(r.left), right: Math.round(r.right), top: Math.round(r.top), bottom: Math.round(r.bottom), w: Math.round(r.width), h: Math.round(r.height) }; };
-      const phase = q('#phaseSection');
-      const bar = q('.card-action-bar');
-      const pr = phase?.getBoundingClientRect();
-      const buttons = [...document.querySelectorAll('#phaseSection .card-action-bar button, #phaseSection .ux1-end button')].map((b) => ({ text: (b.textContent || '').trim().slice(0, 16), rect: rect(b) }));
-      return {
-        active: document.body.classList.contains('ux1-immersive'),
-        toggle: q('#ux1Toggle')?.textContent,
-        phase: rect(phase), bar: rect(bar), barPosition: bar ? getComputedStyle(bar).position : null,
-        inPhase: !!pr && buttons.every((b) => b.rect && b.rect.left >= pr.left - 1 && b.rect.right <= pr.right + 1 && b.rect.h >= 44),
-        buttons,
-      };
-    });
-    assert.ok(selected.active && selected.toggle === 'Quitter le plein écran', 'la sélection d\'une carte conserve le plein écran (' + JSON.stringify(selected) + ')');
-    assert.ok(selected.bar && selected.barPosition === 'static' && selected.inPhase && selected.buttons.length >= 3, 'barre d\'action de carte et fin de tour dans la colonne (' + JSON.stringify(selected) + ')');
-    const cancel = page.locator('#phaseSection [data-act="cancelselected"]:visible').first();
-    if (await cancel.count()) { await cancel.tap(); await page.waitForTimeout(160); }
-  }
-
-  await toggle.tap();
-  await page.waitForTimeout(500);
-  const exited = await page.evaluate(() => ({ active: document.body.classList.contains('ux1-immersive'), toggle: document.querySelector('#ux1Toggle')?.textContent }));
-  assert.ok(!exited.active && exited.toggle === 'Plein écran', 'sortie du plein écran et page normale restaurée (' + JSON.stringify(exited) + ')');
-  assert.deepEqual(errors, [], 'aucune erreur JS: ' + errors.join(' | '));
-  console.log('PLEIN ECRAN SOLO MOBILE OK - 800x360' + (safeAreaEmulated ? ' - zones sûres 24/24' : '') + ' - carte 45x70 - action à droite' + (selected ? ' - sélection conservée' : ''));
-  await browser.close();
-  process.exit(0);
-})().catch((e) => { console.error('ECHEC PLEIN ECRAN SOLO MOBILE:', e); process.exit(1); });
+'use strict';
+const fs=require('node:fs'),path=require('node:path'),http=require('node:http'),assert=require('node:assert/strict'),crypto=require('node:crypto');
+const {firefox}=require(process.env.PLAYWRIGHT_CORE_PATH||'playwright-core');
+const root=path.resolve(__dirname,'../..'),buf=fs.readFileSync(process.env.QA_HTML||path.join(root,'index.html')),sha=crypto.createHash('sha256').update(buf).digest('hex');
+if(process.env.QA_EXPECTED_SHA256)assert.equal(sha,process.env.QA_EXPECTED_SHA256.toLowerCase());
+const server=http.createServer((req,res)=>{let uri=new URL(req.url,'http://127.0.0.1:8767').pathname;if(uri==='/')uri='/index.html';if(uri!='/index.html'&&!uri.startsWith('/assets/'))return res.writeHead(404).end();let f=path.resolve(root,'.'+uri);if(!f.startsWith(root+path.sep))return res.writeHead(403).end();fs.stat(f,(e,s)=>{if(e||!s.isFile())return res.writeHead(404).end();res.writeHead(200,{'Content-Type':uri.endsWith('.html')?'text/html; charset=utf-8':uri.endsWith('.webp')?'image/webp':'application/octet-stream'});if(uri==='/index.html')return res.end(buf);fs.createReadStream(f).pipe(res);});});
+const rows=[];
+const metrics=()=>{let card=document.querySelector('#handSection .hand-slot > button.card'),slot=card.parentElement,sc=document.querySelector('#handSection'),r=card.getBoundingClientRect(),sr=sc.getBoundingClientRect(),t=card.querySelector('.ct strong'),art=card.querySelector('.art'),base=document.querySelector('#fieldSection .base-station'),phase=document.querySelector('#phaseSection'),f=document.querySelector('#fieldSection');return {natural:[card.offsetWidth,card.offsetHeight],visual:[r.width,r.height],row:[sr.top,sr.bottom],card:[r.top,r.bottom],title:t?.textContent,titleFont:t?getComputedStyle(t).fontSize:null,art:[art?.offsetWidth,art?.offsetHeight],className:document.body.className,scale:parseFloat(slot.style.getPropertyValue('--ux1-card-scale'))||1,phase:phase?.getBoundingClientRect().toJSON(),field:f?.getBoundingClientRect().toJSON(),base:base?.getBoundingClientRect().toJSON(),hand:sr.toJSON()};};
+(async()=>{await new Promise((ok,no)=>{server.once('error',no);server.listen(8767,'127.0.0.1',ok)});
+let b=await firefox.launch({headless:true});
+try {
+ for(const safe of [0,24])for(const layout of ['compact','normal','comfort'])for(const text of ['normal','large','xlarge']){
+ const row={layout,text,safeArea:safe===0?"native default zero":"in-memory env replacement, 24 px top/bottom"};rows.push(row);const ctx=await b.newContext({viewport:{width:800,height:360},deviceScaleFactor:3,isMobile:false,hasTouch:true,colorScheme:'light',userAgent:'Mozilla/5.0 (Android 13; Mobile; rv:140.0) Gecko/140.0 Firefox/140.0'});const p=await ctx.newPage();const errors=[];p.on('pageerror',e=>errors.push(e.message));
+ try{await p.route('**/*',async r=>{const u=new URL(r.request().url());if(u.origin!=='http://127.0.0.1:8767')return r.abort();if(safe&&['/','/index.html'].includes(u.pathname)){const fixture=buf.toString('utf8').replace(/env\(safe-area-inset-(top|bottom)(?:,\s*[^)]*)?\)/g,safe+'px');return r.fulfill({contentType:'text/html; charset=utf-8',body:fixture});}return r.continue();});
+ await p.goto('http://127.0.0.1:8767/');await p.locator('.home-menu [data-act="settings"]').tap();await p.locator('[data-key="layout"][data-value="'+layout+'"]').tap();await p.waitForTimeout(300);await p.locator('[data-key="text"][data-value="'+text+'"]').tap();await p.waitForTimeout(300);await p.goto('http://127.0.0.1:8767/');await p.locator('.home-menu [data-act="new"]').tap();await p.locator('.secondary-page-modal [data-act="faction"]').first().tap();await p.locator('.secondary-page-modal [data-act="start"]').tap();await p.locator('#fieldSection').waitFor();await p.waitForTimeout(300);
+ row.normal=await p.evaluate(metrics);await p.locator('#ux1Toggle').tap();await p.waitForFunction(()=>document.body.classList.contains('ux1-scale-cards'));await p.waitForTimeout(350);row.immersive=await p.evaluate(metrics);
+ let n=row.normal,m=row.immersive;assert.equal(await p.locator("body > .wrap").evaluate(e=>Math.round(e.getBoundingClientRect().top)),safe,"immersive inset");assert(m.className.includes('ux1-immersive'));assert.deepEqual(m.natural,n.natural,'native dimensions');assert.equal(m.title,n.title);assert.equal(m.titleFont,n.titleFont);assert.deepEqual(m.art,n.art);assert(m.scale<=1&&m.scale>0);assert(Math.abs(m.visual[0]/m.natural[0]-m.scale)<.02&&Math.abs(m.visual[1]/m.natural[1]-m.scale)<.02,'uniform transform');assert(m.card[0]>=m.row[0]-2&&m.card[1]<=m.row[1]+2,'card fits row');
+ assert(m.phase.x>=m.field.right-2,'phase right of field');
+ const playable=p.locator('#handSection .hand-slot > button.card:not([disabled])').first();row.selection='not available';if(await playable.count()){await playable.tap();await p.waitForTimeout(250);row.selection=await p.evaluate(()=>{let phase=document.querySelector('#phaseSection'),pr=phase.getBoundingClientRect(),bar=phase.querySelector('.card-action-bar');return {active:document.body.classList.contains('ux1-immersive'),bar:!!bar,inPhase:[...phase.querySelectorAll('.card-action-bar button,.ux1-end button')].every(b=>{let r=b.getBoundingClientRect();return r.left>=pr.left-1&&r.right<=pr.right+1;})}});assert(row.selection.active&&row.selection.bar&&row.selection.inPhase,'selected card stays in phase');}
+ await p.locator('#ux1Toggle').tap();await p.waitForFunction(()=>!document.body.classList.contains('ux1-immersive'));assert.equal(errors.length,0);row.result='PASS';
+ }catch(e){row.result='FAIL';row.error=String(e);row.pageErrors=errors;}finally{await ctx.close();}
+ console.log(layout,text,row.result,row.error||'');
+ }
+}finally{await b.close();server.close()}
+let stats={PASS:rows.filter(x=>x.result==='PASS').length,FAIL:rows.filter(x=>x.result==='FAIL').length};fs.writeFileSync(path.join(process.env.QA_REPORT_DIR||require('node:os').tmpdir(),'safearea-matrix.firefox.json'),JSON.stringify({sha,browser:"firefox",note:"Native zero + distinct simulation of 24px in-memory, not native safe area emulation.",stats,rows},null,2));console.log(JSON.stringify(stats));if(stats.FAIL)process.exitCode=1;
+})().catch(e=>{console.error(e);server.close();process.exitCode=1});

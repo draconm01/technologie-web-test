@@ -1,3 +1,15 @@
+# Journal — 28 décembre 2026, P1 V21
+
+- Révision du guidage interactif : libellé et position de la bulle au-dessus de la cible, comportement en défilement, fermeture, adaptation de contrastes des six tutoriels.
+- Correction des palettes clair/sombre sur pages, modales, libellés, guide, catalogue et cartes Nyx ; conservation de l'identité des factions.
+- Registre historique 820 IDs / 818 oracles, contrôles Web et complémentaires adaptés, nouvelles recettes de thèmes et tutoriels. Qualification V21 documentée dans TEST_REPORT.md.
+- Firefox seul pour les prochaines exécutions navigateur. Catalogue complet/optimisation/déduplication inscrits au suivi post-livraison. Aucun déploiement Worker ni mutation des règles de jeu.
+
+
+---
+
+## Archive documentaire — état antérieur (non applicable à V21)
+
 # Journal des modifications
 
 ## 27 décembre 2026 - P1 V13 : ergonomie solo et harmonisation des libellés

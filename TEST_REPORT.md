@@ -1,3 +1,28 @@
+# Rapport de qualification — P1 V21, 28 décembre 2026
+
+**Verdict : GO de qualification logicielle sur candidat exact**, pour la mise à jour Web autorisée, sans prétendre à une certification appareil physique ou à la qualification du serveur de production. SHA-256 `fb8539c0c4476d101e672e861447875ac269bc326ac5f476dcbc4f64346d87dd`.
+
+| Lot | Résultat et périmètre |
+|---|---|
+| Registre historique | 820/820 identifiants PASS, 818 oracles distincts observés. 662 comparaisons instrumentées de moteur et 156 contrôles Web natifs (154 fonctionnels + 2 smoke). 2 aliases d'oracles entièrement couverts. Aucune absence, erreur de mode ou entrée inconnue. Les six oracles Action adaptés aux décisions défensives du moteur actuel conservent leurs comparaisons strictes. Les résultats historiques ont été acquis avant la nouvelle directive de navigateur. |
+| Web Firefox | 156/156, aucun échec/ignoré/instable. Rapports Chromium/WebKit déjà acquis conservés, non rejoués après la directive. |
+| Interface et tutoriels | 561 assertions sur 3 profils, 662 sur 26 parcours de pages, audit 30 parcours, tutoriel 2 25/25 étapes sur 5 profils (reprise après correction du seul ordre de sérialisation CSS Firefox), position 42 parcours, sortie 6 ; code 0. 3 tests interaction et 12 tests visuels Firefox PASS. |
+| Immersion | 18/18 sur 800×360, 3 affichages × 3 textes. 9 observations avec insets natifs zéro, 9 simulations mémoire de 24 px haut/bas, non équivalentes à de vrais insets Android. Dimensions et contenu des cartes proportionnels ; test de design PASS. |
+| Worker local | Six suites concluantes, dont deux parcours Firefox E2E ; source réelle en loopback, aucune publication serveur. |
+| Thèmes | 15 cas, 1 334 états Firefox ; 77 841 mesures calculées, 39 203 occurrences à revoir (fonds complexes), 0 erreur, 0 échec de contraste, 0 échantillon de gradient sous son seuil, 0 risque statique. 27 écarts/missing de comparaison expliqués exclusivement par le tirage aléatoire de cartes dans des parties différentes ; aucune adaptation claire/sombre inchangée. |
+| Même partie, quatre choix de thème | 188 états, 6 groupes hôte/invité, 94 comparaisons de palettes et 94 adaptations, 0 échec, 0 contraste en échec ; 1 254 occurrences complexes. |
+| Comparaison déterministe en ligne | 336 états, 12 cas, 3 042 mesures, 4 878 occurrences complexes, 0 erreur, échec, écart ou adaptation inchangée. Banc à graine fixe sur une copie locale du Worker, jamais source produit ni déploiement. 11 cas terminés avant une interruption de poste, 1 dernier cas repris ; fusion des observations par la logique de comparaison originale, sans réduire la couverture. |
+| Factions et pixels | 24 états Firefox (6 factions × 2 thèmes × codex/jeu), 0 erreur/échec ; 57/57 séries de pixels ciblées sur le candidat exact (minimum 5,13:1) ; revue représentative 95 paires clair/sombre sur mobile, bureau et paysage et captures de même partie. Pas de nouvelle anomalie visuelle bloquante. Les fonds complexes sont signalés pour revue, pas assimilés à un PASS automatique ni à une mesure exhaustive pixel par pixel. |
+
+**Limites et traçabilité :** rapports bruts/fixtures privées conservés hors dépôt. 31 entrées complémentaires de l'ancien catalogue restent des instantanés distincts ; pas de prétention à les avoir toutes exécutées à l'identique. La suite actuelle couvre des contrôles complémentaires adaptés au produit actuel. Emulation Firefox PC et simulation de zones sûres ne remplacent pas les appareils mobiles réels. Aucun GO TX1-R2, aucune migration automatique, aucune preuve de durabilité contre recul complet ; aucune qualification du Worker effectivement déployé. Les points ouverts de l'audit en ligne (reprise/délais, confidentialité) et l'usage commercial des mentions légales restent des chantiers séparés. Les tests navigateur après la directive ne sont exécutés que sur Firefox. Les lanceurs publiés ont été adaptés à Firefox (inventaire complet sans exécution, contrôles de syntaxe/paramétrage) ; les preuves 820 V21 antérieures ne sont pas rebaptisées « 820 tests exécutés sur Firefox ».
+
+Les 820 IDs et titres de correspondance publics sont dans `tests/historical-820-map.json`; sources privées originales requises pour rejouer les 662 comparaisons. Les rapports historiques suivants ne constituent pas une preuve V21.
+
+
+---
+
+## Archive documentaire — état antérieur (non applicable à V21)
+
 # Rapport synthétique de qualification - WEB45 P1 V13, 27 décembre 2026
 
 ## Référence produit et résultat

@@ -1,3 +1,21 @@
+# TECHNOLOGIE — WEB45 / P1 V21 — 28 décembre 2026
+
+**Version affichée : TECHNOLOGIE v4.5, 45 cartes.** Candidat qualifié P1 V21 : SHA-256 HTML `fb8539c0c4476d101e672e861447875ac269bc326ac5f476dcbc4f64346d87dd` (3,475,366 octets LF). Le commit portant ce fichier est la référence produit ; les rapports antérieurs restent datés.
+
+- Tutoriels interactifs : bulle « Touchez ici » au-dessus de la zone mise en évidence, repositionnement au défilement et à la rotation, protection des cibles et fermeture des exercices. Tests de position et sortie ajoutés.
+- Thèmes clair/sombre : distinction du choix système et forcé, lisibilité du panneau tutoriel, guide, catalogue, bases et libellés, y compris les informations de Nyx sur fonds sombres. Nouveaux contrôles de contraste et de palettes, sans changement des illustrations, règles ou stockage.
+- Les 239 fichiers d'assets (238 illustrations et manifeste) sont identiques à la référence V13. Moteur encapsulé du dépôt synchronisé, SHA-256 `1dde5a72b7154c93042710b10154166c9741ff755c1f0385a071ef3543259bf5`. Aucun déploiement Worker n'est demandé ni effectué ; les quatre autres sources Worker sont inchangées.
+- Qualification : 820 identifiants historiques couvrant 818 oracles distincts, tous PASS sur le candidat ; 156 contrôles Web natifs également PASS sur Firefox ; compléments tutoriels/interface, immersion 18/18 et 6 suites Worker local concluants. Les preuves de contraste, comparaisons et limites sont détaillées dans [TEST_REPORT.md](TEST_REPORT.md).
+- Directive du propriétaire du 28 décembre : Firefox exclusivement pour les campagnes navigateur futures ; aucune exécution GitHub Actions de test. Pages natif uniquement. Les résultats acquis avant cette directive sont conservés sans rejeu multi-navigateurs.
+- Le catalogue embarqué conserve son instantané historique de 160 tests ; il affiche la comptabilité 820/818 mais pas encore les 818 lignes. Voir [NEXT_STEPS.md](NEXT_STEPS.md) pour les trois tâches post-livraison.
+
+[Jouer](https://draconm01.github.io/technologie-web-test/) · [État actuel](PROJECT_STATE.md) · [Registre des tests](QA_HISTORICAL_820.md) · [Thèmes](QA_THEME_QUALIFICATION.md) · [Qualification](TEST_REPORT.md) · [Décisions](DECISIONS.md) · [Spécification](SPEC_INTERFACE_PAGES.md).
+
+
+---
+
+## Archive documentaire — état antérieur (non applicable à V21)
+
 # TECHNOLOGIE - état de référence au 27 décembre 2026
 
 WEB45 (45 cartes), version affichée TECHNOLOGIE v4.5. Mise à jour P1 V13 autorisée par le propriétaire le 27 décembre et publiée au commit produit `0a169fd2791f9a32f3e58fad66e9fbb2610bb833`. Pages natif vérifié (HTTP 200, SHA-256 exact). Référence antérieure main : f0341d74953a45aa95a784911fc541bee2d5bf50. SHA-256 du HTML produit (octets Git LF) : 9f82a92b0ca771c054b3d0f103959492223d5f3669d12f5cb6fc7e266238cba3. Moteur encapsulé régénéré depuis le HTML : b38895a2cb127b141cf1658161b09be0d721b22f5cb123714e7d22655a9a016e.

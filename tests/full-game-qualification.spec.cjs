@@ -7,10 +7,20 @@ const levels=['discovery','strategic','expert'];
 const STORE='technologie_web45_state_v1';
 test.use({viewport:{width:1280,height:800}});
 const profiles=[{name:'baseline',offset:0,seedOffset:0},{name:'economical',offset:1,seedOffset:1000},{name:'technology',offset:2,seedOffset:2000}];
+const matrix=[];
 for(const profile of profiles) for(const [li,level] of levels.entries()) for(const [fi,faction] of factions.entries()){
  const opponent=factions[(fi+(li+profile.offset)%5+1)%factions.length],seed=20261207+profile.seedOffset+li*100+fi;
  const suffix=profile.name==='baseline'?'':` / ${profile.name}`;
- test(`full game: ${faction} vs ${opponent} / ${level} / seed ${seed}${suffix}`,async({page},info)=>{
+ matrix.push({profile,level,faction,opponent,seed,title:`full game: ${faction} vs ${opponent} / ${level} / seed ${seed}${suffix}`});
+}
+for(const [faction,opponent] of [['nexus','spectre'],['spectre','nexus']]){
+ for(let i=1;i<=6;i++){
+  const profile=profiles[i<=3?1:2],level='discovery',seed=451200+i;
+  matrix.push({profile,level,faction,opponent,seed,focused:true,title:`duel Nexus–Spectre: ${faction} vs ${opponent} / ${level} / seed ${seed} / ${profile.name}`});
+ }
+}
+for(const {profile,level,faction,opponent,seed,title,focused=false} of matrix){
+ test(title,async({page},info)=>{
   test.setTimeout(90000);
   const errors=[],trace=[];
   page.on('pageerror',e=>errors.push(e.message));
@@ -21,8 +31,9 @@ for(const profile of profiles) for(const [li,level] of levels.entries()) for(con
   // 20263310 ne déclenche plus de contre avec l'IA RC01 actuelle : le contre ciblé
   // reste couvert par 20263212 (et par la suite web-regressions).
   const verifyTargetedCounter=profile.name==='technology'&&seed===20263212;
+  if(focused)await page.emulateMedia({reducedMotion:'reduce'});
   await page.goto(base,{waitUntil:'domcontentloaded'});
-  if(verifyTargetedCounter){
+  if(verifyTargetedCounter||focused&&profile.name==='technology'){
    // Remove only the continuous movement; keep the real pointer hit test.
    await page.addStyleTag({content:'.battlefield.targeting-mode .terrain-card.tech-target-valid{animation:none!important}'});
   }
@@ -39,7 +50,7 @@ for(const profile of profiles) for(const [li,level] of levels.entries()) for(con
   let final,previousTurn=0,stalled=0,previousSignature='';
   try{
    for(let step=0;step<650;step++){
-    const result=await page.evaluate(async ({key,policy,verifyTargetedCounter})=>{
+    const result=await page.evaluate(async ({key,policy,verifyTargetedCounter,focused})=>{
      const sleep=ms=>new Promise(resolve=>setTimeout(resolve,ms));
      const readRaw=()=>{try{return WEB45.adapter.getItem(key)||''}catch{return ''}};
      const parseGame=raw=>{try{return raw?JSON.parse(raw).game:null}catch{return null}};
@@ -151,7 +162,7 @@ for(const profile of profiles) for(const [li,level] of levels.entries()) for(con
          }
          const target=findControl('[data-act="unit"].tech-target-valid');
          if(target){
-          if(verifyTargetedCounter){
+          if(verifyTargetedCounter||focused){
            return {summary,action:'technology targeted',target:{team:target.dataset.team,uid:Number(target.dataset.uid)},beforeSeq:seq};
           }
           const clickEnd=Date.now()+2500;
@@ -213,10 +224,15 @@ for(const profile of profiles) for(const [li,level] of levels.entries()) for(con
       await clickUntil('[data-act="resolve"]',()=>!!findEnabled('#modal [data-act="confirmdefense"]'),'open defense confirmation');
       await clickUntil('#modal [data-act="confirmdefense"]',()=>!findEnabled('#modal [data-act="confirmdefense"]'),'confirm defense');
       await waitChange(beforeRaw,'block');await waitInputIdle();action='block';
-     }else if(g.phase==='reaction'){await waitInputIdle();act('resolveReact');await waitChange(beforeRaw,'resolve reaction');await waitInputIdle();action='resolve reaction'}
+     }else if(g.phase==='reaction'){await waitInputIdle();if(focused)return {summary,action:'resolve reaction',pointer:'resolveReact',beforeRaw};act('resolveReact');await waitChange(beforeRaw,'resolve reaction');await waitInputIdle();action='resolve reaction'}
      else throw Error('Unexpected phase: '+g.phase);
      return {summary,action};
-    },{key:STORE,policy:profile.name,verifyTargetedCounter});
+    },{key:STORE,policy:profile.name,verifyTargetedCounter,focused});
+    if(result.pointer){
+     await page.locator(`[data-act="${result.pointer}"]`).click({timeout:8000});
+     await expect.poll(()=>page.evaluate(k=>WEB45.adapter.getItem(k),STORE)).not.toBe(result.beforeRaw);
+     await page.evaluate(()=>window.__waitWeb45Idle());
+    }
     if(result.target){
      const {team,uid}=result.target;
      const target=page.locator(`[data-act="unit"].tech-target-valid[data-team="${team}"][data-uid="${uid}"]`);
@@ -242,7 +258,7 @@ for(const profile of profiles) for(const [li,level] of levels.entries()) for(con
      const pending=await saved();
      expect(pending.seq,'Valid technology target must be saved after a real click').toBeGreaterThan(result.beforeSeq);
      expect(pending.p.hand).toHaveLength(result.summary.hands[0]-1);
-     if(pending.phase==='reaction'){
+     if(verifyTargetedCounter&&pending.phase==='reaction'){
       expect(pending.reaction).toMatchObject({after:'player_main',phase:result.summary.phase});
       const [technology,counter]=pending.stack;
       expect(pending.stack).toHaveLength(2);
@@ -278,6 +294,11 @@ for(const profile of profiles) for(const [li,level] of levels.entries()) for(con
    expect(Math.min(...final.hp)).toBeLessThanOrEqual(0);
    expect(final.counted).toBe(true);
    expect(errors).toEqual([]);
+   if(focused){
+    expect(trace[0].summary.decks.slice().sort((a,b)=>a-b)).toEqual([37,38]);
+    expect(trace.filter(x=>x.action==='attack').length).toBeGreaterThan(0);
+    expect(trace.filter(x=>x.action==='deploy').length).toBeGreaterThan(0);
+   }
    if(seed===20263212)expect(verifiedInvalidTarget,'Nexus must exercise a rejected target through the UI').toBe(true);
    if(verifyTargetedCounter)expect(verifiedTargetedCounter,'Deterministic game must exercise and resolve a targeted counter').toBe(true);
   }finally{

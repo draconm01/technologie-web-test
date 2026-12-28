@@ -2041,6 +2041,7 @@ function hideModal(){
  const host=$('modal');if(!host)return;
  const origin=navigationFocus.game,key=navigationFocus.ux1c;
  const restoreAbilityCue=host.dataset.kind==='abilityInfo'&&fieldAbilityTraining?.awaitingClose;
+ if(host.dataset.kind==='abilityInfo'){document.body.classList.remove('training-ability-modal-only');host.style.removeProperty('--training-ability-modal-top');}
  if(restoreAbilityCue)fieldAbilityTraining.awaitingClose=false;
  host.classList.add('hidden');host.replaceChildren();host.dataset.kind='';
  navigationFocus.home=null;navigationFocus.game=null;navigationFocus.ux1c=null;
@@ -2495,16 +2496,40 @@ let fieldTraining=null;
 function trainingScroller(el){const wrap=el?.closest?.('.wrap');return wrap&&wrap.scrollHeight>wrap.clientHeight+1&&['auto','scroll'].includes(getComputedStyle(wrap).overflowY)?wrap:null}
 function trainingScrollBy(el,delta){if(!delta)return;const sc=trainingScroller(el);if(sc)sc.scrollTop+=delta;else window.scrollBy({top:delta,behavior:'instant'})}
 function trainingFitDelta(target,panelBottom){
-  const safeTop=8,topLimit=Math.min(window.innerHeight*.48,Math.max(safeTop,panelBottom||0)+42);
+  const safeTop=8,topLimit=Math.max(safeTop,panelBottom||0)+38;
   const navBox=document.querySelector('.quicknav')?.getBoundingClientRect();
   const bottomLimit=navBox&&navBox.height>0&&navBox.top>0?navBox.top-10:window.innerHeight-Math.max(64,Math.min(120,window.innerHeight*.14));
   const rect=target.getBoundingClientRect(),avail=Math.max(1,bottomLimit-topLimit);let delta=0;
-  if(rect.height>avail){const minTop=Math.max(safeTop,panelBottom||0)+8;if(rect.top<minTop)delta=rect.top-minTop;else if(rect.bottom>bottomLimit)delta=rect.bottom-bottomLimit;}
+  if(rect.height>avail){if(Math.abs(rect.top-topLimit)>1)delta=rect.top-topLimit;}
   else if(rect.top<topLimit)delta=rect.top-topLimit;
   else if(rect.bottom>bottomLimit)delta=rect.bottom-bottomLimit;
   return {delta,topLimit,bottomLimit};
 }
+function trainingPositionAbove(target,cue){
+ if(!target?.isConnected||!cue)return;
+ const r=target.getBoundingClientRect(),cr=cue.getBoundingClientRect(),panel=document.getElementById('tech37-training')?.getBoundingClientRect();
+ const left=Math.max(8,Math.min(innerWidth-cr.width-8,(r.left+r.right-cr.width)/2));
+ const top=r.top-cr.height-6;
+ cue.textContent='Touchez ici ↓';
+ cue.style.left=Math.round(left)+'px';cue.style.top=Math.floor(top)+'px';
+ cue.style.visibility=r.bottom>0&&r.top<innerHeight&&r.right>0&&r.left<innerWidth&&top>=0&&(!panel||target.closest('#modal')||top>=panel.bottom-1)?'visible':'hidden';
+}
+let firstTrainingCueFrame=0;
+function trainingFirstCardCue(){
+ const target=fieldTraining?.step===2&&ui.pick!==0?document.querySelector('#handSection [data-act="hand"][data-i="0"].tech37c-focus'):null;
+ let cue=document.getElementById('tech37-first-card-cue');
+ if(!target){cue?.remove();return}
+ if(!cue){cue=document.createElement('span');cue.id='tech37-first-card-cue';cue.textContent='Touchez ici ↓';cue.setAttribute('aria-hidden','true');document.body.appendChild(cue)}
+ trainingPositionAbove(target,cue);
+}
+function trainingFirstCardSchedule(){
+ if(firstTrainingCueFrame)return;
+ firstTrainingCueFrame=requestAnimationFrame(()=>{firstTrainingCueFrame=0;trainingFirstCardCue()});
+}
+window.addEventListener('resize',trainingFirstCardSchedule,{passive:true});
+document.addEventListener('scroll',trainingFirstCardSchedule,true);
 function trainingFocus(){
+  document.getElementById('tech37-first-card-cue')?.remove();
   document.querySelectorAll('.tech37c-focus').forEach(el=>el.classList.remove('tech37c-focus'));
   if(!fieldTraining||fieldTraining.step>=3)return;
   const n=fieldTraining.step;
@@ -2526,12 +2551,13 @@ function trainingFocus(){
     const p=document.getElementById('tech37-training')?.getBoundingClientRect();
     const fit=trainingFitDelta(target,p?Math.max(safeTop,p.bottom):0);
     if(Math.abs(fit.delta)>1&&round<5){trainingScrollBy(target,fit.delta);requestAnimationFrame(()=>settle(round+1));}
+    else trainingFirstCardSchedule();
   };
-  const r=target.getBoundingClientRect();
-  if(r.top<topLimit||r.bottom>bottomLimit){
-    target.scrollIntoView({block:'center',inline:'nearest',behavior:'instant'});
+  const r=target.getBoundingClientRect(),hand=target.closest('#handSection')?.getBoundingClientRect();
+  if(r.top<topLimit||r.bottom>bottomLimit||(hand&&(r.left<hand.left||r.right>hand.right))){
+    target.scrollIntoView({block:'center',inline:'center',behavior:'instant'});
     requestAnimationFrame(()=>settle(0));
-  }
+  }else trainingFirstCardSchedule();
 }
 function trainingPanel(){
   if(!fieldTraining)return;
@@ -2551,6 +2577,7 @@ function trainingPanel(){
 function trainingExit(){
   if(!fieldTraining)return;
   const old=fieldTraining;fieldTraining=null;
+  document.getElementById('tech37-first-card-cue')?.remove();
   document.body.removeAttribute('data-training-step');
   document.querySelectorAll('.tech37c-focus').forEach(el=>el.classList.remove('tech37c-focus'));
   document.getElementById('tech37-training')?.remove();
@@ -2623,14 +2650,7 @@ function attackTrainingPlaceCue(target){
     cue=document.createElement('span');cue.id='tech37-attack-cue';cue.textContent='Touchez ici ↓';cue.setAttribute('aria-hidden','true');
     document.body.appendChild(cue);
   }
-  const r=target.getBoundingClientRect(),panel=document.getElementById('tech37-training');
-  const panelRect=panel?.getBoundingClientRect();
-  const safeTop=Math.max(8,Number.parseFloat(getComputedStyle(document.documentElement).getPropertyValue('-sat'))||8);
-  const panelBottom=panelRect?Math.max(safeTop,panelRect.bottom):safeTop;
-  const cr=cue.getBoundingClientRect();
-  const left=Math.max(8,Math.min(window.innerWidth-cr.width-8,r.left+r.width/2-cr.width/2));
-  const top=Math.max(panelBottom+6,r.top+10);
-  cue.style.left=`${Math.round(left)}px`;cue.style.top=`${Math.round(top)}px`;
+  trainingPositionAbove(target,cue);
 }
 function attackTrainingScheduleCue(){
   if(attackTrainingCueFrame)return;
@@ -2656,7 +2676,7 @@ function attackTrainingFocus(){
   const panelRect=panel?.getBoundingClientRect();
   const safeTop=Math.max(8,Number.parseFloat(getComputedStyle(document.documentElement).getPropertyValue('-sat'))||8);
   const panelBottom=panelRect ? Math.max(safeTop,panelRect.bottom) : 85;
-  const topLimit=Math.min(window.innerHeight*.48,panelBottom+42);
+  const topLimit=panelBottom+38;
   const bottomLimit=window.innerHeight-Math.max(64,Math.min(120,window.innerHeight*.14));
   document.documentElement.style.setProperty('-tech37-training-offset',`${Math.ceil(topLimit)}px`);
   const wrap=target.closest('.wrap');
@@ -2666,11 +2686,11 @@ function attackTrainingFocus(){
     if(!fieldAttackTraining||!target.isConnected)return;
     const p=document.getElementById('tech37-training')?.getBoundingClientRect();
     const pBottom=p?Math.max(safeTop,p.bottom):safeTop;
-    const curTop=Math.min(window.innerHeight*.48,pBottom+42);
+    const curTop=pBottom+38;
     const curBottom=window.innerHeight-Math.max(64,Math.min(120,window.innerHeight*.14));
     const rect=target.getBoundingClientRect();
     let delta=0;
-    if(rect.top<curTop)delta=rect.top-curTop;
+    if(rect.height>curBottom-curTop||rect.top<curTop)delta=rect.top-curTop;
     else if(rect.bottom>curBottom)delta=rect.bottom-curBottom;
     if(Math.abs(delta)>1&&round<5){scrollByDelta(delta);requestAnimationFrame(()=>settle(round+1));return;}
     if(cardTarget&&fieldAttackTraining.step===1)requestAnimationFrame(()=>attackTrainingPlaceCue(target));
@@ -2798,14 +2818,7 @@ function defenseTrainingPlaceCue(target){
     cue=document.createElement('span');cue.id='tech37-defense-cue';cue.textContent='Touchez ici ↓';cue.setAttribute('aria-hidden','true');
     document.body.appendChild(cue);
   }
-  const r=target.getBoundingClientRect(),panel=document.getElementById('tech37-training');
-  const panelRect=panel?.getBoundingClientRect();
-  const safeTop=Math.max(8,Number.parseFloat(getComputedStyle(document.documentElement).getPropertyValue('-sat'))||8);
-  const panelBottom=panelRect?Math.max(safeTop,panelRect.bottom):safeTop;
-  const cr=cue.getBoundingClientRect();
-  const left=Math.max(8,Math.min(window.innerWidth-cr.width-8,r.left+r.width/2-cr.width/2));
-  const top=Math.max(panelBottom+6,r.top+10);
-  cue.style.left=`${Math.round(left)}px`;cue.style.top=`${Math.round(top)}px`;
+  trainingPositionAbove(target,cue);
 }
 function defenseTrainingScheduleCue(){
   if(defenseTrainingCueFrame)return;
@@ -2831,7 +2844,7 @@ function defenseTrainingFocus(){
   const panelRect=panel?.getBoundingClientRect();
   const safeTop=Math.max(8,Number.parseFloat(getComputedStyle(document.documentElement).getPropertyValue('-sat'))||8);
   const panelBottom=panelRect?Math.max(safeTop,panelRect.bottom):85;
-  const topLimit=Math.min(window.innerHeight*.48,panelBottom+42);
+  const topLimit=panelBottom+38;
   const navTop=document.querySelector('.quicknav')?.getBoundingClientRect().top;
   const bottomLimit=Number.isFinite(navTop)?navTop-10:window.innerHeight-Math.max(64,Math.min(120,window.innerHeight*.14));
   document.documentElement.style.setProperty('-tech37-training-offset',`${Math.ceil(topLimit)}px`);
@@ -2839,8 +2852,10 @@ function defenseTrainingFocus(){
     if(!fieldDefenseTraining||!target.isConnected)return;
     const p=document.getElementById('tech37-training')?.getBoundingClientRect();
     const fit=trainingFitDelta(target,p?Math.max(safeTop,p.bottom):0);
-    if(Math.abs(fit.delta)>1&&round<5){
-      trainingScrollBy(target,fit.delta);
+    const cardRect=target.getBoundingClientRect(),clearTop=(p?.bottom||safeTop)+38;
+    const delta=cardTarget&&cardRect.top<clearTop?cardRect.top-clearTop:fit.delta;
+    if(Math.abs(delta)>0.5&&round<7){
+      trainingScrollBy(target,delta);
       requestAnimationFrame(()=>settle(round+1));
       return;
     }
@@ -2973,6 +2988,16 @@ function abilitiesTrainingMarker(step=abilitiesTrainingCurrent()){
  return slot.classList.contains('ux1c-abilities')?control:[...slot.querySelectorAll('[data-ability-marker]')].find(x=>x.dataset.abilityMarker===step.ability)||null;
 }
 let abilitiesTrainingCueFrame=0;
+function layoutTrainingAbilityModal(){
+ const host=document.getElementById('modal'),panel=document.getElementById('tech37-training');
+ if(!fieldAbilityTraining?.awaitingClose||host?.dataset.kind!=='abilityInfo'||!panel)return;
+ document.body.classList.remove('training-ability-modal-only');
+ const pr=panel.getBoundingClientRect(),top=Math.max(0,Math.ceil(pr.bottom)+8);
+ const modalOnly=innerHeight-top<230;
+ document.body.classList.toggle('training-ability-modal-only',modalOnly);
+ host.style.setProperty('--training-ability-modal-top',(modalOnly?0:top)+'px');
+}
+window.addEventListener('resize',layoutTrainingAbilityModal,{passive:true});
 function abilitiesTrainingClearFocus(){
  document.querySelectorAll('.tech37c-focus').forEach(el=>el.classList.remove('tech37c-focus'));
  document.querySelectorAll('.tech37-ability-control-focus').forEach(el=>el.classList.remove('tech37-ability-control-focus'));
@@ -2982,18 +3007,7 @@ function abilitiesTrainingPlaceCue(control){
  if(!fieldAbilityTraining||fieldAbilityTraining.step>=ABILITY_TRAINING_STEPS.length||fieldAbilityTraining.awaitingClose||!control?.isConnected)return;
  let cue=document.getElementById('tech37-ability-cue');
  if(!cue){cue=document.createElement('span');cue.id='tech37-ability-cue';cue.textContent='Touchez ici ↓';cue.setAttribute('aria-hidden','true');document.body.appendChild(cue)}
- const r=control.getBoundingClientRect(),panel=document.getElementById('tech37-training'),panelRect=panel?.getBoundingClientRect();
- const safeTop=Math.max(8,Number.parseFloat(getComputedStyle(document.documentElement).getPropertyValue('-sat'))||8);
- const panelBottom=panelRect?Math.max(safeTop,panelRect.bottom):safeTop;
- const cr=cue.getBoundingClientRect();
- let left=Math.max(8,Math.min(window.innerWidth-cr.width-8,r.left+r.width/2-cr.width/2));
- let top=r.top+(r.height-cr.height)/2;
- const rightLeft=r.right+8,leftLeft=r.left-8-cr.width;
- if(rightLeft+cr.width<=window.innerWidth-8)left=rightLeft;
- else if(leftLeft>=8)left=leftLeft;
- else top=Math.max(panelBottom+6,r.top-cr.height-7);
- top=Math.max(panelBottom+6,Math.min(window.innerHeight-cr.height-8,top));
- cue.style.left=`${Math.round(left)}px`;cue.style.top=`${Math.round(top)}px`;
+ trainingPositionAbove(control,cue);
 }
 function abilitiesTrainingScheduleCue(){
  if(abilitiesTrainingCueFrame)return;
@@ -3012,10 +3026,10 @@ function abilitiesTrainingFocus(){
  const panel=document.getElementById('tech37-training'),panelRect=panel?.getBoundingClientRect();
  const safeTop=Math.max(8,Number.parseFloat(getComputedStyle(document.documentElement).getPropertyValue('-sat'))||8);
  const panelBottom=panelRect?Math.max(safeTop,panelRect.bottom):85;
- const topLimit=Math.min(window.innerHeight*.48,panelBottom+42);
+ const topLimit=panelBottom+38;
  const bottomLimit=window.innerHeight-Math.max(64,Math.min(120,window.innerHeight*.14));
  document.documentElement.style.setProperty('-tech37-training-offset',`${Math.ceil(topLimit)}px`);
- if(control.closest('.ux1c-abilities')){const sc=control.closest('.creatures,#handSection'),sr=sc?.getBoundingClientRect(),initial=control.getBoundingClientRect();if(sr&&(initial.left<sr.left+2||initial.right>sr.right-2))control.closest('.hand-slot').scrollIntoView({block:'nearest',inline:'start',behavior:'instant'});const wrap=control.closest('.wrap'),wr=wrap?.getBoundingClientRect(),low=panelBottom+8,high=Math.min(window.innerHeight-8,wr?.bottom||window.innerHeight)-8;const cr=control.getBoundingClientRect();if(cr.top<low||cr.bottom>high){const delta=cr.top+cr.height/2-(low+high)/2;if(wrap&&wrap.scrollHeight>wrap.clientHeight+1&&['auto','scroll'].includes(getComputedStyle(wrap).overflowY))wrap.scrollBy({top:delta,behavior:'instant'});else window.scrollBy({top:delta,behavior:'instant'});}control.classList.add('tech37-ability-control-focus');requestAnimationFrame(()=>abilitiesTrainingPlaceCue(control));return;}
+ if(control.closest('.ux1c-abilities')){const sc=control.closest('.creatures,#handSection'),sr=sc?.getBoundingClientRect(),initial=control.getBoundingClientRect();if(sr&&(initial.left<sr.left+2||initial.right>sr.right-2))control.closest('.hand-slot').scrollIntoView({block:'nearest',inline:'start',behavior:'instant'});const wrap=control.closest('.wrap'),wr=wrap?.getBoundingClientRect(),low=panelBottom+38,high=Math.min(window.innerHeight-8,wr?.bottom||window.innerHeight)-8;const cr=control.getBoundingClientRect();if(cr.top<low||cr.bottom>high){const delta=cr.top+cr.height/2-(low+high)/2;if(wrap&&wrap.scrollHeight>wrap.clientHeight+1&&['auto','scroll'].includes(getComputedStyle(wrap).overflowY))wrap.scrollBy({top:delta,behavior:'instant'});else window.scrollBy({top:delta,behavior:'instant'});}control.classList.add('tech37-ability-control-focus');requestAnimationFrame(()=>abilitiesTrainingPlaceCue(control));return;}
  const slot=marker.closest('.hand-slot')||marker,r=slot.getBoundingClientRect();
  if(r.top<topLimit||r.bottom>bottomLimit||r.left<8||r.right>window.innerWidth-8){
    marker.scrollIntoView({block:'center',inline:'center',behavior:'instant'});
@@ -3024,7 +3038,7 @@ function abilitiesTrainingFocus(){
    else if(after.bottom>bottomLimit){trainingScrollBy(marker,after.bottom-bottomLimit);}
  }
  control.classList.add('tech37-ability-control-focus');
- requestAnimationFrame(()=>abilitiesTrainingPlaceCue(control));
+ requestAnimationFrame(()=>{const p=document.getElementById('tech37-training')?.getBoundingClientRect(),r=control.getBoundingClientRect(),limit=(p?.bottom||8)+38;if(r.top<limit){trainingScrollBy(control,r.top-limit);requestAnimationFrame(()=>abilitiesTrainingPlaceCue(control))}else abilitiesTrainingPlaceCue(control)});
 }
 function abilitiesTrainingPanel(){
  if(!fieldAbilityTraining)return;
@@ -3068,7 +3082,7 @@ document.addEventListener('click',function abilitiesTrainingCapture(e){
  if(fieldAbilityTraining.step>=ABILITY_TRAINING_STEPS.length){e.preventDefault();e.stopImmediatePropagation();return}
  const step=abilitiesTrainingCurrent();
  if(b?.dataset.act==='abilityinfo'&&b.dataset.ability===step?.ability){
-   fieldAbilityTraining.awaitingClose=true;abilitiesTrainingClearFocus();
+   fieldAbilityTraining.awaitingClose=true;abilitiesTrainingClearFocus();requestAnimationFrame(layoutTrainingAbilityModal);
    // Laisser le gestionnaire standard ouvrir la fenêtre showAbilityInfo() avec la description centrale inchangée.
    return;
  }
@@ -3104,16 +3118,7 @@ function technologyTrainingPlaceCue(control){
   if(!fieldTechnologyTraining||fieldTechnologyTraining.step>=5||!control?.isConnected)return;
   let cue=document.getElementById('tech37-technology-cue');
   if(!cue){cue=document.createElement('span');cue.id='tech37-technology-cue';cue.textContent='Touchez ici ↓';cue.setAttribute('aria-hidden','true');document.body.appendChild(cue)}
-  const r=control.getBoundingClientRect(),panel=document.getElementById('tech37-training'),panelRect=panel?.getBoundingClientRect();
-  const safeTop=Math.max(8,Number.parseFloat(getComputedStyle(document.documentElement).getPropertyValue('-sat'))||8);
-  const panelBottom=panelRect?Math.max(safeTop,panelRect.bottom):safeTop;
-  const cr=cue.getBoundingClientRect();
-  const isCard=control.matches('.card'),isTreasury=control.matches('.treasury');
-  let left=Math.max(8,Math.min(window.innerWidth-cr.width-8,r.left+r.width/2-cr.width/2)),top;
-  if(isCard){top=Math.max(panelBottom+6,r.top+10);}
-  else if(isTreasury){top=r.bottom+4;if(top+cr.height>window.innerHeight-72)top=Math.max(panelBottom+6,r.top+10);}
-  else{left=Math.max(8,Math.min(window.innerWidth-cr.width-8,r.right-cr.width-4));top=Math.max(panelBottom+6,r.top-13);}
-  cue.style.left=`${Math.round(left)}px`;cue.style.top=`${Math.round(top)}px`;
+  trainingPositionAbove(control,cue);
 }
 function technologyTrainingScheduleCue(){
   if(technologyTrainingCueFrame)return;
@@ -3132,7 +3137,7 @@ function technologyTrainingFocus(){
   const panel=document.getElementById('tech37-training'),panelRect=panel?.getBoundingClientRect();
   const safeTop=Math.max(8,Number.parseFloat(getComputedStyle(document.documentElement).getPropertyValue('-sat'))||8);
   const panelBottom=panelRect?Math.max(safeTop,panelRect.bottom):85;
-  const topLimit=Math.min(window.innerHeight*.48,panelBottom+42);
+  const topLimit=panelBottom+38;
   const navTop=document.querySelector('.quicknav')?.getBoundingClientRect().top;
   const bottomLimit=Number.isFinite(navTop)?navTop-10:window.innerHeight-Math.max(64,Math.min(120,window.innerHeight*.14));
   document.documentElement.style.setProperty('-tech37-training-offset',`${Math.ceil(topLimit)}px`);
@@ -3259,13 +3264,7 @@ function fullGameTrainingPlaceCue(target){
   if(!fieldFullGameTraining||!fullGameTrainingCardStep()||!target?.isConnected)return;
   let cue=document.getElementById('tech37-fullgame-cue');
   if(!cue){cue=document.createElement('span');cue.id='tech37-fullgame-cue';cue.textContent='Touchez ici ↓';cue.setAttribute('aria-hidden','true');document.body.appendChild(cue)}
-  const r=target.getBoundingClientRect(),panel=document.getElementById('tech37-training'),panelRect=panel?.getBoundingClientRect();
-  const safeTop=Math.max(8,Number.parseFloat(getComputedStyle(document.documentElement).getPropertyValue('-sat'))||8);
-  const panelBottom=panelRect?Math.max(safeTop,panelRect.bottom):safeTop;
-  const cr=cue.getBoundingClientRect();
-  const left=Math.max(8,Math.min(window.innerWidth-cr.width-8,r.left+r.width/2-cr.width/2));
-  const top=Math.max(panelBottom+6,r.top+10);
-  cue.style.left=`${Math.round(left)}px`;cue.style.top=`${Math.round(top)}px`;
+  trainingPositionAbove(target,cue);
 }
 function fullGameTrainingScheduleCue(){
   if(fullGameTrainingCueFrame)return;
@@ -3289,7 +3288,7 @@ function fullGameTrainingFocus(){
   const panel=document.getElementById('tech37-training'),panelRect=panel?.getBoundingClientRect();
   const safeTop=Math.max(8,Number.parseFloat(getComputedStyle(document.documentElement).getPropertyValue('-sat'))||8);
   const panelBottom=panelRect?Math.max(safeTop,panelRect.bottom):85;
-  const topLimit=Math.min(window.innerHeight*.48,panelBottom+42);
+  const topLimit=panelBottom+38;
   const navBox=document.querySelector('.quicknav')?.getBoundingClientRect();
   const bottomLimit=navBox&&navBox.height>0?navBox.top-10:window.innerHeight-24;
   document.documentElement.style.setProperty('-tech37-training-offset',`${Math.ceil(topLimit)}px`);

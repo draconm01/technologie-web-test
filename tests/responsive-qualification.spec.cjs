@@ -53,11 +53,15 @@ for (const {name, width, height, mobile} of screens) {
         await expect(page.locator('#fieldSection')).toBeVisible();
         await expect(page.locator('#handSection [data-act="hand"]').first()).toBeVisible();
         await screen('board');
+        await waitForSavedGame(page, g => g.phase === 'main1');
         await act(page.locator('[data-act="combat"]'));
+        await waitForSavedGame(page, g => g.phase === 'select_attack');
         await screen('combat');
         await act(page.locator('[data-act="backattack"]'));
         await expect(page.locator('[data-act="combat"]')).toBeVisible();
+        await waitForSavedGame(page, g => g.phase === 'main1');
         await act(page.locator('header [data-act="home"]'));
+        await expect(page.locator('.home-modal [data-act="resume"]')).toBeVisible();
         await act(page.locator('.home-modal [data-act="resume"]'));
         await expect(page.locator('#fieldSection')).toBeVisible();
         await screen('resumed-board');

@@ -5,7 +5,7 @@ const crypto=require('node:crypto');
 // Generates a private working copy. Never add generated sources to the Web repository.
 if (process.argv.length!==4) throw Error('Usage: node scripts/prepare-historical-web-checks.cjs HISTORICAL_TESTS_DIR NEW_OUTPUT_DIR');
 const sourceDir=path.resolve(process.argv[2]);
-const webFile=path.resolve(__dirname,'..','index.html');
+const webFile=path.resolve(process.env.QA_HTML||path.join(__dirname,'..','index.html'));
 const base=process.env.QA_BASE_URL||'http://127.0.0.1:8765/';
 assert.match(base,/^http:\/\/(?:127\.0\.0\.1|localhost)(?::\d{1,5})?\/$/,'Use a loopback HTTP root for this local comparison');
 const output=path.resolve(process.argv[3]);
@@ -15,7 +15,7 @@ const marker="loadUiPrefs();applyUiPrefs();$('game').replaceChildren();deferredG
 const scripts=[...fixture.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/gi)].map(m=>m[1]).filter(x=>x.includes(marker));
 assert.equal(scripts.length,1);assert.equal(scripts[0].split(marker).length,2);
 assert.notEqual(output,sourceDir);
-const relative=path.relative(path.dirname(webFile),output);
+const relative=path.relative(path.resolve(__dirname,'..'),output);
 assert(relative.startsWith('..'+path.sep)||path.isAbsolute(relative),'Use an output directory outside the Web checkout');
 const suites=['user-journey','advanced','tactical','hidden','audit','full','differential','action'];
 const helpers=['advanced','tactical','audit','full','action','scenarios','duel','duel_adapter','reaction-check'];
@@ -71,7 +71,35 @@ function project(s) {
 module.exports={project};
 `);
 put(output,'engine_source.js',legacyEngine);
-put(target,'engine_source.js',scripts[0]);
+// The current engine is asynchronous only at bootstrap. The model probe
+// has no browser storage or rendering; it deliberately does not qualify durability.
+let vmSource=scripts[0];
+vmSource=once(vmSource,"(async()=>{'use strict';","(()=>{'use strict';");
+vmSource=once(vmSource,"if(!await WEB45.enter(validateBackup))return;","if(!WEB45.enter(validateBackup))return;");
+vmSource=vmSource.slice(0,vmSource.indexOf(marker)+marker.length)+'\n})();';
+vmSource=once(vmSource,'WEB45.reveal();'+marker,marker);
+put(target,'engine_source.js',vmSource);
+let vmAdapter=fs.readFileSync(path.join(target,'duel_adapter.cjs'),'utf8');
+vmAdapter=once(vmAdapter,'const ctx=vm.createContext({Math:math,console,','const ctx=vm.createContext({WEB45:{STATE:"qa-state",adapter:{getItem:k=>k==="qa-state"?JSON.stringify({decks:{},stats:{win:0,loss:0}}):null,setItem:noop},setTimeout:noop,raf:noop,enter:()=>true,bootIdentity:()=>null},crypto:{randomUUID:()=> "00000000-0000-4000-8000-000000000001"},performance:{now:()=>0},Math:math,console,');
+put(target,'duel_adapter.cjs',vmAdapter);
+// Normal-speed technology initiates the stack in main1; only instant cards
+// may be appended during reaction. Keep survival/shield/stack oracles intact.
+for(const folder of [output,target]){
+ const adapterPath=path.join(folder,'duel_adapter.cjs');
+ const adapter=fs.readFileSync(adapterPath,'utf8');
+ put(folder,'duel_adapter.cjs',once(adapter,'forecastDirect,avail,has,','forecastDirect,avail,has,directTechDamage,aiUnitValue,'));
+ const simulator=fs.readFileSync(path.join(folder,'duel.cjs'),'utf8');
+ const defensive=fs.readFileSync(path.join(__dirname,'historical-defense-oracle.js'),'utf8').replace(/^\uFEFF/,'');
+ let updated=once(simulator,'function resolve(first){',defensive+'function resolve(first){');
+ updated=once(updated,'if(counter(w)||shield(w))','if(counter(w)||defensive(w)||shield(w))');
+ updated=once(updated,'if(!top||top.owner===w)return false;','if(!top||top.owner===w||top.countered)return false;');
+ updated=once(updated,'const n=e.forecastDirect(attacker,r.attackers,r.blocks),i=','const n=Math.max(0,e.forecastDirect(attacker,r.attackers,r.blocks)-(w==="a"?(g[w].shield||0):0)),i=');
+ put(folder,'duel.cjs',updated);
+ const advanced=fs.readFileSync(path.join(folder,'advanced.cjs'),'utf8');
+ put(folder,'advanced.cjs',once(advanced,"play('p','t1',{team:'a',uid:target.uid});","g.phase='main1';play('p','t1',{team:'a',uid:target.uid});g.phase='reaction';"));
+}
+
+
 for(const k of suites){
  const f=k+'.spec.cjs';let s=String(load(f));
  if(k==='user-journey'){
@@ -82,15 +110,13 @@ for(const k of suites){
   s=s.replaceAll('787c8df477aec7bf3d8d811709b8250e2b2bdc68375766cc4e20b6896b360f79',digest);
  }
  s=s.replaceAll('http://qa.local/game',base);
+ if(k==='advanced'){s=once(s,"expect(e.playTech(v,0,{team:w,uid:u.uid})).toBe(true);","g.phase='main1';expect(e.playTech(v,0,{team:w,uid:u.uid})).toBe(true);g.phase='reaction';");}
  if(k==='advanced'||k==='differential'){
   s="const {project}=require('./journal-projection.cjs');\n"+s;
   s=once(s,'expect(actual).toEqual(expected)','expect(project(actual)).toEqual(project(expected))');
  }
- if(k==='hidden')s=once(s,"require('./duel_adapter.cjs')","require('./web-vm/duel_adapter.cjs')");
- if(k==='advanced'){
-  s=once(s,"require('./duel.cjs')","require('./web-vm/duel.cjs')");
-  s=once(s,"require('./reaction-check.cjs')","require('./web-vm/reaction-check.cjs')");
- }
+ if(k!=='user-journey'){s=s.replaceAll("require('./duel_adapter.cjs')","require('./web-vm/duel_adapter.cjs')");s=s.replaceAll("require('./duel.cjs')","require('./web-vm/duel.cjs')");s=s.replaceAll("require('./reaction-check.cjs')","require('./web-vm/reaction-check.cjs')");s=s.replaceAll("await page.goto('http://qa.local/game')","await page.goto('http://qa.local/game');await page.waitForFunction(()=>!!globalThis.engine)");s=s.replaceAll("await page.goto('"+base+"')","await page.goto('"+base+"');await page.waitForFunction(()=>!!globalThis.engine)");}
+
  put(output,f,s);
 }
 console.log(JSON.stringify({webHtmlSha256:digest,historicalEngineBlob:legacyBlob,suites:suites.length}));

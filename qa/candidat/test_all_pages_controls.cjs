@@ -2,13 +2,12 @@
 // Parcourt chaque page/modal, clique chaque contrôle, remplit chaque champ, vérifie les réactions et l'absence d'erreur JS.
 const path = require('path');
 const fs = require('fs');
-const { chromium } = require('./_playwright.cjs');
-const CHROME = process.env.CHROME_PATH || 'C:/Program Files/Google/Chrome/Application/chrome.exe';
+const { firefox }=require(process.env.PLAYWRIGHT_CORE_PATH||"playwright-core");
 const BASE = process.env.QA_BASE_URL || 'http://127.0.0.1:8006/index.html';
 
 const PROFILES = [
   { name: 'desktop', viewport: { width: 1366, height: 900 }, opts: {}, scheme: 'light' },
-  { name: 'mobile390', viewport: { width: 390, height: 844 }, opts: { isMobile: true, hasTouch: true, deviceScaleFactor: 1 }, scheme: 'light' },
+  { name: 'mobile390', viewport: { width: 390, height: 844 }, opts: { isMobile:false, hasTouch: true, deviceScaleFactor: 1 }, scheme: 'light' },
 ];
 const HOME = '.home-modal .home-menu';
 const LAYER = '.home-secondary-layer .secondary-page-modal';
@@ -608,7 +607,7 @@ test('ingame', async (page, t) => {
 });
 
 (async () => {
-  const browser = await chromium.launch({ executablePath: CHROME, headless: true });
+  const browser = await firefox.launch({headless:true});
   const all = [];
   let failed = 0;
   for (const profile of PROFILES) {

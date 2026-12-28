@@ -1,3 +1,15 @@
+# Décisions — 28 décembre 2026
+
+- Qualification navigateur TECHNOLOGIE sur Firefox exclusivement (directive propriétaire 12h23). Tests Node indépendants conservés, résultats historiques acquis conservés avec leur navigateur réel ; aucun lancement Chromium/WebKit supplémentaire.
+- Réintégration du registre de 820 IDs historiques, 818 oracles distincts, adaptation des oracles obsolètes sans perdre les invariants. Deux aliases explicitement documentés. Les sources historiques privées restent hors dépôt public.
+- Tests de placement de « Touchez ici » et d'adaptation des pages/éléments aux deux thèmes, qualification finale consolidée puis diffusion autorisée conditionnée à la réussite. Aucune action GitHub de test, aucune modification du Worker déployé.
+- Les trois travaux post-livraison QA-PERF-01, QA-PERF-02 et QA-CATALOG-01 figurent dans NEXT_STEPS.md. Aucune optimisation prématurée ni mise à jour implicite du catalogue embarqué.
+
+
+---
+
+## Archive documentaire — état antérieur (non applicable à V21)
+
 # Registre des décisions - état applicable au 27 décembre 2026
 
 - 27/12 : P1 V13, améliorations d'interface solo et harmonisation des libellés, validées pour diffusion par le propriétaire. Mise à jour de main au commit produit `0a169fd2791f9a32f3e58fad66e9fbb2610bb833` ; SHA-256 HTML `9f82a92b0ca771c054b3d0f103959492223d5f3669d12f5cb6fc7e266238cba3` ; Pages natif réussi et vérifié. Dépôt privé et Worker déployé inchangés. Contrôles ciblés, aucune qualification globale revendiquée.

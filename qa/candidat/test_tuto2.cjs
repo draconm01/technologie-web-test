@@ -3,8 +3,7 @@
 const path = require('path');
 const os = require('os');
 const fs = require('node:fs');
-const { chromium } = require('./_playwright.cjs');
-const CHROME = process.env.CHROME_PATH || 'C:/Program Files/Google/Chrome/Application/chrome.exe';
+const { firefox }=require(process.env.PLAYWRIGHT_CORE_PATH||"playwright-core");
 const BASE = process.env.QA_BASE_URL || 'http://127.0.0.1:8006/index.html';
 const OUT = process.env.SHOT_DIR || path.join(os.tmpdir(), 'technologie-tuto2');
 fs.mkdirSync(OUT, { recursive: true });
@@ -13,9 +12,9 @@ const assert = require('node:assert/strict');
 const CASES = [
   { name: 'desktop', viewport: { width: 1366, height: 768 }, opts: {}, scheme: 'light' },
   { name: 'desktopDark', viewport: { width: 1366, height: 768 }, opts: {}, scheme: 'dark' },
-  { name: 'mobile390', viewport: { width: 390, height: 844 }, opts: { isMobile: true, hasTouch: true, deviceScaleFactor: 1 }, scheme: 'light' },
-  { name: 'mobile390Dark', viewport: { width: 390, height: 844 }, opts: { isMobile: true, hasTouch: true, deviceScaleFactor: 1 }, scheme: 'dark' },
-  { name: 'mobile360', viewport: { width: 360, height: 640 }, opts: { isMobile: true, hasTouch: true, deviceScaleFactor: 1 }, scheme: 'light' },
+  { name: 'mobile390', viewport: { width: 390, height: 844 }, opts: { isMobile:false, hasTouch: true, deviceScaleFactor: 1 }, scheme: 'light' },
+  { name: 'mobile390Dark', viewport: { width: 390, height: 844 }, opts: { isMobile:false, hasTouch: true, deviceScaleFactor: 1 }, scheme: 'dark' },
+  { name: 'mobile360', viewport: { width: 360, height: 640 }, opts: { isMobile:false, hasTouch: true, deviceScaleFactor: 1 }, scheme: 'light' },
 ];
 
 async function snapshot(page, name, step) {
@@ -29,6 +28,16 @@ async function snapshot(page, name, step) {
     const center = fr ? document.elementFromPoint((fr.x + fr.right) / 2, (fr.y + fr.bottom) / 2) : null;
     const after = focus ? getComputedStyle(focus, '::after') : null;
     const ring = focus?.querySelector('.tech37-attack-focus-ring');
+    let afterBox = null;
+    if (focus && after && after.content.includes('Touchez ici')) {
+      const t=focus.getBoundingClientRect(),tc=getComputedStyle(focus),px=x=>parseFloat(x)||0;
+      const w=px(after.width)+(after.boxSizing==='border-box'?0:px(after.paddingLeft)+px(after.paddingRight)+px(after.borderLeftWidth)+px(after.borderRightWidth));
+      const h=px(after.height)+(after.boxSizing==='border-box'?0:px(after.paddingTop)+px(after.paddingBottom)+px(after.borderTopWidth)+px(after.borderBottomWidth));
+      let x=after.left!=='auto'?t.left+px(tc.borderLeftWidth)+px(after.left):t.right-px(tc.borderRightWidth)-px(after.right)-w;
+      let y=t.top+px(tc.borderTopWidth)+px(after.top);
+      if(after.transform!=='none'){const m=new DOMMatrix(after.transform);x+=m.m41;y+=m.m42;}
+      afterBox={x,y,right:x+w,bottom:y+h,w,h};
+    }
     return {
       name, step,
       trainingStep: document.body.dataset.trainingStep,
@@ -36,19 +45,19 @@ async function snapshot(page, name, step) {
       overlapPanel: overlap(pr, fr),
       centerInFocus: !!(center && focus && (center === focus || focus.contains(center))),
       centerTag: center ? center.tagName + '.' + String(center.className).slice(0, 40) : null,
-      outline: focus ? getComputedStyle(focus).outline : null,
-      ring: ring ? getComputedStyle(ring).border : null,
+      outline: focus ? getComputedStyle(focus).outline : null, outlineWidth: focus ? getComputedStyle(focus).outlineWidth : null, outlineStyle: focus ? getComputedStyle(focus).outlineStyle : null,
+      ring: ring ? getComputedStyle(ring).border : null, ringSides: ring ? ["Top","Right","Bottom","Left"].map(side=>[getComputedStyle(ring)["border"+side+"Width"],getComputedStyle(ring)["border"+side+"Style"]]) : null,
       ringRect: rect(ring),
       cue: cr, cueText: cue?.textContent || null, cueInsideViewport: cr ? cr.x >= 0 && cr.y >= 0 && cr.right <= innerWidth && cr.bottom <= innerHeight : null,
       cueOverlapPanel: overlap(pr, cr), cueOverlapFocus: overlap(cr, fr),
       afterContent: after?.content || null, afterTop: after?.top || null, afterRight: after?.right || null,
-      innerW: innerWidth, innerH: innerHeight
+      afterBox, afterOverlapPanel: overlap(pr,afterBox), innerW: innerWidth, innerH: innerHeight
     };
   }, { name, step });
 }
 
 (async () => {
-  const browser = await chromium.launch({ executablePath: CHROME, headless: true, args: ['--autoplay-policy=no-user-gesture-required'] });
+  const browser = await firefox.launch({headless:true});
   const results = [];
   for (const c of CASES) {
     const ctx = await browser.newContext({ viewport: c.viewport, colorScheme: c.scheme, ...c.opts });
@@ -56,7 +65,7 @@ async function snapshot(page, name, step) {
     const errors = [];
     page.on('pageerror', (e) => errors.push(e.message));
     page.on('console', (m) => { if (m.type() === 'error' && !/favicon|Failed to load resource/.test(m.text())) errors.push(m.text()); });
-    await page.goto(BASE, { waitUntil: 'load' });
+    await page.route('**/*',r=>new URL(r.request().url()).origin===new URL(BASE).origin?r.continue():r.abort());await page.goto(BASE, { waitUntil: 'load' });
     await page.locator('.home-modal .home-menu').waitFor({ state: 'visible', timeout: 20000 });
     await page.locator('[data-act="traininghub"]').click();
     await page.locator('.training-hub-list [data-act="trainingmodule"][data-id="attack"]').click();
@@ -74,15 +83,15 @@ async function snapshot(page, name, step) {
       assert.ok(s.focus.y >= 0 && s.focus.bottom <= s.innerH, c.name + ' ' + tag + ' cible dans la fenêtre');
       if (tag === 'attack-1') {
         assert.match(s.focusClass, /tech37c-focus-card/, c.name + ' carte attaquante avec anneau dédié');
-        assert.ok(s.ring && /^3px solid/.test(s.ring), c.name + ' anneau visible');
+        assert.ok(s.ring && s.ringSides?.every(([width, style])=>width==="3px"&&style==="solid"), c.name + ' anneau visible');
         assert.ok(s.cue && s.cueText === 'Touchez ici ↓', c.name + ' bulle flottante');
-        assert.ok(s.cueInsideViewport && s.cueOverlapPanel === 0 && s.cueOverlapFocus > 0, c.name + ' bulle dans la carte, hors panneau');
+        assert.ok(s.cueInsideViewport && s.cueOverlapPanel === 0 && s.cueOverlapFocus === 0 && s.cue.bottom <= s.focus.y-3, c.name + ' bulle au-dessus de la carte, hors panneau');
       } else {
         assert.match(s.focusClass, /tech37c-focus/, c.name + ' ' + tag + ' focus générique');
-        assert.match(s.outline, /^3px solid/, c.name + ' ' + tag + ' contour visible');
+        assert.ok(s.outlineWidth==="3px"&&s.outlineStyle==="solid", c.name + ' ' + tag + ' contour visible');
         assert.equal(s.afterContent, '"Touchez ici ↓"', c.name + ' ' + tag + ' bulle pseudo');
-        assert.equal(s.afterTop, '-13px', c.name + ' ' + tag + ' bulle au coin');
-        assert.equal(s.afterRight, '4px', c.name + ' ' + tag + ' bulle collée à droite');
+        assert.ok(s.afterBox && s.afterBox.w > 0 && s.afterBox.h > 0, c.name + ' ' + tag + ' géométrie de la bulle');
+        assert.ok(s.afterBox.bottom <= s.focus.y-3 && s.afterBox.x >= 0 && s.afterBox.y >= 0 && s.afterBox.right <= s.innerW && s.afterOverlapPanel === 0, c.name + ' ' + tag + ' bulle au-dessus du cadre, dans la fenêtre et hors panneau');
       }
       await page.screenshot({ path: path.join(OUT, 'test_tuto2_' + c.name + '_' + tag + '.png') });
     };

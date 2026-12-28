@@ -1,3 +1,15 @@
+# Contrat d’interface — complément V21 (28 décembre 2026)
+
+- Le texte « Touchez ici » est au-dessus de la limite supérieure de la cible surlignée, avec repositionnement lors des défilements et changements de dimensions. Les éléments du tutoriel restent lisibles en thème sombre et clair ; le panneau ne doit pas recouvrir une cible nécessaire.
+- Le thème effectif (système ou choix imposé) s'applique à toutes les surfaces, textes, commandes, modales, tutoriels et catalogue. Contrastes contrôlés sur fonds calculables (4,5:1 texte courant, 3:1 texte large et icônes selon le cas), gradients/images revus. Couleurs d'identité des factions conservées.
+- Immersion : cartes et informations à échelle proportionnelle, géométrie responsive et zone d'action accessible. Les règles de jeu restent inchangées. Voir le bilan V21 pour la preuve et les limites physiques.
+- Le catalogue historique daté n'annonce pas les résultats non démontrés du candidat ; l'intégration complète des 818 oracles est le chantier QA-CATALOG-01.
+
+
+---
+
+## Archive documentaire — état antérieur (non applicable à V21)
+
 # TECHNOLOGIE — Spécification du socle d'interface et de normalisation des pages
 
 Version 1.12 - 27 décembre 2026 (consolidation documentaire P1 V13). Ce document formalise le contrat commun aux pages de l'application, les vagues de normalisation 1 à 5 (socle, actions, consultation, plateau/main, gestion/multijoueur), la page multijoueur dédiée, l’accès aux Règles, à l’Encyclopédie et aux fiches depuis cette page, l’inspection des cartes et unités en ligne, le mode plein écran des parties simples et multijoueur (contrat P1 V13 pour le solo dans l’addendum et dispositions historiques pour le mode en ligne), la réutilisation du terrain du jeu simple et le résumé de fin de partie. Il ne modifie aucune règle de jeu, sauvegarde, ni le protocole en ligne.

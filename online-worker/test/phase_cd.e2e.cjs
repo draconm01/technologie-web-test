@@ -2,11 +2,10 @@
 const path = require('path');
 const os = require('os');
 const fs = require('fs');
-const { chromium } = require('./_playwright.cjs');
+const { firefox }=require(process.env.PLAYWRIGHT_CORE_PATH||"playwright-core");
 const assert = require('node:assert/strict');
 const BASE = process.env.QA_BASE_URL || 'http://127.0.0.1:8006/index.html';
 const ONLINE_DELAY = Number(process.env.FALLBACK_WAIT_MS || 30000);
-const CHROME = process.env.CHROME_PATH || 'C:/Program Files/Google/Chrome/Application/chrome.exe';
 const OUT = process.env.SHOT_DIR || path.join(os.tmpdir(), 'technologie-e2e');
 fs.mkdirSync(OUT, { recursive: true });
 
@@ -38,7 +37,7 @@ async function openReady(page) {
 }
 
 (async () => {
-  const browser = await chromium.launch({ executablePath: CHROME, headless: true, args: ['--autoplay-policy=no-user-gesture-required'] });
+  const browser = await firefox.launch({headless:true});
   const errors = [];
   const makePage = async (name, opts) => {
     const ctx = await browser.newContext(opts);
@@ -53,7 +52,7 @@ async function openReady(page) {
   // 1) Partie rapide : deux joueurs se trouvent sans code.
   {
     const a = await makePage('quickA', { viewport: { width: 1400, height: 1000 }, colorScheme: 'light' });
-    const b = await makePage('quickB', { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, deviceScaleFactor: 1, colorScheme: 'light' });
+    const b = await makePage('quickB', { viewport: { width: 390, height: 844 }, isMobile:false, hasTouch: true, deviceScaleFactor: 1, colorScheme: 'light' });
     await waitHome(a.page); await waitHome(b.page);
     await openReady(a.page); await openReady(b.page);
     await pickHomeFaction(a.page, 'helios');
@@ -109,7 +108,7 @@ async function openReady(page) {
 
   // 2b) Option IA décochée : pas de repli automatique après 30 s, la recherche continue.
   {
-    const d = await makePage('noAi', { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, deviceScaleFactor: 1, colorScheme: 'light' });
+    const d = await makePage('noAi', { viewport: { width: 390, height: 844 }, isMobile:false, hasTouch: true, deviceScaleFactor: 1, colorScheme: 'light' });
     await waitHome(d.page); await openReady(d.page);
     await pickHomeFaction(d.page, 'spectre');
     await d.page.locator('#onlineAllowAi').uncheck();
@@ -130,7 +129,7 @@ async function openReady(page) {
   // 3) Défi ouvert asynchrone : hôte crée et ferme, invité relève, hôte revient, reprise après rechargement.
   {
     const e = await makePage('challengeHost', { viewport: { width: 1400, height: 1000 }, colorScheme: 'light' });
-    const f = await makePage('challengeGuest', { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, deviceScaleFactor: 1, colorScheme: 'light' });
+    const f = await makePage('challengeGuest', { viewport: { width: 390, height: 844 }, isMobile:false, hasTouch: true, deviceScaleFactor: 1, colorScheme: 'light' });
     await waitHome(e.page); await waitHome(f.page);
     await openReady(e.page);
     await pickHomeFaction(e.page, 'biosyn');

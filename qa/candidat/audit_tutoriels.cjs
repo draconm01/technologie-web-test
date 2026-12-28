@@ -3,8 +3,7 @@
 const path = require('path');
 const fs = require('fs');
 const os = require('os');
-const { chromium } = require('./_playwright.cjs');
-const CHROME = process.env.CHROME_PATH || 'C:/Program Files/Google/Chrome/Application/chrome.exe';
+const { firefox }=require(process.env.PLAYWRIGHT_CORE_PATH||"playwright-core");
 const BASE = process.env.QA_BASE_URL || 'http://127.0.0.1:8006/index.html';
 const OUT = process.env.SHOT_DIR || path.join(os.tmpdir(), 'technologie-audit-tutoriels');
 fs.mkdirSync(OUT, { recursive: true });
@@ -12,9 +11,9 @@ fs.mkdirSync(OUT, { recursive: true });
 const PROFILES = [
   { name: 'desktop', viewport: { width: 1366, height: 768 }, opts: {}, scheme: 'light', shots: true },
   { name: 'desktopDark', viewport: { width: 1366, height: 768 }, opts: {}, scheme: 'dark', shots: false },
-  { name: 'mobile390', viewport: { width: 390, height: 844 }, opts: { isMobile: true, hasTouch: true, deviceScaleFactor: 1 }, scheme: 'light', shots: true },
-  { name: 'mobile390Dark', viewport: { width: 390, height: 844 }, opts: { isMobile: true, hasTouch: true, deviceScaleFactor: 1 }, scheme: 'dark', shots: false },
-  { name: 'mobile360', viewport: { width: 360, height: 640 }, opts: { isMobile: true, hasTouch: true, deviceScaleFactor: 1 }, scheme: 'light', shots: true }
+  { name: 'mobile390', viewport: { width: 390, height: 844 }, opts: { isMobile:false, hasTouch: true, deviceScaleFactor: 1 }, scheme: 'light', shots: true },
+  { name: 'mobile390Dark', viewport: { width: 390, height: 844 }, opts: { isMobile:false, hasTouch: true, deviceScaleFactor: 1 }, scheme: 'dark', shots: false },
+  { name: 'mobile360', viewport: { width: 360, height: 640 }, opts: { isMobile:false, hasTouch: true, deviceScaleFactor: 1 }, scheme: 'light', shots: true }
 ];
 const MODULES = [
   { id: 'first-steps', prefix: null, finish: 'trainingfinish', done: 'done' },
@@ -197,7 +196,7 @@ async function runModule(browser, profile, mod) {
 }
 
 (async () => {
-  const browser = await chromium.launch({ executablePath: CHROME, headless: true, args: ['--autoplay-policy=no-user-gesture-required'] });
+  const browser = await firefox.launch({headless:true});
   const all = [];
   for (const profile of PROFILES) {
     for (const mod of MODULES) {

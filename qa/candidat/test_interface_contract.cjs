@@ -1,8 +1,7 @@
-﻿// Contrat d'interface des pages : tokens, hiérarchie z-index, champs normalisés, labels accessibles, croix et focus.
+// Contrat d'interface des pages : tokens, hiérarchie z-index, champs normalisés, labels accessibles, croix et focus.
 const path = require('path');
 const fs = require('fs');
-const { chromium } = require('./_playwright.cjs');
-const CHROME = process.env.CHROME_PATH || 'C:/Program Files/Google/Chrome/Application/chrome.exe';
+const { firefox }=require(process.env.PLAYWRIGHT_CORE_PATH||"playwright-core");
 const BASE = process.env.QA_BASE_URL || 'http://127.0.0.1:8006/index.html';
 const PROFILES = [
   { name: 'desktop-light', viewport: { width: 1366, height: 900 }, scheme: 'light' },
@@ -63,11 +62,11 @@ async function checkFields(page, t, selector, label, colors, expectCount = 1) {
 }
 
 (async () => {
-  const browser = await chromium.launch({ executablePath: CHROME, headless: true });
+  const browser = await firefox.launch({headless:true});
   const all = [];
   let failed = 0;
   for (const profile of PROFILES) {
-    const ctx = await browser.newContext({ viewport: profile.viewport, colorScheme: profile.scheme, ...(profile.mobile ? { isMobile: true, hasTouch: true, deviceScaleFactor: 1 } : {}) });
+    const ctx = await browser.newContext({ viewport: profile.viewport, colorScheme: profile.scheme, ...(profile.mobile ? { isMobile:false, hasTouch: true, deviceScaleFactor: 1 } : {}) });
     const page = await ctx.newPage();
     const errors = []; page.on('pageerror', e => errors.push(e.message));
     const t = checker();

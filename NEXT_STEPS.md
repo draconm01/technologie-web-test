@@ -1,3 +1,22 @@
+# Prochaines étapes — 28 décembre 2026 (après livraison V21)
+
+La référence produit est le candidat V21 qualifié décrit dans [PROJECT_STATE.md](PROJECT_STATE.md). Toute prochaine modification du HTML doit faire l'objet d'un candidat séparé, avec nouvelle qualification et accord de diffusion. Firefox uniquement ; aucune GitHub Actions de test.
+
+| ID | Tâche | Statut | Critères de validation |
+|---|---|---|---|
+| QA-PERF-01 | Audit et parallélisation des tests Firefox | À FAIRE après livraison | Inventorier tests isolables et séquentiels, stockage, ports et Worker; proposer 2 workers initiaux, profils isolés, durée/mémoire/CPU et stabilité mesurées; conserver exactitude des résultats et interdépendances. Aucun second navigateur. |
+| QA-PERF-02 | Audit des chevauchements/doublons | À FAIRE après livraison | Conserver 820 IDs, 818 oracles distincts, et les aliases V310-UI-001→V6-WEB-117 / V310-UI-002→V6-WEB-118 ; distinguer doublon exact, variante complémentaire et même parcours avec assertions différentes. Fusion uniquement si équivalence/couverture démontrée ; pas de suppression anticipée. |
+| QA-CATALOG-01 | Catalogue « Qualité & développement » : liste complète des 818 contrôles historiques | À FAIRE après livraison | Intégrer les entrées distinctes dans l'existant, lier les 2 aliases et les 129 anciennes entrées recouvrantes, conserver les 31 anciennes complémentaires, afficher catégorie, recherche et filtres, statuts et dates/empreintes réellement prouvés, pagination adaptée clair/sombre et mobile. Pas de source privée ; tests Firefox dédiés, pas de nouveau déploiement sans qualification. |
+
+Les trois tâches sont distinctes de la qualification V21. Ne pas interrompre le produit stable ni réexécuter des tests simplement pour répéter un résultat. Le diagnostic d'optimisation précède le changement de configuration.
+
+Autres chantiers existants : recette mobile physique, audit de reprise en ligne/confidentialité et mentions légales avant usage commercial ; TX1-R2 expérimental séparé, aucune migration automatique.
+
+
+---
+
+## Archive documentaire — état antérieur (non applicable à V21)
+
 # Prochaines étapes - 27 décembre 2026
 
 Le produit WEB45 P1 V13 est publié au commit `0a169fd2791f9a32f3e58fad66e9fbb2610bb833`, SHA-256 HTML `9f82a92b0ca771c054b3d0f103959492223d5f3669d12f5cb6fc7e266238cba3`. Le présent lot est documentaire. Ne pas relancer les contrôles acquis sans modification justifiant la reprise. Avant une évolution, identifier le commit produit exact, définir le périmètre, travailler sur copie ou branche autorisée, vérifier les écarts, puis qualifier le candidat stabilisé.

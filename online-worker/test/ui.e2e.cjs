@@ -1,11 +1,10 @@
-﻿// Recette UI deux navigateurs : salon privé par code + début de partie en ligne.
+// Recette UI deux navigateurs : salon privé par code + début de partie en ligne.
 const path = require('path');
 const os = require('os');
 const fs = require('fs');
-const { chromium } = require('./_playwright.cjs');
+const { firefox }=require(process.env.PLAYWRIGHT_CORE_PATH||"playwright-core");
 const assert = require('node:assert/strict');
 const BASE = process.env.QA_BASE_URL || 'http://127.0.0.1:8006/index.html';
-const CHROME = process.env.CHROME_PATH || 'C:/Program Files/Google/Chrome/Application/chrome.exe';
 const OUT = process.env.SHOT_DIR || path.join(os.tmpdir(), 'technologie-e2e');
 fs.mkdirSync(OUT, { recursive: true });
 
@@ -60,10 +59,10 @@ async function resolveReactions(hostPage, guestPage) {
 }
 
 (async () => {
-  const browser = await chromium.launch({ executablePath: CHROME, headless: true, args: ['--autoplay-policy=no-user-gesture-required'] });
+  const browser = await firefox.launch({headless:true});
   const errors = [];
   const hostCtx = await browser.newContext({ viewport: { width: 1400, height: 1000 }, colorScheme: 'light' });
-  const guestCtx = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, deviceScaleFactor: 1, colorScheme: 'light' });
+  const guestCtx = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile:false, hasTouch: true, deviceScaleFactor: 1, colorScheme: 'light' });
   const host = await hostCtx.newPage();
   const guest = await guestCtx.newPage();
   for (const [name, page] of [['host', host], ['guest', guest]]) {

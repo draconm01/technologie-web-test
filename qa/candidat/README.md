@@ -1,3 +1,19 @@
+# Recettes complémentaires — Firefox exclusivement (V21)
+
+Les commandes ci-dessous sont les recettes actuelles. Les anciennes commandes Chrome sont une archive, à ne pas relancer. Node 22+, Playwright avec Firefox installé localement (`npx playwright install firefox`), `PLAYWRIGHT_CORE_PATH` si module non résolu, `QA_BASE_URL` pointant vers le candidat exact servi sur loopback. Worker réel local isolé sur 127.0.0.1:8787 pour les parcours en ligne uniquement ; jamais l'environnement de production. Rapports en dehors du dépôt, HTML exact via QA_HTML/QA_EXPECTED_SHA256 pour la matrice immersion.
+
+- `test_interface_contract.cjs`, `test_all_pages_controls.cjs`, `audit_tutoriels.cjs`, `test_tuto2.cjs`, `test-tutoriels-position.cjs`, `test-tutoriels-sortie.cjs` : exécuter avec Node ; profils et assertions V21 conservés.
+- `test_plein_ecran_solo.cjs` : matrice 18 cas, 9 insets zéro et 9 simulation mémoire 24 px. Pas d'API CDP native Firefox ; ancienne recette Chromium gardée dans l'historique Git, pas rejouée. `QA_REPORT_DIR` dossier existant facultatif (sinon temporaire).
+- `test_design_immersion.cjs` : contrôle de présentation et journal. Tests E2E `online-worker/test/ui.e2e.cjs`, `phase_cd.e2e.cjs` Firefox.
+- Installer et exécuter les suites Web historiques selon ../../QA_HISTORICAL_820.md, les suites thèmes selon ../../QA_THEME_QUALIFICATION.md. Les deux configs `v17-interaction.config.cjs` et `v18-visual.config.cjs` sont distinctes du registre, Firefox uniquement. Ne pas relancer les lots acquis sans motif.
+
+Les résultats V21, limites et portée figurent dans ../../TEST_REPORT.md. Aucun rapport bruts ni source privée dans ce dépôt.
+
+
+---
+
+## Archive documentaire — état antérieur (non applicable à V21)
+
 # Recettes complémentaires TECHNOLOGIE (hors catalogue officiel)
 
 > **P1 V13 (27 décembre 2026).** Les tests et résultats décrits ci-dessous restent historiques et associés à leur build de référence. Consultez le [bilan V13](../../TEST_REPORT.md) pour les seuls contrôles exécutés sur cette version. Les huit parties moteur et le flux de base ont été rejoués, mais pas la suite complète ni les parcours WebSocket/Worker réel. Le catalogue embarqué est préservé ; l’adaptation des tests à l’immersion proportionnelle, au Journal, aux bases et aux nouveaux libellés reste à faire lors d’une qualification autorisée.

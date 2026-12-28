@@ -6,6 +6,7 @@ const base = process.env.QA_BASE_URL || 'http://127.0.0.1:8765/';
 
 test('the web home presents the expected nine navigation actions', async ({page}) => {
   await page.goto(base);
+  await expect(page.locator('.home-title')).toHaveText('TECHNOLOGIE');
   const menu = page.locator('.home-menu');
   await expect(menu.locator('button')).toHaveCount(9);
   for (const act of ['new', 'guide', 'codex', 'builder', 'backup', 'discovery', 'traininghub', 'rules', 'settings']) {
@@ -19,6 +20,7 @@ test('theme and readable text size remain selected after reload', async ({page})
   const light = page.locator('[data-key="theme"][data-value="light"]');
   const large = page.locator('[data-key="text"][data-value="xlarge"]');
   await settings.click();
+  await expect(page.getByRole('heading',{name:'Réglages',exact:true})).toBeVisible();
   await light.click();
   await waitSettingsSaved(page);
   await large.click();
@@ -605,7 +607,8 @@ async function observeAiWithHiddenCards(browser, level, decision, variant) {
       expect(errors).toEqual([]);
       return {phase:after.phase, reaction:after.reaction, a:after.a};
     }
-    const after = await playFrontReaction(page);
+    await playFrontReaction(page);
+    const after = await waitForSavedGame(page, g => g.stack?.length === 3);
     expect(after.stack.map(e=>e.id)).toEqual(['t4','t7','t7']);
     expect(after.stack[2]).toMatchObject({owner:'a', target:{stackId:after.stack[1].sid}});
     expect(after.a.gold).toBe(0);
@@ -624,4 +627,53 @@ for (const level of ['discovery','strategic','expert']) {
       expect(alternate).toEqual(reference);
     });
   }
+}
+
+const {installSyntheticFixture,waitForSavedGame}=require('./web45-helpers.cjs');
+// Les contres observés autrefois sur deux tirages fixes ne doivent pas dépendre
+// du starter, dont l’ordre et la taille évoluent. Continuer à vérifier les vrais clics.
+for(const [faction,opponent,level,ally,enemy,testInvalid] of [
+  ['nexus','synode','discovery','nx9','s2',true],
+  ['spectre','nyx','strategic','sp8','n2',false]
+]){
+  test(`ciblage et contre réels : ${faction} contre ${opponent}`,async({page})=>{
+    await page.goto(base);
+    await page.locator('.home-menu [data-act="new"]').click();
+    await page.locator(`[data-act="faction"][data-id="${faction}"]`).click();
+    await page.locator('[data-act="opponentmode"][data-mode="manual"]').click();
+    await page.locator('[data-act="opponentpicker"]').click();
+    await page.locator(`[data-act="opponentpick"][data-id="${opponent}"]`).click();
+    await page.locator('[data-act="start"]').click();
+    await expect(page.locator('#fieldSection')).toBeVisible();
+    await installSyntheticFixture(page,({key,level,ally,enemy})=>{
+      const save=JSON.parse(localStorage.getItem(key)),g=save.game;
+      const unit=(id,uid)=>({uid,id,atk:3,hp:3,dmg:0,exhaust:false,entered:0,bonus:0});
+      Object.assign(g,{uid:2,aiDifficulty:level,phase:'main1',stack:[],reaction:null});
+      Object.assign(g.p,{gold:2,hand:['t4'],units:[unit(ally,1)]});
+      Object.assign(g.a,{gold:2,hand:['t7'],units:[unit(enemy,2)]});
+      localStorage.setItem(key,JSON.stringify(save));
+    },{level,ally,enemy});
+    await page.addStyleTag({content:'.battlefield.targeting-mode .terrain-card.tech-target-valid{animation:none!important}'});
+    await page.locator('#handSection [data-act="hand"][data-i="0"]').click();
+    await page.locator('[data-act="playselected"]').click();
+    const before=await storedGame(page);
+    if(testInvalid){
+      await page.locator('[data-act="unit"][data-team="a"][data-uid="2"]').click();
+      await expect(page.locator('#toast')).toContainText('Cible incompatible');
+      expect(await storedGame(page)).toEqual(before);
+    }
+    await page.locator('[data-act="unit"].tech-target-valid[data-team="p"][data-uid="1"]').click();
+    const pending=await waitForSavedGame(page,g=>g.stack?.length===2);
+    expect(pending.p.hand).toEqual([]);
+    expect(pending.p.gold).toBe(0);
+    expect(pending.a.gold).toBe(0);
+    expect(pending.reaction).toMatchObject({after:'player_main',phase:'main1'});
+    expect(pending.stack).toMatchObject([{id:'t4',owner:'p',target:{team:'p',uid:1}},{id:'t7',owner:'a',target:{stackId:pending.stack[0].sid}}]);
+    await page.locator('[data-act="resolveReact"]').click();
+    const resolved=await waitForSavedGame(page,g=>g.phase==='main1'&&g.stack.length===0);
+    expect(resolved.phase).toBe('main1');
+    expect(resolved.reaction).toBeNull();
+    expect(resolved.stack).toEqual([]);
+    expect(resolved.p.units[0].bonus).toBe(0);
+  });
 }
