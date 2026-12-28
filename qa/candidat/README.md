@@ -87,3 +87,6 @@ node phase_cd.e2e.cjs
 ## Remarque
 
 Ces recettes sont des tests de qualification complémentaires ; elles n'altèrent ni les règles du jeu, ni les sauvegardes, ni le catalogue officiel intégré. Les résultats ci-dessus correspondent au build publié `e86330cb0cea6a6aebf40a52e98bb660650070be` / HTML SHA-256 `6f7483b182763d01a7ef8e28dbdb649e1c7a998860f244a19519f91fa26e975f`.
+
+
+**Préparation V22 :** suivre le plan unique `node scripts/final-qualification-plan.cjs --list` depuis la racine ; les lots complémentaires sont distincts du registre et restent séquentiels. Rapports en dossiers dédiés via QA_REPORT_DIR et SHOT_DIR, audit tutoriels incomplet/alerte éliminatoire. Voir ../../QA_PERF_01_02.md.

@@ -5,7 +5,7 @@ const root=path.resolve(__dirname,'..'),file=path.join(root,'index.html'),map=re
 const [proofPath,reference,checkedDate]=process.argv.slice(2);
 assert(proofPath&&reference&&/^\d{4}-\d{2}-\d{2}$/.test(checkedDate),'Usage: node scripts/build-permanent-qa-catalog.cjs PROOF_JSON REFERENCE DATE');
 const proof=JSON.parse(fs.readFileSync(proofPath,'utf8'));
-assert.equal(map.length,820);assert.equal(new Set(map.map(r=>r.id)).size,820);
+const {validateRegister}=require('./qualification-820-register.cjs');validateRegister(map);validateRegister(proof.register);assert(proof.purpose!=='performance-diagnostic');
 assert.equal(proof.campaignType,'execution');assert.equal(proof.registerCount,820);assert.equal(proof.uniqueHistoricalOracles,818);assert.equal(proof.observedOracles,818);assert.match(proof.candidateSha256,/^[a-f0-9]{64}$/);
 for(const k of ['missing','unrecognized','additionalTests'])assert.equal(proof[k].length,0);assert.equal(Object.keys(proof.modeErrors).length,0);
 const observed=new Map(proof.register.map(r=>[r.id,r]));assert.equal(observed.size,820);

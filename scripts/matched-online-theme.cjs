@@ -278,7 +278,7 @@ async function matchedOnline(browser,device){
  return {device:device.id,groups,errors};
 }
 (async()=>{
- if(report.htmlSha256!=='fb8539c0c4476d101e672e861447875ac269bc326ac5f476dcbc4f64346d87dd')throw Error('Wrong candidate');
+ if(!process.env.QA_EXPECTED_SHA256||report.htmlSha256!==process.env.QA_EXPECTED_SHA256.toLowerCase())throw Error('Wrong/unpinned candidate');
  if(process.env.QA_THEME_ONLINE_LOCAL!=='1')throw Error('Local Worker required');
  const server=await serveLocal();const browser=await ({firefox}[engine]).launch({headless:true});report.matchedOnline=[];
  try{for(const device of selected(devices,'id','QA_THEME_DEVICES')){const group=await matchedOnline(browser,device);report.matchedOnline.push(group);console.log(JSON.stringify({device:device.id,groups:group.groups.map(g=>({side:g.side,identities:g.identities.length,modes:g.modes.length,comparisons:g.comparisons.length,adaptation:g.adaptation.length,failures:g.comparisons.filter(x=>!x.pass).length+g.adaptation.filter(x=>!x.pass).length})),errors:group.errors}));flush();}}

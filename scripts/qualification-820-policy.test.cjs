@@ -2,7 +2,7 @@
 const {test}=require('node:test');
 const assert=require('node:assert/strict');
 const fs=require('node:fs'),path=require('node:path'),os=require('node:os');
-const {freshReportDirectory,campaignType,campaignFailed}=require('./qualification-820-policy.cjs');
+const {freshReportDirectory,campaignType,campaignFailed,resolveWorkers,resolveHistoricalWorkers,rejectWorkerOverride}=require('./qualification-820-policy.cjs');
 test('each run has new proof directory, never reads prior same-mode report',()=>{
  const parent=fs.mkdtempSync(path.join(os.tmpdir(),'qa-820-policy-test-'));
  const stale=path.join(parent,'web.json');fs.writeFileSync(stale,'STALE');
@@ -34,4 +34,13 @@ test('inventory and explicit grep selections never imply a full pass',()=>{
   assert.equal(state([['web','FAIL']],flags),true);
  }
  assert.equal(campaignType(['--list','-g','case']).kind,'partial-inventory');
+});
+
+test('parallel policy caps isolated workers and rejects CLI overrides',()=>{
+ assert.equal(resolveHistoricalWorkers(''),1);assert.equal(resolveHistoricalWorkers('1'),1);assert.equal(resolveHistoricalWorkers('2'),2);assert.throws(()=>resolveHistoricalWorkers('3'));
+ assert.equal(resolveWorkers(''),2);assert.equal(resolveWorkers('1'),1);assert.equal(resolveWorkers('2'),2);
+ for(const val of ['0','3','50%','2.5','auto','-1'])assert.throws(()=>resolveWorkers(val));
+ for(const args of [['--workers=3'],['--workers','1'],['-j','2'],['-j=2']])assert.throws(()=>rejectWorkerOverride(args));
+ for(const args of [['--repeat-each=2'],['--retries','1'],['--project=chromium'],['--config','other.cjs'],['-c=other.cjs'],['--fully-parallel']])assert.throws(()=>rejectWorkerOverride(args));
+ assert.doesNotThrow(()=>rejectWorkerOverride(['--grep','case','--list']));
 });

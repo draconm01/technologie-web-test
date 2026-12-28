@@ -4,6 +4,7 @@ const {firefox}=require(process.env.PLAYWRIGHT_CORE_PATH||'playwright-core');
 const {scanTheme}=require('./theme-scan.cjs');
 const html=path.resolve(process.env.QA_THEME_HTML||path.join(__dirname,'..','index.html'));
 const assets=path.resolve(process.env.QA_THEME_ASSETS||path.dirname(html));
+if(process.env.QA_EXPECTED_SHA256&&crypto.createHash('sha256').update(fs.readFileSync(html)).digest('hex')!==process.env.QA_EXPECTED_SHA256.toLowerCase())throw Error('Wrong candidate');
 let base='http://127.0.0.1:8006/index.html';const engine=process.env.QA_THEME_BROWSER||'firefox';if(engine!=='firefox')throw Error('Firefox only');
 const modes=[
  {id:'system-dark',choice:'system',os:'dark',effective:'dark'},

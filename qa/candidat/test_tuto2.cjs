@@ -141,6 +141,6 @@ async function snapshot(page, name, step) {
     await ctx.close();
   }
   await browser.close();
-  fs.writeFileSync(path.join(__dirname, 'tuto2_resultats.json'), JSON.stringify({ date: new Date().toISOString(), base: BASE, cases: CASES.length, steps: results.length, results }, null, 2));
+  fs.writeFileSync(path.join(OUT, 'tuto2_resultats.json'), JSON.stringify({ date: new Date().toISOString(), base: BASE, cases: CASES.length, steps: results.length, results }, null, 2));
   console.log('TUTO 2 E2E OK —', results.length, 'étapes vérifiées sur', CASES.length, 'profils');
 })().catch((e) => { console.error('TUTO 2 E2E FAIL', e); process.exit(1); });

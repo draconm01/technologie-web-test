@@ -3,16 +3,22 @@ const fs=require('node:fs'),path=require('node:path');
 const root=path.resolve(__dirname,'..');
 const manifest=JSON.parse(fs.readFileSync(path.join(root,'assets/art-manifest.json'),'utf8'));
 const base=process.env.QA_BASE_URL||'http://127.0.0.1:8765/';
-test('home menu and six selectable factions',async({page})=>{
- const errors=[];page.on('pageerror',e=>errors.push(e.message));
- await page.goto(base,{waitUntil:'domcontentloaded'});
- await expect(page.locator('.home-title')).toContainText('TECHNOLOGIE');
- await expect(page.locator('.home-menu button')).toHaveCount(9);
- await page.locator('.home-menu [data-act="new"]').click();
- const factions=page.locator('.factions button[data-act="faction"]');
- await expect(factions).toHaveCount(6);
- for(let i=0;i<6;i++){await factions.nth(i).click();await expect(factions.nth(i)).toHaveAttribute('aria-pressed','true')}
- expect(errors).toEqual([]);
+test('home menu and six selectable factions',async({browser})=>{
+ // A single canonical oracle retains the former desktop AND mobile smoke variants.
+ for(const viewport of [{width:412,height:915},{width:1280,height:720}]){
+  const context=await browser.newContext({viewport});
+  try{
+   const page=await context.newPage();const errors=[];page.on('pageerror',e=>errors.push(e.message));
+   await page.goto(base,{waitUntil:'domcontentloaded'});
+   await expect(page.locator('.home-title')).toContainText('TECHNOLOGIE');
+   await expect(page.locator('.home-menu button')).toHaveCount(9);
+   await page.locator('.home-menu [data-act="new"]').click();
+   const factions=page.locator('.factions button[data-act="faction"]');
+   await expect(factions).toHaveCount(6);
+   for(let i=0;i<6;i++){await factions.nth(i).click();await expect(factions.nth(i)).toHaveAttribute('aria-pressed','true')}
+   expect(errors).toEqual([]);
+  }finally{await context.close();}
+ }
 });
 test('all 238 assets load and decode in Chromium',async({page})=>{
  await page.goto(base,{waitUntil:'domcontentloaded'});

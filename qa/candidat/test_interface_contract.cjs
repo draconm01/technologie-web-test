@@ -435,7 +435,7 @@ async function checkFields(page, t, selector, label, colors, expectCount = 1) {
   }
   await browser.close();
   const out = { date: new Date().toISOString(), base: BASE, total: all.length, passed: all.filter(x => x.status === 'OK').length, failed, checks: all.reduce((n, x) => n + x.checks, 0), results: all };
-  fs.writeFileSync(path.join(__dirname, 'tests_interface_contract_resultats.json'), JSON.stringify(out, null, 2));
+  fs.writeFileSync(path.join(process.env.QA_REPORT_DIR || require('node:os').tmpdir(), 'tests_interface_contract_resultats.json'), JSON.stringify(out, null, 2));
   console.log(`CONTRAT INTERFACE — ${out.passed}/${out.total} profils OK, ${out.checks} vérifications, échecs=${out.failed}`);
   if (failed) process.exit(1);
 })();

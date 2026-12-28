@@ -10,7 +10,8 @@ $env:QA_HISTORICAL_SOURCES = '<dossier local autorisé des sources historiques o
 $env:QA_REPORT_DIR = '<dossier de rapports hors du dépôt>'
 $env:QA_HTML = '<fichier HTML candidat exact, facultatif>'
 $env:QA_EXPECTED_SHA256 = '<empreinte SHA-256 attendue du candidat>'
-node --test scripts/qualification-820-policy.test.cjs
+node --test scripts/qualification-820-policy.test.cjs scripts/qualification-820-register.test.cjs scripts/final-qualification-plan.test.cjs scripts/final-qualification-gate.test.cjs
+node scripts/final-qualification-plan.cjs --list
 node scripts/run-qualification-820.cjs --list
 node scripts/run-qualification-820.cjs
 ```
@@ -29,3 +30,6 @@ Source de vérité de la correspondance : tests/historical-820-map.json. Le regi
 
 
 **Directive 28/12/2026 :** Firefox uniquement pour les prochains lancements ; les 820 résultats V21 acquis avant la directive et le rejeu Web Firefox 156/156 sont détaillés dans TEST_REPORT.md. `QA_VIEWPORT_ONLY=1` est imposé dans les configurations Firefox pour les tests nécessitant une géométrie de viewport sans le paramètre isMobile non pris en charge. Les tests tactiles distincts contrôlent hasTouch avec isMobile=false. Les titres historiques (dont la mention Chromium d’un smoke) restent des clés de correspondance, pas le moteur de lancement.
+
+
+**Préparation V22 :** QA_WORKERS=2 pour Web par défaut, QA_HISTORICAL_WORKERS=1 pour le moteur (1/2 bornés pour diagnostics), smoke=1. Les 154 Web et 2 smoke sont déjà dans le registre ; ne jamais les lancer en second lot. V6-WEB-115 conserve les deux viewports et V6-WEB-116 décode une fois les 238 actifs. Validation stricte des aliases, refus des répétitions et de la fusion de PASS dupliqués ; les diagnostics ne sont pas des preuves finales. Voir [QA_PERF_01_02.md](QA_PERF_01_02.md).

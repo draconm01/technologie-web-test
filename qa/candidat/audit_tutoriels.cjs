@@ -208,7 +208,8 @@ async function runModule(browser, profile, mod) {
     }
   }
   await browser.close();
-  fs.writeFileSync(path.join(__dirname, 'audit_tutoriels_resultats.json'), JSON.stringify({ date: new Date().toISOString(), base: BASE, modules: MODULES.length, profiles: PROFILES.map(p => p.name), runs: all }, null, 2));
+  fs.writeFileSync(path.join(OUT, 'audit_tutoriels_resultats.json'), JSON.stringify({ date: new Date().toISOString(), base: BASE, modules: MODULES.length, profiles: PROFILES.map(p => p.name), runs: all }, null, 2));
   const incomplete = all.filter(r => !r.completed).length, blocked = all.reduce((n, r) => n + r.blocked.length, 0), flags = all.reduce((n, r) => n + r.steps.reduce((m, s) => m + s.flags.length, 0), 0);
   console.log(`AUDIT TUTORIELS — runs=${all.length} incomplets=${incomplete} blocages=${blocked} alertes=${flags}`);
+  if(all.length!==MODULES.length*PROFILES.length||incomplete||blocked||flags||all.some(r=>r.errors.length))process.exitCode=1;
 })().catch((e) => { console.error('AUDIT FAIL', e); process.exit(1); });
