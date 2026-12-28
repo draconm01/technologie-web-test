@@ -1,5 +1,8 @@
 # Journal — 28 décembre 2026, P1 V22
 
+> Correctif d’interface V22.1, diffusion autorisée le 28/12/2026 à 21 h 33 CET pour recette manuelle. HTML SHA-256 `f890751e59c3159f70c22bb8ff5ff1adb6f2a1a513d1f013ff3e2f1350c5c8b6`. En phase de choix des attaquants : indication des unités prêtes (ou absence d’unité prête) et bouton « Valider le(s) attaquant(s) » lorsqu’une attaque est possible ; « Passer au combat » reste l’entrée dans cette phase. Le passage sans attaque, la confirmation et les règles restent inchangés. Consignes des deux tutoriels harmonisées. Contrôle de syntaxe et des libellés réussi ; campagne complète V22 non rejouée ni transférée à cette nouvelle empreinte. Worker, assets et workflows inchangés.
+
+
 - Catalogue des 818 contrôles et 31 archives (849 entrées), pagination et titres harmonisés.
 - Campagne Firefox consolidée ; optimisation et suppression des exécutions redondantes. Harnais de tests capitalisé, rapports privés conservés séparément ; aucune modification du moteur, du Worker ou des médias.
 - Diffusion sur main expressément autorisée le 28/12/2026 à 21 h 18 CET. Voir [qualification V22](QA_V22_QUALIFICATION.md).

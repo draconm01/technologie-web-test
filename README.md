@@ -1,5 +1,8 @@
 # TECHNOLOGIE — WEB45 / P1 V22 — 28 décembre 2026
 
+> Correctif d’interface V22.1, diffusion autorisée le 28/12/2026 à 21 h 33 CET pour recette manuelle. HTML SHA-256 `f890751e59c3159f70c22bb8ff5ff1adb6f2a1a513d1f013ff3e2f1350c5c8b6`. En phase de choix des attaquants : indication des unités prêtes (ou absence d’unité prête) et bouton « Valider le(s) attaquant(s) » lorsqu’une attaque est possible ; « Passer au combat » reste l’entrée dans cette phase. Le passage sans attaque, la confirmation et les règles restent inchangés. Consignes des deux tutoriels harmonisées. Contrôle de syntaxe et des libellés réussi ; campagne complète V22 non rejouée ni transférée à cette nouvelle empreinte. Worker, assets et workflows inchangés.
+
+
 **Version affichée : TECHNOLOGIE v4.5, 45 cartes.** Référence produit V22 autorisée pour la branche main le 28/12/2026 à 21 h 18 CET. HTML qualifié SHA-256 `f5dd0054c66ec0faac4c44ca96d2cf3b9ba02e8ec74ad28463cf664497182f6e`. Aucun changement du Worker ni des 238 illustrations depuis V21.
 
 - Catalogue Qualité & développement : 818 contrôles historiques distincts, 31 archives complémentaires, soit 849 entrées, recherche, filtres et pagination. La preuve V21 embarquée reste explicitement datée V21 ; la qualification V22 est documentée séparément.
