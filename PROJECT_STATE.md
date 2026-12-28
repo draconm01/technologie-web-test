@@ -1,5 +1,8 @@
 # TECHNOLOGIE — WEB45 / P1 V22 — 28 décembre 2026
 
+> Complément V22.1 : le guidage du choix des attaquants apparaît hors immersion entre « Votre main » et les cartes, dans le même style discret que la phase principale. L’affichage immersif reste inchangé. HTML SHA-256 `1f53bc1dfd02a448c1b54a5700b76cc7a161a866d4eac3571e983747e80c2c83` ; contrôle syntaxique et cinq cas de rendu réussis, recette manuelle attendue.
+
+
 > Correctif d’interface V22.1, diffusion autorisée le 28/12/2026 à 21 h 33 CET pour recette manuelle. HTML SHA-256 `f890751e59c3159f70c22bb8ff5ff1adb6f2a1a513d1f013ff3e2f1350c5c8b6`. En phase de choix des attaquants : indication des unités prêtes (ou absence d’unité prête) et bouton « Valider le(s) attaquant(s) » lorsqu’une attaque est possible ; « Passer au combat » reste l’entrée dans cette phase. Le passage sans attaque, la confirmation et les règles restent inchangés. Consignes des deux tutoriels harmonisées. Contrôle de syntaxe et des libellés réussi ; campagne complète V22 non rejouée ni transférée à cette nouvelle empreinte. Worker, assets et workflows inchangés.
 
 
