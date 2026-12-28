@@ -1,5 +1,8 @@
 # TECHNOLOGIE — WEB45 / P1 V22 — 28 décembre 2026
 
+> Complément V22.1 : en mode immersif avec colonne de boutons à droite, le bord droit du journal déplié rejoint exactement le bord gauche de cette colonne, sans la recouvrir. Taille calculée sur la géométrie réelle ; journal replié et mode non immersif inchangés. HTML SHA-256 `6f806f75f894f6668af861b47ee33dca1836e20b6a99e8135fa05d37bf355ed7`. Syntaxe et cinq cas géométriques contrôlés ; recette manuelle attendue.
+
+
 > Complément V22.1 : en phase de choix des attaquants, le bouton affiche « Valider sans unité(s) » si aucune unité n’est sélectionnée, puis « Valider le(s) attaquant(s) » dès qu’au moins une unité est sélectionnée. L’action et la confirmation de passage sans attaque ne changent pas. HTML SHA-256 `58d31b9b856c64c92a580c4e3f8dd03067195ea620568561e471aef91d776962`. Syntaxe et sept cas de libellé contrôlés ; recette manuelle attendue.
 
 
