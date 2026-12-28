@@ -1,6 +1,6 @@
 # TECHNOLOGIE — Qualification consolidée P1 V22 (28 décembre 2026)
 
-**Verdict : éligible à la revue technique locale ; diffusion non autorisée.** Référence publique stable V21. HTML candidat V22 (base source `76d0098`) SHA-256 `f5dd0054c66ec0faac4c44ca96d2cf3b9ba02e8ec74ad28463cf664497182f6e`. Assets, moteur, Worker et HTML inchangés pendant la consolidation. Firefox uniquement ; aucune GitHub Actions, aucun déploiement Worker.
+**Verdict : éligible à la revue technique locale ; diffusion sur main autorisée séparément par le propriétaire le 28/12/2026 à 21 h 18 CET.** Référence publique précédente V21. HTML candidat V22 (base source `76d0098`) SHA-256 `f5dd0054c66ec0faac4c44ca96d2cf3b9ba02e8ec74ad28463cf664497182f6e`. Assets, moteur, Worker et HTML inchangés pendant la consolidation. Firefox uniquement ; aucune GitHub Actions, aucun déploiement Worker.
 
 ## Exécution et preuves
 
@@ -30,4 +30,4 @@ Bilan initial des 25 lots : 18 PASS, 5 FAIL et 2 REVIEW_REQUIRED. Les résultats
 
 18 lots PASS bruts, 4 PASS_AFTER_RECOVERY et 3 ADJUDICATED_REVIEW. Les codes bruts des sept lots réconciliés sont préservés (non convertis en 0). Le garde `scripts/final-qualification-gate.cjs` vérifie la provenance et les empreintes des preuves, les comptes, les échecs/remplacements disjoints et l'arbitrage limité des thèmes. Verdict réel : `ELIGIBLE_FOR_TECHNICAL_REVIEW_NOT_PUBLICATION_APPROVAL`. Manifeste de preuves local `final-evidence-v22.json` SHA-256 `a0f43fa046235f958a223a94de30a7a4945f94ecb4390af96c6c0d4a103cfe16`. Rapports bruts, captures, archives privées du moteur et observations conservés séparément ; aucune donnée privée n'est incorporée à ce document.
 
-**Limites** : les occurrences dont le contraste ne peut être calculé ne sont pas déclarées conformes individuellement. Les revues visuelles sont ciblées, pas une certification pixel exhaustive. Aucun test sur un smartphone physique, aucune qualification de durabilité TX1-R2 ni du Worker de production. Aucun changement de règles, sauvegardes, illustrations ou produit pendant les reprises. Pas de publication sans accord distinct.
+**Limites** : les occurrences dont le contraste ne peut être calculé ne sont pas déclarées conformes individuellement. Les revues visuelles sont ciblées, pas une certification pixel exhaustive. Aucun test sur un smartphone physique, aucune qualification de durabilité TX1-R2 ni du Worker de production. Aucun changement de règles, sauvegardes, illustrations ou produit pendant les reprises. Autorisation distincte de publication reçue ; elle ne vaut pas qualification physique Android ni déploiement du Worker.

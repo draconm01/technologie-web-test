@@ -1,6 +1,13 @@
+# Rapport de qualification — P1 V22, 28 décembre 2026
+
+Qualification locale consolidée Firefox sur le HTML exact `f5dd0054c66ec0faac4c44ca96d2cf3b9ba02e8ec74ad28463cf664497182f6e`. Le contrôle final retourne `ELIGIBLE_FOR_TECHNICAL_REVIEW_NOT_PUBLICATION_APPROVAL` ; autorisation distincte de publication sur main accordée le 28/12/2026 à 21 h 18 CET. Voir [rapport complet V22](QA_V22_QUALIFICATION.md). 820/820 IDs PASS, 818 oracles distincts, 25 lots consolidés. Limites et reprises documentées ; pas de certification Android physique ni Worker production.
+
+---
+
+## Archive — qualification V21
+
 # Rapport de qualification — P1 V21, 28 décembre 2026
 
-> Mise à jour V22 : campagne Firefox consolidée, éligible à la revue technique locale, sans autorisation de diffusion. Voir [QA_V22_QUALIFICATION.md](QA_V22_QUALIFICATION.md). Les résultats ci-dessous restent historiques et datés.
 
 **Verdict : GO de qualification logicielle sur candidat exact**, pour la mise à jour Web autorisée, sans prétendre à une certification appareil physique ou à la qualification du serveur de production. SHA-256 `fb8539c0c4476d101e672e861447875ac269bc326ac5f476dcbc4f64346d87dd`.
 

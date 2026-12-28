@@ -1,6 +1,6 @@
 # QA-PERF-01 / QA-PERF-02 — préparation V22, 28 décembre 2026
 
-> Mise à jour V22 : campagne Firefox consolidée, éligible à la revue technique locale, sans autorisation de diffusion. Voir [QA_V22_QUALIFICATION.md](QA_V22_QUALIFICATION.md). Les résultats ci-dessous restent historiques et datés.
+> Mise à jour V22 : campagne Firefox consolidée, éligible à la revue technique locale ; diffusion sur main autorisée par le propriétaire le 28/12/2026 à 21 h 18 CET. Voir [QA_V22_QUALIFICATION.md](QA_V22_QUALIFICATION.md). Les résultats ci-dessous restent historiques et datés.
 
 **Statut : préparé localement, pas de qualification globale ni de publication.** Candidat HTML inchangé : `f5dd0054c66ec0faac4c44ca96d2cf3b9ba02e8ec74ad28463cf664497182f6e`. V21 demeure la référence publique stable. Firefox exclusivement ; aucun lancement Chromium/WebKit, GitHub Actions ni déploiement Worker.
 

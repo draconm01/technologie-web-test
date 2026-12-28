@@ -1,6 +1,6 @@
 # Qualification transversale des thèmes — TECHNOLOGIE
 
-> Mise à jour V22 : campagne Firefox consolidée, éligible à la revue technique locale, sans autorisation de diffusion. Voir [QA_V22_QUALIFICATION.md](QA_V22_QUALIFICATION.md). Les résultats ci-dessous restent historiques et datés.
+> Mise à jour V22 : campagne Firefox consolidée, éligible à la revue technique locale ; diffusion sur main autorisée par le propriétaire le 28/12/2026 à 21 h 18 CET. Voir [QA_V22_QUALIFICATION.md](QA_V22_QUALIFICATION.md). Les résultats ci-dessous restent historiques et datés.
 
 ## Contrat permanent
 

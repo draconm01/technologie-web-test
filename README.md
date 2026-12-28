@@ -1,6 +1,20 @@
+# TECHNOLOGIE — WEB45 / P1 V22 — 28 décembre 2026
+
+**Version affichée : TECHNOLOGIE v4.5, 45 cartes.** Référence produit V22 autorisée pour la branche main le 28/12/2026 à 21 h 18 CET. HTML qualifié SHA-256 `f5dd0054c66ec0faac4c44ca96d2cf3b9ba02e8ec74ad28463cf664497182f6e`. Aucun changement du Worker ni des 238 illustrations depuis V21.
+
+- Catalogue Qualité & développement : 818 contrôles historiques distincts, 31 archives complémentaires, soit 849 entrées, recherche, filtres et pagination. La preuve V21 embarquée reste explicitement datée V21 ; la qualification V22 est documentée séparément.
+- Titres TECHNOLOGIE · ENCYCLOPÉDIE et Collection des cartes harmonisés avec Nouvelle partie.
+- Campagne Firefox : 820/820 identifiants historiques, 818 oracles distincts, 25 lots consolidés (18 PASS bruts, 4 reprises et 3 arbitrages). Tests de garde, parallélisation Web à deux workers, déduplication et harnais corrigés. Pas de GitHub Actions de test.
+- Limites : aucune qualification physique Android, TX1-R2 ou du Worker de production ; aucune certification exhaustive pixel des contrastes non calculables. Les preuves privées restent séparées.
+
+[Jouer](https://draconm01.github.io/technologie-web-test/) · [Rapport V22](QA_V22_QUALIFICATION.md) · [Registre](QA_HISTORICAL_820.md) · [Catalogue](QA_CATALOG_01.md) · [Performance/déduplication](QA_PERF_01_02.md) · [Décisions](DECISIONS.md) · [Prochaines étapes](NEXT_STEPS.md).
+
+---
+
+## Archive documentaire — V21 et états antérieurs
+
 # TECHNOLOGIE — WEB45 / P1 V21 — 28 décembre 2026
 
-> Mise à jour V22 : campagne Firefox consolidée, éligible à la revue technique locale, sans autorisation de diffusion. Voir [QA_V22_QUALIFICATION.md](QA_V22_QUALIFICATION.md). Les résultats ci-dessous restent historiques et datés.
 
 **Version affichée : TECHNOLOGIE v4.5, 45 cartes.** Candidat qualifié P1 V21 : SHA-256 HTML `fb8539c0c4476d101e672e861447875ac269bc326ac5f476dcbc4f64346d87dd` (3,475,366 octets LF). Le commit portant ce fichier est la référence produit ; les rapports antérieurs restent datés.
 

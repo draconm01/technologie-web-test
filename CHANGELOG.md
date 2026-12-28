@@ -1,6 +1,13 @@
+# Journal — 28 décembre 2026, P1 V22
+
+- Catalogue des 818 contrôles et 31 archives (849 entrées), pagination et titres harmonisés.
+- Campagne Firefox consolidée ; optimisation et suppression des exécutions redondantes. Harnais de tests capitalisé, rapports privés conservés séparément ; aucune modification du moteur, du Worker ou des médias.
+- Diffusion sur main expressément autorisée le 28/12/2026 à 21 h 18 CET. Voir [qualification V22](QA_V22_QUALIFICATION.md).
+
+---
+
 # Journal — 28 décembre 2026, P1 V21
 
-> Mise à jour V22 : campagne Firefox consolidée, éligible à la revue technique locale, sans autorisation de diffusion. Voir [QA_V22_QUALIFICATION.md](QA_V22_QUALIFICATION.md). Les résultats ci-dessous restent historiques et datés.
 
 - Révision du guidage interactif : libellé et position de la bulle au-dessus de la cible, comportement en défilement, fermeture, adaptation de contrastes des six tutoriels.
 - Correction des palettes clair/sombre sur pages, modales, libellés, guide, catalogue et cartes Nyx ; conservation de l'identité des factions.

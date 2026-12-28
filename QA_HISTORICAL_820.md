@@ -1,5 +1,7 @@
 # Registre permanent des 820 tests historiques
 
+Dernière qualification : [V22 Firefox, 820/820 IDs, 818 oracles distincts, 28 décembre 2026](QA_V22_QUALIFICATION.md). Les preuves privées restent hors dépôt public.
+
 ## Exécution locale, sans GitHub Actions
 - 820 identifiants historiques, 818 oracles distincts : 154 fonctionnels Web + 2 smoke, et 662 moteur instrumenté. Les deux parcours UI historiques sont dédupliqués par équivalence complète d'oracle avec les tests Web, renforcés en conséquence.
 - Les sources historiques privées **ne sont pas intégrées dans ce dépôt public**. Le générateur vérifie les empreintes des fichiers originaux avant toute adaptation. Ne jamais déposer le dossier généré, l'ancien HTML, les archives ou rapports privés dans ce dépôt.
