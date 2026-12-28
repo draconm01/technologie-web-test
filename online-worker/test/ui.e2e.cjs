@@ -127,7 +127,7 @@ async function resolveReactions(hostPage, guestPage) {
   }));
   assert.ok(gameIcons.sideIcons >= 2 && gameIcons.loaded, 'icônes de faction dans la partie en ligne');
   await host.locator('.online-terrain .hand').scrollIntoViewIfNeeded();
-  await host.waitForTimeout(350);
+  await host.waitForFunction(()=>{const bases=[...document.querySelectorAll('.online-terrain .battlefield .base-station img.base-photo')];const hand=[...document.querySelectorAll('.online-terrain .hand .online-card img.photo-game')];return bases.length===2&&bases.every(i=>i.complete&&i.naturalWidth>0)&&hand.length>=7&&hand.every(i=>i.complete&&i.naturalWidth>0)},null,{timeout:10000});
   const terrainUi = await host.evaluate(() => {
     const cards = [...document.querySelectorAll('.online-terrain .hand .online-card')];
     const imgs = [...document.querySelectorAll('.online-terrain .hand .online-card img.photo-game')];
