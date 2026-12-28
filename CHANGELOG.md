@@ -1,5 +1,8 @@
 # Journal — 28 décembre 2026, P1 V22
 
+> Complément V22.1 : en phase de choix des attaquants, le bouton affiche « Valider sans unité(s) » si aucune unité n’est sélectionnée, puis « Valider le(s) attaquant(s) » dès qu’au moins une unité est sélectionnée. L’action et la confirmation de passage sans attaque ne changent pas. HTML SHA-256 `58d31b9b856c64c92a580c4e3f8dd03067195ea620568561e471aef91d776962`. Syntaxe et sept cas de libellé contrôlés ; recette manuelle attendue.
+
+
 > Complément V22.1 : les indications de phase principale et de choix des attaquants sont regroupées au bas de la colonne d’action immersive, immédiatement au-dessus de « Terminer mon tour ». Hors immersion, emplacement inchangé sous « Votre main ». HTML SHA-256 `8a5b88ee05408b86acf1d1230f00e3a058b14e4cfdb7810769b929c5e6e2f2bb`. Syntaxe et ordre des éléments sur quatre phases contrôlés ; recette manuelle attendue.
 
 
