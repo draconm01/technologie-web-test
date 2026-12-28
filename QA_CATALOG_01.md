@@ -18,3 +18,11 @@
 Le générateur `scripts/build-permanent-qa-catalog.cjs` vérifie le rapport d'exécution complet, le mapping des 820 identifiants, ses statuts, aliases et empreinte, puis ne copie que les données publiques et la preuve datée. Repositionner le résultat du catalogue sur une nouvelle version seulement après une véritable nouvelle preuve ; toute persistance d'un ancien résultat est explicitement datée. Le générateur est déterministe sur la même preuve.
 
 **Suite :** lancer la campagne consolidée Firefox sur le candidat exact après accord de diffusion ; intégrer la config des 7 nouveaux tests à cette campagne sans les compter deux fois. Les tâches QA-PERF-01 et QA-PERF-02 restent séparées, aucune optimisation des workers ni déduplication non autorisée n'a été effectuée. Ne pas publier V22 sur main avant qualification et autorisation.
+
+## Correctif local des titres de la collection, 28 décembre 2026
+
+Candidat V22 préparé, non publié. HTML SHA-256 `f5dd0054c66ec0faac4c44ca96d2cf3b9ba02e8ec74ad28463cf664497182f6e`. Le résultat 7/7 ci-dessus reste attaché à l’empreinte précédente ; la campagne totale de cette nouvelle empreinte n’a pas été lancée.
+
+- TECHNOLOGIE · ENCYCLOPÉDIE et Collection des cartes adoptent le même style d’en-tête que Nouvelle partie : typographie, couleurs, taille, alignement, espace réservé au bouton de fermeture, sans bandeau ni pictogramme. Seul cet en-tête change ; le contenu et la fiche détaillée restent inchangés.
+- `node scripts/check-codex-heading-firefox.cjs` : 6/6 PASS sur Firefox, portrait/paysage/bureau × clair/sombre. Comparaison des styles et positions relatifs, absence de chevauchement avec Fermer, maintien des six factions, recherche, filtrage et retour à l’accueil. Les captures portrait et bureau ont été inspectées. Aucun test sur téléphone réel.
+- Intégrer ces six contrôles à la future campagne Firefox suivant l’accord de qualification ; pas de publication de V22 en l’absence d’autorisation.
