@@ -1,5 +1,8 @@
 # TECHNOLOGIE — WEB45 / P1 V22 — 28 décembre 2026
 
+> Complément V22.1 : les indications de phase principale et de choix des attaquants sont regroupées au bas de la colonne d’action immersive, immédiatement au-dessus de « Terminer mon tour ». Hors immersion, emplacement inchangé sous « Votre main ». HTML SHA-256 `8a5b88ee05408b86acf1d1230f00e3a058b14e4cfdb7810769b929c5e6e2f2bb`. Syntaxe et ordre des éléments sur quatre phases contrôlés ; recette manuelle attendue.
+
+
 > Complément V22.1 : le guidage du choix des attaquants apparaît hors immersion entre « Votre main » et les cartes, dans le même style discret que la phase principale. L’affichage immersif reste inchangé. HTML SHA-256 `1f53bc1dfd02a448c1b54a5700b76cc7a161a866d4eac3571e983747e80c2c83` ; contrôle syntaxique et cinq cas de rendu réussis, recette manuelle attendue.
 
 
