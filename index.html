@@ -11943,6 +11943,8 @@ function ux2bBindEnergy(restoreFocus,helpOpen){const b=$('ux2bEnergyToggle');if(
 /* BATTLE_VIEW : structure commune, sans accès aux règles ni au transport.
    Les adaptateurs solo/en ligne fournissent uniquement les contenus et attributs déjà autorisés. */
 const BATTLE_VIEW=Object.freeze({
+ usefulViewport(){return ux1Useful()},
+ alignCardControls(){alignCardOverlayControls()},
  energyPips(balance,cap,bonus,max=18){const visibleCap=Math.max(0,Math.min(cap,max));return Array.from({length:visibleCap},(_,i)=>'<span class="energy-segment '+(i<Math.min(balance,cap)?'on':'')+'" aria-hidden="true"></span>').join('')+(bonus&&balance>cap?'<span class="energy-segment temp" aria-hidden="true"></span>':'')},
  baseMetrics({balance,cap,shield=0,bonus=false,who}){return '<span class="ux2b-metrics">'+(shield>0?'<span class="ux2b-shield" aria-label="Bouclier actif '+escape(who)+' : '+shield+'">🛡 +'+shield+'</span>':'')+'<span class="ux2b-energy" aria-label="Énergie '+escape(who)+' : '+balance+' disponibles, capacité permanente '+cap+'">⚡ '+balance+'/'+cap+'</span><span class="energy-segments base-energy-pips" aria-hidden="true">'+this.energyPips(balance,cap,bonus,Number.POSITIVE_INFINITY)+'</span></span>'},
  journalRows(rows,online=false){
@@ -15062,7 +15064,7 @@ WEB45.ready.then(ok=>{if(!ok||!WEB45.active())return;
   function onlineImmersiveActive() {
     return document.documentElement.classList.contains('online-immersive');
   }
-  function onlineLayoutModes(){const {w,h}=ux1Useful();return window.TECHNOLOGIE_UI.battleView.layoutModes({w,h,viewportHeight:innerHeight,active:!!(onlineImmersiveWanted&&open&&overlay&&!overlay.classList.contains('hidden')&&view?.game&&view.game.phase!=='finished')});}
+  function onlineLayoutModes(){const {w,h}=window.TECHNOLOGIE_UI.battleView.usefulViewport();return window.TECHNOLOGIE_UI.battleView.layoutModes({w,h,viewportHeight:innerHeight,active:!!(onlineImmersiveWanted&&open&&overlay&&!overlay.classList.contains('hidden')&&view?.game&&view.game.phase!=='finished')});}
   function onlineImmersiveAllowed(){return onlineLayoutModes().length>0;}
   function onlineImmersiveMode(){return onlineLayoutModes()[0]||'a';}
   function setOnlineFsModeClass(mode=onlineImmersiveMode()) {
@@ -15081,7 +15083,7 @@ WEB45.ready.then(ok=>{if(!ok||!WEB45.active())return;
     for(const mode of onlineLayoutModes()){
       setOnlineFsModeClass(mode);
       battleView.fitCards(cardSizes,'.creatures,.hand');
-      alignCardOverlayControls();
+      window.TECHNOLOGIE_UI.battleView.alignCardControls();
       const field=body.querySelector('.online-battlefield'),hand=body.querySelector('.hand'),phase=body.querySelector('.online-phase');
       if(battleView.geometryOK({root:body,field,hand,phase,row:phase?.querySelector('.online-phase-actions'),endButton:phase?.querySelector('[data-online-action="end-turn"]')})){alignOnlineJournal();return true;}
     }
@@ -15141,7 +15143,7 @@ WEB45.ready.then(ok=>{if(!ok||!WEB45.active())return;
     setOnlineFsModeClass();
     alignOnlineJournal();
   }
-  function alignOnlineJournal(){const meta=body?.querySelector('.online-fs-packed');if(!meta)return;meta.style.setProperty('--ux1-useful-height',ux1Useful().h+'px');window.TECHNOLOGIE_UI.battleView.alignJournal(meta,body.querySelector('.online-phase'),meta.querySelector('#onlineJournalPanel'));}
+  function alignOnlineJournal(){const meta=body?.querySelector('.online-fs-packed');if(!meta)return;meta.style.setProperty('--ux1-useful-height',window.TECHNOLOGIE_UI.battleView.usefulViewport().h+'px');window.TECHNOLOGIE_UI.battleView.alignJournal(meta,body.querySelector('.online-phase'),meta.querySelector('#onlineJournalPanel'));}
   function releaseOnlineNative() {
     onlineImmersiveEpoch++;
     if (onlineImmersiveOwnLock) {
@@ -15246,7 +15248,7 @@ WEB45.ready.then(ok=>{if(!ok||!WEB45.active())return;
     if (!view || !view.game || view.game.phase === 'finished') { flash('Le plein écran est disponible en partie uniquement.', false); return; }
     if (onlineImmersivePending || onlineImmersiveExiting) { flash('La sortie du plein écran est en cours. Réessayez.', false); return; }
     const mobile = onlineImmersiveDevice();
-    const {w,h}=ux1Useful();const dimsOK=window.TECHNOLOGIE_UI.battleView.layoutModes({w,h,viewportHeight:innerHeight,active:true}).length>0;
+    const {w,h}=window.TECHNOLOGIE_UI.battleView.usefulViewport();const dimsOK=window.TECHNOLOGIE_UI.battleView.layoutModes({w,h,viewportHeight:innerHeight,active:true}).length>0;
     if (!mobile && !dimsOK) { flash('Espace insuffisant : passez la fenêtre en paysage pour le plein écran.', false); return; }
     onlineImmersiveWanted = true;
     if (mobile) {
@@ -15686,7 +15688,7 @@ WEB45.ready.then(ok=>{if(!ok||!WEB45.active())return;
     const handScroll = prevHand ? prevHand.scrollLeft : 0;
     renderScreen();
     syncOnlineImmersive();
-    if(!onlineImmersiveActive())alignCardOverlayControls();
+    if(!onlineImmersiveActive())window.TECHNOLOGIE_UI.battleView.alignCardControls();
     if (priorDrawerOpen) { const nextDrawer = body.querySelector('.online-fs-info'); if(nextDrawer)nextDrawer.open=true; }
     else if(priorJournalOpen&&!body.querySelector('.online-fs-info[open]')){const nextJournal=body.querySelector('#onlineJournal');if(nextJournal){nextJournal.open=true;nextJournal.querySelector('#onlineJournalPanel').scrollTop=journalScroll;}}
     if (handScroll) {
