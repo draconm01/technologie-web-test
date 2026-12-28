@@ -1,5 +1,8 @@
 # Journal — 28 décembre 2026, P1 V22
 
+> Complément V22.1 : en thème clair, dans Infos et outils en immersion, le Journal reprend une surface plane sans ombre interne ni double bordure, avec titre harmonisé. Couleurs des joueurs, défilement, journal supérieur et thème sombre inchangés. HTML SHA-256 `eb74c0dde93cc80fcd15526ba55a4c385be11dc444303de484a0e8cd8e0d5971`. Contrôles statiques et syntaxe réussis ; recette manuelle attendue.
+
+
 > Complément V22.1 : en mode immersif avec colonne de boutons à droite, le bord droit du journal déplié rejoint exactement le bord gauche de cette colonne, sans la recouvrir. Taille calculée sur la géométrie réelle ; journal replié et mode non immersif inchangés. HTML SHA-256 `6f806f75f894f6668af861b47ee33dca1836e20b6a99e8135fa05d37bf355ed7`. Syntaxe et cinq cas géométriques contrôlés ; recette manuelle attendue.
 
 

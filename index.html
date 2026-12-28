@@ -9423,6 +9423,11 @@ html body:not(.ux1-immersive) #logSection > .glass:first-child > .journal-headin
 html body:not(.ux1-immersive) #logSection > .glass:first-child > .log{box-shadow:none!important;background:transparent!important;background-image:none!important;border:0!important;border-top:1px solid var(--line)!important;padding:0 4px 0 0;margin:0!important;scrollbar-width:thin;}
 html body:not(.ux1-immersive) #logSection > .glass:first-child > .log p{margin:0!important;padding:7px 0!important;line-height:1.4;background:none!important;box-shadow:none!important;text-shadow:none!important;}
 html body:not(.ux1-immersive) #logSection > .glass:first-child > .log p:last-child{border-bottom:0!important;}
+/* Journal dans Infos et outils : meme surface claire que les autres panneaux. */
+html[data-theme-effective="light"] body.ux1-immersive #ux1Drawer #logSection > .glass:first-child > .journal-heading{display:block;text-transform:uppercase;margin:0 0 7px;text-shadow:none!important;}
+html[data-theme-effective="light"] body.ux1-immersive #ux1Drawer #logSection > .glass:first-child > .log{box-shadow:none!important;background:transparent!important;background-image:none!important;border:0!important;border-top:1px solid var(--line)!important;padding:0 4px 0 0;margin:0!important;scrollbar-width:thin;}
+html[data-theme-effective="light"] body.ux1-immersive #ux1Drawer #logSection > .glass:first-child > .log p{margin:0!important;padding:7px 0!important;line-height:1.4;background:none!important;box-shadow:none!important;text-shadow:none!important;}
+html[data-theme-effective="light"] body.ux1-immersive #ux1Drawer #logSection > .glass:first-child > .log p:last-child{border-bottom:0!important;}
 /* P1 : panneaux des bases en immersion, couleurs issues de la faction. */
 /* P1 : declinaison classique, illustrations natives conservees. */
 html body:not(.ux1-immersive) #game #fieldSection.battlefield > .base-station{
