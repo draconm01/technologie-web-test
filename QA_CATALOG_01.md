@@ -1,0 +1,20 @@
+# QA-CATALOG-01 — candidat V22, 28 décembre 2026
+
+**Statut : préparé sur copie indépendante de V21, non publié.** HTML SHA-256 `15e1f79d2259b59eb05b299ff1f59afebbe53d17399bb894662e2fdf4e6c1e1c`. Référence publique V21 : `8741c5bbe94a64a9d85d38879beaceea8ffe2e20`.
+
+## Intégration
+
+- 818 contrôles historiques distincts (156 Web et 662 moteur instrumenté), 2 aliases d'identifiants (820 IDs). Les 129 entrées de l'ancien catalogue correspondant exactement au registre sont liées et leurs extraits historiques conservés. Les 31 autres archives complémentaires sont maintenues, soit 849 entrées consultables sans doublon du registre.
+- Recherche accent-insensible par identifiant, alias, nom de fichier ou objectif ; filtre par catégorie, sections dépliables et 40 entrées par page. Les 818 lignes sont accessibles sans serveur et sans réseau.
+- Résultats de l'exécution V21 datée du 28 décembre 2026 affichés comme instantané de preuve, jamais comme résultat du candidat V22. Empreinte de référence visible ; les scripts privés et détails de preuve bruts ne sont pas inclus. Les titres historiques sont conservés à l'identique.
+- Présentation harmonisée avec l'existant en clair/sombre et responsive. Seuls le rendu, les données embarquées et le CSS du catalogue ont changé dans index.html ; suppression de ces deux ajouts et restauration du bloc d'origine reproduisent exactement l'HTML V21. Assets, moteur, sauvegardes et serveur inchangés.
+
+## Qualification ciblée
+
+`node <playwright-cli> test --config qa-catalog.config.cjs` avec Firefox installé localement. `QA_EXPECTED_SHA256` lie les tests au candidat exact. Le banc héberge le jeu en loopback et refuse les appels externes.
+
+7/7 PASS, 0 échec/instable/ignoré (16,5 s) sur empreinte V22 ci-dessus : parcours exhaustif des 22 pages, 818 IDs exacts une seule fois, 31 archives, deux aliases, filtres et absence de résultats fictifs ; six cas portrait/paysage/bureau × clair/sombre, lisibilité, contrastes calculables, fermeture et absence de débordement. Revue visuelle ciblée clair/sombre sur bureau et portrait. Pas de recette physique Android, pas de campagne consolidée V22 effectuée. Les tests de V21 ne sont pas transférés comme qualification V22.
+
+Le générateur `scripts/build-permanent-qa-catalog.cjs` vérifie le rapport d'exécution complet, le mapping des 820 identifiants, ses statuts, aliases et empreinte, puis ne copie que les données publiques et la preuve datée. Repositionner le résultat du catalogue sur une nouvelle version seulement après une véritable nouvelle preuve ; toute persistance d'un ancien résultat est explicitement datée. Le générateur est déterministe sur la même preuve.
+
+**Suite :** lancer la campagne consolidée Firefox sur le candidat exact après accord de diffusion ; intégrer la config des 7 nouveaux tests à cette campagne sans les compter deux fois. Les tâches QA-PERF-01 et QA-PERF-02 restent séparées, aucune optimisation des workers ni déduplication non autorisée n'a été effectuée. Ne pas publier V22 sur main avant qualification et autorisation.

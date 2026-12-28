@@ -1,0 +1,1 @@
+module.exports={testDir:'./tests',testMatch:['qa-catalog.spec.cjs'],timeout:120000,expect:{timeout:12000},workers:1,retries:0,projects:[{name:'firefox',use:{browserName:'firefox'}}],reporter:[['list'],['json']]};
