@@ -124,7 +124,19 @@ async function runModule(browser, profile, mod) {
     await page.waitForTimeout(850);
     let guard = 0;
     while (guard++ < 25) {
-      const s = await inspect(page);
+      let s = await inspect(page);
+      if(!s.target && !s.modalClose && s.trainingStep !== mod.done){
+        const samples=[], started=Date.now();
+        for(let i=0;i<21;i++){
+          const detail=await page.evaluate(()=>({training:document.body.dataset.trainingStep,button:!!document.querySelector('[data-act=playselected]'),enemyTargets:document.querySelectorAll('[data-act=unit][data-team=a]').length, focus:!!document.querySelector('.tech37-technology-focus'),cue:!!document.getElementById('tech37-technology-cue')}));
+          samples.push({ms:Date.now()-started,...detail});
+          s=await inspect(page);
+          if(s.target||s.modalClose)break;
+          if(i<20)await page.waitForTimeout(100);
+        }
+        (res.focusDiagnostics??=[]).push({step:s.trainingStep,samples,recovered:!!(s.target||s.modalClose)});
+        if(!s.target&&!s.modalClose)await page.screenshot({path:path.join(OUT,'focus-absent-'+s.trainingStep+'.png')}).catch(()=>{});
+      }
       const tag = `${profile.name}_${mod.id}_${String(res.steps.length).padStart(2, '0')}_${s.trainingStep}`;
       // Captures pour inspection visuelle
       if (profile.shots || (s.overlapPanel > 0 || (s.target && !s.hitInside) || (s.modalClose && !s.modalClose.hitOk))) {
@@ -150,7 +162,7 @@ async function runModule(browser, profile, mod) {
       if (isDone) { res.completed = true; break; }
       const kind = s.target ? 'target' : (s.modalClose ? 'close' : 'target');
       const pt = await targetPoint(page, kind);
-      if (!pt) { res.blocked.push({ reason: 'NO_ACTION_TARGET', step: s.trainingStep }); break; }
+      if (!pt) { res.blocked.push({ reason: 'NO_ACTION_TARGET', step: s.trainingStep, observation:await page.evaluate(()=>({playselected:!!document.querySelector('[data-act=playselected]'),focus:!!document.querySelector('.tech37-technology-focus'),chosen:typeof chosen!=='undefined'?chosen:null, training:document.body.dataset.trainingStep})) }); break; }
       const before = signature(s);
       let clicked = false, realError = null;
       // Clic souris réel au centre visible

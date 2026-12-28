@@ -471,16 +471,24 @@ test('quality', async (page, t) => {
   await page.locator('.qa-catalog-overlay').waitFor({ state: 'visible', timeout: 6000 });
   const overlay = page.locator('.qa-catalog-overlay');
   t.ok((await overlay.locator('.qa-catalog-modal h2').innerText()).includes('Qualité & développement'), 'titre catalogue');
+  const inspectCatalog=()=>overlay.evaluate(o=>({count:o.querySelectorAll('.qa-test').length,label:o.querySelector('#qaTestCount')?.textContent,pages:[...o.querySelectorAll('[data-qa-page-info]')].map(e=>e.textContent),ids:[...o.querySelectorAll('.qa-test')].slice(0,3).map(e=>e.dataset.qaId)}));
+  console.log('CATALOG before',JSON.stringify(await inspectCatalog()));
+  await page.waitForFunction(()=>{const o=document.querySelector('.qa-catalog-overlay');return o?.querySelectorAll('.qa-test').length===40&&o.querySelector('#qaTestCount')?.textContent.includes('1–40 sur 849')},null,{timeout:5000}).catch(()=>{});
+  console.log('CATALOG after',JSON.stringify(await inspectCatalog()));
   const all = await overlay.locator('.qa-test').count();
-  t.ok(all > 100, 'tests catalogués présents (' + all + ')');
+  t.ok(all === 40 && (await overlay.locator('#qaTestCount').textContent()).includes('1–40 sur 849'), '40 entrées visibles sur 849 au total');
+  await overlay.locator('[data-qa-page="1"]').first().click();
+  t.ok((await overlay.locator('#qaTestCount').textContent()).includes('41–80 sur 849'), 'page suivante du catalogue');
+  await overlay.locator('[data-qa-page="-1"]').first().click();
+  t.ok((await overlay.locator('#qaTestCount').textContent()).includes('1–40 sur 849'), 'page précédente du catalogue');
   const firstFileSummary = overlay.locator('.qa-file summary').first();
-  await firstFileSummary.click(); await page.waitForTimeout(100);
+  if(await overlay.locator('.qa-file').first().evaluate(el=>el.open)){await firstFileSummary.click();t.ok(await overlay.locator('.qa-file').first().evaluate(el=>!el.open),'fichier replie');}await firstFileSummary.click(); await page.waitForTimeout(100);
   t.ok(await overlay.locator('.qa-file').first().evaluate(el => el.open === true), 'fichier de tests déplié');
   const firstTest = overlay.locator('.qa-test summary').first();
   if (await firstTest.isVisible().catch(() => false)) { await firstTest.click(); await page.waitForTimeout(80); }
   const input = overlay.locator('#qaTestSearch');
-  await input.fill('238 assets'); await page.waitForTimeout(180);
-  t.ok((await overlay.locator('.qa-test:not([hidden])').count()) === 1, 'recherche catalogue « 238 assets » => 1 test');
+  await input.fill('V6-WEB-116'); await page.waitForTimeout(180);
+  t.ok((await overlay.locator('.qa-test:not([hidden])').count()) === 1 && await overlay.locator('.qa-test[data-qa-id="V6-WEB-116"]').count()===1 && (await overlay.locator('.qa-test').innerText()).includes('238 assets'), 'recherche du contrôle 238 assets par identifiant canonique');
   await input.fill('zzzz-introuvable'); await page.waitForTimeout(180);
   t.ok((await overlay.locator('.qa-test:not([hidden])').count()) === 0, 'recherche catalogue sans résultat');
   await input.fill(''); await page.waitForTimeout(180);

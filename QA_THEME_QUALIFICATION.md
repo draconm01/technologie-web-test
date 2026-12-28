@@ -1,5 +1,7 @@
 # Qualification transversale des thèmes — TECHNOLOGIE
 
+> Mise à jour V22 : campagne Firefox consolidée, éligible à la revue technique locale, sans autorisation de diffusion. Voir [QA_V22_QUALIFICATION.md](QA_V22_QUALIFICATION.md). Les résultats ci-dessous restent historiques et datés.
+
 ## Contrat permanent
 
 Ce banc complète le registre historique de 820 identifiants ; il ne le remplace pas et ne modifie aucun résultat historique. Exécuter localement, sans GitHub Actions. Aucun changement de HTML, d'illustrations, de moteur ni de Worker de production.

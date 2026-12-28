@@ -1,5 +1,7 @@
 # Rapport de qualification — P1 V21, 28 décembre 2026
 
+> Mise à jour V22 : campagne Firefox consolidée, éligible à la revue technique locale, sans autorisation de diffusion. Voir [QA_V22_QUALIFICATION.md](QA_V22_QUALIFICATION.md). Les résultats ci-dessous restent historiques et datés.
+
 **Verdict : GO de qualification logicielle sur candidat exact**, pour la mise à jour Web autorisée, sans prétendre à une certification appareil physique ou à la qualification du serveur de production. SHA-256 `fb8539c0c4476d101e672e861447875ac269bc326ac5f476dcbc4f64346d87dd`.
 
 | Lot | Résultat et périmètre |

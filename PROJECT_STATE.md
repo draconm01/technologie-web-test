@@ -1,5 +1,7 @@
 # TECHNOLOGIE — WEB45 / P1 V21 — 28 décembre 2026
 
+> Mise à jour V22 : campagne Firefox consolidée, éligible à la revue technique locale, sans autorisation de diffusion. Voir [QA_V22_QUALIFICATION.md](QA_V22_QUALIFICATION.md). Les résultats ci-dessous restent historiques et datés.
+
 **Version affichée : TECHNOLOGIE v4.5, 45 cartes.** Candidat qualifié P1 V21 : SHA-256 HTML `fb8539c0c4476d101e672e861447875ac269bc326ac5f476dcbc4f64346d87dd` (3,475,366 octets LF). Le commit portant ce fichier est la référence produit ; les rapports antérieurs restent datés.
 
 - Tutoriels interactifs : bulle « Touchez ici » au-dessus de la zone mise en évidence, repositionnement au défilement et à la rotation, protection des cibles et fermeture des exercices. Tests de position et sortie ajoutés.

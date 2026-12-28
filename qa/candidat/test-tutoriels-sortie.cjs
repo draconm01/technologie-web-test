@@ -116,7 +116,7 @@ async function runModule(browser, profile, mod) {
   page.on('console', (m) => { if (m.type() === 'error' && !/favicon|Failed to load resource/.test(m.text())) errors.push(m.text()); });
   const res = { module: mod.id, profile: profile.name, steps: [], blocked: [], completed: false, errors };
   try {
-    await page.route('**/*',async r=>{if(!r.request().url().startsWith(BASE))return r.abort(); const u=new URL(r.request().url()),rel=u.pathname==='/'?'index.html':u.pathname.slice(1);const root=process.env.TUTORIAL_ASSETS_ROOT||path.dirname(process.env.TUTORIAL_HTML||path.join(__dirname,'index.html'));const f=rel==='index.html'?path.resolve(process.env.TUTORIAL_HTML||path.join(root,'index.html')):path.resolve(root,rel);if((rel!=='index.html'&&!f.startsWith(path.resolve(root)+path.sep))||!fs.existsSync(f)||!fs.statSync(f).isFile())return r.fulfill({status:404});return r.fulfill({path:f});});await page.goto(BASE,{waitUntil:'load'});if(profile.layout){await page.locator('.home-menu [data-act="settings"]').tap();await page.locator('[data-key="layout"][data-value="'+profile.layout+'"]').tap();await page.locator('[data-key="text"][data-value="'+profile.text+'"]').tap();await page.goto(BASE,{waitUntil:'load'});}
+    await page.route('**/*',async r=>{const u=new URL(r.request().url());if(u.origin!==new URL(BASE).origin)return r.abort();const rel=u.pathname==='/'?'index.html':u.pathname.slice(1);const root=process.env.TUTORIAL_ASSETS_ROOT||path.dirname(process.env.TUTORIAL_HTML||process.env.QA_HTML||path.resolve(__dirname,'../../index.html'));const f=rel==='index.html'?path.resolve(process.env.TUTORIAL_HTML||process.env.QA_HTML||path.join(root,'index.html')):path.resolve(root,rel);if((rel!=='index.html'&&!f.startsWith(path.resolve(root)+path.sep))||!fs.existsSync(f)||!fs.statSync(f).isFile())return r.fulfill({status:404});return r.fulfill({path:f});});await page.goto(BASE,{waitUntil:'load'});if(profile.layout){await page.locator('.home-menu [data-act="settings"]').tap();await page.locator('[data-key="layout"][data-value="'+profile.layout+'"]').tap();await page.locator('[data-key="text"][data-value="'+profile.text+'"]').tap();await page.goto(BASE,{waitUntil:'load'});}
     await page.locator('.home-modal .home-menu').waitFor({ state: 'visible', timeout: 20000 });
     await page.locator('.home-menu [data-act="new"]').tap();await page.locator('.secondary-page-modal [data-act="faction"]').first().tap();await page.locator('.secondary-page-modal [data-act="start"]').tap();await page.locator('#fieldSection').waitFor();await page.waitForTimeout(700);const initial=await page.evaluate(()=>JSON.stringify(game));const initialHint=await page.evaluate(()=>[...document.querySelectorAll('.hand-turn-guidance')].some(x=>getComputedStyle(x).display!=='none'&&x.getBoundingClientRect().height>0));if(!initialHint)throw new Error('ordinary phase hint not visible');await page.locator('[data-act="home"]').first().tap();await page.locator('[data-act="traininghub"]').click();
     await page.locator(`.training-hub-list [data-act="trainingmodule"][data-id="${mod.id}"]`).click();
@@ -133,7 +133,7 @@ async function runModule(browser, profile, mod) {
       }
 
       const flags = [];
-      const cueCheck=await page.evaluate(()=>{
+      const readCue=()=>page.evaluate(()=>{
         const target=document.querySelector('.tech37c-focus,.tech37c-focus-card,.tech37-defense-focus-card,.tech37-fullgame-focus-card,.tech37-ability-control-focus,.tech37-technology-focus,.tech37-right-focus');
         if(!target)return null;
         const live=[...document.querySelectorAll('[id^="tech37-"][id$="-cue"]')].find(x=>x.getBoundingClientRect().width>0);
@@ -156,6 +156,8 @@ async function runModule(browser, profile, mod) {
         const intersects=(v)=>v&&Math.min(v.right,box.right)>Math.max(v.left,box.left)&&Math.min(v.bottom,box.bottom)>Math.max(v.top,box.top);
         return {kind:pseudo?'pseudo':'element',text:live?.textContent||a.content,box,clipping,panelOverlap:!!intersects(panel),navOverlap:!!intersects(nav),offscreen:box.left<0||box.top<0||box.right>innerWidth||box.bottom>innerHeight,act:target.dataset.act,target:target.className};
       });
+      let cueCheck=await readCue();
+      if(s.target&&(!cueCheck||cueCheck.kind==='absent')){const started=Date.now(),samples=[{ms:0,cue:cueCheck,previous:s.cues}];for(let i=0;i<20;i++){await page.waitForTimeout(100);cueCheck=await readCue();samples.push({ms:Date.now()-started,cue:cueCheck});if(cueCheck&&cueCheck.kind!=='absent')break;}(res.cueDiagnostics??=[]).push({step:s.trainingStep,samples});if(!cueCheck)cueCheck={kind:'absent'};}
       if(cueCheck){
         if(cueCheck.kind==='absent')flags.push('NO_TOUCH_LABEL');
         if(cueCheck.clipping?.length)flags.push('TOUCH_LABEL_CLIPPED');

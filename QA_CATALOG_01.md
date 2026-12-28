@@ -1,5 +1,7 @@
 # QA-CATALOG-01 — candidat V22, 28 décembre 2026
 
+> Mise à jour V22 : campagne Firefox consolidée, éligible à la revue technique locale, sans autorisation de diffusion. Voir [QA_V22_QUALIFICATION.md](QA_V22_QUALIFICATION.md). Les résultats ci-dessous restent historiques et datés.
+
 **Statut : préparé sur copie indépendante de V21, non publié.** HTML SHA-256 `15e1f79d2259b59eb05b299ff1f59afebbe53d17399bb894662e2fdf4e6c1e1c`. Référence publique V21 : `8741c5bbe94a64a9d85d38879beaceea8ffe2e20`.
 
 ## Intégration
