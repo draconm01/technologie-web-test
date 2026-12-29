@@ -2,7 +2,7 @@
 
 - Mutualisation du terrain et de ses composants entre simple/multijoueur, immersion et hors immersion : une définition commune des composants et paramètres, adaptateurs de données/commandes distincts. Aucune modification du moteur, du stockage ou du protocole serveur.
 - V23 qualifiée Firefox (26 lots, 820/820 IDs), publication sur main autorisée à 09 h 53 CET et vérifiée, commit `7a43865`.
-- Consolidation documentaire et catalogue autorisée à 10 h 00 CET. Conserver les preuves datées, les archives et les deux aliases ; le catalogue indique le SHA de l'exécution réellement prouvée. Aucun changement de gameplay, serveur, workflows, assets ou notice légale. Nouvelle empreinte de métadonnées testée séparément ; diffusion soumise à autorisation.
+- Consolidation documentaire et catalogue autorisée à 10 h 00 CET. Conserver les preuves datées, les archives et les deux aliases ; le catalogue indique le SHA de l'exécution réellement prouvée. Aucun changement de gameplay, serveur, workflows, assets ou notice légale. Nouvelle empreinte de métadonnées testée séparément ; diffusion sur main autorisée le 29/12/2026 à 10 h 28 CET.
 - Firefox uniquement, aucune GitHub Actions de test, aucune fusion/main sans accord explicite. Voir [V23](QA_V23_SHARED_INTERFACE.md) et [complément catalogue](QA_V23_CATALOGUE_CONSOLIDATION.md).
 
 ---

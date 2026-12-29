@@ -1,6 +1,6 @@
 ## Complément documentaire V23 — 29 décembre 2026
 
-La référence de qualification du produit reste le rapport V23 (`eb4ebb069a420adb297932fdb9715cc70dd2e0913c25c74b782c079974c0a0aa`, 26 lots, 820/820 IDs). Le complément actualise uniquement les métadonnées du catalogue (V23, date, SHA de preuve) et les documents : 818 lignes + 31 archives, deux aliases maintenus, 7/7 tests catalogue Firefox sur le candidat `7b58df64073cde2bdf549e2f43362f5296e1d0400608364e38d5f8cccdc0c552`. Voir [rapport du complément](QA_V23_CATALOGUE_CONSOLIDATION.md). Diffusion de ce candidat distinct en attente d'autorisation ; pas de changement gameplay.
+La référence de qualification du produit reste le rapport V23 (`eb4ebb069a420adb297932fdb9715cc70dd2e0913c25c74b782c079974c0a0aa`, 26 lots, 820/820 IDs). Le complément actualise uniquement les métadonnées du catalogue (V23, date, SHA de preuve) et les documents : 818 lignes + 31 archives, deux aliases maintenus, 7/7 tests catalogue Firefox sur le candidat `7b58df64073cde2bdf549e2f43362f5296e1d0400608364e38d5f8cccdc0c552`. Voir [rapport du complément](QA_V23_CATALOGUE_CONSOLIDATION.md). Diffusion de ce candidat distinct sur main autorisée le 29/12/2026 à 10 h 28 CET ; pas de changement gameplay.
 
 ---
 

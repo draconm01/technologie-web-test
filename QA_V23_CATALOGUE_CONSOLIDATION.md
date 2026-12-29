@@ -14,4 +14,4 @@ Firefox uniquement, 7/7 tests du catalogue réussis, zéro échec, instable ou i
 
 Différence exclusivement documentaire : règles, rendu hors catalogue, commandes, stockage, Worker, assets, workflows et 818 objets de tests inchangés. La différence de métadonnées et le test ciblé ne justifient pas de rejouer à l'identique les 820 contrôles de gameplay ; la qualification complète reste expressément attachée à son empreinte originale. La recette physique Android, la qualification du serveur en production et la durabilité TX1 restent séparées. La notice juridique (contact à compléter) n'est pas modifiée.
 
-Statut : consolidation préparée, testée localement ; diffusion soumise à autorisation distincte pour cette nouvelle empreinte.
+Statut : consolidation testée localement ; autorisation distincte de diffusion sur main donnée le 29/12/2026 à 10 h 28 CET pour cette nouvelle empreinte.

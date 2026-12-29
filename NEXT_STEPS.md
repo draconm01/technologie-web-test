@@ -1,6 +1,6 @@
 # Prochaines étapes — V23, 29 décembre 2026
 
-V23 publiée et vérifiée (`7a43865`, 240/240 ressources), preuve intégrale [V23](QA_V23_SHARED_INTERFACE.md). Les tâches V22 QA-PERF-01/02 et QA-CATALOG-01 ont été intégrées et diffusées ; ne pas les rouvrir ni répéter les tests sans motif. Le [complément documentaire et catalogue V23](QA_V23_CATALOGUE_CONSOLIDATION.md) est préparé et 7/7 tests ciblés réussis ; autorisation de diffusion à obtenir pour cette empreinte distincte.
+V23 publiée et vérifiée (`7a43865`, 240/240 ressources), preuve intégrale [V23](QA_V23_SHARED_INTERFACE.md). Les tâches V22 QA-PERF-01/02 et QA-CATALOG-01 ont été intégrées et diffusées ; ne pas les rouvrir ni répéter les tests sans motif. Le [complément documentaire et catalogue V23](QA_V23_CATALOGUE_CONSOLIDATION.md) est préparé et 7/7 tests ciblés réussis ; diffusion sur main autorisée le 29/12/2026 à 10 h 28 CET pour cette empreinte distincte.
 
 | Étape | Statut | Critère |
 |---|---|---|
