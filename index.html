@@ -9517,11 +9517,10 @@ html[data-theme-effective="light"] body #modal .tg-faction .tg-faction-title sma
  color:color-mix(in srgb,var(--tg-color) 25%,#284d61)!important;
 }
 html[data-theme-effective="light"] body:not(.ux1-immersive) #game #fieldSection.battlefield > .base-station .base-info .base-label,
-html[data-theme-effective="light"] body.ux1-immersive #game #fieldSection.battlefield > .base-station .base-info .base-label {
+html[data-theme-effective="light"] body.ux1-immersive #game #fieldSection.battlefield > .base-station .base-info .base-label,
+html:not(.online-immersive)[data-theme-effective="light"] body #onlineOverlay .online-battlefield.battlefield > .base-station .base-info .base-label,
+html.online-immersive[data-theme-effective="light"] body #onlineOverlay .online-battlefield.battlefield > .base-station .base-info .base-label {
  color:color-mix(in srgb,var(--base-faction-accent) 25%,#122c40)!important;
-}
-html[data-theme-effective="light"] body #onlineOverlay .base-station .base-info .base-label {
- color:color-mix(in srgb,var(--base-accent) 25%,#122c40)!important;
 }
 body:has(#modal:not(.hidden)) #turnNotice,
 body:has(.qa-catalog-overlay) #turnNotice,
