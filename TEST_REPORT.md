@@ -1,3 +1,9 @@
+# Rapport de qualification — P1 V23, 29 décembre 2026
+
+V23 complète qualifiée sur Firefox, 26 lots (23 PASS bruts, 3 arbitrages), 820/820 IDs / 818 oracles, 36 profils comparatifs, 561 contrôles interface, 668 contrôles pages, 1 333 états de thèmes sans échec de contraste mesuré ni erreur JS. HTML `eb4ebb069a420adb297932fdb9715cc70dd2e0913c25c74b782c079974c0a0aa`. Publication autorisée et vérifiée le 29 décembre (`7a43865`, 240/240 ressources). Voir [rapport V23](QA_V23_SHARED_INTERFACE.md). Complément documentaire/catalogue : 7/7 contrôles Firefox sur empreinte distincte, [preuve et limites](QA_V23_CATALOGUE_CONSOLIDATION.md). Les campagnes V22 et antérieures ci-dessous restent historiques.
+
+---
+
 # Rapport de qualification — P1 V22, 28 décembre 2026
 
 Qualification locale consolidée Firefox sur le HTML exact `f5dd0054c66ec0faac4c44ca96d2cf3b9ba02e8ec74ad28463cf664497182f6e`. Le contrôle final retourne `ELIGIBLE_FOR_TECHNICAL_REVIEW_NOT_PUBLICATION_APPROVAL` ; autorisation distincte de publication sur main accordée le 28/12/2026 à 21 h 18 CET. Voir [rapport complet V22](QA_V22_QUALIFICATION.md). 820/820 IDs PASS, 818 oracles distincts, 25 lots consolidés. Limites et reprises documentées ; pas de certification Android physique ni Worker production.

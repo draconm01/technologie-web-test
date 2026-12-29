@@ -1,3 +1,9 @@
+# État de diffusion et complément documentaire V23
+
+V23 publiée sur main le 29/12/2026, commit `7a4386562e34bae683d78d3209727024ee934c8a`. Pages natif réussi, 240/240 ressources publiques conformes. Le [complément documentaire et catalogue](QA_V23_CATALOGUE_CONSOLIDATION.md) conserve le rapport complet ci-dessous à son empreinte réelle et actualise uniquement trois métadonnées du catalogue, avec 7/7 contrôles Firefox sur une nouvelle empreinte. Les résultats intégraux ci-dessous ne sont pas présentés comme rejoués sur la consolidation.
+
+---
+
 > **Mise à jour du 29/12/2026 à 09 h 53 CET :** l’utilisateur a autorisé la publication sur main de cette V23 qualifiée pour recette manuelle. Les mentions d’absence d’autorisation ci-dessous décrivent l’état au moment de la campagne, avant cette décision. Les résultats techniques restent inchangés.
 
 # TECHNOLOGIE — V23 en préparation : interface commune simple/multijoueur

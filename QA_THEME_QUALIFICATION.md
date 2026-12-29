@@ -1,3 +1,9 @@
+# Bilan des thèmes — V23, 29 décembre 2026
+
+Voir [V23](QA_V23_SHARED_INTERFACE.md) : 1 333 états, 54 670 contrastes mesurés, zéro échec de contraste ni erreur JS, gradients sans minimum sous le seuil. 39 964 mesures indéterminées, non assimilées à un PASS automatique. Revue visuelle ciblée de 80 captures matrice, 24 factions, 12 même partie et 26 comparatif. 23 écarts aléatoires de cartes en ligne résolus par même partie et banc déterministe local (336 états, zéro écart), sans modifier le Worker réel. 3 lots thématiques adjudicés par le contrôle final strict ; preuves de V22 et antérieures conservées ci-dessous. Le [complément catalogue](QA_V23_CATALOGUE_CONSOLIDATION.md) ajoute uniquement des métadonnées et 7 contrôles dédiés réussis, dont six profils clair/sombre ; moteur et styles inchangés.
+
+---
+
 # Qualification transversale des thèmes — TECHNOLOGIE
 
 > Mise à jour V22 : campagne Firefox consolidée, éligible à la revue technique locale ; diffusion sur main autorisée par le propriétaire le 28/12/2026 à 21 h 18 CET. Voir [QA_V22_QUALIFICATION.md](QA_V22_QUALIFICATION.md). Les résultats ci-dessous restent historiques et datés.

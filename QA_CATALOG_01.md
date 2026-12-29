@@ -1,3 +1,9 @@
+# QA-CATALOG-01 — consolidation V23, 29 décembre 2026
+
+Le catalogue V22 a été intégré et publié, puis conservé dans V23. Le complément documentaire V23 actualise strictement la référence de preuve (date 2026-12-29, V23 et SHA qualifié), 818 lignes distinctes et 31 archives conservées byte/objet pour objet, 2 aliases, 849 entrées et 22 pages. 7/7 tests ciblés Firefox réussis sur l'empreinte distincte. [Rapport complet](QA_V23_CATALOGUE_CONSOLIDATION.md). Les mentions ci-dessous de candidat V22 non publié décrivent une préparation historique, pas l'état courant.
+
+---
+
 # QA-CATALOG-01 — candidat V22, 28 décembre 2026
 
 > Mise à jour V22 : campagne Firefox consolidée, éligible à la revue technique locale ; diffusion sur main autorisée par le propriétaire le 28/12/2026 à 21 h 18 CET. Voir [QA_V22_QUALIFICATION.md](QA_V22_QUALIFICATION.md). Les résultats ci-dessous restent historiques et datés.

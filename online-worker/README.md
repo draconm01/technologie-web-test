@@ -1,3 +1,9 @@
+# État du multijoueur — V23, 29 décembre 2026
+
+Le terrain et ses composants visuels ont été mutualisés avec le solo, immersion et hors immersion ; la source Worker, le protocole et le stockage restent inchangés. Qualification V23 locale : UI, flux, 8 parties, WebSocket, lobby et phases C/D ; 36 profils comparatifs avec deux rôles fictifs. L'autorité serveur et les indices historiques de commandes sont conservés. Aucun déploiement Worker ni qualification de production ; Firefox uniquement. Voir [qualification V23](../QA_V23_SHARED_INTERFACE.md). Les états précédents ci-dessous restent historiques.
+
+---
+
 # TECHNOLOGIE — multijoueur en ligne (phases B, C et D)
 
 > **État P1 V13 (27 décembre 2026).** Le moteur encapsulé dans le dépôt a été régénéré à partir du HTML produit `0a169fd2791f9a32f3e58fad66e9fbb2610bb833` (SHA-256 `b38895a2cb127b141cf1658161b09be0d721b22f5cb123714e7d22655a9a016e`). Les libellés/journal du front sont compatibles avec les messages précédents. Aucun déploiement du Worker ni modification de son protocole/configuration n’a été effectué pour P1 V13. Les huit parties simulées et le flux moteur de base sont vérifiés en local ; la qualification des parcours en ligne réels reste séparée.

@@ -1,3 +1,9 @@
+# Recettes complémentaires — Firefox exclusivement V23 (29 décembre 2026)
+
+Plan consolidé : `node scripts/final-qualification-plan.cjs --list` depuis la racine (26 lots, inventaire uniquement). Ajout du comparatif `online-worker/test/shared-battle-view.e2e.cjs` : 36 profils avec cartes/texte/thèmes et deux hauteurs utiles ; deux rôles multijoueurs fictifs sur Worker local. Conserver les sources privées et rapports hors dépôt. Voir [qualification V23](../../QA_V23_SHARED_INTERFACE.md), [rapport général](../../TEST_REPORT.md) et [consolidation catalogue](../../QA_V23_CATALOGUE_CONSOLIDATION.md). Les commandes Firefox existantes ci-dessous restent applicables, résultats V21 datés ; commandes Chromium archivées non applicables.
+
+---
+
 # Recettes complémentaires — Firefox exclusivement (V21)
 
 Les commandes ci-dessous sont les recettes actuelles. Les anciennes commandes Chrome sont une archive, à ne pas relancer. Node 22+, Playwright avec Firefox installé localement (`npx playwright install firefox`), `PLAYWRIGHT_CORE_PATH` si module non résolu, `QA_BASE_URL` pointant vers le candidat exact servi sur loopback. Worker réel local isolé sur 127.0.0.1:8787 pour les parcours en ligne uniquement ; jamais l'environnement de production. Rapports en dehors du dépôt, HTML exact via QA_HTML/QA_EXPECTED_SHA256 pour la matrice immersion.

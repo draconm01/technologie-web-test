@@ -1,3 +1,9 @@
+# Registre permanent — dernière preuve V23 (29 décembre 2026)
+
+[Qualification V23](QA_V23_SHARED_INTERFACE.md) : 820/820 identifiants PASS, 818 oracles, 154 Web, 2 smoke, 662 moteur instrumenté. Deux aliases et 31 archives complémentaires dans le catalogue. Empreinte de la preuve V23 `eb4ebb069a420adb297932fdb9715cc70dd2e0913c25c74b782c079974c0a0aa`. Le [complément catalogue](QA_V23_CATALOGUE_CONSOLIDATION.md) affiche cette véritable référence, sans modifier ni relancer le registre. Aucun rapport brut ni source historique privée publié. La référence V22 ci-dessous est historique.
+
+---
+
 # Registre permanent des 820 tests historiques
 
 Dernière qualification : [V22 Firefox, 820/820 IDs, 818 oracles distincts, 28 décembre 2026](QA_V22_QUALIFICATION.md). Les preuves privées restent hors dépôt public.

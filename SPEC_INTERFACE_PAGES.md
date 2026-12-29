@@ -1,3 +1,12 @@
+# Contrat d’interface — complément V23, 29 décembre 2026
+
+- Même définition des composants de bataille (`BATTLE_VIEW`) et des paramètres visuels pour partie simple et multijoueur : rangées, faces de carte/base, métriques énergie/PV/jauges, Journal et tri. Les adaptateurs propres à chaque mode conservent les commandes et données autorisées.
+- Immersion/hors immersion : dimensions proportionnelles au design natif, informations visibles conservées, trois tailles de texte et trois tailles de cartes, clair/sombre. Les zones utiles 320/390 px et les deux rôles multijoueurs ont été comparés sur Firefox (36 profils). Pas de revendication d'identité intégrale pixel à pixel ni de validation Android physique.
+- Indications de phase sous Votre main hors immersion, au-dessus du bouton de fin de tour en immersion ; validation des attaquants selon la sélection, Journal repliable et accès Infos et outils, tri avec indices serveur préservés.
+- Catalogue : 818 oracles, 2 aliases, 31 archives, 849 entrées ; résultat daté et empreinte de la preuve réelle, distincte de l'HTML qui présente ce résultat. Voir [V23](QA_V23_SHARED_INTERFACE.md) et [complément catalogue](QA_V23_CATALOGUE_CONSOLIDATION.md). Ce contrat prime sur les états V21 et V13 ci-dessous.
+
+---
+
 # Contrat d’interface — complément V21 (28 décembre 2026)
 
 - Le texte « Touchez ici » est au-dessus de la limite supérieure de la cible surlignée, avec repositionnement lors des défilements et changements de dimensions. Les éléments du tutoriel restent lisibles en thème sombre et clair ; le panneau ne doit pas recouvrir une cible nécessaire.

@@ -1,3 +1,18 @@
+# Prochaines étapes — V23, 29 décembre 2026
+
+V23 publiée et vérifiée (`7a43865`, 240/240 ressources), preuve intégrale [V23](QA_V23_SHARED_INTERFACE.md). Les tâches V22 QA-PERF-01/02 et QA-CATALOG-01 ont été intégrées et diffusées ; ne pas les rouvrir ni répéter les tests sans motif. Le [complément documentaire et catalogue V23](QA_V23_CATALOGUE_CONSOLIDATION.md) est préparé et 7/7 tests ciblés réussis ; autorisation de diffusion à obtenir pour cette empreinte distincte.
+
+| Étape | Statut | Critère |
+|---|---|---|
+| Recette manuelle téléphone Android | À faire par le propriétaire | Partie simple et multijoueur, immersion/hors immersion, texte/cartes, Journal, phase d'attaque, clair/sombre |
+| Cohérence confidentialité/mentions légales | À instruire séparément | Contact et hébergement effectifs à vérifier ; pas de modification non autorisée |
+| Qualification production en ligne | Distincte de V23 | Aucun résultat de serveur local assimilé à la production |
+| TX1-R2 durabilité | Expérimental | Ne pas revendiquer garantie de durabilité ni migration silencieuse |
+
+Toute future évolution suit le plan Firefox seul et un candidat isolé, sans GitHub Actions de test. L'état V22 ci-dessous est archivé.
+
+---
+
 # Prochaines étapes — 28 décembre 2026 (V22 autorisée pour main)
 
 La référence produit V22 qualifiée est décrite dans [PROJECT_STATE.md](PROJECT_STATE.md) ; la V21 est conservée dans l’historique Git. Toute prochaine modification du HTML doit faire l'objet d'un candidat séparé, avec nouvelle qualification et accord de diffusion. Firefox uniquement ; aucune GitHub Actions de test.

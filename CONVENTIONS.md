@@ -1,3 +1,9 @@
+# Conventions — actualisation V23, 29 décembre 2026
+
+Firefox exclusivement pour les tests navigateur ; conserver les résultats historiques datés, ne pas répéter Chromium/WebKit. Plan unique des 26 lots `node scripts/final-qualification-plan.cjs --list` (inventaire seul). Une preuve appartient exactement au candidat exécuté ; pour un complément exclusivement documentaire, démontrer les octets hors périmètre inchangés, vérifier les tests concernés et expliciter l'empreinte de preuve différente. Le catalogue ne doit jamais afficher comme exécuté un candidat sans preuve. Aucun push main, déploiement Worker ou activation GitHub Actions de test sans autorisation. Les conventions historiques restent ci-dessous.
+
+---
+
 # Conventions de travail — actualisation 22 décembre 2026
 
 Garanties locales standard retenues le 19 décembre ; migration automatique des anciennes sauvegardes annulée, import manuel conservé. Ne pas promettre la détection d'un recul complet du poste. D02-A2 est distincte de la version locale. Aucune nouvelle publication, modification de règles, fusion produit, test GitHub Actions ou manipulation de sauvegardes réelles sans mandat adapté.
