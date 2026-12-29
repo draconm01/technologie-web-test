@@ -23,3 +23,24 @@ Contrôles structurels et syntaxiques exécutés ; recette navigateur et qualifi
 ### Reprise du 29/12/2026
 
 Première qualification du candidat 76a6c03 : 820/820 identifiants historiques, 818 oracles distincts, 22 lots PASS bruts, contraste en ligne corrigé et 19 écarts de comparaison de mains aléatoires résolus par un banc déterministe séparé (336 états, zéro écart, zéro erreur). Le comparatif 18 profils de cartes a réussi, mais la revue des captures a révélé l'énergie non visible sur les bases en immersion multijoueur : le sélecteur d'affichage compact ne couvrait que le solo. Le correctif regroupe les deux sélecteurs dans la même règle, sans toucher aux commandes ni au Worker. Le nouveau lot partagé contrôle 36 profils (3 tailles de cartes, 3 de texte, 2 thèmes, 2 hauteurs utiles 390/320 px), structure, visibilité et contenu des cartes, énergie, PV et jauges, sans confondre le calque d'animation solo avec les zones du terrain. Les résultats précédents restent relatifs à leur empreinte respective. Qualification du nouveau candidat en cours, aucune publication autorisée.
+
+## Qualification finale du 29/12/2026 — Firefox uniquement
+
+**Résultat : éligible à la revue technique ; publication non autorisée.** Candidat produit `da6ccb319c4fc241ed71c5c70ef190867508085e`, HTML SHA-256 `eb4ebb069a420adb297932fdb9715cc70dd2e0913c25c74b782c079974c0a0aa`. Campagne achevée à 07 h 10 CET, diagnostic complémentaire à 07 h 22. Le contrôle final non modifié a accepté les 26 lots, 820 identifiants / 818 oracles distincts. Preuve locale `final-evidence-v23.json`, SHA-256 `d0c7e264f97c7061f3ae90b2ac1610bfe565930d4f5916df173f0681fcc20824`. Les rapports bruts, empreintes et justificatifs sont conservés dans le dossier de qualification local ; ils ne sont pas inclus dans le dépôt public.
+
+| Contrôle | Résultat exact |
+| --- | --- |
+| Registre historique | 820/820 PASS (818 exécutions distinctes : 154 Web, 2 smoke, 662 moteur instrumenté) |
+| Comparaison terrain solo/hôte/invité | 36/36 profils PASS, 2 hauteurs utiles 320/390 px × 3 tailles carte × 3 tailles texte × 2 thèmes ; énergie/PV/jauges et contenu visible conservés |
+| Tutoriels | 30/30 audits, 25/25 contrôles module 2, 42/42 placement, 6/6 sortie |
+| Interface, pages et immersion | 561 contrôles interface, 668 contrôles sur 26 parcours, 18/18 profils immersion |
+| Interaction, visuel, catalogue, titres | 3/3, 12/12, 7/7, 6/6 |
+| Médias et politique QA | 238/238 médias, 30/30 contrôles de politique |
+| Multijoueur local | Lots UI, flux, 8 parties moteur, WebSocket, lobby et phases C/D réussis ; serveur de production non testé/déployé |
+| Thèmes | 1 333 états, 54 670 contrastes mesurés, zéro échec de contraste ou erreur JS, 23 444 gradients sans minimum sous le seuil ; 39 964 mesures indéterminées, non assimilées à un PASS automatique |
+| Adjudication thématique | 23 écarts bruts de comparaison d'identités de mains aléatoires en ligne ; contrôle même partie 188 états/6 groupes, banc local à graine fixe 336 états/12 profils, 3 204 contrastes, zéro écart, zéro erreur ou échec ; aucun changement du Worker réel |
+| Revue visuelle ciblée | 80 captures matrice, 24 factions, 12 même partie, 26 comparatif ; six factions vérifiées, 1 397 mesures / 1 912 gradients, zéro échec ; couverture non exhaustive |
+
+Bilan : **23 lots PASS bruts, 3 lots résolus par adjudication documentée** (matrice, même partie, factions), aucun échec non résolu au contrôle final. Les codes bruts 1/2, l'identité des rapports et les preuves de réconciliation sont conservés, non réétiquetés comme codes 0. Le banc déterministe est une copie strictement locale (seule la graine de test change) et ne doit jamais être déployé. L'affichage proportionnel et les composants communs sont qualifiés dans les configurations testées, pas une identité pixel à pixel de toutes les interfaces : les commandes et états spécifiques restent adaptés au mode de jeu. Aucun test sur un téléphone Android physique n'a été exécuté pour ce candidat. Les contrôles ne constituent ni certification WCAG exhaustive ni qualification de production ou de durabilité TX1.
+
+V22.1 publique, base `88ad77b`, préservée. Aucun push, fusion main, GitHub Actions, ChatGPT Work, déploiement Worker ni modification des règles ou du stockage. La notice de confidentialité préexistante conserve un contact à compléter et une mention d'hébergement futur : point documentaire séparé, hors périmètre de la mutualisation, à traiter par décision distincte. La publication V23 reste soumise à l'autorisation de l'utilisateur.
