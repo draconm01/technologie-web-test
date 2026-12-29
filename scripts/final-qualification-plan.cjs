@@ -28,6 +28,7 @@ const plan=[
  {id:'worker-ws',kind:'node',file:'online-worker/test/ws.test.cjs',localWorker:true,workers:1},
  {id:'worker-lobby',kind:'node',file:'online-worker/test/lobby.test.cjs',localWorker:true,workers:1},
  {id:'worker-ui',kind:'node-firefox',file:'online-worker/test/ui.e2e.cjs',localWorker:true,workers:1},
+ {id:'shared-battle-comparison',kind:'node-firefox',file:'online-worker/test/shared-battle-view.e2e.cjs',localWorker:true,workers:1,expected:36},
  {id:'worker-phase-cd',kind:'node-firefox',file:'online-worker/test/phase_cd.e2e.cjs',localWorker:true,workers:1},
  {id:'theme-matrix',kind:'node-firefox',file:'scripts/run-theme-qualification.cjs',localWorker:true,workers:1,scope:'all',expected:12},
  {id:'same-match-theme',kind:'node-firefox',file:'scripts/matched-online-theme.cjs',localWorker:true,workers:1,expected:6}

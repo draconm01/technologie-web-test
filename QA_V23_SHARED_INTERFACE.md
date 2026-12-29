@@ -20,3 +20,6 @@ Base publique préservée : 88ad77b, V22.1 ; aucune fusion ni publication. Le co
 
 ## État
 Contrôles structurels et syntaxiques exécutés ; recette navigateur et qualification globale à réaliser. Le changement est conservé sur une branche locale isolée, pas sur le site public.
+### Reprise du 29/12/2026
+
+Première qualification du candidat 76a6c03 : 820/820 identifiants historiques, 818 oracles distincts, 22 lots PASS bruts, contraste en ligne corrigé et 19 écarts de comparaison de mains aléatoires résolus par un banc déterministe séparé (336 états, zéro écart, zéro erreur). Le comparatif 18 profils de cartes a réussi, mais la revue des captures a révélé l'énergie non visible sur les bases en immersion multijoueur : le sélecteur d'affichage compact ne couvrait que le solo. Le correctif regroupe les deux sélecteurs dans la même règle, sans toucher aux commandes ni au Worker. Le nouveau lot partagé contrôle 36 profils (3 tailles de cartes, 3 de texte, 2 thèmes, 2 hauteurs utiles 390/320 px), structure, visibilité et contenu des cartes, énergie, PV et jauges, sans confondre le calque d'animation solo avec les zones du terrain. Les résultats précédents restent relatifs à leur empreinte respective. Qualification du nouveau candidat en cours, aucune publication autorisée.
