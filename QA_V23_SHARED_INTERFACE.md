@@ -1,3 +1,5 @@
+> **Mise à jour du 29/12/2026 à 09 h 53 CET :** l’utilisateur a autorisé la publication sur main de cette V23 qualifiée pour recette manuelle. Les mentions d’absence d’autorisation ci-dessous décrivent l’état au moment de la campagne, avant cette décision. Les résultats techniques restent inchangés.
+
 # TECHNOLOGIE — V23 en préparation : interface commune simple/multijoueur
 
 ## Décision de conception (28/12/2026)

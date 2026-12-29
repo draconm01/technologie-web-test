@@ -1,3 +1,11 @@
+# Journal — 29 décembre 2026, P1 V23
+
+- Mutualisation des composants d’interface de bataille simple/multijoueur, immersion et hors immersion : affichage proportionnel, Journal, tri, bases et énergie, phases et boutons. Les commandes historiques du serveur, règles, stockage et assets restent inchangés.
+- Qualification Firefox du candidat exact : 26 lots consolidés, 820/820 historiques, 36 profils comparatifs, revue clair/sombre et rapprochement des comparaisons de cartes aléatoires. Voir [qualification V23](QA_V23_SHARED_INTERFACE.md).
+- Publication sur main autorisée le 29/12/2026 à 09 h 53 CET, recette manuelle physique attendue. Aucun déploiement Worker ni activation de workflows de test.
+
+---
+
 # Journal — 28 décembre 2026, P1 V22
 
 > Complément V22.1 : le libellé de tri devient « Trier les cartes de la main : ». Seul le texte est modifié ; critères et comportement de tri inchangés. HTML SHA-256 `916d3c7f79117e419cee9000244fcc3e6c6ff78a5c42bd0c0ca24e3ec0895e9d`. Syntaxe vérifiée ; recette manuelle attendue.

@@ -1,3 +1,18 @@
+# TECHNOLOGIE — WEB45 / P1 V23 — 29 décembre 2026
+
+**Version affichée : TECHNOLOGIE v4.5, 45 cartes.** Publication de la V23 sur main autorisée le 29/12/2026 à 09 h 53 CET pour recette manuelle. Référence produit `da6ccb319c4fc241ed71c5c70ef190867508085e`, HTML SHA-256 `eb4ebb069a420adb297932fdb9715cc70dd2e0913c25c74b782c079974c0a0aa`.
+
+- Terrain et composants communs au mode simple et au multijoueur : carte/base, métriques, tri, Journal, immersion, messages de phase et commandes de sélection. Les adaptateurs propres à chaque mode restent distincts ; règles, stockage, serveur et médias inchangés.
+- Qualification finale Firefox : 26 lots consolidés (23 PASS bruts et 3 arbitrages documentés), 820/820 identifiants historiques, 818 oracles distincts, 36 profils comparatifs, 561 contrôles interface et 668 contrôles pages. Aucune répétition Chromium/WebKit.
+- Thèmes : 1 333 états, 54 670 contrastes mesurés, zéro échec de contraste ni erreur JavaScript ; revue ciblée et banc déterministe local. Voir les limites et preuves dans [Qualification V23](QA_V23_SHARED_INTERFACE.md).
+- Recette manuelle sur téléphone physique attendue. Aucune qualification de production Worker, certification WCAG exhaustive ou durabilité TX1. Aucun workflow de test GitHub Actions activé ; GitHub Pages reste le canal public natif.
+
+[Jouer](https://draconm01.github.io/technologie-web-test/) · [Qualification V23](QA_V23_SHARED_INTERFACE.md) · [Rapport V22](QA_V22_QUALIFICATION.md) · [Registre](QA_HISTORICAL_820.md) · [Catalogue](QA_CATALOG_01.md).
+
+---
+
+## Archive documentaire — V22.1 et états antérieurs
+
 # TECHNOLOGIE — WEB45 / P1 V22 — 28 décembre 2026
 
 > Complément V22.1 : le libellé de tri devient « Trier les cartes de la main : ». Seul le texte est modifié ; critères et comportement de tri inchangés. HTML SHA-256 `916d3c7f79117e419cee9000244fcc3e6c6ff78a5c42bd0c0ca24e3ec0895e9d`. Syntaxe vérifiée ; recette manuelle attendue.
