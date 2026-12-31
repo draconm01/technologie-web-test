@@ -1,0 +1,17 @@
+# Dépendances et sorties de tests locales
+node_modules/
+playwright-report/
+test-results/
+blob-report/
+playwright/.cache/
+
+# Journaux et fichiers temporaires
+*.log
+*.tmp
+.DS_Store
+Thumbs.db
+
+# Environnements et secrets locaux
+.env
+.env.*
+.dev.vars
