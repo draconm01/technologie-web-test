@@ -1,3 +1,12 @@
+# Décisions — 31 décembre 2026
+
+- **V25 lot 47 R2** : qualification Firefox complète sur l'instantané `3a1bff15…` (27/27 étapes, 820/820 identifiants, 818 oracles, 24 PASS bruts + 3 arbitrages tracés) ; diffusion sur `main` autorisée par le propriétaire le 30/12/2026 à 15 h 05 CET ; publication GitHub Pages vérifiée (HTML servi identique au blob Git). Commit produit `c3129da0ec7cf98d71f7d8a7200db7b1d4e3b63e`, tag `v25-lot47-r2`. Aucun déploiement Worker, aucun workflow de test activé, aucune modification des règles, assets ou moteur.
+- **Complément documentaire et hygiène du dépôt** (commit séparé, sans changement de `index.html`, des assets, du moteur ni du Worker) : harmonisation `CHANGELOG.md`, `TEST_REPORT.md`, `SPEC_INTERFACE_PAGES.md`, `README.md`, `qa/candidat/README.md`, `online-worker/README.md`, `QA_THEME_QUALIFICATION.md`, `QA_HISTORICAL_820.md`, `CONVENTIONS.md` ; index de preuves `QA_V25_LOT47_EVIDENCE.json` ; licence « tous droits réservés » ; `.gitattributes` (LF) et `.gitignore` ; retrait du fichier IDE suivi ; suppression de la branche distante obsolète `qa/historical-820-v13-20261227` ; description et topics GitHub. Le tag `v25-lot10` n'est pas créé : l'instantané `0e513ee` du lot 10 n'appartient pas à l'historique Git public (seule son empreinte HTML est documentée).
+- **Points ouverts pour le prochain lot produit** (V25-48, non inclus ici pour préserver l'empreinte `3a1bff15…`) : accessibilité de l'immersion mobile (cible ⓘ des cartes natives réduites mesurée entre 15 et 24 px, lisibilité 3,5–7,7 px), bandeau des bases non immersif desktop (192 px contre 114 px en V24), badge « Serveur en ligne » affiché sans requête de vérification. La protection clickjacking par en-têtes n'est pas disponible sur GitHub Pages (`frame-ancestors` n'est pas honoré dans une balise meta) ; toute CSP meta devra rester compatible avec les scripts inline.
+- **QA-CADENCE-01** : compteur remis à 0 sur la référence V25 lot 47 R2 ; le prochain lot produit comptera 1 lot et n'exige que des tests ciblés Firefox ; campagne complète vers ~10 lots ou avant publication sur demande.
+
+---
+
 # Décisions — 29 décembre 2026
 
 - Mutualisation du terrain et de ses composants entre simple/multijoueur, immersion et hors immersion : une définition commune des composants et paramètres, adaptateurs de données/commandes distincts. Aucune modification du moteur, du stockage ou du protocole serveur.

@@ -1,6 +1,10 @@
-# Recettes complémentaires — Firefox exclusivement V23 (29 décembre 2026)
+# Recettes complémentaires - Firefox exclusivement, V25 lot 47 R2 (31 décembre 2026)
 
-Plan consolidé : `node scripts/final-qualification-plan.cjs --list` depuis la racine (26 lots, inventaire uniquement). Ajout du comparatif `online-worker/test/shared-battle-view.e2e.cjs` : 36 profils avec cartes/texte/thèmes et deux hauteurs utiles ; deux rôles multijoueurs fictifs sur Worker local. Conserver les sources privées et rapports hors dépôt. Voir [qualification V23](../../QA_V23_SHARED_INTERFACE.md), [rapport général](../../TEST_REPORT.md) et [consolidation catalogue](../../QA_V23_CATALOGUE_CONSOLIDATION.md). Les commandes Firefox existantes ci-dessous restent applicables, résultats V21 datés ; commandes Chromium archivées non applicables.
+Plan consolidé : `node scripts/final-qualification-plan.cjs --list` depuis la racine (27 étapes/lots, inventaire uniquement). Qualification V25 lot 47 R2 : 820/820 identifiants, 818 oracles, 11 compléments de présentation, 60/60 comparaisons terrain, catalogue 10/10 ; voir [qualification V25](../../QA_V25_LOT47_QUALIFICATION.md), [rapport général](../../TEST_REPORT.md) et [index des preuves](../../QA_V25_LOT47_EVIDENCE.json). Conserver les sources privées et rapports bruts hors dépôt. Les commandes Firefox ci-dessous restent applicables ; les résultats V21/V23 cités sont datés et historiques ; les commandes Chromium archivées ne sont pas applicables.
+
+## Archive - recettes V23 (29 décembre 2026)
+
+Recettes complémentaires - Firefox exclusivement V23 (29 décembre 2026)
 
 ---
 

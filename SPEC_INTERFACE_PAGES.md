@@ -1,3 +1,17 @@
+# Contrat d’interface — complément V25 lot 47 R2 (31 décembre 2026)
+
+- **Composants de bataille partagés** : une définition commune (`BATTLE_VIEW`) et des rôles visuels uniques (`.battle-card.card`, `.game-info-message`, base illustrée, pied de commandes) pour partie simple et multijoueur, en immersion et hors immersion ; les adaptateurs de chaque mode conservent leurs commandes et données autorisées.
+- **Immersion** : activable en portrait comme en paysage, sans verrouillage d'orientation. En portrait : barre supérieure de 92 px avec Journal repliable, bases illustrées dans le terrain, cartes natives réduites proportionnellement, commandes de phase en pied. En paysage : colonne d'actions à droite (ou barre selon la largeur). Sortie par le bouton dédié, Échap hiérarchisé et sortie du plein écran natif.
+- **Bases** : hors immersion, les deux bases illustrées remplacent l'ancien résumé dans le bandeau supérieur (illustration 4:3 plafonnée, textes et compteurs dessous, PV/énergie/bordure de faction) ; en paysage, disposition horizontale compacte. En immersion, les bases retournent dans le terrain (illustrations en portrait uniquement).
+- **Messages et guidage** : une seule valeur par situation (`BATTLE_VIEW.phaseGuidance` / `opponentTechnologyGuidance`) rendue par le rôle commun `.game-info-message` : sous le titre de la main hors immersion, dans le pied du bloc de commandes en immersion (immédiatement au-dessus du bouton de fin de tour, ou du bouton « Laisser l'adversaire activer sa technologie »).
+- **Technologie adverse** : carte native en lecture seule centrée sur le terrain, contour doré pulsant (1,8 s, statique en mouvement réduit), voile gris limité au terrain, aucun bouton sur la carte ; retirée à la résolution, au contre ou pendant le ciblage.
+- **Cartes et inspection** : design natif unique pour main, terrain, deck et encyclopédie ; inspection des modules installés, de la bibliothèque et des cartes via le contrôle ⓘ ; main adverse masquée (dos de cartes et compteurs uniquement).
+- **Animations et retours** : pioche et pose animées (progression image par image), maintien du défilement pendant la sélection, alerte d'énergie insuffisante, défense « Blocage automatique » en solo (le multijoueur conserve ses commandes propres).
+- **Catalogue** : 818 contrôles distincts, 2 aliases, 31 archives, 849 entrées ; référence datée et empreinte de la preuve réelle (V25 lot 47 R2, SHA HTML exact), page autonome `quality/qualite.html` consultable hors ligne. Voir [qualification V25](QA_V25_LOT47_QUALIFICATION.md). Ce contrat prime sur les compléments V23, V21 et V13 ci-dessous.
+- **Limites connues de ce lot** : pas de validation Android physique ni de certification WCAG exhaustive ; navigateurs modernes requis (`:has`, `color-mix`, `dvh`, conteneurs `cqw`). Les cibles tactiles des contrôles superposés aux cartes natives réduites en immersion ne sont pas garanties à 44 px (contrôle ⓘ mesuré entre 15 et 24 px sur mobile dans l'audit du 31/12/2026) ; point ouvert pour un lot ultérieur.
+
+---
+
 # Contrat d’interface — complément V23, 29 décembre 2026
 
 - Même définition des composants de bataille (`BATTLE_VIEW`) et des paramètres visuels pour partie simple et multijoueur : rangées, faces de carte/base, métriques énergie/PV/jauges, Journal et tri. Les adaptateurs propres à chaque mode conservent les commandes et données autorisées.

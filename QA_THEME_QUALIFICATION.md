@@ -1,3 +1,9 @@
+# Bilan des thèmes — V25 lot 47 R2, 31 décembre 2026
+
+Référence courante : [qualification V25 lot 47 R2](QA_V25_LOT47_QUALIFICATION.md) — 15 profils, 1 338 états, 55 327 mesures, zéro échec de contraste mesuré ni erreur JS ; 25 divergences brutes limitées à des cartes tirées aléatoirement dans des salons distincts, résolues par le contre-test à tirages identiques (12 profils, 336 états, 24 groupes d'identités, zéro écart) ; 40 477 valeurs non mesurables non assimilées à PASS. Les bilans V23 et antérieurs ci-dessous restent historiques et datés.
+
+---
+
 # Bilan des thèmes — V23, 29 décembre 2026
 
 Voir [V23](QA_V23_SHARED_INTERFACE.md) : 1 333 états, 54 670 contrastes mesurés, zéro échec de contraste ni erreur JS, gradients sans minimum sous le seuil. 39 964 mesures indéterminées, non assimilées à un PASS automatique. Revue visuelle ciblée de 80 captures matrice, 24 factions, 12 même partie et 26 comparatif. 23 écarts aléatoires de cartes en ligne résolus par même partie et banc déterministe local (336 états, zéro écart), sans modifier le Worker réel. 3 lots thématiques adjudicés par le contrôle final strict ; preuves de V22 et antérieures conservées ci-dessous. Le [complément catalogue](QA_V23_CATALOGUE_CONSOLIDATION.md) ajoute uniquement des métadonnées et 7 contrôles dédiés réussis, dont six profils clair/sombre ; moteur et styles inchangés.

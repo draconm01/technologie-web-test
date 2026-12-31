@@ -1,0 +1,166 @@
+{
+  "schema": "technologie-evidence-index/1",
+  "reference": "V25 lot 47 R2",
+  "date": "2026-12-31",
+  "publicationAuthorization": "30/12/2026 15:05 CET (propriétaire)",
+  "productCommit": "c3129da0ec7cf98d71f7d8a7200db7b1d4e3b63e",
+  "productCommitDate": "2026-12-31T04:25:33+01:00",
+  "tag": "v25-lot47-r2",
+  "previousPublicCommit": "bcdcd716ca88c0a9aff44ee9a23957986a7580bd",
+  "html": {
+    "path": "index.html",
+    "bytes": 3246926,
+    "sha256": "3a1bff15f943f55f83bb1cfd4e6f595159cc9d8e6a7e02574a86ef2af3928a32",
+    "lineEndings": "LF (blob Git)"
+  },
+  "engine": {
+    "path": "online-worker/src/engine.generated.js",
+    "bytes": 674184,
+    "sha256": "1dde5a72b7154c93042710b10154166c9741ff755c1f0385a071ef3543259bf5",
+    "note": "inchangé depuis la V23 ; Worker de production non redéployé"
+  },
+  "qualite": {
+    "quality/catalogue-data.js": {
+      "bytes": 229259,
+      "sha256": "147258132b54d646f56700f1d3d4272fced0474db17556ab2ca63a2e0c9e17d0"
+    },
+    "quality/catalogue.js": {
+      "bytes": 10966,
+      "sha256": "a7af073116c81a1ae039184a4259b351926b57d6139cbbf347deff55339ec5da"
+    },
+    "quality/catalogue.css": {
+      "bytes": 5125,
+      "sha256": "58ca0ac2e19e93278ef7e48341108c2a2e70811815e50f0298776ba0df2c5f93"
+    },
+    "quality/qualite.html": {
+      "bytes": 648,
+      "sha256": "5e14d1fe509e3c719eb991a0ef3b90ace8f7b6a402ccceac6f3cdbfcb46e2d78"
+    },
+    "quality/standalone.js": {
+      "bytes": 842,
+      "sha256": "8def2e941a602d9e1972fd54b9c2ec657a2978dafea6a00804a5ac39ab746cbf"
+    },
+    "quality/standalone.css": {
+      "bytes": 1554,
+      "sha256": "30ee293a99b2fab61ef1ad42de33261b6cf8647cbf1801b0614bf13915716ba1"
+    }
+  },
+  "catalogue": {
+    "reference": "V25 lot 47 R2",
+    "date": "2026-12-31",
+    "sha256": "3a1bff15f943f55f83bb1cfd4e6f595159cc9d8e6a7e02574a86ef2af3928a32",
+    "controls": 818,
+    "distinctIds": 818,
+    "statuses": {
+      "PASS": 818
+    },
+    "aliases": [
+      {
+        "control": "V6-WEB-117",
+        "alias": "V310-UI-001"
+      },
+      {
+        "control": "V6-WEB-118",
+        "alias": "V310-UI-002"
+      }
+    ],
+    "archives": 31,
+    "entries": 849
+  },
+  "documents": {
+    "README.md": {
+      "bytes": 19369,
+      "sha256": "d0198f041b899e03a7835b243596621fdae08de2128ce5bc77f152524dae6f16"
+    },
+    "PROJECT_STATE.md": {
+      "bytes": 16648,
+      "sha256": "63a2f033e917099aa45c5c3782469c5edc62b1d43101a9e833b6c70afaa5f21c"
+    },
+    "NEXT_STEPS.md": {
+      "bytes": 13209,
+      "sha256": "97aedf7afffa01495d9671b2e1a61bfeaaf0b7c75e1be872ec201fcae8530e30"
+    },
+    "CHANGELOG.md": {
+      "bytes": 81233,
+      "sha256": "c3bf728c6d90bc177439c5f3f675a16795a61b1e65e5352f4118f93230f5d590"
+    },
+    "TEST_REPORT.md": {
+      "bytes": 16364,
+      "sha256": "d0eb9a7137fb37e1ee8a30bf4e79f5ccdef073f22b9f62bb95b257b64334eb11"
+    },
+    "SPEC_INTERFACE_PAGES.md": {
+      "bytes": 44670,
+      "sha256": "2c6171b67e8485668ba8fc55daefdf317eb61538f653d4177a96a7e3e756ec81"
+    },
+    "QA_V25_LOT47_QUALIFICATION.md": {
+      "bytes": 6108,
+      "sha256": "f41b45910123153c9e51ba8e5adb63b4f3aa8f7d8e2dd3f68e5cbdcdf8729316"
+    },
+    "QA_V25_PRESENTATION_LOTS.md": {
+      "bytes": 46128,
+      "sha256": "fcc49c62c32fc1b3c0d6940bdcacae118f413fa80c534d0342c088807fd0a684"
+    },
+    "QA_V25_LOT10_QUALIFICATION.md": {
+      "bytes": 2286,
+      "sha256": "ba7f1d661cbe9b96a4ee4acb090e376799fddd10283e6c4fdbe3022a0a12a68a"
+    },
+    "QA_HISTORICAL_820.md": {
+      "bytes": 8007,
+      "sha256": "c953167ccdae775983e022343c15066d45f928f737142f577609b2fb557ea113"
+    },
+    "QA_THEME_QUALIFICATION.md": {
+      "bytes": 9066,
+      "sha256": "f2c68d50c28c30a36ba89cdeb631851bbdebb3daa72a5afb9effe44bb477cd0f"
+    },
+    "CONVENTIONS.md": {
+      "bytes": 5356,
+      "sha256": "f694ee44cfbf92e163604a6dfb5109a1c237cc0e0dab749fdef743cd2e582e28"
+    },
+    "DECISIONS.md": {
+      "bytes": 8351,
+      "sha256": "6c3f27f72f345175fb06ed3f3e7602fddf8f9c4e6cc76a1be5b82bb910e6c846"
+    }
+  },
+  "documentedProofs": [
+    {
+      "label": "Registre 820 Firefox (R2)",
+      "sha256": "073a3a3078f56a99bd89bf1a6f0e3df6f4fd5fdfeed083f030ffaad1e2e7e506",
+      "location": "rapport brut conservé hors dépôt public"
+    },
+    {
+      "label": "Matrice de thèmes Firefox (R2)",
+      "sha256": "1352c2f12d984a121c29517d4f8217d97bcd0e53c5bc533c113083ad9237dd6e",
+      "location": "rapport brut conservé hors dépôt public"
+    },
+    {
+      "label": "Contre-test thèmes à tirages identiques",
+      "sha256": "a77e8b9bbd519ab9bce1dcbd338f2896e74e9093b49d0970a9074c79191c37c5",
+      "location": "rapport brut conservé hors dépôt public"
+    },
+    {
+      "label": "Garde stricte consolidée",
+      "sha256": "7e9a0205ec3f1dfd78f4aae1d78a5d6bb13779c2118d99f54a7eada0a8c1ab31",
+      "location": "preuve consolidée conservée hors dépôt public"
+    },
+    {
+      "label": "Complément catalogue (10/10 Firefox)",
+      "sha256": "80a7e5fe7d845cbce381f69f3e2a9e89a278c1dff4a409515f250703b9be66f6",
+      "location": "rapport brut conservé hors dépôt public"
+    }
+  ],
+  "liveVerification": {
+    "url": "https://draconm01.github.io/technologie-web-test/",
+    "checkedAt": "2026-12-31",
+    "httpStatus": 200,
+    "htmlSha256": "3a1bff15f943f55f83bb1cfd4e6f595159cc9d8e6a7e02574a86ef2af3928a32",
+    "filesChecked": 245,
+    "filesMatchingGitBlobs": 245,
+    "note": "238 WebP + manifeste + 6 fichiers quality vérifiés identiques aux blobs Git ; audit indépendant Chromium/Firefox/WebKit 12 profils sans erreur."
+  },
+  "limits": [
+    "Rapports bruts et sources historiques privées non inclus dans le dépôt public.",
+    "Firefox uniquement pour la qualification officielle ; dimensions simulées ; pas de recette Android physique.",
+    "Aucune certification WCAG exhaustive ni durabilité TX1 ; Worker de production non qualifié.",
+    "Point ouvert documenté : accessibilité des cartes natives réduites en immersion (cible ⓘ 15–24 px sur mobile)."
+  ]
+}

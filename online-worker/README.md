@@ -1,4 +1,10 @@
-# État du multijoueur — V23, 29 décembre 2026
+# État du multijoueur - V25 lot 47 R2, 31 décembre 2026
+
+Le terrain et ses composants visuels restent mutualisés avec le solo, immersion et hors immersion ; la source Worker (`src/`), le protocole et le stockage sont inchangés depuis la V23, le Worker de production n'a pas été redéployé et le moteur généré est identique (`1dde5a72b7154c93042710b10154166c9741ff755c1f0385a071ef3543259bf5`). Qualification locale V25 lot 47 R2 : suites UI, flux, parties, WebSocket, lobby et phases C/D, 60/60 comparaisons terrain, 820/820 identifiants ; voir [qualification V25](../QA_V25_LOT47_QUALIFICATION.md). Firefox uniquement, aucun déploiement ni qualification de production. Les états précédents ci-dessous restent historiques.
+
+---
+
+# État du multijoueur - V23, 29 décembre 2026
 
 Le terrain et ses composants visuels ont été mutualisés avec le solo, immersion et hors immersion ; la source Worker, le protocole et le stockage restent inchangés. Qualification V23 locale : UI, flux, 8 parties, WebSocket, lobby et phases C/D ; 36 profils comparatifs avec deux rôles fictifs. L'autorité serveur et les indices historiques de commandes sont conservés. Aucun déploiement Worker ni qualification de production ; Firefox uniquement. Voir [qualification V23](../QA_V23_SHARED_INTERFACE.md). Les états précédents ci-dessous restent historiques.
 

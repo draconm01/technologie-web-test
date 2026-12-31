@@ -1,6 +1,12 @@
-# Conventions — actualisation V23, 29 décembre 2026
+# Conventions — actualisation V25 lot 47 R2, 31 décembre 2026
 
-Firefox exclusivement pour les tests navigateur ; conserver les résultats historiques datés, ne pas répéter Chromium/WebKit. Plan unique des 26 lots `node scripts/final-qualification-plan.cjs --list` (inventaire seul). Une preuve appartient exactement au candidat exécuté ; pour un complément exclusivement documentaire, démontrer les octets hors périmètre inchangés, vérifier les tests concernés et expliciter l'empreinte de preuve différente. Le catalogue ne doit jamais afficher comme exécuté un candidat sans preuve. Aucun push main, déploiement Worker ou activation GitHub Actions de test sans autorisation. Les conventions historiques restent ci-dessous.
+- **Dépôt public** : fichiers texte en LF via `.gitattributes` ; les empreintes SHA-256 publiées portent sur les blobs Git LF (pas sur une copie de travail CRLF). Licence « tous droits réservés » (voir `LICENSE`).
+- **Lot produit** (toute modification de `index.html` ou des assets) : nouvelle empreinte, tests ciblés Firefox, entrée en tête de `CHANGELOG.md`, mise à jour de `SPEC_INTERFACE_PAGES.md` et de `TEST_REPORT.md` (ou renvoi explicite), index de preuves `QA_V25_<lot>_EVIDENCE.json`, puis tag Git après qualification et autorisation. Un lot documentaire ou d'hygiène seul ne change jamais l'empreinte du produit.
+- **Branche `main`** : garder une seule branche active ; supprimer les branches QA obsolètes après archivage de leur SHA dans les documents.
+
+## Actualisation V23, 29 décembre 2026
+
+Firefox exclusivement pour les tests navigateur ; conserver les résultats historiques datés, ne pas répéter Chromium/WebKit. Plan unique des 27 étapes/lots `node scripts/final-qualification-plan.cjs --list` (inventaire seul). Une preuve appartient exactement au candidat exécuté ; pour un complément exclusivement documentaire, démontrer les octets hors périmètre inchangés, vérifier les tests concernés et expliciter l'empreinte de preuve différente. Le catalogue ne doit jamais afficher comme exécuté un candidat sans preuve. Aucun push main, déploiement Worker ou activation GitHub Actions de test sans autorisation. Les conventions historiques restent ci-dessous.
 
 ---
 

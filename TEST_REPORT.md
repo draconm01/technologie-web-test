@@ -1,3 +1,13 @@
+# Rapport de qualification — V25 lot 47 R2, 31 décembre 2026
+
+**Référence diffusée : V25 lot 47 R2** — commit produit `c3129da0ec7cf98d71f7d8a7200db7b1d4e3b63e`, HTML Git LF 3 246 926 octets, SHA-256 `3a1bff15f943f55f83bb1cfd4e6f595159cc9d8e6a7e02574a86ef2af3928a32` (servi à l'identique par GitHub Pages), version affichée WEB45 v4.5.
+
+Qualification locale Firefox exclusive du 31/12/2026 (00 h 57–03 h 46 CET) : 27/27 étapes, 24 PASS bruts + 1 FAIL de comparaison de thèmes et 2 REVIEW_REQUIRED arbitrés dans le rapport ; registre **820/820** identifiants (818 oracles, 2 aliases ; 154 Web, 2 smoke, 662 historiques), 11 compléments de présentation, 60/60 comparaisons terrain partagé ; thèmes 15 profils, 1 338 états, 55 327 mesures, zéro échec de contraste ni erreur JS ; catalogue 10/10 (page autonome et `file://`). Publication sur `main` autorisée le 30/12/2026 à 15 h 05 CET, sans déploiement Worker ni workflow de test. Voir [rapport détaillé V25 lot 47 R2](QA_V25_LOT47_QUALIFICATION.md), [lots V25](QA_V25_PRESENTATION_LOTS.md) et [index des preuves](QA_V25_LOT47_EVIDENCE.json).
+
+Limites : Firefox uniquement, dimensions simulées, pas de recette Android physique, pas de qualification du Worker de production ni de certification WCAG ou de durabilité TX1. Les rapports bruts et sources historiques privées restent hors dépôt public. Les campagnes V23 et antérieures ci-dessous restent historiques et associées à leur empreinte.
+
+---
+
 # Rapport de qualification — P1 V23, 29 décembre 2026
 
 V23 complète qualifiée sur Firefox, 26 lots (23 PASS bruts, 3 arbitrages), 820/820 IDs / 818 oracles, 36 profils comparatifs, 561 contrôles interface, 668 contrôles pages, 1 333 états de thèmes sans échec de contraste mesuré ni erreur JS. HTML `eb4ebb069a420adb297932fdb9715cc70dd2e0913c25c74b782c079974c0a0aa`. Publication autorisée et vérifiée le 29 décembre (`7a43865`, 240/240 ressources). Voir [rapport V23](QA_V23_SHARED_INTERFACE.md). Complément documentaire/catalogue : 7/7 contrôles Firefox sur empreinte distincte, [preuve et limites](QA_V23_CATALOGUE_CONSOLIDATION.md). Les campagnes V22 et antérieures ci-dessous restent historiques.

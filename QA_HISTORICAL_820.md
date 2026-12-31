@@ -1,3 +1,9 @@
+# Registre permanent — dernière preuve V25 lot 47 R2 (31 décembre 2026)
+
+[Qualification V25 lot 47 R2](QA_V25_LOT47_QUALIFICATION.md) : 820/820 identifiants PASS, 818 oracles, 154 Web, 2 smoke, 662 moteur instrumenté ; 0 manquant, ignoré, instable ou non reconnu. Empreinte HTML du candidat `3a1bff15f943f55f83bb1cfd4e6f595159cc9d8e6a7e02574a86ef2af3928a32` ; preuve registre `073a3a3078f56a99bd89bf1a6f0e3df6f4fd5fdfeed083f030ffaad1e2e7e506` (indexée dans [QA_V25_LOT47_EVIDENCE.json](QA_V25_LOT47_EVIDENCE.json)). Deux aliases et 31 archives complémentaires dans le catalogue. Aucun rapport brut ni source historique privée publié. Les références V23 et antérieures ci-dessous restent historiques.
+
+---
+
 # Registre permanent — dernière preuve V23 (29 décembre 2026)
 
 [Qualification V23](QA_V23_SHARED_INTERFACE.md) : 820/820 identifiants PASS, 818 oracles, 154 Web, 2 smoke, 662 moteur instrumenté. Deux aliases et 31 archives complémentaires dans le catalogue. Empreinte de la preuve V23 `eb4ebb069a420adb297932fdb9715cc70dd2e0913c25c74b782c079974c0a0aa`. Le [complément catalogue](QA_V23_CATALOGUE_CONSOLIDATION.md) affiche cette véritable référence, sans modifier ni relancer le registre. Aucun rapport brut ni source historique privée publié. La référence V22 ci-dessous est historique.

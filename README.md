@@ -6,7 +6,14 @@
 - Qualite et developpement independant dans `quality/` : catalogue 818 controles, 31 archives, deux aliases, 849 entrees; preuve V25 lot 47 R2 datee. 10/10 tests Firefox du complement de catalogue; conserver `quality/`, `assets/` et `index.html` ensemble hors ligne.
 - Pas de deploiement Worker ni de GitHub Actions de test. Recette manuelle sur telephone physique, durabilite TX1 et certification WCAG distinctes.
 
-[Jouer](https://draconm01.github.io/technologie-web-test/) | [Qualification V25](QA_V25_LOT47_QUALIFICATION.md) | [Catalogue](quality/qualite.html) | [Registre](QA_HISTORICAL_820.md).
+[Jouer](https://draconm01.github.io/technologie-web-test/) | [Qualification V25](QA_V25_LOT47_QUALIFICATION.md) | [Rapport de test](TEST_REPORT.md) | [Journal](CHANGELOG.md) | [Catalogue](quality/qualite.html) | [Registre](QA_HISTORICAL_820.md).
+
+## Dépôt, licence et preuves
+
+- **Licence** : tous droits réservés — voir [LICENSE](LICENSE).
+- **Fins de ligne et empreintes** : les fichiers texte sont normalisés en LF par `.gitattributes` ; les SHA-256 publiés portent sur les blobs Git LF (et non sur une copie de travail CRLF).
+- **Preuves** : [QA_V25_LOT47_EVIDENCE.json](QA_V25_LOT47_EVIDENCE.json) indexe les empreintes publiées de la qualification V25 lot 47 R2 ; les rapports bruts et sources privées restent hors du dépôt public.
+- **Jalon Git** : tag `v25-lot47-r2` sur le commit produit `c3129da` ; les lots documentaires ultérieurs ne modifient pas l'empreinte du produit.
 
 ---
 
