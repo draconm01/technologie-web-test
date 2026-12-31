@@ -127,12 +127,12 @@ async function resolveReactions(hostPage, guestPage) {
   }));
   assert.ok(gameIcons.sideIcons >= 2 && gameIcons.loaded, 'icônes de faction dans la partie en ligne');
   await host.locator('.online-terrain .hand').scrollIntoViewIfNeeded();
-  await host.waitForFunction(()=>{const bases=[...document.querySelectorAll('.online-terrain .battlefield .base-station img.base-photo')];const hand=[...document.querySelectorAll('.online-terrain .hand .online-card img.photo-game')];return bases.length===2&&bases.every(i=>i.complete&&i.naturalWidth>0)&&hand.length>=7&&hand.every(i=>i.complete&&i.naturalWidth>0)},null,{timeout:10000});
+  await host.waitForFunction(()=>{const bases=[...document.querySelectorAll('.online-terrain .online-stats[data-header-bases] > .base-station img.base-photo')];const hand=[...document.querySelectorAll('.online-terrain .hand .online-card img.photo-game')];return bases.length===2&&bases.every(i=>i.complete&&i.naturalWidth>0)&&hand.length>=7&&hand.every(i=>i.complete&&i.naturalWidth>0)},null,{timeout:10000});
   const terrainUi = await host.evaluate(() => {
     const cards = [...document.querySelectorAll('.online-terrain .hand .online-card')];
     const imgs = [...document.querySelectorAll('.online-terrain .hand .online-card img.photo-game')];
-    const bases = [...document.querySelectorAll('.online-terrain .battlefield .base-station')];
-    const baseImgs = [...document.querySelectorAll('.online-terrain .battlefield .base-station img.base-photo')];
+    const bases = [...document.querySelectorAll('.online-terrain .online-stats[data-header-bases] > .base-station')];
+    const baseImgs = [...document.querySelectorAll('.online-terrain .online-stats[data-header-bases] > .base-station img.base-photo')];
     const cardStyle = cards[0] ? getComputedStyle(cards[0]) : null;
     return {
       battlefield: !!document.querySelector('.online-terrain .battlefield'),
@@ -148,8 +148,8 @@ async function resolveReactions(hostPage, guestPage) {
   });
   assert.equal(terrainUi.battlefield, true, 'terrain du jeu simple présent (battlefield)');
   assert.ok(terrainUi.beltTitlesHidden, 'titres de zones d’unités masqués sur le terrain en ligne');
-  assert.ok(terrainUi.belts >= 2 && terrainUi.bases === 2, 'deux bases et deux zones d’unités du terrain simple');
-  assert.ok(terrainUi.baseImgs, 'illustrations de base chargées sur le terrain en ligne');
+  assert.ok(terrainUi.belts >= 2 && terrainUi.bases === 2, 'deux bases du bandeau et deux zones d’unités du terrain simple');
+  assert.ok(terrainUi.baseImgs, 'illustrations des bases chargées dans le bandeau en ligne');
   assert.ok(terrainUi.handCards >= 7 && terrainUi.cardDisplay === 'flex' && terrainUi.cardHeight >= 200, 'main en cartes illustrées du jeu simple');
   assert.ok(terrainUi.handImgs, 'illustrations de main chargées');
   const statusA11y = await host.evaluate(() => { const s = document.querySelector('.online-terrain') ? document.querySelector('.online-game-meta .online-status') : null; return s ? { role: s.getAttribute('role'), live: s.getAttribute('aria-live') } : null; });
@@ -248,7 +248,7 @@ async function resolveReactions(hostPage, guestPage) {
       infoRect: rect('.online-fs-info > summary'),
       phaseTitleDisplay: getComputedStyle(q('.online-body .online-phase .phase-title')).display,
       phaseButtons: [...document.querySelectorAll('.online-body .online-phase .online-phase-actions button')].map((e) => Math.round(e.getBoundingClientRect().height)),
-      field: rect('.online-battlefield'), phase: rect('.online-phase'), handWrap: rect('.online-fs-hand'),
+      field: rect('.online-battlefield'), fieldStack: rect('.online-body .battlefield-stack'), opponentBacks: rect('.online-body .battlefield-stack > .opponent-hand-backs'), phase: rect('.online-phase'), handWrap: rect('.online-fs-hand'),
       handTitle: rect('.online-fs-hand > .section-title'), handTitleTiny: (() => { const e = q('.online-fs-hand > .section-title .tiny'); return e ? getComputedStyle(e).display : null; })(), hand: rect('.online-fs-hand > .hand'),
       overlay: { overflow: getComputedStyle(overlay).overflowY, scrollTop: Math.round(overlay.scrollTop), scrollH: overlay.scrollHeight, clientH: overlay.clientHeight },
       docOverflow: getComputedStyle(document.documentElement).overflow,
@@ -263,7 +263,7 @@ async function resolveReactions(hostPage, guestPage) {
   assert.ok(fsState.headDisplay === 'none' && fsState.statsDisplay === 'none' && fsState.cardBoxDisplay === 'none' && fsState.phaseTitleDisplay === 'none', 'plein écran : en-tête, statistiques redondantes, pied et titre de phase redondant masqués');
   assert.ok(fsToggle.text === 'Quitter le plein écran' && fsToggle.pressed === 'true' && /Quitter le mode plein écran/.test(fsToggle.aria) && fsToggle.h >= 44 && fsToggle.w >= 44 && fsState.focusAction === 'toggle-fullscreen', 'bouton plein écran basculé, focus conservé (' + JSON.stringify({ toggle: fsToggle, focus: fsState.focusAction }) + ')');
   assert.ok(fsState.bodyDisplay === 'grid' && fsState.bodyCols.split(' ').length === 2 && fsState.overlay.overflow === 'hidden' && fsState.docOverflow === 'hidden' && fsState.overlay.scrollTop === 0 && fsState.overlay.scrollH <= fsState.overlay.clientH + 1, 'plein écran : grille à deux colonnes, défilement de page verrouillé (' + JSON.stringify({ cols: fsState.bodyCols, overlay: fsState.overlay }) + ')');
-  assert.ok(fsState.metaRect.top >= 0 && fsState.field.top >= fsState.metaRect.bottom - 1 && fsState.phase.left >= fsState.field.right - 1 && fsState.phase.top <= fsState.field.top + 1 && fsState.phase.bottom >= fsState.handWrap.bottom - 2 && fsState.handWrap.left === fsState.field.left && fsState.handWrap.bottom <= fsState.vh + 1 && fsState.handTitle.h === 15 && fsState.handTitleTiny === 'none' && fsState.hand.bottom <= fsState.vh + 1, 'plein écran : grille du solo (champ + main à gauche, phase à droite, titre de main 15px) (' + JSON.stringify({ meta: fsState.metaRect, field: fsState.field, phase: fsState.phase, handWrap: fsState.handWrap, handTitle: fsState.handTitle, hand: fsState.hand, vh: fsState.vh }) + ')');
+  assert.ok(fsState.metaRect.top >= 0 && fsState.fieldStack.top >= fsState.metaRect.bottom - 1 && fsState.phase.left >= fsState.fieldStack.right - 1 && Math.abs(fsState.phase.top - fsState.fieldStack.top) <= 1 && fsState.opponentBacks === null && Math.abs(fsState.field.top - fsState.fieldStack.top) <= 1 && fsState.phase.bottom >= fsState.handWrap.bottom - 2 && fsState.handWrap.left === fsState.field.left && fsState.handWrap.bottom <= fsState.vh + 1 && fsState.handTitle.h === 15 && fsState.handTitleTiny === null && fsState.hand.bottom <= fsState.vh + 1, 'plein écran : grille du solo (champ + main à gauche, phase à droite, titre de main 15px) (' + JSON.stringify({ meta: fsState.metaRect, field: fsState.field, phase: fsState.phase, handWrap: fsState.handWrap, handTitle: fsState.handTitle, hand: fsState.hand, vh: fsState.vh }) + ')');
   assert.ok(fsState.phaseButtons.length >= 1 && fsState.phaseButtons.every((h) => h >= 44), 'actions de phase en plein écran : cibles 44px (' + JSON.stringify(fsState.phaseButtons) + ')');
   assert.ok(fsState.cardCount === 7 && fsState.cards.length === 5, 'main complète en plein écran (' + fsState.cardCount + ' cartes)');
   const cardChecks = fsState.cards.map((c, i) => {
@@ -305,6 +305,9 @@ async function resolveReactions(hostPage, guestPage) {
   // Redimensionnement : repli hors plein écran compact puis rétablissement.
   await host.setViewportSize({ width: 520, height: 900 });
   await host.waitForTimeout(450);
+  assert(await host.evaluate(()=>window.TECHNOLOGIE_ONLINE.getState().immersive.active),'520px portrait remains immersive');
+  await host.setViewportSize({ width: 300, height: 900 });
+  await host.waitForTimeout(450);
   const fsResized = await host.evaluate(() => { const b = document.querySelector('.online-fullscreen-btn'); const m = document.querySelector('.online-game-meta'); return { immersive: window.TECHNOLOGIE_ONLINE.getState().immersive, htmlClass: document.documentElement.className, bodyClass: document.getElementById('onlineBody').className, btnText: b ? b.textContent.trim() : '', head: getComputedStyle(document.querySelector('.online-page-head')).display, metaKids: m ? [...m.children].map((e) => e.className || e.tagName) : [] }; });
   assert.ok(fsResized.immersive.wanted && !fsResized.immersive.active && !/online-immersive/.test(fsResized.htmlClass) && !/online-fs-/.test(fsResized.bodyClass) && fsResized.btnText === 'Quitter le plein écran' && fsResized.head !== 'none' && fsResized.metaKids.some((k) => /online-game-meta-top/.test(k)), 'fenêtre trop étroite : repli hors plein écran compact, intention conservée (' + JSON.stringify(fsResized) + ')');
   await host.setViewportSize({ width: 1400, height: 1000 });
@@ -325,11 +328,13 @@ async function resolveReactions(hostPage, guestPage) {
   await host.waitForTimeout(350);
   const fsKbOff = await host.evaluate(() => { const m = document.querySelector('.online-game-meta'); return { active: window.TECHNOLOGIE_ONLINE.getState().immersive.active, hidden: document.getElementById('onlineOverlay').classList.contains('hidden'), hash: location.hash, metaKids: m ? [...m.children].map((e) => e.className || e.tagName) : [] }; });
   assert.ok(!fsKbOff.active && !fsKbOff.hidden && fsKbOff.hash === '#multijoueur' && fsKbOff.metaKids.some((k) => /online-game-meta-top/.test(k)), 'Échap quitte le plein écran sans fermer la page (' + JSON.stringify(fsKbOff) + ')');
-  // Portrait / petit écran : le mode compact n'est pas activé, un message explique pourquoi.
+  // Portrait: shared compact view is now supported; exit explicitly before landscape.
   await guest.locator('.online-fullscreen-btn').click();
   await guest.waitForTimeout(300);
   const fsPortrait = await guest.evaluate(() => ({ immersive: window.TECHNOLOGIE_ONLINE.getState().immersive, htmlClass: document.documentElement.className, flash: ((document.getElementById('onlineFlash') || {}).textContent || '').trim(), hidden: document.getElementById('onlineOverlay').classList.contains('hidden') }));
-  assert.ok(!fsPortrait.immersive.wanted && !fsPortrait.immersive.active && !/online-immersive/.test(fsPortrait.htmlClass) && /Espace insuffisant|paysage/i.test(fsPortrait.flash) && !fsPortrait.hidden, 'portrait / petit écran : plein écran compact refusé avec message (' + JSON.stringify(fsPortrait) + ')');
+  assert.ok(fsPortrait.immersive.wanted && fsPortrait.immersive.active && /online-immersive/.test(fsPortrait.htmlClass) && !fsPortrait.hidden, 'portrait immersion remains available (' + JSON.stringify(fsPortrait) + ')');
+  await guest.locator('.online-fullscreen-btn').click();
+  await guest.waitForFunction(()=>!document.documentElement.classList.contains('online-immersive'));
   // Plein écran mobile paysage : barre d'action à droite, cartes réduites de moitié, ⓘ discret en bas à droite.
   await guest.setViewportSize({ width: 844, height: 390 });
   await guest.waitForTimeout(450);

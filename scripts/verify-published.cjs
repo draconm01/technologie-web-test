@@ -4,6 +4,7 @@ const manifest=JSON.parse(fs.readFileSync('assets/art-manifest.json','utf8'));
 const base='https://draconm01.github.io/technologie-web-test/';
 const sha=b=>crypto.createHash('sha256').update(b).digest('hex');
 const expectedIndex=sha(fs.readFileSync('index.html'));
+const {QUALITY_FILES}=require('./public-quality-files.cjs');
 const pause=ms=>new Promise(resolve=>setTimeout(resolve,ms));
 async function get(url){const response=await fetch(url,{headers:{'cache-control':'no-cache'}});if(!response.ok)throw Error('HTTP '+response.status+' for '+url);return Buffer.from(await response.arrayBuffer())}
 async function main(){
@@ -22,5 +23,7 @@ async function main(){
  await Promise.all(Array.from({length:8},worker));
  assert.deepEqual(failures,[],'Published assets do not match manifest');
  console.log('PASS: all 238 published WebP files match size and SHA-256');
+ for(const p of QUALITY_FILES){const f=p.slice(1);assert.equal(sha(await get(base+f+'?qa='+process.env.GITHUB_SHA)),sha(fs.readFileSync(f)),'Published quality asset differs: '+f);}
+ console.log('PASS: all '+QUALITY_FILES.size+' published quality resources match');
 }
 main().catch(e=>{console.error(e);process.exitCode=1});

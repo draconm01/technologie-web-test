@@ -1,3 +1,9 @@
+# QA-CATALOG-01 - V25 lot 47 R2 (31/12/2026)
+
+Page et ressources independantes dans `quality/`. Derniere preuve datee : V25 lot 47 R2 (820/820 identifiants, 818 oracles distincts, deux aliases, 31 archives, 849 entrees). Mise a jour limitee aux trois metadonnees de preuve dans `quality/catalogue-data.js`; objets identiques, HTML inchange. 10/10 Firefox et 3/3 controles structure. [Qualification et empreintes](QA_V25_LOT47_QUALIFICATION.md). L'ancien catalogue demeure conserve, sans sources privees ni rapports bruts.
+
+---
+
 # QA-CATALOG-01 — consolidation V23, 29 décembre 2026
 
 Le catalogue V22 a été intégré et publié, puis conservé dans V23. Le complément documentaire V23 actualise strictement la référence de preuve (date 2026-12-29, V23 et SHA qualifié), 818 lignes distinctes et 31 archives conservées byte/objet pour objet, 2 aliases, 849 entrées et 22 pages. 7/7 tests ciblés Firefox réussis sur l'empreinte distincte. [Rapport complet](QA_V23_CATALOGUE_CONSOLIDATION.md). Les mentions ci-dessous de candidat V22 non publié décrivent une préparation historique, pas l'état courant.

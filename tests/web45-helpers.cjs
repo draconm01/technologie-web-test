@@ -45,6 +45,20 @@ async function waitForSavedGame(page, predicate = game => !!game?.p?.fid, timeou
   throw new Error('État WEB45 non confirmé dans le délai imparti');
 }
 
+// Non-mutating readiness probe: WEB45 capture gate suppresses clicks while writes are pending.
+// Do not click a real action again: a lost/duplicated action must still fail its oracle.
+async function waitForInputReady(page, timeout = 8000) {
+  await expect.poll(() => page.evaluate(() => {
+    let accepted = false;
+    const probe = document.createElement('span');
+    probe.style.cssText = 'position:fixed;left:-9999px;top:0';
+    probe.addEventListener('click', () => { accepted = true; }, {once:true});
+    document.body.appendChild(probe);
+    try { probe.click(); } finally { probe.remove(); }
+    return accepted;
+  }), {timeout, message:'WEB45 input gate must accept an inert probe'}).toBe(true);
+}
+
 async function waitForHome(page) {
   await expect(page.locator('.home-modal .home-menu')).toBeVisible({ timeout: 8000 });
 }
@@ -164,6 +178,7 @@ module.exports = {
   readGame,
   storedGame,
   waitForSavedGame,
+  waitForInputReady,
   exportBackupPayload,
   importBackupPayload,
   installSyntheticFixture,

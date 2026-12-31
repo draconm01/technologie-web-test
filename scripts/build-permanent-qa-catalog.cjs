@@ -1,7 +1,7 @@
 'use strict';
 // Embed only the public map and a verified, dated result snapshot. No historical source or raw report is included.
 const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
-const root=path.resolve(__dirname,'..'),file=path.join(root,'index.html'),map=require('../tests/historical-820-map.json');
+const root=path.resolve(__dirname,'..'),file=path.join(root,'quality','catalogue-data.js'),map=require('../tests/historical-820-map.json');
 const [proofPath,reference,checkedDate]=process.argv.slice(2);
 assert(proofPath&&reference&&/^\d{4}-\d{2}-\d{2}$/.test(checkedDate),'Usage: node scripts/build-permanent-qa-catalog.cjs PROOF_JSON REFERENCE DATE');
 const proof=JSON.parse(fs.readFileSync(proofPath,'utf8'));

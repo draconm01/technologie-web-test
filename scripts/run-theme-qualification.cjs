@@ -4,6 +4,8 @@ const {firefox}=require(process.env.PLAYWRIGHT_CORE_PATH||'playwright-core');
 const {scanTheme}=require('./theme-scan.cjs');
 const html=path.resolve(process.env.QA_THEME_HTML||path.join(__dirname,'..','index.html'));
 const assets=path.resolve(process.env.QA_THEME_ASSETS||path.dirname(html));
+const workerOrigin=process.env.ONLINE_BASE||'http://127.0.0.1:8787';
+if(!/^http:\/\/127\.0\.0\.1:[1-9]\d{0,4}$/.test(workerOrigin)||Number(workerOrigin.split(':').at(-1))>65535)throw Error('QA Worker must be an explicit IPv4 loopback origin');
 if(process.env.QA_EXPECTED_SHA256&&crypto.createHash('sha256').update(fs.readFileSync(html)).digest('hex')!==process.env.QA_EXPECTED_SHA256.toLowerCase())throw Error('Wrong candidate');
 let base='http://127.0.0.1:8006/index.html';const engine=process.env.QA_THEME_BROWSER||'firefox';if(engine!=='firefox')throw Error('Firefox only');
 const modes=[
@@ -21,7 +23,7 @@ if(process.argv.includes('--list')) {console.log(JSON.stringify({modes,devices,m
 if(!['all','pages','tutorials','switch','online'].includes(only))throw Error('Unknown QA_THEME_SCOPE');
 if(!fs.existsSync(html))throw Error('Missing HTML '+html);
 const out=fs.mkdtempSync(path.join(path.resolve(process.env.QA_THEME_REPORT||'.'),'theme-'));
-const report={version:1,htmlSha256:crypto.createHash('sha256').update(fs.readFileSync(html)).digest('hex'),engine,scope:only,filters:{devices:process.env.QA_THEME_DEVICES||null,modes:process.env.QA_THEME_MODES||null,modules:process.env.QA_THEME_MODULES||null,onlineExtended:process.env.QA_THEME_ONLINE_EXTENDED!=='0'},backendOverride:'Memory-only: production endpoint replaced by loopback 127.0.0.1:8787; no product file change',cases:[],comparisons:[],adaptation:[],staticRisks:[]};
+const report={version:1,htmlSha256:crypto.createHash('sha256').update(fs.readFileSync(html)).digest('hex'),engine,scope:only,filters:{devices:process.env.QA_THEME_DEVICES||null,modes:process.env.QA_THEME_MODES||null,modules:process.env.QA_THEME_MODULES||null,onlineExtended:process.env.QA_THEME_ONLINE_EXTENDED!=='0'},backendOverride:'Memory-only: production endpoint replaced by loopback '+workerOrigin+'; no product file change',cases:[],comparisons:[],adaptation:[],staticRisks:[]};
 const flush=()=>fs.writeFileSync(path.join(out,'result.json'),JSON.stringify(report,null,2));
 const css=[...fs.readFileSync(html,'utf8').matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/gi)].map(m=>m[1]).join('\n');
 report.staticRisks=[...new Set([...css.matchAll(/([^{};\n]*html:not\(\[data-theme-choice=["']dark["']\]\)[^{}\n]*)\{/g)].map(m=>m[1].trim()))].sort();
@@ -43,7 +45,7 @@ async function capture(page,c,label,required){
 async function setup(browser,device,mode){
  const ctx=await browser.newContext({viewport:device.viewport,colorScheme:mode.os,hasTouch:device.hasTouch,isMobile:engine!=='firefox'&&device.hasTouch,acceptDownloads:true});
  await ctx.addInitScript(()=>{let seed=41237;Math.random=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296;};}); const page=await ctx.newPage();
- await page.route('**/*',async r=>{const u=new URL(r.request().url());if(u.origin==='http://127.0.0.1:8787'&&process.env.QA_THEME_ONLINE_LOCAL==='1')return r.continue();if(u.origin!==new URL(base).origin)return r.abort();if(process.env.QA_THEME_ONLINE_LOCAL==='1')return r.continue();let rel=decodeURIComponent(u.pathname).replace(/^\/+/,'');let f=rel===''||rel==='index.html'?html:path.resolve(assets,rel);if(f!==html&&!f.startsWith(assets+path.sep))return r.abort();if(!fs.existsSync(f)||!fs.statSync(f).isFile())return r.fulfill({status:404});if(f===html){const original=fs.readFileSync(f,'utf8');const fixture=original.replace('apiBase:"https://technologie-online.draconm01.workers.dev"','apiBase:"http://127.0.0.1:8787"');return r.fulfill({contentType:'text/html; charset=utf-8',body:fixture});}return r.fulfill({path:f});});
+ await page.route('**/*',async r=>{const u=new URL(r.request().url());if(u.origin===workerOrigin&&process.env.QA_THEME_ONLINE_LOCAL==='1')return r.continue();if(u.origin!==new URL(base).origin)return r.abort();if(process.env.QA_THEME_ONLINE_LOCAL==='1')return r.continue();let rel=decodeURIComponent(u.pathname).replace(/^\/+/,'');let f=rel===''||rel==='index.html'?html:path.resolve(assets,rel);if(f!==html&&!f.startsWith(assets+path.sep))return r.abort();if(!fs.existsSync(f)||!fs.statSync(f).isFile())return r.fulfill({status:404});if(f===html){const original=fs.readFileSync(f,'utf8');const fixture=original.replace('apiBase:"https://technologie-online.draconm01.workers.dev"','apiBase:"'+workerOrigin+'"');return r.fulfill({contentType:'text/html; charset=utf-8',body:fixture});}return r.fulfill({path:f});});
  if(page.routeWebSocket)await page.routeWebSocket('wss://**',ws=>ws.close()); if(page.routeWebSocket&&process.env.QA_THEME_ONLINE_LOCAL!=='1')await page.routeWebSocket('ws://**',ws=>ws.close()); const go=async()=>{await page.goto(base,{waitUntil:'domcontentloaded'});await page.locator('.home-menu').waitFor({state:'visible',timeout:15000});};
  const click=async selector=>{const el=page.locator(selector+':visible').first();if(device.hasTouch)await el.tap({timeout:6500});else await el.click({timeout:6500});};
  try{await go();await click('.home-menu [data-act="settings"]');await click('[data-key="theme"][data-value="'+mode.choice+'"]');
@@ -141,7 +143,7 @@ async function online(browser,c){
  let host,guest;
  try{
   // Only authenticated local fixture Worker; never connect to the production service.
-  if(process.env.QA_THEME_ONLINE_LOCAL!=='1')throw Error('Local Worker required: set QA_THEME_ONLINE_LOCAL=1 after starting isolated 127.0.0.1:8787');
+  if(process.env.QA_THEME_ONLINE_LOCAL!=='1')throw Error('Local Worker required: set QA_THEME_ONLINE_LOCAL=1 after starting isolated '+workerOrigin);
   host=await setup(browser,c.device,c.mode);guest=await setup(browser,c.device,c.mode);
   for(const s of [host,guest]){s.page.on('requestfailed',r=>c.errors.push({state:'online-network',error:r.url().split('?')[0]+' '+r.failure()?.errorText}));await s.click('[data-online-open]');await s.page.waitForFunction(()=>{const b=document.querySelector('[data-online-action="queue-join"]');return b&&!b.disabled;},null,{timeout:10000});}
   await capture(host.page,c,'online-home','#onlineOverlay:not(.hidden)');
@@ -204,8 +206,8 @@ async function serveLocal(){
  const f=rel===''||rel==='index.html'?html:path.resolve(assets,rel);
  if(f!==html&&!f.startsWith(assets+path.sep)){res.writeHead(403).end();return;}
  if(!fs.existsSync(f)||!fs.statSync(f).isFile()){res.writeHead(404).end();return;}
- if(f===html){const original=fs.readFileSync(f,'utf8'),fixture=original.replace('apiBase:"https://technologie-online.draconm01.workers.dev"','apiBase:"http://127.0.0.1:8787"');if(fixture===original&&!original.includes('apiBase:"http://127.0.0.1:8787"'))throw Error('Unexpected online config');res.writeHead(200,{'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-store'}).end(fixture);return;}
- const mime={'.webp':'image/webp','.png':'image/png','.json':'application/json; charset=utf-8'}[path.extname(f)]||'application/octet-stream';res.writeHead(200,{'Content-Type':mime,'Cache-Control':'no-store'});fs.createReadStream(f).pipe(res);
+ if(f===html){const original=fs.readFileSync(f,'utf8'),fixture=original.replace('apiBase:"https://technologie-online.draconm01.workers.dev"','apiBase:"'+workerOrigin+'"');if(fixture===original&&!original.includes('apiBase:"'+workerOrigin+'"'))throw Error('Unexpected online config');res.writeHead(200,{'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-store'}).end(fixture);return;}
+ const mime={'.webp':'image/webp','.png':'image/png','.json':'application/json; charset=utf-8','.js':'application/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.html':'text/html; charset=utf-8'}[path.extname(f)]||'application/octet-stream';res.writeHead(200,{'Content-Type':mime,'Cache-Control':'no-store'});fs.createReadStream(f).pipe(res);
  }catch(e){res.writeHead(500).end('Test fixture unavailable');}});
  await new Promise((ok,no)=>{server.once('error',no);server.listen(0,'127.0.0.1',ok)});
  base='http://127.0.0.1:'+server.address().port+'/index.html';return server;

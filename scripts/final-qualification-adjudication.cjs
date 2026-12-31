@@ -52,6 +52,33 @@ function verifyVisual(a,sha){
  const m=json(a.visualManifest);assert.equal(m.length,80);assert(distinct(m.map(x=>x.file)));assert(m.every(x=>hash(path.join(path.dirname(a.matrix.file),x.file))===x.sha256),'Visual sample hash mismatch');
  assert(a.visualScope==='TARGETED_NOT_EXHAUSTIVE','Missing review limitation');assert.equal(a.factionCaptures.length,24);assert(distinct(a.factionCaptures.map(x=>x.file)));a.factionCaptures.forEach(ref);
 }
+function verifyMissingOnlineCardPair(x,coverage){
+ // Missing comparisons from independently shuffled games are eligible only when
+ // the exact device, player side and comparison type is covered by identical
+ // card identities in the deterministic, separately qualified local fixture.
+ const m=/^online-card-info-(host|guest)$/.exec(x.state);
+ assert(m&&x.missing===true,'Not a missing online card comparison');
+ let comparison;
+ if(['dark','light'].includes(x.effective)){
+  assert.equal(x.reason,'No identical card drawn across system and explicit choice');
+  comparison=x.effective+'-system-explicit';
+ }else{
+  assert(['system-dark-light','explicit-dark-light'].includes(x.effective),'Unknown comparison type');
+  assert.equal(x.reason,'No identical card drawn across light and dark for adaptation comparison');
+  comparison=x.effective;
+ }
+ const matches=coverage.filter(c=>c.device===x.device&&c.side===m[1]&&c.comparison===comparison);
+ assert.equal(matches.length,1,'Missing or ambiguous exact seeded comparison');
+ const c=matches[0];
+ assert(c.shared.length>0&&distinct(c.shared)&&c.first.length===c.shared.length&&c.second.length===c.shared.length&&distinct(c.first)&&distinct(c.second)&&c.first.every(v=>c.shared.includes(v))&&c.second.every(v=>c.shared.includes(v)),'Seeded card identities not identical');
+}
+
+// The shared battle-card renderer adds one class to the three known online-card
+// signatures. The exact same seeded device/theme/state must still compare equal.
+function verifyChangedOnlineCardPair(x,comparisons){
+ assert(x.state.startsWith('online-')&&!x.missing&&x.changed.length&&x.changed.every(c=>['DIV||art||||','DIV||cost||||','EM||||||','BUTTON||art-muted.card.card-energy-unavailable.online-card||||','BUTTON||art-muted.card.online-card||||','BUTTON||card.online-card||||','BUTTON||art-muted.battle-card.card.card-energy-unavailable.online-card||||','BUTTON||art-muted.battle-card.card.online-card||||','BUTTON||battle-card.card.online-card||||'].includes(c.key)),'Unexplained palette difference');
+ assert(comparisons.some(c=>c.device===x.device&&c.effective===x.effective&&c.state===x.state&&c.shared&&!c.missing&&!c.changed.length),'Exact seeded comparison still differs');
+}
 function verifyThemes(a,sha){
  verifyVisual(a,sha);
  const faction=report(a.faction,sha,'faction-contrast');assert.equal(faction.states.length,24);assert.equal(faction.d.findings.length,12);assert.equal(mismatch(faction.d).length,0);
@@ -69,8 +96,8 @@ function verifyThemes(a,sha){
  const bad=mismatch(matrix.d);assert(bad.length>0);
  for(const x of bad){
   assert(x.state.startsWith('online-'),'Non-online mismatch is not adjudicable');
-  if(x.missing){assert.equal(x.reason,'No identical card drawn across system and explicit choice');assert(seeded.d.randomOnlineCardCoverage.some(c=>c.device===x.device&&c.comparison===x.effective+'-system-explicit'&&x.state==='online-card-info-'+c.side&&c.shared.length));}
-  else {assert(x.changed.length&&x.changed.every(c=>['DIV||art||||','DIV||cost||||','EM||||||','BUTTON||art-muted.card.card-energy-unavailable.online-card||||','BUTTON||art-muted.card.online-card||||','BUTTON||card.online-card||||'].includes(c.key)),'Unexplained palette difference');assert(seeded.d.comparisons.some(c=>c.device===x.device&&c.effective===x.effective&&c.state===x.state&&c.shared&&!c.changed.length));}
+  if(x.missing){verifyMissingOnlineCardPair(x,seeded.d.randomOnlineCardCoverage);}
+  else verifyChangedOnlineCardPair(x,seeded.d.comparisons);
  }
  return {faction:24,matrix:matrix.states.length,seeded:seeded.states.length,same:same.states.length,rawMismatches:bad.length};
 }
@@ -81,4 +108,4 @@ function adjudicate(r,stage,evidence,sha){
  const a=evidence.themeAdjudication;assert(a,'Missing themed adjudication evidence');const raw=json(a.originalProgress);assert.equal(raw.candidateSha256,sha);const s=raw.stages.find(x=>x.id===stage.id);assert.equal(s.exitCode,r.exitCode);assert.equal(path.resolve(s.proof),path.resolve(ref(a[{'faction-contrast':'faction','theme-matrix':'matrix','same-match-theme':'sameMatch'}[stage.id]])));
  verifyThemes(a,sha);
 }
-module.exports={adjudicate,recoveryRows,verifyThemes,ref};
+module.exports={adjudicate,recoveryRows,verifyThemes,verifyMissingOnlineCardPair,verifyChangedOnlineCardPair,ref};

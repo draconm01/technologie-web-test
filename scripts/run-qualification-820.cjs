@@ -1,6 +1,7 @@
 'use strict';
 const fs=require('node:fs'),path=require('node:path'),http=require('node:http'),crypto=require('node:crypto'),cp=require('node:child_process'),os=require('node:os');
 const {freshReportDirectory,campaignType,campaignFailed,resolveWorkers,resolveHistoricalWorkers,rejectWorkerOverride}=require('./qualification-820-policy.cjs');
+const {qualityMime}=require('./public-quality-files.cjs');
 const root=path.resolve(__dirname,'..'), args=process.argv.slice(2);
 rejectWorkerOverride(args);
 const workers=resolveWorkers(),historicalWorkers=resolveHistoricalWorkers();
@@ -11,8 +12,8 @@ if(expected&&sha!==expected.toLowerCase())throw Error('Candidate SHA-256 mismatc
 const server=http.createServer((req,res)=>{
  let file;
  try{const u=new URL(req.url,'http://127.0.0.1'); const pathname=decodeURIComponent(u.pathname);if(pathname==='/'||pathname==='/index.html'){res.writeHead(200,{'Content-Type':'text/html; charset=utf-8'});res.end(html);return;}
- file=path.resolve(root,'.'+pathname);if(!file.startsWith(root+path.sep)||!pathname.startsWith('/assets/')){res.writeHead(404);res.end();return;}
- if(!fs.statSync(file).isFile())throw Error('not file');res.writeHead(200,{'Content-Type':file.endsWith('.webp')?'image/webp':'application/octet-stream'});fs.createReadStream(file).pipe(res);
+ file=path.resolve(root,'.'+pathname);if(!file.startsWith(root+path.sep)||(!pathname.startsWith('/assets/')&&!qualityMime(pathname))){res.writeHead(404);res.end();return;}
+ if(!fs.statSync(file).isFile())throw Error('not file');res.writeHead(200,{'Content-Type':qualityMime(pathname)||(file.endsWith('.webp')?'image/webp':'application/octet-stream')});fs.createReadStream(file).pipe(res);
  }catch{res.writeHead(404);res.end();}
 });
 const rows=require('../tests/historical-820-map.json');

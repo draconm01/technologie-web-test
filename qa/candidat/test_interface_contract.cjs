@@ -315,13 +315,14 @@ async function checkFields(page, t, selector, label, colors, expectCount = 1) {
       const smallTargets = gameTargets.filter(x => x.effW < 43.5 || x.effH < 43.5);
       t.ok(gameTargets.length >= 12 && smallTargets.length === 0, 'toutes les cibles de jeu visibles ≥ 44px (' + gameTargets.length + ' contrôles)' + (smallTargets.length ? ' ' + JSON.stringify(smallTargets.slice(0, 4)) : ''));
 
-      const toggles = await page.evaluate(() => ['phaseCollapseToggle', 'handHintToggle'].map(id => {
+      const toggles = await page.evaluate(() => ['phaseCollapseToggle'].map(id => {
         const e = document.getElementById(id); if (!e || !e.getClientRects().length) return { id, missing: true };
         const r = e.getBoundingClientRect(), c = getComputedStyle(e), b = getComputedStyle(e, '::before');
         return { id, w: Math.round(r.width), h: Math.round(r.height), radius: c.borderRadius, beforeRadius: b.borderRadius, beforeW: b.width, beforeH: b.height, name: e.getAttribute('aria-label') || '' };
       }));
-      t.ok(toggles.every(x => !x.missing && x.w >= 44 && x.h >= 44 && x.radius === '10px' && x.beforeRadius === '10px' && x.name), 'flèches repli tour/main 44×44 cible et boîte 28px rayon 10px');
+      t.ok(toggles.every(x => !x.missing && x.w >= 44 && x.h >= 44 && x.radius === '10px' && x.beforeRadius === '10px' && x.name), 'flèche repli tour 44×44 cible et boîte 28px rayon 10px');
 
+      t.ok(await page.locator('#handHintToggle').count() === 0, 'aucune flèche inutile du titre de la main');
       const beltTitles = await page.evaluate(() => [...document.querySelectorAll('.battlefield .belt-title')].map(e => getComputedStyle(e).display));
       t.ok(beltTitles.length >= 2 && beltTitles.every(d => d === 'none'), 'titres de zones d’unités masqués sur le terrain (' + beltTitles.length + ')');
 

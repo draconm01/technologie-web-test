@@ -201,7 +201,7 @@ test('codex', async (page, t) => {
   await openFromHome(page, 'codex');
   t.ok((await title(page)).includes('Collection des cartes'), 'page Encyclopédie');
   const root = page.locator(LAYER).last();
-  const tiles = () => root.locator('[data-act="codexdetail"]');
+  const tiles = () => root.locator('.codex-card.library-card-entry [data-act="codexdetail"].battle-card');
   t.ok((await tiles().count()) === 27, '27 cartes HÉLIOS initialement');
   const search = root.locator('#codexSearch');
   await search.fill('orbital'); await page.waitForTimeout(160);
@@ -534,12 +534,13 @@ test('ingame', async (page, t) => {
   await page.locator(`${HOME} [data-act="resume"], .home-resume[data-act="resume"]`).first().click(); await page.waitForTimeout(350);
   t.ok(await page.locator('#game').isVisible(), 'Continuer ma partie revient au jeu');
   // Toggles de phase, main et énergie
-  for (const [sel, attr, label] of [['#phaseCollapseToggle', 'aria-expanded', 'phase'], ['#handHintToggle', 'aria-expanded', 'main']]) {
+  for (const [sel, attr, label] of [['#phaseCollapseToggle', 'aria-expanded', 'phase']]) {
     const b = page.locator(sel); t.ok(await b.count() === 1, 'bouton ' + label + ' présent');
     const v0 = await b.getAttribute(attr); await b.click(); await page.waitForTimeout(160);
     const v1 = await b.getAttribute(attr); t.ok(v1 !== v0, 'bouton ' + label + ' bascule');
     await b.click(); await page.waitForTimeout(160);
   }
+  t.ok(await page.locator('#handHintToggle').count() === 0, 'aucune flèche inutile dans le titre de la main');
   const energyToggle = page.locator('#ux2bEnergyToggle');
   if (await energyToggle.count() && await energyToggle.isVisible()) {
     const e0 = await energyToggle.getAttribute('aria-expanded');

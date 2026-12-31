@@ -1,7 +1,7 @@
 'use strict';
 
 const {test, expect} = require('@playwright/test');
-const {storedGame, openSyntheticSave: openWeb45SyntheticSave, waitSettingsSaved} = require('./web45-helpers.cjs');
+const {storedGame, openSyntheticSave: openWeb45SyntheticSave, waitSettingsSaved, waitForInputReady} = require('./web45-helpers.cjs');
 const base = process.env.QA_BASE_URL || 'http://127.0.0.1:8765/';
 
 test('the web home presents the expected nine navigation actions', async ({page}) => {
@@ -254,9 +254,15 @@ async function openTurnFixture(page, options) {
 }
 
 async function endTurnThroughUi(page, action = 'quickend') {
+  const before = await storedGame(page, 0);
+  await waitForInputReady(page);
   await page.locator('[data-act="' + action + '"]').click();
+  await waitForInputReady(page);
   await page.locator('#modal [data-act="confirmquickend"]').click();
-  return storedGame(page);
+  // Wait for the confirmed opponent turn, not an arbitrary 100ms after the click.
+  await waitForSavedGame(page, g => g.a.turns > before.a.turns);
+  await waitForInputReady(page);
+  return storedGame(page, 0);
 }
 
 test('turn cleanup clears temporary attack and damage before the player starts another turn', async ({page}) => {
@@ -391,10 +397,17 @@ function openChainedReaction(page, options) {
   }, options);
 }
 
-async function playFrontReaction(page) {
-  await page.locator('#handSection [data-act="hand"][data-i="0"]').click({timeout: 8000});
-  await page.locator('[data-act="playselected"]').click({timeout: 8000});
-  return storedGame(page);
+async function playFrontReaction(page, method = 'click') {
+  const before = await storedGame(page, 0);
+  await waitForInputReady(page);
+  const card = page.locator('#handSection [data-act="hand"][data-i="0"]');
+  await card[method]({timeout: 8000});
+  await expect(card).toHaveAttribute('aria-pressed', 'true');
+  await waitForInputReady(page);
+  await page.locator('[data-act="playselected"]')[method]({timeout: 8000});
+  await waitForSavedGame(page, g => g.seq > before.seq && g.stack.some(entry => entry.owner === 'p' && entry.sid > before.seq));
+  await waitForInputReady(page);
+  return storedGame(page, 0);
 }
 
 for (const s of [
@@ -429,8 +442,9 @@ for (const s of [
       expect(rejected.p.hand).toEqual(counter.p.hand);
       expect(rejected.p.gold).toBe(counter.p.gold);
     }
+    await waitForInputReady(page);
     await page.locator('[data-act="resolveReact"]').click({timeout: 8000});
-    const after = await storedGame(page);
+    const after = await waitForSavedGame(page, g => g.phase !== 'reaction');
     expect(after.phase).toBe('main1');
     expect(after.reaction).toBeNull();
     expect(after.stack).toEqual([]);
@@ -458,8 +472,9 @@ for (const s of [
     expect(staged.a.gold).toBe(s.energy - Number(s.shield));
     expect(staged.a.hand).toEqual(s.shield ? [] : ['t8']);
     expect(Boolean(staged.reaction.aiShieldUsed)).toBe(s.shield);
+    await waitForInputReady(page);
     await page.locator('[data-act="resolveReact"]').click({timeout: 8000});
-    const after = await storedGame(page);
+    const after = await waitForSavedGame(page, g => g.phase !== 'reaction');
     expect(after.phase).toBe('main2');
     expect(after.stack).toEqual([]);
     expect(after.a.shield).toBe(0);
@@ -520,9 +535,7 @@ test.describe('mobile rotation', () => {
     const errors = [];
     page.on('pageerror', e => errors.push(e.message));
     await openChainedReaction(page, {mode: 'defense', energy: 3, attack: 4});
-    await page.locator('#handSection [data-act="hand"][data-i="0"]').tap({timeout: 8000});
-    await page.locator('[data-act="playselected"]').tap({timeout: 8000});
-    const pending = await storedGame(page);
+    const pending = await playFrontReaction(page, 'tap');
     expect(pending.stack.map(e => e.id)).toEqual(['t4', 't7']);
     for (const viewport of [{width: 839, height: 412}, {width: 412, height: 839}]) {
       await page.setViewportSize(viewport);
@@ -532,11 +545,10 @@ test.describe('mobile rotation', () => {
       expect(dims[0]).toBeLessThanOrEqual(dims[1] + 1);
       expect(await storedGame(page)).toEqual(pending);
     }
-    await page.locator('#handSection [data-act="hand"][data-i="0"]').tap({timeout: 8000});
-    await page.locator('[data-act="playselected"]').tap({timeout: 8000});
-    expect((await storedGame(page)).stack.at(-1)).toMatchObject({id: 't8', owner: 'p'});
+    expect((await playFrontReaction(page, 'tap')).stack.at(-1)).toMatchObject({id: 't8', owner: 'p'});
+    await waitForInputReady(page);
     await page.locator('[data-act="resolveReact"]').tap({timeout: 8000});
-    const after = await storedGame(page);
+    const after = await waitForSavedGame(page, g => g.phase !== 'reaction');
     expect(after.stack).toEqual([]);
     expect(after.p.hp).toBe(19);
     expect(errors).toEqual([]);
@@ -596,10 +608,13 @@ async function observeAiWithHiddenCards(browser, level, decision, variant) {
       return {phase:after.phase, gold:after.a.gold, units:after.a.units, hand:after.a.hand, attackers:after.pendingAttack};
     }
     if (decision === 'block') {
+      await waitForInputReady(page);
       await page.locator('[data-act="allattack"]').click({timeout:8000});
+      await waitForInputReady(page);
       await page.locator('[data-act="attack"]').click({timeout:8000});
+      await waitForInputReady(page);
       await page.locator('#modal [data-act="confirmattack"]').click({timeout:8000});
-      const after = await storedGame(page);
+      const after = await waitForSavedGame(page, g => g.phase !== before.phase);
       expect(after.phase).toBe('reaction');
       expect(after.reaction.after).toBe('player_attack');
       expect(after.reaction.attackers).toEqual([before.p.units[0].uid]);

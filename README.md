@@ -1,3 +1,17 @@
+# TECHNOLOGIE - V25 lot 47 R2 (31 decembre 2026)
+
+**Reference de diffusion autorisee : V25 lot 47 R2.** Version affichee WEB45 v4.5, deck 45 cartes. HTML SHA-256 `3a1bff15f943f55f83bb1cfd4e6f595159cc9d8e6a7e02574a86ef2af3928a32`. Qualification locale Firefox exclusive : 27/27 etapes consolidees (24 PASS bruts et 3 arbitrages traces), 820/820 identifiants, 818 oracles distincts, 11 complements presentation, 60/60 comparaisons terrain. Rapport de qualification et limites : [QA V25 lot 47 R2](QA_V25_LOT47_QUALIFICATION.md).
+
+- Terrain, cartes, bases, journal, messages et immersion partages, portrait/paysage, simple/multijoueur; design commun jeu, deck et encyclopedie. Pioche et pose animees, maintien du defilement, messages et inspection corriges.
+- Qualite et developpement independant dans `quality/` : catalogue 818 controles, 31 archives, deux aliases, 849 entrees; preuve V25 lot 47 R2 datee. 10/10 tests Firefox du complement de catalogue; conserver `quality/`, `assets/` et `index.html` ensemble hors ligne.
+- Pas de deploiement Worker ni de GitHub Actions de test. Recette manuelle sur telephone physique, durabilite TX1 et certification WCAG distinctes.
+
+[Jouer](https://draconm01.github.io/technologie-web-test/) | [Qualification V25](QA_V25_LOT47_QUALIFICATION.md) | [Catalogue](quality/qualite.html) | [Registre](QA_HISTORICAL_820.md).
+
+---
+
+## Historique des references precedentes
+
 ## Complément documentaire V23 — 29 décembre 2026
 
 La référence de qualification du produit reste le rapport V23 (`eb4ebb069a420adb297932fdb9715cc70dd2e0913c25c74b782c079974c0a0aa`, 26 lots, 820/820 IDs). Le complément actualise uniquement les métadonnées du catalogue (V23, date, SHA de preuve) et les documents : 818 lignes + 31 archives, deux aliases maintenus, 7/7 tests catalogue Firefox sur le candidat `7b58df64073cde2bdf549e2f43362f5296e1d0400608364e38d5f8cccdc0c552`. Voir [rapport du complément](QA_V23_CATALOGUE_CONSOLIDATION.md). Diffusion de ce candidat distinct sur main autorisée le 29/12/2026 à 10 h 28 CET ; pas de changement gameplay.

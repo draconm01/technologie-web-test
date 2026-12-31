@@ -1,5 +1,5 @@
 'use strict';
 const {test}=require('node:test'),assert=require('node:assert/strict');const {plan,validatePlan}=require('./final-qualification-plan.cjs');
-test('all public specs classified once, all historic IDs retained',()=>{const r=validatePlan();assert.equal(r.stageCount,26);assert.equal(r.nativeSpecFiles,10);assert.equal(r.identity.registerCount,820);assert.equal(r.identity.uniqueHistoricalOracles,818);});
+test('all public specs classified once, all historic IDs retained',()=>{const r=validatePlan();assert.equal(r.stageCount,27);assert.equal(r.nativeSpecFiles,10);assert.equal(r.identity.registerCount,820);assert.equal(r.identity.uniqueHistoricalOracles,818);});
 test('reject second web suite and second register stage',()=>{assert.throws(()=>validatePlan([...plan,{id:'web-again',kind:'playwright',file:'playwright.functional.config.cjs'}]),/must not be launched again/);assert.throws(()=>validatePlan([...plan,{...plan.find(x=>x.kind==='register'),id:'again'}]),/Exactly one register/);});
 test('reject missing complement or parallel live Worker',()=>{assert.throws(()=>validatePlan(plan.filter(x=>x.id!=='catalogue')),/All public specs/);assert.throws(()=>validatePlan(plan.filter(x=>x.id!=='tutorial-2')),/Missing or unexpected stage/);assert.throws(()=>validatePlan(plan.map(x=>x.id==='worker-ui'?{...x,workers:2}:x)),/sequential/);});

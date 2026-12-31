@@ -6,12 +6,12 @@ const map=require('../tests/historical-820-map.json'),root=path.resolve(__dirnam
 const identity=validateRegister(map);
 const registerFiles=[...new Set(map.filter(r=>r.suite!=='historical').map(r=>r.file))].sort();
 const plan=[
- {id:'qa-policy',kind:'node-unit',files:['scripts/qualification-820-policy.test.cjs','scripts/qualification-820-register.test.cjs','scripts/final-qualification-plan.test.cjs','scripts/final-qualification-gate.test.cjs','scripts/shared-battle-view.test.cjs'],workers:1},
+ {id:'qa-policy',kind:'node-unit',files:['scripts/qualification-820-policy.test.cjs','scripts/qualification-820-register.test.cjs','scripts/final-qualification-plan.test.cjs','scripts/final-qualification-gate.test.cjs','scripts/shared-battle-view.test.cjs','scripts/quality-separation.test.cjs'],workers:1},
  {id:'assets-integrity',kind:'node',file:'scripts/verify-media.cjs',workers:1,expected:238},
  {id:'register-820-firefox',kind:'register',file:'scripts/run-qualification-820.cjs',modes:['web','smoke','historical'],specs:registerFiles,expected:818,ids:820,workers:'web=2, historical=1, smoke=1; bounded overrides for diagnostics'},
  {id:'interaction',kind:'playwright',file:'v17-interaction.config.cjs',expected:3,workers:1},
  {id:'visual',kind:'playwright',file:'v18-visual.config.cjs',expected:12,workers:1},
- {id:'catalogue',kind:'playwright',file:'qa-catalog.config.cjs',expected:7,workers:1},
+ {id:'catalogue',kind:'playwright',file:'qa-catalog.config.cjs',expected:10,workers:1},
  {id:'collection-titles',kind:'node-firefox',file:'scripts/check-codex-heading-firefox.cjs',expected:6,workers:1},
  {id:'theme-scanner',kind:'node-firefox',file:'scripts/theme-scan.test.cjs',workers:1},
  {id:'faction-contrast',kind:'node-firefox',file:'scripts/qa-faction-contrast.cjs',expected:24,workers:1},
@@ -28,7 +28,8 @@ const plan=[
  {id:'worker-ws',kind:'node',file:'online-worker/test/ws.test.cjs',localWorker:true,workers:1},
  {id:'worker-lobby',kind:'node',file:'online-worker/test/lobby.test.cjs',localWorker:true,workers:1},
  {id:'worker-ui',kind:'node-firefox',file:'online-worker/test/ui.e2e.cjs',localWorker:true,workers:1},
- {id:'shared-battle-comparison',kind:'node-firefox',file:'online-worker/test/shared-battle-view.e2e.cjs',localWorker:true,workers:1,expected:36},
+ {id:'shared-battle-comparison',kind:'node-firefox',file:'online-worker/test/shared-battle-view.e2e.cjs',localWorker:true,workers:1,expected:60},
+ {id:'v25-presentation',kind:'node-firefox',file:'qa/candidat/test_v25_presentation_suite.cjs',localWorker:true,workers:1,expected:7},
  {id:'worker-phase-cd',kind:'node-firefox',file:'online-worker/test/phase_cd.e2e.cjs',localWorker:true,workers:1},
  {id:'theme-matrix',kind:'node-firefox',file:'scripts/run-theme-qualification.cjs',localWorker:true,workers:1,scope:'all',expected:12},
  {id:'same-match-theme',kind:'node-firefox',file:'scripts/matched-online-theme.cjs',localWorker:true,workers:1,expected:6}

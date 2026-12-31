@@ -17,11 +17,11 @@ for(const [player,opponent] of [['helios','nyx'],['synode','spectre'],['biosyn',
  test('base labels retain faction hue and readable gradients: '+player+' / '+opponent,async({page})=>{
   await page.goto(base);
   await act(page.locator('.home-menu [data-act="new"]')); await act(page.locator('[data-act="faction"][data-id="'+player+'"]'));await act(page.locator('[data-act="opponentmode"][data-mode="manual"]'));await act(page.locator('[data-act="opponentpicker"]'));await act(page.locator('[data-act="opponentpick"][data-id="'+opponent+'"]'));await act(page.locator('[data-act="start"]'));
-  await waitForSavedGame(page);await expect(page.locator('#fieldSection .base-label')).toHaveCount(2);
+  await waitForSavedGame(page);const labels=page.locator('#basesSection[data-header-bases] > .base-station .base-label');await expect(labels).toHaveCount(2);await expect(page.locator('#fieldSection .base-label')).toHaveCount(0);for(const label of await labels.all())await expect(label).toBeVisible();
   const a=await page.evaluate(scanTheme);assertSamples(a,/base-label/,2);
-  expect(new Set(await page.locator('#fieldSection .base-label').evaluateAll(es=>es.map(e=>getComputedStyle(e).color))).size).toBe(2);
+  expect(new Set(await labels.evaluateAll(es=>es.map(e=>getComputedStyle(e).color))).size).toBe(2);
   await act(page.locator('#ux1Toggle'));await expect(page.locator('body')).toHaveClass(/ux1-immersive/);
-  const b=await page.evaluate(scanTheme);assertSamples(b,/base-label/,2);
+  const immersed=page.locator('#fieldSection > .base-station .base-label');await expect(immersed).toHaveCount(2);await expect(page.locator('#basesSection .base-label')).toHaveCount(0);for(const label of await immersed.all())await expect(label).toBeVisible();expect(new Set(await immersed.evaluateAll(es=>es.map(e=>getComputedStyle(e).color))).size).toBe(2);const b=await page.evaluate(scanTheme);assertSamples(b,/base-label/,2);
  });
 }
 test('turn notice cannot obscure a modal, while it remains available on the game',async({page})=>{
@@ -67,7 +67,12 @@ test('light home, opponent picker, codex and field hints use readable gradient l
  assertTextGradients(await page.evaluate(scanTheme,true),[/Match miroir/]);
  await page.goto(base);await act(page.locator('.home-menu [data-act="codex"]'));await act(page.locator('[data-act="codexdetail"]').first());
  assertTextGradients(await page.evaluate(scanTheme,true),[/FICHE COMPLÈTE/]);
- await startFixtureGame(page,base);assertTextGradients(await page.evaluate(scanTheme,true),[/Objectif: réduire à 0 PV/]);
+ await startFixtureGame(page,base);
+ // V25 moves the bases above the terrain and replaces the obsolete instruction with the common phase guidance.
+ const bases=page.locator('#basesSection[data-header-bases] > .base-station');await expect(bases).toHaveCount(2);
+ for(const b of await bases.all()){await expect(b.locator('.base-label')).toBeVisible();await expect(b.locator('.base-life')).toBeVisible();await expect(b.locator('.base-card-counts')).toBeVisible();await expect(b.locator('.base-instruction')).toBeHidden();}
+ const guidance=page.locator('#game .game-info-message.hand-turn-guidance:visible');await expect(guidance).toHaveCount(1);await expect(guidance).toContainText('Posez une unit\u00e9 ou une installation');
+ assertTextGradients(await page.evaluate(scanTheme,true),[/Posez une unit/,/en main/,/en pioche/]);
 });
 test('light online header is readable without contacting production',async({page})=>{
  await page.route('**/*',r=>new URL(r.request().url()).hostname.endsWith('.workers.dev')?r.abort():r.continue());
