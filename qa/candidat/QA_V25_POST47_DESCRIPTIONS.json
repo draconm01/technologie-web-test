@@ -1,0 +1,46 @@
+{
+  "html_sha256": "41a843c9aa396ba36a55f25f806cc7976a03b3148e6a20c93ec7abfc710f572e",
+  "browser": "Firefox",
+  "source": "Recette ciblee executee sur PC le 31/12/2026 avant publication; script portable derive, non rejoue pendant le push.",
+  "results": [
+    {
+      "w": 390,
+      "h": 844,
+      "theme": "light",
+      "imm": false,
+      "actual": 1,
+      "shared": 6,
+      "errors": [],
+      "abilityActual": 1,
+      "cardDetail": 1,
+      "sharedAbilities": 13,
+      "result": "PASS"
+    },
+    {
+      "w": 844,
+      "h": 390,
+      "theme": "dark",
+      "imm": true,
+      "actual": 1,
+      "shared": 6,
+      "errors": [],
+      "abilityActual": 1,
+      "cardDetail": 1,
+      "sharedAbilities": 13,
+      "result": "PASS"
+    },
+    {
+      "w": 1366,
+      "h": 768,
+      "theme": "light",
+      "imm": false,
+      "actual": 1,
+      "shared": 6,
+      "errors": [],
+      "abilityActual": 1,
+      "cardDetail": 1,
+      "sharedAbilities": 13,
+      "result": "PASS"
+    }
+  ]
+}

@@ -1,3 +1,11 @@
+# Complément V25 — 31 décembre 2026
+
+**Complément V25 post-lot 47 — 31/12/2026.** Diffusion sur main autorisée exceptionnellement sans nouvelle campagne à 19 h 56 CET. HTML : `41a843c9aa396ba36a55f25f806cc7976a03b3148e6a20c93ec7abfc710f572e`. Bandeau desktop lot 48 conservé, trois bases harmonisées, galerie des six bases, badges cliquables et dialogues épurés. Dernière qualification complète : V25 lot 47 R2 (820/820), non rejouée sur ce complément. [Périmètre et preuves ciblées](QA_V25_POST47_20261231.md).
+
+---
+
+## Référence historique V25 lot 47 R2
+
 # TECHNOLOGIE - V25 lot 47 R2 (31 decembre 2026)
 
 **Reference de diffusion autorisee : V25 lot 47 R2.** Version affichee WEB45 v4.5, deck 45 cartes. HTML SHA-256 `3a1bff15f943f55f83bb1cfd4e6f595159cc9d8e6a7e02574a86ef2af3928a32`. Qualification locale Firefox exclusive : 27/27 etapes consolidees (24 PASS bruts et 3 arbitrages traces), 820/820 identifiants, 818 oracles distincts, 11 complements presentation, 60/60 comparaisons terrain. Rapport de qualification et limites : [QA V25 lot 47 R2](QA_V25_LOT47_QUALIFICATION.md).

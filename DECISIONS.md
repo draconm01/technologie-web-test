@@ -1,3 +1,11 @@
+# Complément V25 — 31 décembre 2026
+
+**Complément V25 post-lot 47 — 31/12/2026.** Diffusion sur main autorisée exceptionnellement sans nouvelle campagne à 19 h 56 CET. HTML : `41a843c9aa396ba36a55f25f806cc7976a03b3148e6a20c93ec7abfc710f572e`. Bandeau desktop lot 48 conservé, trois bases harmonisées, galerie des six bases, badges cliquables et dialogues épurés. Dernière qualification complète : V25 lot 47 R2 (820/820), non rejouée sur ce complément. [Périmètre et preuves ciblées](QA_V25_POST47_20261231.md).
+
+---
+
+## Référence historique V25 lot 47 R2
+
 # Décisions — 31 décembre 2026
 
 - **V25 lot 47 R2** : qualification Firefox complète sur l'instantané `3a1bff15…` (27/27 étapes, 820/820 identifiants, 818 oracles, 24 PASS bruts + 3 arbitrages tracés) ; diffusion sur `main` autorisée par le propriétaire le 30/12/2026 à 15 h 05 CET ; publication GitHub Pages vérifiée (HTML servi identique au blob Git). Commit produit `c3129da0ec7cf98d71f7d8a7200db7b1d4e3b63e`, tag `v25-lot47-r2`. Aucun déploiement Worker, aucun workflow de test activé, aucune modification des règles, assets ou moteur.

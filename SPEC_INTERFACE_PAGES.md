@@ -1,3 +1,11 @@
+# Complément V25 — 31 décembre 2026
+
+**Complément V25 post-lot 47 — 31/12/2026.** Diffusion sur main autorisée exceptionnellement sans nouvelle campagne à 19 h 56 CET. HTML : `41a843c9aa396ba36a55f25f806cc7976a03b3148e6a20c93ec7abfc710f572e`. Bandeau desktop lot 48 conservé, trois bases harmonisées, galerie des six bases, badges cliquables et dialogues épurés. Dernière qualification complète : V25 lot 47 R2 (820/820), non rejouée sur ce complément. [Périmètre et preuves ciblées](QA_V25_POST47_20261231.md).
+
+---
+
+## Référence historique V25 lot 47 R2
+
 # Contrat d’interface — complément V25 lot 47 R2 (31 décembre 2026)
 
 - **Composants de bataille partagés** : une définition commune (`BATTLE_VIEW`) et des rôles visuels uniques (`.battle-card.card`, `.game-info-message`, base illustrée, pied de commandes) pour partie simple et multijoueur, en immersion et hors immersion ; les adaptateurs de chaque mode conservent leurs commandes et données autorisées.

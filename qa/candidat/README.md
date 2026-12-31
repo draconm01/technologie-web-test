@@ -1,3 +1,9 @@
+# Recettes du complément V25 post-lot 47
+
+Firefox uniquement. Voir [rapport de livraison](../../QA_V25_POST47_20261231.md) et [résultats des descriptions](QA_V25_POST47_DESCRIPTIONS.json). Recettes locales : test_v25_lot48_bandeau_desktop.cjs et test_v25_badges_capacites.cjs. Pas de nouvelle campagne lors de la publication exceptionnelle ; la référence complète demeure le lot 47 R2.
+
+---
+
 # Recettes complémentaires - Firefox exclusivement, V25 lot 47 R2 (31 décembre 2026)
 
 Plan consolidé : `node scripts/final-qualification-plan.cjs --list` depuis la racine (27 étapes/lots, inventaire uniquement). Qualification V25 lot 47 R2 : 820/820 identifiants, 818 oracles, 11 compléments de présentation, 60/60 comparaisons terrain, catalogue 10/10 ; voir [qualification V25](../../QA_V25_LOT47_QUALIFICATION.md), [rapport général](../../TEST_REPORT.md) et [index des preuves](../../QA_V25_LOT47_EVIDENCE.json). Conserver les sources privées et rapports bruts hors dépôt. Les commandes Firefox ci-dessous restent applicables ; les résultats V21/V23 cités sont datés et historiques ; les commandes Chromium archivées ne sont pas applicables.

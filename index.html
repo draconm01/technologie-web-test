@@ -3978,7 +3978,7 @@ html[data-theme-effective="light"] summary{
 }
 
 /* Boutons génériques */
-html[data-theme-effective="light"] button:not(:where(#onlineOverlay *)):not(.gold):not(.danger):not(.primary):not(.card):not(.game-card):not(.opponent-mode):not(.turn-notice-skip):not(.card-info-control):not(.card-ability-control),
+html[data-theme-effective="light"] button:not(:where(#onlineOverlay *)):not(.gold):not(.danger):not(.primary):not(.card):not(.game-card):not(.opponent-mode):not(.turn-notice-skip):not(.card-info-control):not(.card-ability-control):not(.unit-status-control),
 html[data-theme-effective="light"] .btn:not(.gold):not(.danger):not(.primary):not(.opponent-mode),
 html[data-theme-effective="light"] [role="button"]:not(.gold):not(.danger):not(.primary):not(.opponent-mode){
   background:var(--v294-btn-bg)!important;
@@ -3988,12 +3988,12 @@ html[data-theme-effective="light"] [role="button"]:not(.gold):not(.danger):not(.
   text-shadow:none!important;
   opacity:1!important;
 }
-html[data-theme-effective="light"] button:not(:where(#onlineOverlay *)):not(.gold):not(.danger):not(.primary):not(.card):not(.game-card):not(.opponent-mode):not(.turn-notice-skip):not(.card-info-control):not(.card-ability-control) *,
+html[data-theme-effective="light"] button:not(:where(#onlineOverlay *)):not(.gold):not(.danger):not(.primary):not(.card):not(.game-card):not(.opponent-mode):not(.turn-notice-skip):not(.card-info-control):not(.card-ability-control):not(.unit-status-control) *,
 html[data-theme-effective="light"] .btn:not(.gold):not(.danger):not(.primary):not(.opponent-mode) *,
 html[data-theme-effective="light"] [role="button"]:not(.gold):not(.danger):not(.primary):not(.opponent-mode) *{
   color:inherit!important;
 }
-html[data-theme-effective="light"] button:not(:where(#onlineOverlay *)):not(.gold):not(.danger):not(.primary):not(.opponent-mode):not(.turn-notice-skip):not(.card-ability-control):not(.card-info-control):hover,
+html[data-theme-effective="light"] button:not(:where(#onlineOverlay *)):not(.gold):not(.danger):not(.primary):not(.opponent-mode):not(.turn-notice-skip):not(.card-ability-control):not(.unit-status-control):not(.card-info-control):hover,
 html[data-theme-effective="light"] .btn:not(.gold):not(.danger):not(.primary):not(.opponent-mode):hover,
 html[data-theme-effective="light"] [role="button"]:not(.gold):not(.danger):not(.primary):not(.opponent-mode):hover{
   background:var(--v294-btn-bg-hover)!important;
@@ -6865,7 +6865,7 @@ html[data-theme-effective="light"] body .collapsible summary{
 }
 
 /* 8) Boutons secondaires oubliés (sans toucher au CTA home-resume ni aux boutons or/danger) */
-html[data-theme-effective="light"] body button:not(:where(#onlineOverlay *)):not(.gold):not(.danger):not(.home-resume):not(.opponent-mode):not([data-card-kind]):not(.turn-notice-skip):not(.card-info-control):not(.card-ability-control),
+html[data-theme-effective="light"] body button:not(:where(#onlineOverlay *)):not(.gold):not(.danger):not(.home-resume):not(.opponent-mode):not([data-card-kind]):not(.turn-notice-skip):not(.card-info-control):not(.card-ability-control):not(.unit-status-control),
 html[data-theme-effective="light"] body .btn:not(.gold):not(.danger):not(.home-resume):not(.opponent-mode){
   background:#ecf5f9!important;
   background-image:none!important;
@@ -9535,6 +9535,34 @@ html body.ui-normal.ui-compact .battle-card.card>.ct{padding-bottom:26px!importa
 html body .battle-card.card>.ct>.foot{position:absolute!important;left:0!important;right:0!important;bottom:0!important;width:auto!important;margin:0!important;padding-inline:12px!important;z-index:2;max-width:none!important}
 html body.ui-normal.ui-compact .battle-card.card>.ct>.foot{padding-inline:6px!important}
 </style>
+<style id="codex-faction-bases-gallery">
+.encyclopedia .codex-resource-actions{display:flex;flex-wrap:wrap;gap:7px;align-items:center;margin-top:8px}
+.encyclopedia .codex-resource-actions .btn{min-height:44px;white-space:normal;text-align:center}
+.codex-bases-gallery .codex-bases-heading{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+.codex-bases-gallery .codex-bases-heading .btn{min-height:44px}
+.codex-bases-gallery .codex-intro{flex:1 1 270px;margin:0}
+.codex-bases-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;min-width:0;width:min(100%,960px);margin-inline:auto}
+.codex-base-tile{appearance:none;display:flex;flex-direction:column;align-items:stretch;width:100%;min-width:0;border:1px solid color-mix(in srgb,var(--base-gallery-accent) 60%,var(--line));border-radius:11px;background:var(--panel2);color:var(--text);padding:5px;text-align:left;font:inherit;cursor:pointer;overflow:hidden;box-shadow:inset 3px 0 0 var(--base-gallery-accent)}
+.codex-base-tile img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:contain;background:var(--panel2);border-radius:7px}
+.codex-base-label{display:flex;gap:6px;align-items:center;font-size:clamp(12px,1.8vw,16px);font-weight:800;line-height:1.25;padding:8px 4px 2px;overflow-wrap:anywhere;flex:1 1 auto}
+.codex-base-label img{flex:none;width:24px;height:24px;aspect-ratio:1;border-radius:0;background:transparent}
+.codex-base-zoomhelp{font-size:11px;padding:3px 4px 7px;color:var(--text);opacity:.85}
+.codex-base-tile:focus-visible{outline:2px solid var(--text);outline-offset:2px}
+.codex-base-tile:hover{border-color:var(--base-gallery-accent)}
+.codex-base-detail .codex-base-large{width:min(100%,640px);margin:8px auto 12px;border:1px solid color-mix(in srgb,var(--base-gallery-accent) 60%,var(--line));border-radius:11px;padding:4px;background:var(--panel2);box-sizing:border-box}
+.codex-base-detail .codex-base-large img{display:block;width:100%;height:auto;aspect-ratio:4/3;max-height:58dvh;object-fit:contain;border-radius:7px}
+.codex-base-detail .codex-base-large figcaption{font-size:12px;color:var(--text);text-align:center;padding:7px 4px 3px;overflow-wrap:anywhere}
+.codex-base-detail .codex-detail-actions .btn{min-height:44px}
+@media(max-width:700px){.codex-bases-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.codex-base-tile{padding:4px}.codex-base-label{gap:4px;padding-top:6px}.codex-base-label img{width:20px;height:20px}}
+@media(max-width:360px){.encyclopedia .codex-resource-actions .btn{flex:1 1 100%}.codex-base-label img{width:16px;height:16px}}
+</style>
+<style id="unit-status-controls-v25">
+/* Native sibling button, overlaid on the original visual marker; no nested button or card activation. */
+html[data-theme-effective] body .hand-slot > button.unit-status-control:is([data-act="unitstatusinfo"],[data-online-action="unitstatusinfo"]){appearance:none!important;position:absolute;display:none;box-sizing:border-box;z-index:9!important;margin:0!important;padding:0!important;min-width:0!important;min-height:0!important;background:transparent!important;background-image:none!important;border:1px solid transparent!important;box-shadow:none!important;color:transparent!important;border-radius:6px;cursor:help;touch-action:manipulation;pointer-events:auto!important;transform:none!important}
+html[data-theme-effective] body .hand-slot > button.unit-status-control:is([data-act="unitstatusinfo"],[data-online-action="unitstatusinfo"]):focus-visible{outline:2px solid var(--text)!important;outline-offset:1px!important;background:color-mix(in srgb,var(--text) 10%,transparent)!important}
+/* The ready badge is now a real marker like all other statuses, never drawn twice. */
+html[data-theme-effective] body .battlefield .terrain-card.attack-ready:has(> .unit-status[data-state-marker])::after{display:none!important;content:none!important}
+</style>
 </head><body><div class="wrap"><header class="mast"><div><div class="brand">◈ TECHNO<b>LOGIE</b></div><div class="tiny">CONQUÊTE DE L’ÉNERGIE · SIX FACTIONS · NEXUS EN ESSAI · ILLUSTRATIONS 4:3</div></div><div class="row"><button class="btn sm" data-act="home" type="button" aria-label="Retour à l’accueil">⌂ Accueil</button><button class="btn sm" data-act="new">↻ Nouvelle partie</button>
 <button class="btn sm" type="button" data-act="codex">📚 Encyclopédie</button><button id="rulesBtn" class="btn sm" data-act="rules">📖 Règles</button><button class="btn sm" data-act="builder">🛠️ Deck</button><button class="btn sm" type="button" id="effectsBtn" title="Animations : cartes jouées, déploiement, technologies, tirs, blocages et destruction — désactivables" data-act="togglefx" aria-label="Activer ou désactiver les effets visuels de combat">✨ Effets ON</button><button class="btn sm settings-shortcut" type="button" data-act="settings" aria-label="Ouvrir les réglages">⚙ Réglages</button></div></header><nav class="quicknav" aria-label="Navigation rapide du jeu"><button type="button" data-act="jump" data-target="phaseSection">◉ Tour</button><button type="button" data-act="jump" data-target="fieldSection">⚔ Terrain</button><button type="button" data-act="jump" data-target="handSection">▣ Main</button><button type="button" data-act="jump" data-target="logSection">☰ Journal</button><button type="button" data-act="codex">📚 Cartes</button></nav><main id="game"><section class="glass" id="startupFallback"><strong>TECHNOLOGIE — Chargement du jeu…</strong><p class="startup-fallback-note">Si ce message reste affiché et que les boutons sont inactifs, le navigateur n’exécute pas le JavaScript de ce fichier local. Ouvre le fichier HTML dans Chrome ou dans un navigateur compatible avec JavaScript.</p></section></main><div class="footer">TECHNOLOGIE · jouable hors ligne · sauvegarde locale sur cet appareil
 <div class="legal-links" aria-label="Informations légales"><button type="button" data-act="legal">⚖ Centre juridique</button><button type="button" data-act="privacy">Confidentialité</button><button type="button" data-act="terms">CGU</button><button type="button" data-act="credits">Crédits & licences</button><button type="button" data-act="sales">CGV / Vente</button></div></div></div><div id="modal" class="overlay hidden"></div><div id="longpressZoom" class="longpress-zoom hidden" aria-hidden="true"></div><div id="technologyEnergyFeedback" role="status" aria-live="polite" aria-atomic="true"></div><div id="toast" class="toast hidden" role="status" aria-live="polite" aria-atomic="true"></div><div id="turnNotice" class="turn-notice hidden" role="status" aria-live="polite" aria-atomic="true"><div class="turn-notice-skip"><span class="turn-notice-symbol" aria-hidden="true">◈</span><span class="turn-notice-copy"><span class="turn-notice-eyebrow" id="turnNoticeRound"></span><span class="turn-notice-title" id="turnNoticeTitle"></span><span class="turn-notice-description" id="turnNoticeSubtitle"></span></span></div></div><div id="aiPassNotice" class="ai-pass-notice hidden" role="status" aria-live="assertive" aria-atomic="true"><span class="ai-pass-icon" aria-hidden="true">🛡</span><strong>AUCUNE ATTAQUE</strong><span>L’adversaire n’attaque pas ce tour.<br>La phase de défense est passée automatiquement.</span></div>
@@ -9784,6 +9812,21 @@ html[data-theme-effective="light"] .card-action-bar .card-action-info>.energy-pr
 #web45-game-status{position:fixed;left:50%;bottom:calc(58px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:12000;max-width:calc(100% - 24px);width:max-content;margin:0;padding:7px 12px;border:1px solid #6b95a9;border-radius:8px;color:#f0f8ff;background:#142439;font:600 13px/1.35 system-ui,sans-serif;pointer-events:none;box-shadow:0 2px 6px #0003;text-align:center;}
 html[data-theme-effective="light"] #web45-game-status{color:#173f56;background:#edf6fb;border-color:#86a8b8;}
 @media (forced-colors:active){#web45-game-status{color:CanvasText;background:Canvas;border-color:CanvasText;box-shadow:none;}}
+</style>
+<style id="v25-lot48-accessibilite">
+/* V25 lot 48 - bandeau des bases hors immersion en paysage large (desktop) uniquement.
+   Les modifications du lot 48 sur le bouton d'information (i), la lisibilite portrait et les cibles de capacites
+   ont ete annulees apres recette : ces controles conservent exactement le comportement V25 lot 47 R2. */
+@media (orientation:landscape) and (min-width:1100px) {
+  html body :is(#basesSection, .online-stats)[data-header-bases="true"] > .base-station {
+    grid-template-columns: 176px minmax(0, 1fr) !important;
+  }
+  html body :is(#basesSection, .online-stats)[data-header-bases="true"] > .base-station .base-art {
+    max-width: 166px !important;
+    max-height: 124px !important;
+    margin: 4px !important;
+  }
+}
 </style>
 <script id="web45-rc01-settings">
 /* WEB45 RC01-PREF · autorité IndexedDB pour les préférences, sans accès à head. */
@@ -11842,7 +11885,46 @@ function cardAbilityControls(c){
   `<button type="button" class="card-ability-control" data-act="abilityinfo" data-ability="${escape(k)}" aria-label="Voir la capacité ${escape(CARD_ABILITY_LABELS[k]||k)}" title="Voir la capacité ${escape(CARD_ABILITY_LABELS[k]||k)}"></button>`
  ).join('');
 }
+// Shared, read-only status definitions used by both battle adapters.
+const UNIT_STATUS_INFO=Object.freeze({
+ arrival:Object.freeze({label:'Arrivée ce tour',short:'⌛ ARR.',description:'Cette unité vient d’être déployée. Elle ne peut pas attaquer pendant ce tour, sauf si elle possède la capacité Rapidité. Elle peut bloquer si elle est non engagée et autorisée à le faire.'}),
+ selectedAttack:Object.freeze({label:'Attaquant sélectionné',short:'⚔ ATQ',description:'Cette unité a été sélectionnée pour l’attaque. L’attaque n’est pas encore déclarée : vous pouvez modifier votre sélection avant de valider les attaquants.'}),
+ declaredAttack:Object.freeze({label:'Attaquant déclaré',short:'⚠ ATQ',description:'Cette unité fait partie des attaquants déclarés pour ce combat. Le défenseur peut lui attribuer des bloqueurs autorisés avant la résolution du combat.'}),
+ assignedBlock:Object.freeze({label:'Bloqueur attribué',short:'◆ BLOC',description:'Cette unité a été choisie pour bloquer un attaquant. Elle participera au blocage lorsque la défense sera validée.'}),
+ engaged:Object.freeze({label:'Unité engagée',short:'⌛ ENG.',description:'Cette unité est engagée et ne peut pas être sélectionnée pour attaquer ou bloquer tant qu’elle reste engagée. Elle se désengage normalement au début de son prochain tour, sauf effet particulier.'}),
+ ready:Object.freeze({label:'Prête à attaquer',short:'PRÊTE',description:'Cette unité est disponible pour être sélectionnée comme attaquante pendant cette phase. Le badge reste uniquement informatif : sélectionnez l’unité elle-même pour attaquer.'})
+});
+function unitStatusDefinition(key){return Object.prototype.hasOwnProperty.call(UNIT_STATUS_INFO,key)?UNIT_STATUS_INFO[key]:null;}
+function unitStatusMarker(key,displayText=''){
+ const status=unitStatusDefinition(key);return status?`<span class="unit-status" data-state-marker="${escape(key)}" aria-hidden="true">${escape(displayText||status.short)}</span>`:'';
+}
+function unitStatusControl(key,name,uid,team,online=false){
+ const status=unitStatusDefinition(key);if(!status)return '';
+ const action=online?'data-online-action':'data-act',side=online?'data-side':'data-team';
+ const label='Voir l’état '+status.label+' de '+name;
+ return `<button type="button" class="unit-status-control" ${action}="unitstatusinfo" data-key="${escape(key)}" data-uid="${escape(String(uid))}" ${side}="${escape(team)}" aria-label="${escape(label)}" title="${escape(label)}"></button>`;
+}
+function alignUnitStatusControls(){
+ document.querySelectorAll('.hand-slot > .unit-status-control').forEach(control=>{
+  const slot=control.parentElement,card=slot.querySelector(':scope > button.terrain-card'),marker=card?.querySelector(':scope > .unit-status[data-state-marker]');
+  if(!marker||control.dataset.key!==marker.dataset.stateMarker){control.style.display='none';return;}
+  const b=slot.getBoundingClientRect(),c=card.getBoundingClientRect(),m=marker.getBoundingClientRect();
+  if(!m.width||!m.height){control.style.display='none';return;}
+  const cost=card.querySelector('.cost')?.getBoundingClientRect();
+  const rightLimit=cost&&cost.left>=m.right?Math.min(c.right,cost.left-1):c.right;
+  const w=Math.min(Math.max(24,m.width),rightLimit-c.left),h=Math.min(Math.max(24,m.height),c.height);
+  const left=Math.max(c.left,Math.min(m.left-(w-m.width)/2,rightLimit-w));
+  const top=Math.max(c.top,Math.min(m.top-(h-m.height)/2,c.bottom-h));
+  control.style.left=(left-b.left)+'px';control.style.top=(top-b.top)+'px';control.style.width=w+'px';control.style.height=h+'px';control.style.display='block';
+ });
+}
+function showUnitStatusInfo(key,name){
+ const status=unitStatusDefinition(key);if(!status)return;
+ openModal(`<div class="ability-info-dialog unit-status-dialog"><div class="secondary-page-title-row ability-info-title-row"><div class="ability-info-heading"><div class="kicker">ÉTAT DE L’UNITÉ</div><h1 id="unitStatusInfoTitle">${escape(status.label)}</h1></div>${modalCloseButtonHTML('Fermer la description de l’état')}</div><p class="help unit-status-description">${escape(status.description)}</p><button type="button" class="btn gold" data-act="close">Fermer</button></div>`);
+ $('modal').dataset.kind='unitStatusInfo';
+}
 function alignCardOverlayControls(){
+ alignUnitStatusControls();
  if(document.body.classList.contains('ux1-immersive')&&!document.body.classList.contains('ux1-real-cards')){document.querySelectorAll('#game .hand-slot').forEach(ux1cAbilities);document.querySelectorAll('.hand-slot > .card-info-control').forEach(e=>{e.style.removeProperty('display');e.style.removeProperty('left');e.style.removeProperty('top');e.style.removeProperty('width');e.style.removeProperty('height')});return}
  document.querySelectorAll('.hand-slot').forEach(slot=>{
   const separate=slot.closest('#game')&&ux1cAbilities(slot);
@@ -11866,7 +11948,7 @@ function alignCardOverlayControls(){
  });
 }
 window.addEventListener('resize',()=>{if(!deferredGameRender)alignCardOverlayControls()},{passive:true});
-function showAbilityInfo(key){const label=CARD_ABILITY_LABELS[key]||key,icon=CARD_ABILITY_ICONS[key]||'◆',desc=CARD_ABILITY_DESCRIPTIONS[key]||'Description non disponible.';openModal(`<div class="ability-info-dialog" role="dialog" aria-modal="true" aria-labelledby="abilityInfoTitle"><div class="secondary-page-title-row ability-info-title-row"><div class="ability-info-heading"><div class="kicker">CAPACITÉ</div><h1 id="abilityInfoTitle">${icon} ${escape(label)}</h1></div>${modalCloseButtonHTML('Fermer la fenêtre de capacité')}</div><p class="help">${escape(desc)}</p><p class="tiny">Consultation uniquement : la partie, l’énergie et les actions en cours ne sont pas modifiées.</p><button type="button" class="btn gold" data-act="close">Reprendre le combat</button></div>`);$('modal').dataset.kind='abilityInfo';}
+function showAbilityInfo(key){const label=CARD_ABILITY_LABELS[key]||key,icon=CARD_ABILITY_ICONS[key]||'◆',desc=CARD_ABILITY_DESCRIPTIONS[key]||'Description non disponible.';openModal(`<div class="ability-info-dialog" role="dialog" aria-modal="true" aria-labelledby="abilityInfoTitle"><div class="secondary-page-title-row ability-info-title-row"><div class="ability-info-heading"><div class="kicker">CAPACITÉ</div><h1 id="abilityInfoTitle">${icon} ${escape(label)}</h1></div>${modalCloseButtonHTML('Fermer la fenêtre de capacité')}</div><p class="help">${escape(desc)}</p><button type="button" class="btn gold" data-act="close">Reprendre le combat</button></div>`);$('modal').dataset.kind='abilityInfo';}
 function abilityPhrasePattern(c){
  const names=(c?.ability||'').split(',').map(v=>CARD_ABILITY_LABELS[v.trim()]||v.trim()).filter(Boolean);
  if(!names.length)return [];
@@ -11939,9 +12021,11 @@ function uCard(u,w){
  const tc=activeTargetCard(),techTarget=!!(tc&&isTechTargetValid(tc,w,u));
  const arrivalLocked=u.entered===side(w).turns&&!has(u,'haste');
  const status=attack?'⚔ ATQ':assigned?'◆ BLOC':att?'⚠ ATQ':u.exhaust?'⌛ ENG.':arrivalLocked?'⌛ ARR.':'';
+ const marked=attack||selected||assigned||(ui.unitPick&&ui.unitPick.team===w&&ui.unitPick.uid===u.uid);
+ const statusKey=attack?'selectedAttack':assigned?'assignedBlock':att?'declaredAttack':u.exhaust?'engaged':arrivalLocked?'arrival':legalAttack&&!marked?'ready':'';
  const hp=Math.max(0,u.hp-u.dmg),power=atk(u,side(w));
  return `<div class="hand-slot terrain-slot"><button type="button" data-act="unit" data-team="${w}" data-uid="${u.uid}" data-card-kind="${c.kind}" data-faction="${c.f}" class="card battle-card smallcard terrain-card ${attack||selected||assigned||(ui.unitPick&&ui.unitPick.team===w&&ui.unitPick.uid===u.uid)?'marked':''} ${legalAttack?'attack-ready':(legalDef||legalAtt?'target':'')} ${techTarget?'tech-target-valid':''} ${u.exhaust?'tapped':''} ${arrivalLocked?'arrival-locked':''}" title="${escape(c.name+'·'+c.text)}" aria-label="${escape(c.name+', '+cardTypeLine(c)+', '+(w==='p'?'alliée':'adverse')+', coût '+c.cost+' énergie, '+power+' attaque, '+hp+' points de vie sur '+u.hp+(status?', '+(attack?'Attaquant sélectionné':assigned?'Bloqueur attribué':att?'Attaquant déclaré':u.exhaust?'Engagée':'Arrivée ce tour, attaque indisponible'):legalAttack?', Prête à attaquer':''))}">
- ${BATTLE_VIEW.cardFace({art:artwork(c)||art(c),cost:`<span class="cost" title="Coût de la carte en énergie">⚡ ${c.cost}</span>`,status:status?`<span class="unit-status" aria-hidden="true">${status}</span>`:'',name:escape(c.name),type:escape(cardTypeLine(c)),description:escape(cardEffectText(c)),badges:abilityBadges(c),left:`⚔ ${power} · ♥ ${hp}/${u.hp}`,right:`◈ ${c.ability?c.ability.split(',').length:''}`})}</button><button type="button" class="card-info-control" data-faction="${c.f}" data-act="inspectterrain" data-team="${w}" data-uid="${u.uid}" aria-label="Informations sur ${escape(c.name)}" title="Informations">ⓘ</button>${cardAbilityControls(c)}</div>`;
+ ${BATTLE_VIEW.cardFace({art:artwork(c)||art(c),cost:`<span class="cost" title="Coût de la carte en énergie">⚡ ${c.cost}</span>`,status:BATTLE_VIEW.unitStatusMarker(statusKey,status),name:escape(c.name),type:escape(cardTypeLine(c)),description:escape(cardEffectText(c)),badges:abilityBadges(c),left:`⚔ ${power} · ♥ ${hp}/${u.hp}`,right:`◈ ${c.ability?c.ability.split(',').length:''}`})}</button><button type="button" class="card-info-control" data-faction="${c.f}" data-act="inspectterrain" data-team="${w}" data-uid="${u.uid}" aria-label="Informations sur ${escape(c.name)}" title="Informations">ⓘ</button>${cardAbilityControls(c)}${BATTLE_VIEW.unitStatusControl(statusKey,c.name,u.uid,w,false)}</div>`;
 }
 function stationArt(fid){const media=embeddedMediaNode('base',fid);if(media){const url=media.dataset.src||('data:image/webp;base64,'+media.textContent.trim());return '<img class="base-photo" alt="Base futuriste'+escape(FA[fid].short)+'" src="'+url+'" loading="lazy" decoding="async">'}const f=FA[fid];const c=f.color;const main=fid==='helios'
  ? `<path d="M20 84 27 50 63 32 83 17 101 32 137 50 143 84Z" fill="#193648" stroke="${c}" stroke-width="3"/><path d="M36 84V61L62 46H102L128 61V84" fill="#324b60" stroke="${c}" stroke-width="2"/><path d="M74 17V2M83 19 101 6" stroke="${c}" stroke-width="4"/><rect x="67" y="58" width="28" height="26" fill="#7dcedb" opacity=".65"/>`
@@ -11971,6 +12055,7 @@ function ux2bBindEnergy(restoreFocus,helpOpen){const b=$('ux2bEnergyToggle');if(
 const BATTLE_VIEW=Object.freeze({
  usefulViewport(){return ux1Useful()},
  alignCardControls(){alignCardOverlayControls()},
+ unitStatusMarker,unitStatusControl,
  energyPips(balance,cap,bonus,max=18){const visibleCap=Math.max(0,Math.min(cap,max));return Array.from({length:visibleCap},(_,i)=>'<span class="energy-segment '+(i<Math.min(balance,cap)?'on':'')+'" aria-hidden="true"></span>').join('')+(bonus&&balance>cap?'<span class="energy-segment temp" aria-hidden="true"></span>':'')},
  baseMetrics({balance,cap,shield=0,bonus=false,who}){return '<span class="ux2b-metrics">'+(shield>0?'<span class="ux2b-shield" aria-label="Bouclier actif '+escape(who)+' : '+shield+'">🛡 +'+shield+'</span>':'')+'<span class="ux2b-energy" aria-label="Énergie '+escape(who)+' : '+balance+' disponibles, capacité permanente '+cap+'">⚡ '+balance+'/'+cap+'</span><span class="energy-segments base-energy-pips" aria-hidden="true">'+this.energyPips(balance,cap,bonus,Number.POSITIVE_INFINITY)+'</span></span>'},
  journalRows(rows,online=false){
@@ -14075,8 +14160,45 @@ function codexRender(){
  const totals=collectionCounts(codexCards());
  const common=totals.tech+totals.module;
  const filters=[['all',`Toutes (${totals.all})`],['unit',`Unités (${totals.unit})`],['tech',`Technologies (${totals.tech})`],['module',`Installations (${totals.module})`]].map(([id,name])=>`<button type="button" class="codex-filter ${codexCategory===id?'active':''}" data-act="codexfilter" data-id="${id}" aria-pressed="${codexCategory===id}">${name}</button>`).join('');
- openPageModal(`<div class="codex-page-heading"><div class="kicker">TECHNOLOGIE · ENCYCLOPÉDIE</div><h1>Collection des cartes</h1></div><div class="encyclopedia" role="region" aria-label="Encyclopédie des cartes"><div class="codex-heading"><p class="codex-intro">Explorez les cartes de chaque faction, leurs unités auxiliaires générées en jeu, plus les ${common} cartes communes. Consultation gratuite, même pendant une partie.</p><button type="button" class="btn sm" data-act="unitcolors">🎨 Couleurs des unités par faction</button></div><div class="codex-factions" aria-label="Choisir une faction">${tabs}</div><div class="codex-tools"><input id="codexSearch" class="codex-search" type="search" placeholder="Rechercher une carte, une capacité…" aria-label="Rechercher dans la collection" value="${escape(codexQuery)}" autocomplete="off"><div class="codex-categories" aria-label="Type de carte">${filters}</div></div><div class="codex-summary" id="codexResults" aria-live="polite"></div><div class="codex-grid" id="codexGrid"></div><p class="codex-note">Les technologies et installations sont communes aux six factions. Les unités auxiliaires sont générées pendant une partie et ne peuvent pas être ajoutées aux decks. Les fiches permettent de consulter les illustrations complètes.</p></div>`);
+ openPageModal(`<div class="codex-page-heading"><div class="kicker">TECHNOLOGIE · ENCYCLOPÉDIE</div><h1>Collection des cartes</h1></div><div class="encyclopedia" role="region" aria-label="Encyclopédie des cartes"><div class="codex-heading"><p class="codex-intro">Explorez les cartes de chaque faction, leurs unités auxiliaires générées en jeu, plus les ${common} cartes communes. Consultation gratuite, même pendant une partie.</p><div class="codex-resource-actions" role="group" aria-label="Rubriques de l’encyclopédie"><button type="button" class="btn sm" data-act="codexbases">🏛 Bases des factions</button><button type="button" class="btn sm" data-act="unitcolors">🎨 Couleurs des unités par faction</button></div></div><div class="codex-factions" aria-label="Choisir une faction">${tabs}</div><div class="codex-tools"><input id="codexSearch" class="codex-search" type="search" placeholder="Rechercher une carte, une capacité…" aria-label="Rechercher dans la collection" value="${escape(codexQuery)}" autocomplete="off"><div class="codex-categories" aria-label="Type de carte">${filters}</div></div><div class="codex-summary" id="codexResults" aria-live="polite"></div><div class="codex-grid" id="codexGrid"></div><p class="codex-note">Les technologies et installations sont communes aux six factions. Les unités auxiliaires sont générées pendant une partie et ne peuvent pas être ajoutées aux decks. Les fiches permettent de consulter les illustrations complètes.</p></div>`);
  $('modal').dataset.kind='encyclopedia';modalPanel().classList.add('encyclopedia-modal');codexRefresh();
+}
+// Rubrique de consultation des six bases : même registre d’illustrations que le terrain.
+let codexBaseReturnId=null;
+function codexBaseSource(fid){
+ if(!Object.prototype.hasOwnProperty.call(FA,fid))return '';
+ const source=embeddedMediaNode('base',fid);
+ return source?.dataset.src||(source?.textContent?.trim()?'data:image/webp;base64,'+source.textContent.trim():'');
+}
+function codexBaseArt(fid,detail=false){
+ const src=codexBaseSource(fid),name=factionDisplayName(fid);
+ return src?`<img class="codex-base-photo" src="${escape(src)}" alt="${detail?'Illustration de la base de '+escape(name):''}" width="640" height="480" decoding="async">`:'<div class="codex-empty">Illustration indisponible.</div>';
+}
+function codexBaseCards(){
+ codexBaseReturnId=null;codexRender();
+ modalPanel()?.querySelector('[data-act="codexbases"]')?.focus({preventScroll:true});
+}
+function codexBases(restore=false){
+ const gallery=Object.entries(FA).map(([fid,f])=>`<button class="codex-base-tile" type="button" style="--base-gallery-accent:${f.color}" data-act="codexbasedetail" data-id="${fid}" aria-label="Agrandir la base de ${escape(factionDisplayName(fid))}">${codexBaseArt(fid)}<span class="codex-base-label">${technologieFactionIconV2(fid,"codex")}${escape(factionDisplayName(fid))}</span><span class="codex-base-zoomhelp">Agrandir l’illustration ↗</span></button>`).join('');
+ const panel=openPageModal(`<div class="codex-page-heading"><div class="kicker">TECHNOLOGIE · ENCYCLOPÉDIE</div><h1>Bases des factions</h1></div><div class="encyclopedia codex-bases-gallery" role="region" aria-label="Galerie des bases des factions"><div class="codex-bases-heading"><p class="codex-intro">Découvrez les six bases. Choisissez une illustration pour la voir en grand, sans modifier votre partie.</p><button type="button" class="btn sm" data-act="codexbasecards">← Collection des cartes</button></div><div class="codex-bases-grid">${gallery}</div></div>`);
+ $('modal').dataset.kind='encyclopediaBases';panel.classList.add('encyclopedia-modal');
+ // Le retour à la collection est déjà accessible dans l’en-tête ; pas de second bouton Fermer qui quitterait l’encyclopédie.
+ panel.querySelector(':scope > .secondary-page-footer')?.remove();
+ const close=panel.querySelector('.modal-close-x');if(close){close.dataset.act='codexbasecards';close.setAttribute('aria-label','Revenir à la collection des cartes');}
+ if(restore&&codexBaseReturnId){const id=codexBaseReturnId;const target=panel.querySelector(`[data-act="codexbasedetail"][data-id="${CSS.escape(id)}"]`);if(target){target.focus({preventScroll:true});target.scrollIntoView({block:'nearest',inline:'nearest'});}}
+ codexBaseReturnId=null;
+}
+function codexBaseDetail(fid){
+ if(!Object.prototype.hasOwnProperty.call(FA,fid))return;
+ codexBaseReturnId=fid;const f=FA[fid],name=factionDisplayName(fid);
+ const panel=openPageModal(`${modalCloseButtonHTML('Fermer l’illustration et revenir aux bases','codexbasesback')}<div class="encyclopedia codex-detail codex-base-detail"><div class="codex-detail-nav"><button type="button" class="btn sm" data-act="codexbasesback">← Bases des factions</button></div><div class="codex-detail-scroll" role="region" aria-label="Illustration agrandie" tabindex="0"><div class="kicker">TECHNOLOGIE · BASES DES FACTIONS</div><h1>${escape(name)}</h1><figure class="codex-base-large" style="--base-gallery-accent:${f.color}">${codexBaseArt(fid,true)}<figcaption>${escape(name)} · Illustration complète</figcaption></figure></div><div class="codex-detail-actions"><button type="button" class="btn gold" data-act="codexbasesback">← Retour aux bases</button></div></div>`);
+ $('modal').dataset.kind='encyclopediaBaseDetail';panel.classList.add('encyclopedia-modal','codex-modal-detail');
+}
+function codexBaseBack(){
+ const kind=$('modal')?.dataset.kind;
+ if(kind==='encyclopediaBaseDetail'){codexBases(true);return true;}
+ if(kind==='encyclopediaBases'){codexBaseCards();return true;}
+ return false;
 }
 function codexDetail(id,fromDeck=false){
  const c=C[id];if(!c||!(fromDeck?allDeckCards(chosen):codexCards()).some(x=>x.id===id))return;
@@ -14519,21 +14641,23 @@ document.addEventListener('keydown',e=>{
  if(e.key==='Tab'&&navigationView()!=='game')return trapDialogTab(e);
  if(e.key==='Escape'){
   if(!$('longpressZoom')?.classList.contains('hidden')){e.preventDefault();return closeLongPressZoom()}
+  if(codexBaseBack()){e.preventDefault();return;}
   if(navigationView()!=='game'){e.preventDefault();return closeActiveNavigationLayer()}
  }
 });
 window.addEventListener('popstate',e=>{
  const zoom=$('longpressZoom');if(zoom&&!zoom.classList.contains('hidden')){closeLongPressZoom();history.pushState({techUi:true},'');return}
+ if(codexBaseBack()){history.pushState({techUi:true},'');return}
  if(navigationView()!=='game'){closeActiveNavigationLayer();history.pushState({techUi:true},'');return}
  if(ui.pick!==null||ui.blockUnit!==null){ui.pick=null;ui.cardReady=false;ui.blockUnit=null;show();history.pushState({techUi:true},'');return}
  history.pushState({techUi:true},'');
 });
 try{if(!history.state?.techUi)history.pushState({techUi:true},'')}catch{}
 
-document.addEventListener('click',e=>dispatch(e));document.addEventListener('change',e=>{if(e.target?.id==='backupImportFile')return importBackup(e.target.files?.[0],e.target);if(e.target?.id==='builderKind'){builderKind=e.target.value;return builder()}if(e.target?.id==='builderSort'){builderSort=e.target.value;return builder()}});document.addEventListener('input',e=>{if(e.target?.id==='builderSearch')return builderLiveSearch(e.target.value)});function dispatch(e){const b=e.target.closest('[data-act]');if(!b)return;if(longPressTriggered){longPressTriggered=false;return}let op=b.dataset.act;if(op==='modalclose')op=b.dataset.closeAct||'close';if(op==='handsort'){if(BATTLE_VIEW.setHandSort(b.dataset.value||'arrival'))return show();return}if(op==='closelongzoom')return closeLongPressZoom();if(op==='settings')return openSettings();if(op==='quality')return openQuality();if(op==='combatconfirm')return setCombatConfirmation(b.dataset.confirm,b.dataset.value==='true');if(op==='setpref'){const key=b.dataset.key;let value=b.dataset.value;if(value==='true'||value==='false')value=value==='true';return setUiPref(key,value)}if(op==='togglefx')return toggleFx();if(op==='jump'){const target=document.getElementById(b.dataset.target);if(target){const mainJump=target.id==='handSection';const scrollTarget=mainJump?(document.querySelector('#game > .hand-controls')||document.querySelector('.hand-controls')||target):target;scrollTarget.scrollIntoView({behavior:window.matchMedia?.('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:mainJump?'end':'start'});}return}if(op==='inspectstack')return inspectStackEffect(Number(b.dataset.sid));if(op==='abilityinfo')return showAbilityInfo(b.dataset.ability);if(op==='energy-tech-feedback'){const c=game&&C[game.p.hand[Number(b.dataset.i)]];if(c?.kind==='tech'&&['main1','main2','reaction'].includes(game.phase)&&c.cost>avail(game.p))showTechnologyEnergyFeedback();return;}if(op==='inspecthand')return inspectHand(Number(b.dataset.i));if(op==='inspectmodule'){const team=b.dataset.team,id=b.dataset.cardId,c=BATTLE_VIEW.moduleCard(id);if(game&&c&&['p','a'].includes(team)&&side(team).mods.includes(id))return openCardInfo(c);return;}if(op==='inspectterrain'){const team=b.dataset.team,uid=Number(b.dataset.uid);const unit=game&&side(team).units.find(x=>x.uid===uid);if(!unit)return;return openCardInfo(C[unit.id],team,unit)}if(op==='codex')return codexOpen();if(op==='codexfaction'){if(FA[b.dataset.id]){codexFaction=b.dataset.id;codexRender()}return}if(op==='codexfilter'){if(['all','unit','tech','module'].includes(b.dataset.id)){codexCategory=b.dataset.id;codexRender()}return}if(op==='inspectlibrary')return codexDetail(b.dataset.id,b.dataset.libraryOrigin==='deck');if(op==='codexdetail')return codexDetail(b.dataset.id);if(op==='deckcarddetail')return codexDetail(b.dataset.id,true);if(op==='codexback')return codexRender();if(op==='codexhome')return openHome();if(op==='contextreturn')return returnToNavigationOrigin();if(op==='home'){if(isSecondaryModalControl(b))return returnToNavigationOrigin();return openHome()}if(op==='discovery')return openDiscovery(0);if(op==='discoverystep')return openDiscovery(Number(b.dataset.i));if(op==='traininghub')return openTrainingHub();if(op==='trainingmodule')return launchTrainingModule(b.dataset.id);if(op==='tutorial')return openTrainingHub();if(op==='tutorialstep')return openTutorial(Number(b.dataset.i));if(op==='practiceact')return doTutorialAction();if(op==='tutorialnext'){if(!practicePassed.has(practiceStep))return toast('Effectuez l’action avant de continuer.');return openTutorial(practiceStep+1)}if(op==='guide')return factionGuide();if(op==='unitcolors')return openUnitColorCharter();if(op==='tgstyle'){if(TG_RECOMMENDATIONS[b.dataset.id]){tgStyle=b.dataset.id;tgUpdateRecommendation()}return}if(op==='tglevel'){if(['beginner','advanced'].includes(b.dataset.id)){tgLevel=b.dataset.id;tgUpdateRecommendation()}return}if(op==='guidechoose'){if(FA[b.dataset.id]){chosen=b.dataset.id;openStart()}return}if(op==='legal')return openLegalCenter();if(op==='legalnotice')return openLegalNotice();if(op==='privacy')return openPrivacy();if(op==='terms')return openTerms();if(op==='credits')return openCredits();if(op==='sales')return openSales();if(op==='rules')return rules();if(op==='resume'){if(isSecondaryModalControl(b))return returnToNavigationOrigin();if(!game)return openHome();return resumeGameFromHome()}if(op==='close')return returnToNavigationOrigin();if(op==='new')return openStart();if(op==='start')return requestStartGame();if(op==='startconfirm')return openGame();if(op==='startcancel')return openStart();if(op==='aidifficulty')return setAiDifficulty(b.dataset.id);if(op==='backup')return openBackup();if(op==='backup-source')return exportV03Archive(false);if(op==='backup-previous')return exportV03Archive(true);if(op==='backup-export')return exportBackup();if(op==='backup-commit')return commitBackupImport(b);if(op==='backup-cancel'){invalidateBackupImport();return openBackup()}if(op==='faction'){if(!FA[b.dataset.id])return;chosen=b.dataset.id;for(const item of $('modal').querySelectorAll('[data-act="faction"]')){const selected=item.dataset.id===chosen;item.classList.toggle('active',selected);item.setAttribute('aria-pressed',String(selected))}refreshOpponentChoice();return}if(op==='opponentmode'){opponentMode=b.dataset.mode==='manual'?'manual':'random';refreshOpponentChoice();return}if(op==='opponentpicker'){const menu=$('opponentFactionMenu'),btn=$('opponentFactionButton');if(menu){const opening=menu.classList.contains('hidden');menu.classList.toggle('hidden',!opening);btn?.setAttribute('aria-expanded',String(opening))}return}if(op==='opponentpick'){if(FA[b.dataset.id]){opponentChosen=b.dataset.id;refreshOpponentChoice();$('opponentFactionMenu')?.classList.add('hidden');$('opponentFactionButton')?.setAttribute('aria-expanded','false')}return}if(op==='builder')return builder();if(op==='deckminus'||op==='deckplus'||op==='deckreset')return updateDeck(op==='deckreset'?'reset':op==='deckplus'?'plus':'minus',b.dataset.id);if(op==='deckdone'){if(!deckValid(deckFor(chosen),chosen))return toast('Deck non conforme.');const label='Deck enregistré pour'+FA[chosen].short+'.';returnToNavigationOrigin();return toast(label)}if(op==='hand')return chooseCard(Number(b.dataset.i));if(op==='playselected')return playSelectedCard();if(op==='playgroup')return playSelectedGroup();if(op==='cancelselected'){clearHandSelection();return showPreserveSelectionView()}if(op==='backattackreaction')return returnToAttackersFromReaction();if(op==='backdefensereaction')return returnToDefenseFromReaction();if(op==='resolveReact')return resolveReaction();if(op==='unit')return chooseUnit(b.dataset.team,Number(b.dataset.uid));if(op==='base')return hitBase();if(op==='cancel'){clearHandSelection();return showPreserveSelectionView()}if(op==='cancelunitselect'){ui.unitPick=null;return showPreserveSelectionView()}if(op==='inspectunit'){if(ui.unitPick){ui.inspect={team:ui.unitPick.team,uid:ui.unitPick.uid};return modalInspect()}return}if(op==='combat')return prepareAttack();if(op==='backattack')return backFromAttack();if(op==='backmain2')return backFromEmptyAttack();if(op==='attack')return askAttackConfirmation();if(op==='cancelattack')return hideModal();if(op==='confirmattack')return confirmAttackDialog();if(op==='clearattack'){if(!game||game.phase!=='select_attack')return;ui.attackers=[];return showPreserveCombatView()}if(op==='allattack'){if(!game||game.phase!=='select_attack')return;ui.attackers=game.p.units.filter(u=>canAttack(u,game.p)).map(u=>u.uid);return showPreserveCombatView()}if(op==='quickend'||op==='end')return askQuickEndTurn();if(op==='cancelquickend'){quickEndTurnSnapshot=null;return hideModal()}if(op==='confirmquickend')return confirmQuickEndTurn();if(op==='resolve')return askDefenseConfirmation();if(op==='canceldefense')return hideModal();if(op==='confirmdefense')return confirmDefenseDialog();if(op==='autoblock')return autoBlockPlayer();if(op==='undoblock')return undoDefenseAttribution();if(op==='clearblocks')return clearDefenseAssignments();if(op==='mulligan')return mulligan()}
+document.addEventListener('click',e=>dispatch(e));document.addEventListener('change',e=>{if(e.target?.id==='backupImportFile')return importBackup(e.target.files?.[0],e.target);if(e.target?.id==='builderKind'){builderKind=e.target.value;return builder()}if(e.target?.id==='builderSort'){builderSort=e.target.value;return builder()}});document.addEventListener('input',e=>{if(e.target?.id==='builderSearch')return builderLiveSearch(e.target.value)});function dispatch(e){const b=e.target.closest('[data-act]');if(!b)return;if(longPressTriggered){longPressTriggered=false;return}let op=b.dataset.act;if(op==='modalclose')op=b.dataset.closeAct||'close';if(op==='handsort'){if(BATTLE_VIEW.setHandSort(b.dataset.value||'arrival'))return show();return}if(op==='closelongzoom')return closeLongPressZoom();if(op==='settings')return openSettings();if(op==='quality')return openQuality();if(op==='combatconfirm')return setCombatConfirmation(b.dataset.confirm,b.dataset.value==='true');if(op==='setpref'){const key=b.dataset.key;let value=b.dataset.value;if(value==='true'||value==='false')value=value==='true';return setUiPref(key,value)}if(op==='togglefx')return toggleFx();if(op==='jump'){const target=document.getElementById(b.dataset.target);if(target){const mainJump=target.id==='handSection';const scrollTarget=mainJump?(document.querySelector('#game > .hand-controls')||document.querySelector('.hand-controls')||target):target;scrollTarget.scrollIntoView({behavior:window.matchMedia?.('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:mainJump?'end':'start'});}return}if(op==='inspectstack')return inspectStackEffect(Number(b.dataset.sid));if(op==='unitstatusinfo'){const team=b.dataset.team,uid=Number(b.dataset.uid);const u=game&&['p','a'].includes(team)?side(team).units.find(q=>q.uid===uid):null;if(u)return showUnitStatusInfo(b.dataset.key,C[u.id].name);return;}if(op==='abilityinfo')return showAbilityInfo(b.dataset.ability);if(op==='energy-tech-feedback'){const c=game&&C[game.p.hand[Number(b.dataset.i)]];if(c?.kind==='tech'&&['main1','main2','reaction'].includes(game.phase)&&c.cost>avail(game.p))showTechnologyEnergyFeedback();return;}if(op==='inspecthand')return inspectHand(Number(b.dataset.i));if(op==='inspectmodule'){const team=b.dataset.team,id=b.dataset.cardId,c=BATTLE_VIEW.moduleCard(id);if(game&&c&&['p','a'].includes(team)&&side(team).mods.includes(id))return openCardInfo(c);return;}if(op==='inspectterrain'){const team=b.dataset.team,uid=Number(b.dataset.uid);const unit=game&&side(team).units.find(x=>x.uid===uid);if(!unit)return;return openCardInfo(C[unit.id],team,unit)}if(op==='codex')return codexOpen();if(op==='codexbases')return codexBases();if(op==='codexbasecards')return codexBaseCards();if(op==='codexbasedetail')return codexBaseDetail(b.dataset.id);if(op==='codexbasesback')return codexBases(true);if(op==='codexfaction'){if(FA[b.dataset.id]){codexFaction=b.dataset.id;codexRender()}return}if(op==='codexfilter'){if(['all','unit','tech','module'].includes(b.dataset.id)){codexCategory=b.dataset.id;codexRender()}return}if(op==='inspectlibrary')return codexDetail(b.dataset.id,b.dataset.libraryOrigin==='deck');if(op==='codexdetail')return codexDetail(b.dataset.id);if(op==='deckcarddetail')return codexDetail(b.dataset.id,true);if(op==='codexback')return codexRender();if(op==='codexhome')return openHome();if(op==='contextreturn')return returnToNavigationOrigin();if(op==='home'){if(isSecondaryModalControl(b))return returnToNavigationOrigin();return openHome()}if(op==='discovery')return openDiscovery(0);if(op==='discoverystep')return openDiscovery(Number(b.dataset.i));if(op==='traininghub')return openTrainingHub();if(op==='trainingmodule')return launchTrainingModule(b.dataset.id);if(op==='tutorial')return openTrainingHub();if(op==='tutorialstep')return openTutorial(Number(b.dataset.i));if(op==='practiceact')return doTutorialAction();if(op==='tutorialnext'){if(!practicePassed.has(practiceStep))return toast('Effectuez l’action avant de continuer.');return openTutorial(practiceStep+1)}if(op==='guide')return factionGuide();if(op==='unitcolors')return openUnitColorCharter();if(op==='tgstyle'){if(TG_RECOMMENDATIONS[b.dataset.id]){tgStyle=b.dataset.id;tgUpdateRecommendation()}return}if(op==='tglevel'){if(['beginner','advanced'].includes(b.dataset.id)){tgLevel=b.dataset.id;tgUpdateRecommendation()}return}if(op==='guidechoose'){if(FA[b.dataset.id]){chosen=b.dataset.id;openStart()}return}if(op==='legal')return openLegalCenter();if(op==='legalnotice')return openLegalNotice();if(op==='privacy')return openPrivacy();if(op==='terms')return openTerms();if(op==='credits')return openCredits();if(op==='sales')return openSales();if(op==='rules')return rules();if(op==='resume'){if(isSecondaryModalControl(b))return returnToNavigationOrigin();if(!game)return openHome();return resumeGameFromHome()}if(op==='close')return returnToNavigationOrigin();if(op==='new')return openStart();if(op==='start')return requestStartGame();if(op==='startconfirm')return openGame();if(op==='startcancel')return openStart();if(op==='aidifficulty')return setAiDifficulty(b.dataset.id);if(op==='backup')return openBackup();if(op==='backup-source')return exportV03Archive(false);if(op==='backup-previous')return exportV03Archive(true);if(op==='backup-export')return exportBackup();if(op==='backup-commit')return commitBackupImport(b);if(op==='backup-cancel'){invalidateBackupImport();return openBackup()}if(op==='faction'){if(!FA[b.dataset.id])return;chosen=b.dataset.id;for(const item of $('modal').querySelectorAll('[data-act="faction"]')){const selected=item.dataset.id===chosen;item.classList.toggle('active',selected);item.setAttribute('aria-pressed',String(selected))}refreshOpponentChoice();return}if(op==='opponentmode'){opponentMode=b.dataset.mode==='manual'?'manual':'random';refreshOpponentChoice();return}if(op==='opponentpicker'){const menu=$('opponentFactionMenu'),btn=$('opponentFactionButton');if(menu){const opening=menu.classList.contains('hidden');menu.classList.toggle('hidden',!opening);btn?.setAttribute('aria-expanded',String(opening))}return}if(op==='opponentpick'){if(FA[b.dataset.id]){opponentChosen=b.dataset.id;refreshOpponentChoice();$('opponentFactionMenu')?.classList.add('hidden');$('opponentFactionButton')?.setAttribute('aria-expanded','false')}return}if(op==='builder')return builder();if(op==='deckminus'||op==='deckplus'||op==='deckreset')return updateDeck(op==='deckreset'?'reset':op==='deckplus'?'plus':'minus',b.dataset.id);if(op==='deckdone'){if(!deckValid(deckFor(chosen),chosen))return toast('Deck non conforme.');const label='Deck enregistré pour'+FA[chosen].short+'.';returnToNavigationOrigin();return toast(label)}if(op==='hand')return chooseCard(Number(b.dataset.i));if(op==='playselected')return playSelectedCard();if(op==='playgroup')return playSelectedGroup();if(op==='cancelselected'){clearHandSelection();return showPreserveSelectionView()}if(op==='backattackreaction')return returnToAttackersFromReaction();if(op==='backdefensereaction')return returnToDefenseFromReaction();if(op==='resolveReact')return resolveReaction();if(op==='unit')return chooseUnit(b.dataset.team,Number(b.dataset.uid));if(op==='base')return hitBase();if(op==='cancel'){clearHandSelection();return showPreserveSelectionView()}if(op==='cancelunitselect'){ui.unitPick=null;return showPreserveSelectionView()}if(op==='inspectunit'){if(ui.unitPick){ui.inspect={team:ui.unitPick.team,uid:ui.unitPick.uid};return modalInspect()}return}if(op==='combat')return prepareAttack();if(op==='backattack')return backFromAttack();if(op==='backmain2')return backFromEmptyAttack();if(op==='attack')return askAttackConfirmation();if(op==='cancelattack')return hideModal();if(op==='confirmattack')return confirmAttackDialog();if(op==='clearattack'){if(!game||game.phase!=='select_attack')return;ui.attackers=[];return showPreserveCombatView()}if(op==='allattack'){if(!game||game.phase!=='select_attack')return;ui.attackers=game.p.units.filter(u=>canAttack(u,game.p)).map(u=>u.uid);return showPreserveCombatView()}if(op==='quickend'||op==='end')return askQuickEndTurn();if(op==='cancelquickend'){quickEndTurnSnapshot=null;return hideModal()}if(op==='confirmquickend')return confirmQuickEndTurn();if(op==='resolve')return askDefenseConfirmation();if(op==='canceldefense')return hideModal();if(op==='confirmdefense')return confirmDefenseDialog();if(op==='autoblock')return autoBlockPlayer();if(op==='undoblock')return undoDefenseAttribution();if(op==='clearblocks')return clearDefenseAssignments();if(op==='mulligan')return mulligan()}
 document.addEventListener('click',e=>{const a=e.target?.closest?.('#modal .tg-jumps a[href^="#"]');if(!a)return;const target=document.getElementById(a.getAttribute('href').slice(1));if(!target)return;e.preventDefault();target.scrollIntoView({behavior:window.matchMedia?.('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});});
 function openCardInfoForLayer(c,unit){if(!c)return null;if(unit)openCardInfo(c,null,unit);else openCardInfo(c);const host=$('modal');const wrong=host?.querySelector(':scope > .home-modal.info-card-modal');if(wrong)wrong.classList.remove('info-card-modal');const layer=host?.querySelector(':scope > .home-secondary-layer > .modal');if(layer)layer.classList.add('info-card-modal');return layer;}
-window.TECHNOLOGIE_UI=Object.freeze({openSettings,rules,codexOpen,openCardInfo:openCardInfoForLayer,formatBattleLog,journalActorText,battleView:BATTLE_VIEW,turnDrawView});
+window.TECHNOLOGIE_UI=Object.freeze({openSettings,rules,codexOpen,showUnitStatusInfo,openCardInfo:openCardInfoForLayer,formatBattleLog,journalActorText,battleView:BATTLE_VIEW,turnDrawView});
 // L'accueil est la première vue affichée. Le terrain est rendu à la demande
 // sur « Continuer ma partie » : aucun calcul d'affichage ni persist() au démarrage.
 WEB45.reveal();loadUiPrefs();applyUiPrefs();$('game').replaceChildren();deferredGameRender=true;openHome();WEB45.complete();window.dispatchEvent(new Event('technologie-ui-ready'));if(WEB45.bootReceipt()?.importOperation)toast('Résultat historique relu, sans nouveau comptage.');
@@ -14886,6 +15010,7 @@ WEB45.ready.then(ok=>{if(!ok||!WEB45.active())return;
     if (message) flashTimer = setTimeout(() => { if (flashEl) flashEl.textContent = ''; }, 4200);
   }
 
+  let onlineUnitStatusFocus=null;
   function restoreAfterSettings() {
     if (settingsObserver) { settingsObserver.disconnect(); settingsObserver = null; }
     longPressFired = false;
@@ -14895,6 +15020,7 @@ WEB45.ready.then(ok=>{if(!ok||!WEB45.active())return;
       overlay.removeAttribute('inert');
     }
     scheduleOnlineImmersiveSync();
+    if(onlineUnitStatusFocus){const selector=onlineUnitStatusFocus;onlineUnitStatusFocus=null;requestAnimationFrame(()=>requestAnimationFrame(()=>restoreOnlineFocus(selector)));}
   }
 
   function openOnlineUiLayer(openFn, failMessage) {
@@ -15901,6 +16027,7 @@ WEB45.ready.then(ok=>{if(!ok||!WEB45.active())return;
       ? ' data-online-action="target-unit" data-side="' + side + '" data-uid="' + unit.uid + '"'
       : (canSelectAttack ? ' data-online-action="toggle-attack" data-uid="' + unit.uid + '"' : canPreselect?' data-online-action="preselect-attack" data-side="'+side+'" data-uid="'+unit.uid+'"':'');
     const status = selectedAttack ? '⚔ ATQ' : (unit.exhaust ? 'ENG.' : '');
+    const statusKey=selectedAttack?'selectedAttack':unit.exhaust?'engaged':canSelectAttack&&!preselected?'ready':'';
     const cls = 'card battle-card smallcard terrain-card online-terrain-card' +
       (unit.exhaust ? ' tapped' : '') +
       (targetable ? ' target' : '') +
@@ -15912,9 +16039,9 @@ WEB45.ready.then(ok=>{if(!ok||!WEB45.active())return;
       (preselected ? ', unité présélectionnée pour le combat' : selectedAttack ? ', attaquant sélectionné' : targetable ? ', cible valide' : unit.exhaust ? ', engagée' : canSelectAttack ? ', prête à attaquer' : '');
     const abilities = abilityList(unit.ability);
     const card = '<button type="button" class="' + cls + '" data-card-kind="' + esc(unit.kind || 'unit') + '" data-card-id="' + esc(unit.id || '') + '" data-faction="' + esc(fid || 'neutral') + '" data-uid="' + unit.uid + '"' + action + (action ? '' : ' tabindex="-1" aria-disabled="true"') + ' title="' + esc(unit.name + ' — ' + (unit.text || '')) + '" aria-label="' + esc(label) + '">' +
-        window.TECHNOLOGIE_UI.battleView.cardFace({art:cardArtImage(unit.id, unit.name),cost:'<span class="cost" title="Coût de la carte en énergie">⚡ ' + unit.cost + '</span>',status:(status ? '<span class="unit-status" aria-hidden="true">' + status + '</span>' : ''),name:esc(unit.name),type:esc(type),description:esc(unit.text || ''),badges:abilityBadges(unit.ability),left:'⚔ ' + unit.atk + ' · ♥ ' + unit.hp + '/' + unit.hpMax + '',right:'' + (abilities.length ? '◈' + abilities.length : '') + ''}) + '</button>';
+        window.TECHNOLOGIE_UI.battleView.cardFace({art:cardArtImage(unit.id, unit.name),cost:'<span class="cost" title="Coût de la carte en énergie">⚡ ' + unit.cost + '</span>',status:window.TECHNOLOGIE_UI.battleView.unitStatusMarker(statusKey,status),name:esc(unit.name),type:esc(type),description:esc(unit.text || ''),badges:abilityBadges(unit.ability),left:'⚔ ' + unit.atk + ' · ♥ ' + unit.hp + '/' + unit.hpMax + '',right:'' + (abilities.length ? '◈' + abilities.length : '') + ''}) + '</button>';
     const inspect = '<button type="button" class="card-info-control online-inspect-btn" data-online-action="inspect-unit" data-side="' + side + '" data-uid="' + unit.uid + '" aria-label="Informations sur ' + esc(unit.name) + '" title="Informations">ⓘ</button>';
-    return '<div class="hand-slot terrain-slot online-unit' + ((selectedAttack||preselected) ? ' selected' : '') + '">' + card + inspect + '</div>';
+    return '<div class="hand-slot terrain-slot online-unit' + ((selectedAttack||preselected) ? ' selected' : '') + '">' + card + inspect + window.TECHNOLOGIE_UI.battleView.unitStatusControl(statusKey,unit.name,unit.uid,side,true) + '</div>';
   }
 
   function fieldBelt(side, x, g, v, selectedCard) {
@@ -16344,6 +16471,11 @@ WEB45.ready.then(ok=>{if(!ok||!WEB45.active())return;
     if (!view.game) return;
     const g = view.game;
     if (action === 'toggle-fullscreen') { toggleOnlineImmersive(); return; }
+    if (action === 'unitstatusinfo') {
+      const x=target.dataset.side==='opp'?g.opp:g.you,unit=x.units.find(u=>u.uid===Number(target.dataset.uid));
+      if(!unit)return;onlineUnitStatusFocus=onlineFocusSelector(target);
+      openOnlineUiLayer(()=>window.TECHNOLOGIE_UI.showUnitStatusInfo(target.dataset.key,unit.name),'Description indisponible.');return;
+    }
     if (action === 'inspect-hand' || action === 'inspect-unit' || action === 'inspect-module') { openInspectForButton(target); return; }
     if(action==='energy-tech-feedback'){const card=g.you.hand[Number(target.dataset.index)];if(card?.kind==='tech'&&card.cost>g.you.gold&&(g.canAct&&!local.attackChoice||g.phase==='reaction'&&g.reaction?.isPriority))window.TECHNOLOGIE_UI.battleView.technologyEnergyFeedback();return;}
     if (action === 'play-card') {

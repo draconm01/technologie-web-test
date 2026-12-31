@@ -1,3 +1,11 @@
+# Complément V25 — 31 décembre 2026
+
+**Complément V25 post-lot 47 — 31/12/2026.** Diffusion sur main autorisée exceptionnellement sans nouvelle campagne à 19 h 56 CET. HTML : `41a843c9aa396ba36a55f25f806cc7976a03b3148e6a20c93ec7abfc710f572e`. Bandeau desktop lot 48 conservé, trois bases harmonisées, galerie des six bases, badges cliquables et dialogues épurés. Dernière qualification complète : V25 lot 47 R2 (820/820), non rejouée sur ce complément. [Périmètre et preuves ciblées](QA_V25_POST47_20261231.md).
+
+---
+
+## Référence historique V25 lot 47 R2
+
 # Rapport de qualification — V25 lot 47 R2, 31 décembre 2026
 
 **Référence diffusée : V25 lot 47 R2** — commit produit `c3129da0ec7cf98d71f7d8a7200db7b1d4e3b63e`, HTML Git LF 3 246 926 octets, SHA-256 `3a1bff15f943f55f83bb1cfd4e6f595159cc9d8e6a7e02574a86ef2af3928a32` (servi à l'identique par GitHub Pages), version affichée WEB45 v4.5.

@@ -12,20 +12,20 @@
     },
     {
       "id": "base-nyx",
-      "bytes": 148034,
-      "sha256": "1e48933431b80f433ed61d8ecb0ea9ef966e44e590c676f3c448193ed79731cd",
+      "bytes": 132420,
+      "sha256": "ce02b567e13e990a4ae5f0ec8102a61fc108e9be9c585a74f8468ff2d370d053",
       "path": "assets/art/base-nyx.webp"
     },
     {
       "id": "base-synode",
-      "bytes": 146892,
-      "sha256": "36ec53e3bbf9a07f50d2962574271c280e29c7107ad2c73820f46a6cab3cbbe9",
+      "bytes": 141632,
+      "sha256": "ef7bf58163704c6ce46f107679add356f66290259bf83933be61591f5273cb9b",
       "path": "assets/art/base-synode.webp"
     },
     {
       "id": "base-spectre",
-      "bytes": 130810,
-      "sha256": "bd9ff51947f1df8e599f12997de290c410c5b32673ccb7cf07314944d62788f6",
+      "bytes": 120232,
+      "sha256": "48f9d7ae5f02939c11aba705e3e3b7ae961c5b7368406824eaad93158600b0b4",
       "path": "assets/art/base-spectre.webp"
     },
     {
