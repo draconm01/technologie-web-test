@@ -7,6 +7,7 @@
   "productCommitDate": "2026-12-31T04:25:33+01:00",
   "tag": "v25-lot47-r2",
   "previousPublicCommit": "bcdcd716ca88c0a9aff44ee9a23957986a7580bd",
+  "hashConvention": "SHA-256 des blobs Git (contenu tel que stocké dans HEAD, octets exacts)",
   "html": {
     "path": "index.html",
     "bytes": 3246926,
@@ -77,8 +78,8 @@
       "sha256": "63a2f033e917099aa45c5c3782469c5edc62b1d43101a9e833b6c70afaa5f21c"
     },
     "NEXT_STEPS.md": {
-      "bytes": 13209,
-      "sha256": "97aedf7afffa01495d9671b2e1a61bfeaaf0b7c75e1be872ec201fcae8530e30"
+      "bytes": 13221,
+      "sha256": "c0b2f53d3f707b75a8f90dee93f2eaddae8153e5427b2d7cc0a5c1cff8cce578"
     },
     "CHANGELOG.md": {
       "bytes": 81233,
@@ -97,8 +98,8 @@
       "sha256": "f41b45910123153c9e51ba8e5adb63b4f3aa8f7d8e2dd3f68e5cbdcdf8729316"
     },
     "QA_V25_PRESENTATION_LOTS.md": {
-      "bytes": 46128,
-      "sha256": "fcc49c62c32fc1b3c0d6940bdcacae118f413fa80c534d0342c088807fd0a684"
+      "bytes": 46159,
+      "sha256": "138890fef6057af5ad10743d2ad5a60422756fc8d50f7fbaad65fae5a83e92e2"
     },
     "QA_V25_LOT10_QUALIFICATION.md": {
       "bytes": 2286,
