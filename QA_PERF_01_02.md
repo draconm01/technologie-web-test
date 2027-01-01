@@ -1,3 +1,9 @@
+# État au 01/01/2027
+
+Les tâches QA-PERF-01 (mesure du parallélisme) et QA-PERF-02 (recouvrements d'oracles) restent à étudier après publication. Aucun nouveau réglage de concurrence ni retrait de test : les 820 identifiants et 818 oracles sont conservés. Les recettes audio, tactique et surbrillance sont intégrées à la suite de présentation et ne relancent pas le registre. Firefox seul.
+
+---
+
 # État V23 — 29 décembre 2026
 
 Les optimisations et la déduplication V22 ont été intégrées, diffusées et conservées dans V23. Campagne V23 : Firefox uniquement, Web à deux workers, archives moteur séquentielles, 820 IDs / 818 oracles, 26 lots distincts avec nouveau comparatif partagé. Aucun changement supplémentaire de parallélisme ou de déduplication dans le complément catalogue. Voir [qualification V23](QA_V23_SHARED_INTERFACE.md). Les mesures et statuts de préparation V22 ci-dessous restent datés, pas de réexécution des lots sans motif.

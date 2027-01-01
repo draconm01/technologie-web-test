@@ -1,3 +1,7 @@
+> **Historique.** La dernière qualification complète reste V25 lot 47 R2 ; le complément actuel dispose de preuves ciblées datées. Voir [TEST_REPORT.md](TEST_REPORT.md) et [la consolidation](QA_V25_CONSOLIDATION_20270101.md).
+
+---
+
 # Qualification fonctionnelle TECHNOLOGIE v2.10.3 — état vérifiable
 
 > Historique : les preuves actuelles sont dans [TEST_REPORT.md](TEST_REPORT.md), section « Correction approuvée et matrice locale ». Les constats ci-dessous décrivent des étapes antérieures.

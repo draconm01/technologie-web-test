@@ -1,8 +1,14 @@
+# Conventions — actualisation 01/01/2027
+
+Firefox uniquement ; aucun workflow GitHub Actions de test ni déploiement Worker. Le contrôle médias couvre les 238 WebP et 47 WAV. Le registre historique et les recettes ciblées possèdent des preuves datées distinctes. Les branches et les sauvegardes sont préservées ; pas de suppression non autorisée. Les références antérieures ci-dessous sont historiques.
+
+---
+
 # Conventions — actualisation V25 lot 47 R2, 31 décembre 2026
 
 - **Dépôt public** : fichiers texte en LF via `.gitattributes` ; les empreintes SHA-256 publiées portent sur les blobs Git LF (pas sur une copie de travail CRLF). Licence « tous droits réservés » (voir `LICENSE`).
 - **Lot produit** (toute modification de `index.html` ou des assets) : nouvelle empreinte, tests ciblés Firefox, entrée en tête de `CHANGELOG.md`, mise à jour de `SPEC_INTERFACE_PAGES.md` et de `TEST_REPORT.md` (ou renvoi explicite), index de preuves `QA_V25_<lot>_EVIDENCE.json`, puis tag Git après qualification et autorisation. Un lot documentaire ou d'hygiène seul ne change jamais l'empreinte du produit.
-- **Branche `main`** : garder une seule branche active ; supprimer les branches QA obsolètes après archivage de leur SHA dans les documents.
+- **Branche `main`** : publication uniquement après autorisation ; préserver les branches et l’historique, pas de suppression ni de réécriture sans accord explicite.
 
 ## Actualisation V23, 29 décembre 2026
 

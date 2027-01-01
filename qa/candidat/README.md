@@ -1,3 +1,9 @@
+# Recettes et inventaire actualisés — 01/01/2027
+
+Les tests ciblés audio, animations et cartes figurent dans la rubrique séparée du catalogue. 9/9 groupes audio sur l'HTML final et 10/10 catalogue ; preuve [QA_V25_AUDIO_FINAL_20270101.json](QA_V25_AUDIO_FINAL_20270101.json), [QA_V25_CATALOGUE_CONSOLIDATION_20270101.json](QA_V25_CATALOGUE_CONSOLIDATION_20270101.json). La suite de présentation est maintenue et la campagne historique de 820 IDs reste distincte. Firefox uniquement.
+
+---
+
 # Recettes du complement V25 du 01/01/2027
 Firefox exclusivement. La suite de presentation inclut maintenant le test d'animations tactiques, le test audio (9 groupes : 47 decodages, 10 boucles, mixage, exclusivite, alertes et factions) et le test compact / surbrillance (6 groupes : 5 solo et 1 multijoueur reel sur Worker local). Les commandes autonomes : node qa/candidat/test_v25_audio.cjs ; node qa/candidat/test_v25_tactical_fx.cjs ; node qa/candidat/test_v25_card_highlight.cjs. QA_REPORT_DIR doit etre un repertoire existant ; QA_SCOPE=all et ONLINE_BASE=adresse loopback du Worker local pour les recettes reelles en ligne. Aucun Worker de production. Historique date et limites : ../../QA_V25_PUBLICATION_20270101.md.
 ---

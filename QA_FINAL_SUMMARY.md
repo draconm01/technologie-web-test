@@ -1,3 +1,7 @@
+> **Archive historique v2.10.3.** Ce bilan Chromium ne constitue pas la qualification actuelle. Voir [TEST_REPORT.md](TEST_REPORT.md) et [la consolidation du 01/01/2027](QA_V25_CONSOLIDATION_20270101.md).
+
+---
+
 # TECHNOLOGIE v2.10.3 — bilan final de la QA Web locale
 
 Branche : `qa/v2103-functional-qualification`. Base du candidat : `9f5476bf81acd755dc255e622d1357d03795efd2`. `index.html` SHA-256 `68240ef58728aebd28fce0d8aa4e3b1977fab7e385d295a5274736e705ad9d90`.

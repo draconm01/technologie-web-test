@@ -51,7 +51,16 @@
       <pre><code>${esc(source)}</code></pre></div></details>`;
   }
   function qaPager(){return `<div class="qa-pager"><button type="button" data-qa-page="-1" aria-label="Page précédente">← Précédent</button><span data-qa-page-info></span><button type="button" data-qa-page="1" aria-label="Page suivante">Suivant →</button></div>`;}
-  function render(){
+  function renderRecent(){
+    const d=window.TECHNOLOGIE_RECENT_QA;
+    if(!d||!Array.isArray(d.series))return '';
+    return `<details class="qa-recent"><summary><strong>Recettes ciblées et compléments récents</strong><span>${esc(d.reference)} · ${d.series.length} suites</span></summary>
+      <p>Résultats datés, hors registre permanent : les 820 identifiants historiques gardent leur propre preuve. Ces groupes ne constituent pas une nouvelle campagne complète.</p>
+      ${d.series.map(s=>`<details class="qa-recent-suite"><summary><strong>${esc(s.title)}</strong><span>${s.groups.filter(g=>g.status==='PASS').length}/${s.groups.length} réussis · ${esc(s.date)}</span></summary>
+        <p>HTML testé : <code>${esc(s.sha256)}</code></p><p>Preuve : <code>${esc(s.proof)}</code></p>
+        <ul>${s.groups.map(g=>`<li><strong class="qa-status qa-pass">Réussi</strong> ${esc(g.label)}</li>`).join('')}</ul></details>`).join('')}
+    </details>`;
+  }  function render(){
     const c=catalog(),rows=PERMANENT_QA.rows,n=rows.length,aliases=rows.reduce((a,r)=>a+r.aliases.length,0),native=rows.filter(r=>r.suite!=='historical').length,entries=qaEntries(),archives=entries.filter(e=>e.archive).length;
     return `<div class="qa-catalog">
       <div class="qa-summary">
@@ -62,6 +71,7 @@
         <div><span>Dernière preuve du registre</span><strong>${esc(PERMANENT_QA.reference)} · ${esc(PERMANENT_QA.date)}</strong></div>
         <div><span>Politique actuelle de test</span><strong>Firefox uniquement</strong></div>
       </div>
+      ${renderRecent()}
       <label class="qa-search">🔎 <input id="qaTestSearch" type="search" aria-label="Rechercher un test" placeholder="Rechercher un identifiant, un fichier, un objectif…" autocomplete="off"></label>
       <label class="qa-filter"><span>Catégorie</span><select id="qaTestCategory"><option value="">Toutes les catégories</option>${Object.entries(qaFamilyLabels).map(([v,l])=>`<option value="${esc(v)}">${esc(l)}</option>`).join('')}</select></label>
       <div class="qa-note">${n} contrôles distincts du registre et ${archives} archives complémentaires. Les ${aliases} identifiants équivalents sont rattachés à leurs contrôles, sans doublons. Les résultats se rapportent uniquement à la preuve datée indiquée, jamais au candidat courant. Les sources historiques privées ne sont pas incluses. Sans preuve d'exécution : <strong>Non exécuté</strong>.</div>

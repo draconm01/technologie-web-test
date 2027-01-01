@@ -36,3 +36,6 @@ for(const match of tags){
  assert.equal(byId.get(id),src,'HTML and manifest differ: '+id);
 }
 console.log('PASS: 238 WebP files, hashes, sizes and HTML references.');
+
+const sound=require('./audio-assets.cjs').validateAudio();
+console.log('PASS: '+sound.length+' original WAV files, formats, durations, sizes and SHA-256.');

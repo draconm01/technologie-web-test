@@ -24,3 +24,12 @@ html[data-theme-effective="dark"] .qa-catalog-modal{--panel:#111827;--text:#f8fa
 
 @media(max-width:700px){.qa-catalog .qa-summary{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-bottom:8px}.qa-catalog .qa-summary>div{padding:8px}.qa-catalog .qa-summary strong{font-size:.85rem}.qa-catalog .qa-summary span{font-size:.72rem}.qa-catalog .qa-pager{gap:4px}.qa-catalog .qa-pager button{padding:8px 9px}.qa-catalog .qa-note{font-size:.83rem;padding:9px}}
 
+
+/* Dated targeted evidence is separate from the permanent 849-row catalogue. */
+.qa-recent,.qa-recent-suite{min-width:0;border:1px solid var(--border,#9fb1bf);border-radius:10px;padding:10px 12px;margin:10px 0;color:inherit;background:var(--panel,#fff);overflow-wrap:anywhere}
+.qa-recent>summary,.qa-recent-suite>summary{cursor:pointer;line-height:1.45}
+.qa-recent>summary span,.qa-recent-suite>summary span{display:block;font-size:.81rem;margin-left:20px}
+.qa-recent p,.qa-recent-suite li{font-size:.86rem;line-height:1.5}
+.qa-recent-suite ul{padding-inline-start:20px;margin-block:8px}
+.qa-recent-suite li{margin-block:5px}
+.qa-recent-suite code{white-space:normal;overflow-wrap:anywhere}

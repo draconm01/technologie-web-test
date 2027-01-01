@@ -1,3 +1,9 @@
+# Actualisation 01/01/2027
+
+Le dernier balayage complet des thèmes reste daté du lot 47 R2 ; les correctifs suivants ont des recettes ciblées. Le catalogue actualisé passe les dix tests Firefox (clair/sombre, portrait/paysage, PC, autonome et hors connexion). Aucune nouvelle certification globale des contrastes.
+
+---
+
 # Bilan des thèmes — V25 lot 47 R2, 31 décembre 2026
 
 Référence courante : [qualification V25 lot 47 R2](QA_V25_LOT47_QUALIFICATION.md) — 15 profils, 1 338 états, 55 327 mesures, zéro échec de contraste mesuré ni erreur JS ; 25 divergences brutes limitées à des cartes tirées aléatoirement dans des salons distincts, résolues par le contre-test à tirages identiques (12 profils, 336 états, 24 groupes d'identités, zéro écart) ; 40 477 valeurs non mesurables non assimilées à PASS. Les bilans V23 et antérieurs ci-dessous restent historiques et datés.

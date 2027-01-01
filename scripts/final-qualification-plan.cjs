@@ -7,7 +7,7 @@ const identity=validateRegister(map);
 const registerFiles=[...new Set(map.filter(r=>r.suite!=='historical').map(r=>r.file))].sort();
 const plan=[
  {id:'qa-policy',kind:'node-unit',files:['scripts/qualification-820-policy.test.cjs','scripts/qualification-820-register.test.cjs','scripts/final-qualification-plan.test.cjs','scripts/final-qualification-gate.test.cjs','scripts/shared-battle-view.test.cjs','scripts/quality-separation.test.cjs'],workers:1},
- {id:'assets-integrity',kind:'node',file:'scripts/verify-media.cjs',workers:1,expected:238},
+ {id:'assets-integrity',kind:'node',file:'scripts/verify-media.cjs',workers:1,expected:238,audioExpected:47},
  {id:'register-820-firefox',kind:'register',file:'scripts/run-qualification-820.cjs',modes:['web','smoke','historical'],specs:registerFiles,expected:818,ids:820,workers:'web=2, historical=1, smoke=1; bounded overrides for diagnostics'},
  {id:'interaction',kind:'playwright',file:'v17-interaction.config.cjs',expected:3,workers:1},
  {id:'visual',kind:'playwright',file:'v18-visual.config.cjs',expected:12,workers:1},

@@ -1,3 +1,9 @@
+# Consolidation du 01/01/2027
+
+Le catalogue des 818 contrôles, 2 aliases et 31 archives (849 entrées) est intact et garde la preuve du lot 47 R2. La rubrique « Recettes ciblées et compléments récents » présente séparément six suites et 42 groupes avec leur date, empreinte et fichier de preuve. 10/10 parcours Firefox, page autonome et hors connexion. Aucun nouveau résultat global déclaré. [Rapport](QA_V25_CONSOLIDATION_20270101.md).
+
+---
+
 # Complement V25 du 01/01/2027
 Le catalogue historique ne change pas : sa preuve reste le lot 47 R2 du 31/12/2026. Les nouveaux tests ciblés d'animations, de son et de surbrillance sont consignes dans [le rapport de livraison](QA_V25_PUBLICATION_20270101.md) et integres a la suite de presentation. Pas de nouvelle qualification globale.
 ---

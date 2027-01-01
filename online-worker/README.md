@@ -1,3 +1,9 @@
+# État du multijoueur — 01/01/2027
+
+Les animations, le son partagé et la surbrillance des cartes sont intégrés au front public, sans changement du Worker ni de son protocole. Un vrai salon local à deux clients Firefox a validé le dernier correctif de cartes ; aucune recette du Worker de production ni déploiement. La référence complète demeure le lot 47 R2. [Rapport](../QA_V25_CONSOLIDATION_20270101.md).
+
+---
+
 # État du multijoueur - V25 lot 47 R2, 31 décembre 2026
 
 Le terrain et ses composants visuels restent mutualisés avec le solo, immersion et hors immersion ; la source Worker (`src/`), le protocole et le stockage sont inchangés depuis la V23, le Worker de production n'a pas été redéployé et le moteur généré est identique (`1dde5a72b7154c93042710b10154166c9741ff755c1f0385a071ef3543259bf5`). Qualification locale V25 lot 47 R2 : suites UI, flux, parties, WebSocket, lobby et phases C/D, 60/60 comparaisons terrain, 820/820 identifiants ; voir [qualification V25](../QA_V25_LOT47_QUALIFICATION.md). Firefox uniquement, aucun déploiement ni qualification de production. Les états précédents ci-dessous restent historiques.

@@ -14,3 +14,7 @@ Publication sur main autorisee par le proprietaire le 01/01/2027 a 04 h 09 CET. 
 - La suite de presentation ajoute les recettes tactique, audio et surbrillance, sans duplication Chromium ni reexecution du registre. 820/820 identifiants historiques demeurent qualifies sur l'instantane V25 lot 47 R2 du 31/12/2026, non rejoues sur le complement. Le catalogue des 818 controles, 2 aliases et 31 archives reste date de cette preuve, sans falsifier son empreinte.
 - Qualification physique Android et audition subjective non certifiees ; nouvelle campagne complete apres un lot suffisant d'evolutions selon decision utilisateur. Aucun resultat de qualification de production du Worker.
 - Chemins locaux anonymises dans l'un des rapports intermediaires, preuve brute preservee localement.
+
+## Vérification après publication
+
+Commit main f8543eca904606529766c105dd1da9d91bc3c306, 294/294 ressources GitHub Pages identiques aux blobs publiés. Le 01/01/2027, la recette audio a été rejouée sur l'HTML final : 9/9 groupes et 47/47 décodages. Les contrôles de la partie Qualité et développement et les vérificateurs de médias sont consolidés dans [QA_V25_CONSOLIDATION_20270101.md](QA_V25_CONSOLIDATION_20270101.md).

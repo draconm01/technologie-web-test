@@ -1,6 +1,12 @@
+## Consolidation du 01/01/2027
+
+Jeu inchangé (HTML SHA-256 bf3e68d5dff7f381a1649a680abcc66b5b24b7f7e2a6d91d883e0ee418f479f5). Le catalogue affiche séparément les 42 groupes de recettes ciblées datées : 27 animations sur le candidat du 31/12, 9 audio et 6 cartes sur l'HTML final. Les 820 identifiants historiques demeurent rattachés au lot 47 R2. Intégrité : 238 illustrations et 47 WAV ; 10/10 tests Firefox du catalogue, audio final 9/9. Voir [rapport de consolidation](QA_V25_CONSOLIDATION_20270101.md).
+
+---
+
 # TECHNOLOGIE - complement V25 du 1er janvier 2027
 
-**Reference autorisee pour main.** HTML SHA-256 bf3e68d5dff7f381a1649a680abcc66b5b24b7f7e2a6d91d883e0ee418f479f5. Animations tactiques, 47 sons originaux dont sept instrumentales de louange martiale avec violon sans orgue, mixage exclusif et correctifs de marge compact/surbrillance. Suivi automatique du bandeau Tour annule. Derniere recette du produit : 6/6 groupes Firefox sur l'HTML final, 22/22 controles unitaires de vue/plan ; 9/9 groupes audio (47/47 sons) sur le candidat sonore precedent. Derniere qualification complete : 820/820 sur V25 lot 47 R2 du 31/12/2026, non rejouee. Voir [rapport de livraison](QA_V25_PUBLICATION_20270101.md).
+**Reference autorisee pour main.** HTML SHA-256 bf3e68d5dff7f381a1649a680abcc66b5b24b7f7e2a6d91d883e0ee418f479f5. Animations tactiques, 47 sons originaux dont sept instrumentales de louange martiale avec violon sans orgue, mixage exclusif et correctifs de marge compact/surbrillance. Suivi automatique du bandeau Tour annule. Derniere recette du produit : 6/6 groupes Firefox sur l'HTML final, 22/22 controles unitaires de vue/plan ; 9/9 groupes audio (47/47 sons) sur l'HTML final, rejoués le 01/01/2027. Derniere qualification complete : 820/820 sur V25 lot 47 R2 du 31/12/2026, non rejouee. Voir [rapport de livraison](QA_V25_PUBLICATION_20270101.md).
 
 ---
 

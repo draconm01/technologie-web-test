@@ -1,3 +1,19 @@
+# Prochaines étapes — 01/01/2027
+
+Version jeu publiée sur main f8543ec, 294/294 ressources vérifiées. Sept lots regroupés depuis la dernière qualification globale : complément post47, animations, identité sonore, exclusivité, refonte audio, instrumentales, cartes. Le présent complément qualité/documentation ne modifie pas le jeu et ne compte pas comme un nouveau lot produit.
+
+| Étape | Statut | Critère |
+|---|---|---|
+| Recette physique | À faire | Solo/multi, thèmes, immersion, lisibilité, écoute des instrumentales sur téléphone |
+| QA-PERF-01 | À étudier | Mesurer les tests isolables et l'impact du parallélisme Firefox ; Worker partagé séquentiel |
+| QA-PERF-02 | À étudier | Rechercher les doublons d'oracles sans perte de couverture |
+| QA-CADENCE-01 | En vigueur | Tests ciblés par lot, campagne complète après plusieurs évolutions (environ dix) |
+| Durabilité TX1 | Distincte | Ne pas assimiler les recettes Web à une certification de stockage |
+
+[Rapport de consolidation](QA_V25_CONSOLIDATION_20270101.md).
+
+---
+
 # Prochaines etapes - V25 lot 47 R2 (31/12/2026)
 
 Qualification complete Firefox et complement catalogue termines: [rapport](QA_V25_LOT47_QUALIFICATION.md). 820/820 identifiants, 818 oracles, 27 etapes consolidees. Compteur QA-CADENCE-01 remis a zero. La livraison sur main est autorisee pour ce candidat uniquement; recette manuelle sur telephone distincte.

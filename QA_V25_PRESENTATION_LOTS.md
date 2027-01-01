@@ -1,3 +1,7 @@
+> Archive des dix premiers lots V25. La publication cumulée du 01/01/2027 (animations, son, marge et surbrillance) est documentée dans [QA_V25_PUBLICATION_20270101.md](QA_V25_PUBLICATION_20270101.md) ; les preuves précédentes restent datées.
+
+---
+
 # TECHNOLOGIE V25 — dix lots ciblés, 29 décembre 2026
 
 **Statut : prêt pour revue / décision de diffusion, pas de qualification globale V25.** La référence complète demeure V24 (commit local `b994191f28e42f0de7e054d00f72e5799ed9af1a`, HTML `1a1943f97e1855b0109c7d4757a54066fe01ac4a175f378e815f71e775e51b41`, garde de qualification 26/26 lots, 820/820 identifiants, 818 contrôles distincts). V23 reste publiée sur main. Aucun push ni déploiement Worker n'a été exécuté.

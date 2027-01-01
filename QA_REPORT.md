@@ -1,3 +1,7 @@
+> **Archive de migration des médias v2.10.3.** Les constats ci-dessous ne décrivent pas l'état actuel : 238 WebP et 47 WAV sont vérifiés dans la version du 01/01/2027. Le JSON historique QA_REPORT.json est conservé sans réécriture. Voir [rapport actuel](QA_V25_CONSOLIDATION_20270101.md).
+
+---
+
 # Contrôle de migration des médias — TECHNOLOGIE v2.10.3
 
 - Source de référence : `TECHNOLOGIE_v2.10.3_guide_factions_fiches_compactes.html` ; SHA-256 `4c529ce833ada935148b9deeb4d0eefbe14adc8707b72375399db9447d2ae9f9`.

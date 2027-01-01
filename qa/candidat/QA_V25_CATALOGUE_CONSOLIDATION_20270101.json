@@ -1,0 +1,116 @@
+{
+  "date": "2027-01-01",
+  "browser": "firefox",
+  "candidateSha256": "bf3e68d5dff7f381a1649a680abcc66b5b24b7f7e2a6d91d883e0ee418f479f5",
+  "qualityFiles": [
+    {
+      "file": "quality/catalogue-data.js",
+      "bytes": 234570,
+      "sha256": "07245dd5e2f1e4f8e7f2391eb5e649a2b70f46ee879ffcd39cbad91c21294092"
+    },
+    {
+      "file": "quality/catalogue.css",
+      "bytes": 5817,
+      "sha256": "718dd57570a75d0b570d67a78542a995077c9b382faf6dbe76c0f7951d46c17d"
+    },
+    {
+      "file": "quality/catalogue.js",
+      "bytes": 11953,
+      "sha256": "3cf93dfa2949e99c6947bab0a4b377f1629878f7562a7df71c5a53a37ae397ce"
+    },
+    {
+      "file": "quality/qualite.html",
+      "bytes": 648,
+      "sha256": "5e14d1fe509e3c719eb991a0ef3b90ace8f7b6a402ccceac6f3cdbfcb46e2d78"
+    },
+    {
+      "file": "quality/standalone.css",
+      "bytes": 1554,
+      "sha256": "30ee293a99b2fab61ef1ad42de33261b6cf8647cbf1801b0614bf13915716ba1"
+    },
+    {
+      "file": "quality/standalone.js",
+      "bytes": 842,
+      "sha256": "8def2e941a602d9e1972fd54b9c2ec657a2978dafea6a00804a5ac39ab746cbf"
+    }
+  ],
+  "rawReportSha256": "40c6ce03a484d97180bebd9416bf9bff0ef81b35c1656778b9e289a351c7e768",
+  "summary": {
+    "passed": 10,
+    "failed": 0,
+    "skipped": 0,
+    "flaky": 0
+  },
+  "rows": [
+    {
+      "title": "qa-catalog.spec.cjs / all 818 distinct register IDs are listed once; 31 archives and two aliases are retained without duplicate rows",
+      "file": "qa-catalog.spec.cjs",
+      "browser": "firefox",
+      "status": "PASS",
+      "durationMs": 8911
+    },
+    {
+      "title": "qa-catalog.spec.cjs / local HTML opens catalogue without an HTTP server or external requests",
+      "file": "qa-catalog.spec.cjs",
+      "browser": "firefox",
+      "status": "PASS",
+      "durationMs": 4069
+    },
+    {
+      "title": "qa-catalog.spec.cjs / portrait light / catalogue accessible, lisible, filtres et pagination sans débordement",
+      "file": "qa-catalog.spec.cjs",
+      "browser": "firefox",
+      "status": "PASS",
+      "durationMs": 2297
+    },
+    {
+      "title": "qa-catalog.spec.cjs / portrait dark / catalogue accessible, lisible, filtres et pagination sans débordement",
+      "file": "qa-catalog.spec.cjs",
+      "browser": "firefox",
+      "status": "PASS",
+      "durationMs": 1773
+    },
+    {
+      "title": "qa-catalog.spec.cjs / paysage light / catalogue accessible, lisible, filtres et pagination sans débordement",
+      "file": "qa-catalog.spec.cjs",
+      "browser": "firefox",
+      "status": "PASS",
+      "durationMs": 1842
+    },
+    {
+      "title": "qa-catalog.spec.cjs / paysage dark / catalogue accessible, lisible, filtres et pagination sans débordement",
+      "file": "qa-catalog.spec.cjs",
+      "browser": "firefox",
+      "status": "PASS",
+      "durationMs": 1932
+    },
+    {
+      "title": "qa-catalog.spec.cjs / bureau light / catalogue accessible, lisible, filtres et pagination sans débordement",
+      "file": "qa-catalog.spec.cjs",
+      "browser": "firefox",
+      "status": "PASS",
+      "durationMs": 1926
+    },
+    {
+      "title": "qa-catalog.spec.cjs / bureau dark / catalogue accessible, lisible, filtres et pagination sans débordement",
+      "file": "qa-catalog.spec.cjs",
+      "browser": "firefox",
+      "status": "PASS",
+      "durationMs": 1760
+    },
+    {
+      "title": "qa-catalog.spec.cjs / standalone light / independent quality page, same register, theme, filters and return",
+      "file": "qa-catalog.spec.cjs",
+      "browser": "firefox",
+      "status": "PASS",
+      "durationMs": 1419
+    },
+    {
+      "title": "qa-catalog.spec.cjs / standalone dark / independent quality page, same register, theme, filters and return",
+      "file": "qa-catalog.spec.cjs",
+      "browser": "firefox",
+      "status": "PASS",
+      "durationMs": 1512
+    }
+  ]
+}
