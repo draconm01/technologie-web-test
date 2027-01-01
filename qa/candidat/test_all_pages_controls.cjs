@@ -427,7 +427,7 @@ test('settings', async (page, t) => {
     t.ok((await root().locator(`[data-act="setpref"][data-key="${key}"]`).first().getAttribute('data-value')) === val, `${key} restauré`);
   }
   // Boutons audio et curseurs
-  for (const prefix of ['Son :', 'Effets sonores :', 'Ambiance :', 'Survol :']) {
+  for (const prefix of ['Son :', 'Effets sonores :', 'Musique :', 'Ambiance :', 'Spatialisation :', 'Survol :']) {
     const b = root().locator('button', { hasText: prefix }).first();
     t.ok(await b.count() === 1, 'bouton audio ' + prefix);
     const before = (await b.innerText()).trim();
@@ -436,9 +436,9 @@ test('settings', async (page, t) => {
     t.ok(after !== before, 'bouton audio bascule ' + prefix);
     await root().locator('button', { hasText: prefix }).first().click(); await page.waitForTimeout(100);
   }
-  const testAudio = root().locator('button', { hasText: 'Tester l’ambiance tactique' }).first();
+  const testAudio = root().locator('button[data-audio-test]').first();
   if (await testAudio.count()) { await testAudio.click(); await page.waitForTimeout(100); t.ok(true, 'bouton Tester l’ambiance tactique cliqué'); }
-  for (const [id, outId] of [['techAudioVolume', 'techAudioValue'], ['techMusicVolume', 'techMusicValue']]) {
+  for (const [id, outId] of [['techAudioVolume', 'techAudioValue'], ['techMusicVolume', 'techMusicValue'], ['techAmbientVolume', 'techAmbientValue']]) {
     const input = root().locator('#' + id);
     t.ok(await input.count() === 1, 'curseur ' + id + ' présent');
     const before = await input.inputValue();

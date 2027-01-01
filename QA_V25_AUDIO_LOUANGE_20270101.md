@@ -1,0 +1,8 @@
+# TECHNOLOGIE - lot ambiances de louange instrumentale (01/01/2027)
+
+Demandes utilisateur : instrumentales chretiennes originales rythme martial, plusieurs instruments, sans orgue, avec violon. Les 7 ambiances (accueil et 6 factions) sont remplacees par des compositions instrumentales originales 16 mesures, 104-128 BPM, piano, guitare, violon, cordes, cuivres, basse et percussions de marche. Pas de voix ni d'oeuvres ou d'enregistrements tiers.
+- Accueil : Debout dans la foi (110 BPM) ; Astra : Couronne de lumiere (114 BPM) ; Ferrique : Un roc inebranlable (124 BPM) ; Spectre : Au-dela des ombres (116 BPM) ; Biosyn : Souffle de vie (104 BPM) ; Helios : Victoire dans la lumiere (128 BPM) ; Nexus : Unis dans le combat (120 BPM).
+- 30 a 36,92 secondes par boucle, raccord teste, timbres synthetises de plusieurs instruments. Les 40 autres sons (3 musiques et 37 effets/signatures), l'index, le gameplay, la regle d'exclusivite des fonds sonores et les reglages restent strictement inchanges.
+- Source : scripts/worship_ambiences.py et scripts/generate_tactical_audio.py --ambience-only. Manifest SHA-256 3832b85d72cf0071158122b1e1b855254bcf607dc5a3eb1428475a7f0f2cb7f1.
+- Firefox : 9/9 groupes PASS ; 47/47 audios decodes et controles SHA, 10 boucles, test d'exclusivite, mixage, combat et factions. Premier essai de l'accueil : dynamique 2,22, ajuste puis valide ; aucune assertion affaiblie.
+- Preuve : qa/candidat/QA_V25_AUDIO_LOUANGE_PREUVES.json. Candidat local, ecoute qualitative sur le telephone encore necessaire ; aucune publication publique ou campagne globale.

@@ -1,3 +1,6 @@
+# Complement V25 du 01/01/2027
+Le catalogue historique ne change pas : sa preuve reste le lot 47 R2 du 31/12/2026. Les nouveaux tests ciblés d'animations, de son et de surbrillance sont consignes dans [le rapport de livraison](QA_V25_PUBLICATION_20270101.md) et integres a la suite de presentation. Pas de nouvelle qualification globale.
+---
 # QA-CATALOG-01 - V25 lot 47 R2 (31/12/2026)
 
 Page et ressources independantes dans `quality/`. Derniere preuve datee : V25 lot 47 R2 (820/820 identifiants, 818 oracles distincts, deux aliases, 31 archives, 849 entrees). Mise a jour limitee aux trois metadonnees de preuve dans `quality/catalogue-data.js`; objets identiques, HTML inchange. 10/10 Firefox et 3/3 controles structure. [Qualification et empreintes](QA_V25_LOT47_QUALIFICATION.md). L'ancien catalogue demeure conserve, sans sources privees ni rapports bruts.

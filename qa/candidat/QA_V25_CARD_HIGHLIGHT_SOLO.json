@@ -1,0 +1,2050 @@
+{
+  "sha": "bf3e68d5dff7f381a1649a680abcc66b5b24b7f7e2a6d91d883e0ee418f479f5",
+  "browser": "firefox",
+  "rows": [
+    {
+      "scope": "solo",
+      "w": 360,
+      "h": 800,
+      "theme": "dark",
+      "mode": "compact",
+      "reduce": false,
+      "imm": false,
+      "errors": [],
+      "gutters": [
+        {
+          "name": "Panthère d’Acier",
+          "paddingLeft": 12,
+          "paddingRight": 6,
+          "stripe": 6,
+          "scale": 1.0032786384957735,
+          "space": 6.957516986000062,
+          "footer": [
+            0.9967320758461585,
+            0.9967320758461585,
+            0.9967320758461585
+          ],
+          "fits": true,
+          "width": 122.39999389648438,
+          "height": 192
+        },
+        {
+          "name": "Panthère d’Acier",
+          "paddingLeft": 12,
+          "paddingRight": 6,
+          "stripe": 6,
+          "scale": 1.003278763567815,
+          "space": 6.957515370673233,
+          "footer": [
+            0.9967319515902486,
+            0.9967319515902486,
+            0.9967319515902486
+          ],
+          "fits": true,
+          "width": 122.40000915527344,
+          "height": 192
+        },
+        {
+          "name": "Panthère d’Acier",
+          "paddingLeft": 12,
+          "paddingRight": 6,
+          "stripe": 6,
+          "scale": 1.0032786384957735,
+          "space": 6.957516986000062,
+          "footer": [
+            0.9967320758461585,
+            0.9967320758461585,
+            0.9967320758461585
+          ],
+          "fits": true,
+          "width": 122.39999389648438,
+          "height": 192
+        },
+        {
+          "name": "Panthère d’Acier",
+          "paddingLeft": 12,
+          "paddingRight": 6,
+          "stripe": 6,
+          "scale": 1.003278763567815,
+          "space": 6.957515370673233,
+          "footer": [
+            0.9967319515902486,
+            0.9967319515902486,
+            0.9967319515902486
+          ],
+          "fits": true,
+          "width": 122.40000915527344,
+          "height": 192
+        },
+        {
+          "name": "Panthère d’Acier",
+          "paddingLeft": 12,
+          "paddingRight": 6,
+          "stripe": 6,
+          "scale": 1.0032786384957735,
+          "space": 6.957516986000062,
+          "footer": [
+            0.9967320758461585,
+            0.9967320758461585,
+            0.9967320758461585
+          ],
+          "fits": true,
+          "width": 122.39999389648438,
+          "height": 192
+        }
+      ],
+      "handPulse": [
+        {
+          "name": "cardHighlightPulseV25",
+          "opacity": 0.177563,
+          "content": "\"\"",
+          "pointer": "none",
+          "rect": [
+            10,
+            317.5,
+            122.39999389648438,
+            192
+          ],
+          "color": "rgb(214, 182, 93)"
+        },
+        {
+          "name": "cardHighlightPulseV25",
+          "opacity": 0.34377,
+          "content": "\"\"",
+          "pointer": "none",
+          "rect": [
+            10,
+            317.5,
+            122.39999389648438,
+            192
+          ],
+          "color": "rgb(214, 182, 93)"
+        },
+        {
+          "name": "cardHighlightPulseV25",
+          "opacity": 0.884796,
+          "content": "\"\"",
+          "pointer": "none",
+          "rect": [
+            10,
+            317.5,
+            122.39999389648438,
+            192
+          ],
+          "color": "rgb(214, 182, 93)"
+        },
+        {
+          "name": "cardHighlightPulseV25",
+          "opacity": 0.9861,
+          "content": "\"\"",
+          "pointer": "none",
+          "rect": [
+            10,
+            317.5,
+            122.39999389648438,
+            192
+          ],
+          "color": "rgb(214, 182, 93)"
+        },
+        {
+          "name": "cardHighlightPulseV25",
+          "opacity": 0.720937,
+          "content": "\"\"",
+          "pointer": "none",
+          "rect": [
+            10,
+            317.5,
+            122.39999389648438,
+            192
+          ],
+          "color": "rgb(214, 182, 93)"
+        },
+        {
+          "name": "cardHighlightPulseV25",
+          "opacity": 0.297639,
+          "content": "\"\"",
+          "pointer": "none",
+          "rect": [
+            10,
+            317.5,
+            122.39999389648438,
+            192
+          ],
+          "color": "rgb(214, 182, 93)"
+        }
+      ],
+      "unitPulse": [
+        {
+          "name": "cardHighlightPulseV25",
+          "opacity": 0.202429,
+          "content": "\"\"",
+          "pointer": "none",
+          "rect": [
+            28,
+            264.5,
+            122.39999389648438,
+            192
+          ],
+          "color": "rgb(214, 182, 93)"
+        },
+        {
+          "name": "cardHighlightPulseV25",
+          "opacity": 0.482597,
+          "content": "\"\"",
+          "pointer": "none",
+          "rect": [
+            28,
+            264.5,
+            122.39999389648438,
+            192
+          ],
+          "color": "rgb(214, 182, 93)"
+        },
+        {
+          "name": "cardHighlightPulseV25",
+          "opacity": 0.748961,
+          "content": "\"\"",
+          "pointer": "none",
+          "rect": [
+            28,
+            264.5,
+            122.39999389648438,
+            192
+          ],
+          "color": "rgb(214, 182, 93)"
+        },
+        {
+          "name": "cardHighlightPulseV25",
+          "opacity": 0.991377,
+          "content": "\"\"",
+          "pointer": "none",
+          "rect": [
+            28,
+            264.5,
+            122.39999389648438,
+            192
+          ],
+          "color": "rgb(214, 182, 93)"
+        },
+        {
+          "name": "cardHighlightPulseV25",
+          "opacity": 0.813552,
+          "content": "\"\"",
+          "pointer": "none",
+          "rect": [
+            28,
+            264.5,
+            122.39999389648438,
+            192
+          ],
+          "color": "rgb(214, 182, 93)"
+        },
+        {
+          "name": "cardHighlightPulseV25",
+          "opacity": 0.513603,
+          "content": "\"\"",
+          "pointer": "none",
+          "rect": [
+            28,
+            264.5,
+            122.39999389648438,
+            192
+          ],
+          "color": "rgb(214, 182, 93)"
+        }
+      ],
+      "targetPulse": [
+        {
+          "name": "cardHighlightPulseV25",
+          "opacity": 0.602239,
+          "content": "\"\"",
+          "pointer": "none",
+          "rect": [
+            28,
+            767.8499755859375,
+            122.39999389648438,
+            192
+          ],
+          "color": "rgb(98, 234, 219)"
+        },
+        {
+          "name": "cardHighlightPulseV25",
+          "opacity": 0.919331,
+          "content": "\"\"",
+          "pointer": "none",
+          "rect": [
+            28,
+            767.8499755859375,
+            122.39999389648438,
+            192
+          ],
+          "color": "rgb(98, 234, 219)"
+        },
+        {
+          "name": "cardHighlightPulseV25",
+          "opacity": 0.97745,
+          "content": "\"\"",
+          "pointer": "none",
+          "rect": [
+            28,
+            767.8499755859375,
+            122.39999389648438,
+            192
+          ],
+          "color": "rgb(98, 234, 219)"
+        },
+        {
+          "name": "cardHighlightPulseV25",
+          "opacity": 0.720965,
+          "content": "\"\"",
+          "pointer": "none",
+          "rect": [
+            28,
+            767.8499755859375,
+            122.39999389648438,
+            192
+          ],
+          "color": "rgb(98, 234, 219)"
+        },
+        {
+          "name": "cardHighlightPulseV25",
+          "opacity": 0.320916,
+          "content": "\"\"",
+          "pointer": "none",
+          "rect": [
+            28,
+            767.8499755859375,
+            122.39999389648438,
+            192
+          ],
+          "color": "rgb(98, 234, 219)"
+        },
+        {
+          "name": "cardHighlightPulseV25",
+          "opacity": 0.132917,
+          "content": "\"\"",
+          "pointer": "none",
+          "rect": [
+            28,
+            767.8499755859375,
+            122.39999389648438,
+            192
+          ],
+          "color": "rgb(98, 234, 219)"
+        }
+      ],
+      "blockerPulse": [
+        {
+          "name": "cardHighlightPulseV25",
+          "opacity": 0.13,
+          "content": "\"\"",
+          "pointer": "none",
+          "rect": [
+            28,
+            264.5,
+            122.39999389648438,
+            192
+          ],
+          "color": "rgb(214, 182, 93)"
+        },
+        {
+          "name": "cardHighlightPulseV25",
+          "opacity": 0.541751,
+          "content": "\"\"",
+          "pointer": "none",
+          "rect": [
+            28,
+            264.5,
+            122.39999389648438,
+            192
+          ],
+          "color": "rgb(214, 182, 93)"
+        },
+        {
+          "name": "cardHighlightPulseV25",
+          "opacity": 0.821703,
+          "content": "\"\"",
+          "pointer": "none",
+          "rect": [
+            28,
+            264.5,
+            122.39999389648438,
+            192
+          ],
+          "color": "rgb(214, 182, 93)"
+        },
+        {
+          "name": "cardHighlightPulseV25",
+          "opacity": 0.998535,
+          "content": "\"\"",
+          "pointer": "none",
+          "rect": [
+            28,
+            264.5,
+            122.39999389648438,
+            192
+          ],
+          "color": "rgb(214, 182, 93)"
+        },
+        {
+          "name": "cardHighlightPulseV25",
+          "opacity": 0.998535,
+          "content": "\"\"",
+          "pointer": "none",
+          "rect": [
+            28,
+            264.5,
+            122.39999389648438,
+            192
+          ],
+          "color": "rgb(214, 182, 93)"
+        },
+        {
+          "name": "cardHighlightPulseV25",
+          "opacity": 0.454484,
+          "content": "\"\"",
+          "pointer": "none",
+          "rect": [
+            28,
+            264.5,
+            122.39999389648438,
+            192
+          ],
+          "color": "rgb(214, 182, 93)"
+        }
+      ],
+      "off": [
+        {
+          "name": "none",
+          "opacity": 0.65,
+          "content": "\"\"",
+          "pointer": "none",
+          "rect": [
+            28,
+            264.5,
+            122.39999389648438,
+            192
+          ],
+          "color": "rgb(214, 182, 93)"
+        }
+      ],
+      "result": "PASS"
+    },
+    {
+      "scope": "solo",
+      "w": 390,
+      "h": 844,
+      "theme": "light",
+      "mode": "compact",
+      "reduce": false,
+      "imm": true,
+      "errors": [],
+      "gutters": [
+        {
+          "name": "Panthère d’Acier",
+          "paddingLeft": 12,
+          "paddingRight": 6,
+          "stripe": 6,
+          "scale": 1,
+          "space": 7,
+          "footer": [
+            1,
+            1,
+            1
+          ],
+          "fits": true,
+          "width": 124,
+          "height": 192
+        },
+        {
+          "name": "Panthère d’Acier",
+          "paddingLeft": 12,
+          "paddingRight": 6,
+          "stripe": 6,
+          "scale": 1,
+          "space": 7,
+          "footer": [
+            1,
+            1,
+            1
+          ],
+          "fits": true,
+          "width": 124,
+          "height": 192
+        },
+        {
+          "name": "Panthère d’Acier",
+          "paddingLeft": 12,
+          "paddingRight": 6,
+          "stripe": 6,
+          "scale": 1,
+          "space": 7,
+          "footer": [
+            1,
+            1,
+            1
+          ],
+          "fits": true,
+          "width": 124,
+          "height": 192
+        },
+        {
+          "name": "Panthère d’Acier",
+          "paddingLeft": 12,
+          "paddingRight": 6,
+          "stripe": 6,
+          "scale": 1,
+          "space": 7,
+          "footer": [
+            1,
+            1,
+            1
+          ],
+          "fits": true,
+          "width": 124,
+          "height": 192
+        },
+        {
+          "name": "Panthère d’Acier",
+          "paddingLeft": 12,
+          "paddingRight": 6,
+          "stripe": 6,
+          "scale": 1,
+          "space": 7,
+          "footer": [
+            1,
+            1,
+            1
+          ],
+          "fits": true,
+          "width": 124,
+          "height": 192
+        }
+      ],
+      "immersiveGutters": [
+        {
+          "name": "Panthère d’Acier",
+          "paddingLeft": 12,
+          "paddingRight": 6,
+          "stripe": 6,
+          "scale": 0.8280914060531124,
+          "space": 7.001780381918001,
+          "footer": [
+            1.0063424155447953,
+            0.9862023001862706,
+            1.0063239890897555
+          ],
+          "fits": true,
+          "width": 102.68333435058594,
+          "height": 159
+        },
+        {
+          "name": "Panthère d’Acier",
+          "paddingLeft": 12,
+          "paddingRight": 6,
+          "stripe": 6,
+          "scale": 0.8280914060531124,
+          "space": 7.001780381918001,
+          "footer": [
+            1.0063239890897555,
+            0.9862023001862706,
+            1.0063239890897555
+          ],
+          "fits": true,
+          "width": 102.68333435058594,
+          "height": 159
+        },
+        {
+          "name": "Panthère d’Acier",
+          "paddingLeft": 12,
+          "paddingRight": 6,
+          "stripe": 6,
+          "scale": 0.8280914060531124,
+          "space": 7.001780381918001,
+          "footer": [
+            1.0063424155447953,
+            0.9862023001862706,
+            1.0063239890897555
+          ],
+          "fits": true,
+          "width": 102.68333435058594,
+          "height": 159
+        },
+        {
+          "name": "Panthère d’Acier",
+          "paddingLeft": 12,
+          "paddingRight": 6,
+          "stripe": 6,
+          "scale": 0.8280914060531124,
+          "space": 7.001780381918001,
+          "footer": [
+            1.0063239890897555,
+            0.9862023001862706,
+            1.0063239890897555
+          ],
+          "fits": true,
+          "width": 102.68333435058594,
+          "height": 159
+        },
+        {
+          "name": "Panthère d’Acier",
+          "paddingLeft": 12,
+          "paddingRight": 6,
+          "stripe": 6,
+          "scale": 1,
+          "space": 7,
+          "footer": [
+            1,
+            1,
+            1
+          ],
+          "fits": true,
+          "width": 124,
+          "height": 192
+        }
+      ],
+      "handPulse": [
+        {
+          "name": "cardHighlightPulseV25",
+          "opacity": 0.147489,
+          "content": "\"\"",
+          "pointer": "none",
+          "rect": [
+            5,
+            493,
+            124,
+            192
+          ],
+          "color": "rgb(47, 154, 184)"
+        },
+        {
+          "name": "cardHighlightPulseV25",
+          "opacity": 0.274421,
+          "content": "\"\"",
+          "pointer": "none",
+          "rect": [
+            5,
+            493,
+            124,
+            192
+          ],
+          "color": "rgb(47, 154, 184)"
+        },
+        {
+          "name": "cardHighlightPulseV25",
+          "opacity": 0.884825,
+          "content": "\"\"",
+          "pointer": "none",
+          "rect": [
+            5,
+            493,
+            124,
+            192
+          ],
+          "color": "rgb(47, 154, 184)"
+        },
+        {
+          "name": "cardHighlightPulseV25",
+          "opacity": 0.999853,
+          "content": "\"\"",
+          "pointer": "none",
+          "rect": [
+            5,
+            493,
+            124,
+            192
+          ],
+          "color": "rgb(47, 154, 184)"
+        },
+        {
+          "name": "cardHighlightPulseV25",
+          "opacity": 0.774343,
+          "content": "\"\"",
+          "pointer": "none",
+          "rect": [
+            5,
+            493,
+            124,
+            192
+          ],
+          "color": "rgb(47, 154, 184)"
+        },
+        {
+          "name": "cardHighlightPulseV25",
+          "opacity": 0.371116,
+          "content": "\"\"",
+          "pointer": "none",
+          "rect": [
+            5,
+            493,
+            124,
+            192
+          ],
+          "color": "rgb(47, 154, 184)"
+        }
+      ],
+      "unitPulse": [
+        {
+          "name": "cardHighlightPulseV25",
+          "opacity": 0.34399,
+          "content": "\"\"",
+          "pointer": "none",
+          "rect": [
+            103.69999694824219,
+            297.3666687011719,
+            102.68333435058594,
+            159
+          ],
+          "color": "rgb(47, 154, 184)"
+        },
+        {
+          "name": "cardHighlightPulseV25",
+          "opacity": 0.746488,
+          "content": "\"\"",
+          "pointer": "none",
+          "rect": [
+            103.69999694824219,
+            297.3666687011719,
+            102.68333435058594,
+            159
+          ],
+          "color": "rgb(47, 154, 184)"
+        },
+        {
+          "name": "cardHighlightPulseV25",
+          "opacity": 0.888126,
+          "content": "\"\"",
+          "pointer": "none",
+          "rect": [
+            103.69999694824219,
+            297.3666687011719,
+            102.68333435058594,
+            159
+          ],
+          "color": "rgb(47, 154, 184)"
+        },
+        {
+          "name": "cardHighlightPulseV25",
+          "opacity": 0.904031,
+          "content": "\"\"",
+          "pointer": "none",
+          "rect": [
+            103.69999694824219,
+            297.3666687011719,
+            102.68333435058594,
+            159
+          ],
+          "color": "rgb(47, 154, 184)"
+        },
+        {
+          "name": "cardHighlightPulseV25",
+          "opacity": 0.63426,
+          "content": "\"\"",
+          "pointer": "none",
+          "rect": [
+            103.69999694824219,
+            297.3666687011719,
+            102.68333435058594,
+            159
+          ],
+          "color": "rgb(47, 154, 184)"
+        },
+        {
+          "name": "cardHighlightPulseV25",
+          "opacity": 0.398032,
+          "content": "\"\"",
+          "pointer": "none",
+          "rect": [
+            103.69999694824219,
+            297.3666687011719,
+            102.68333435058594,
+            159
+          ],
+          "color": "rgb(47, 154, 184)"
+        }
+      ],
+      "targetPulse": [
+        {
+          "name": "cardHighlightPulseV25",
+          "opacity": 0.632347,
+          "content": "\"\"",
+          "pointer": "none",
+          "rect": [
+            30,
+            779.0999755859375,
+            124,
+            192
+          ],
+          "color": "rgb(23, 140, 147)"
+        },
+        {
+          "name": "cardHighlightPulseV25",
+          "opacity": 0.985706,
+          "content": "\"\"",
+          "pointer": "none",
+          "rect": [
+            30,
+            779.0999755859375,
+            124,
+            192
+          ],
+          "color": "rgb(23, 140, 147)"
+        },
+        {
+          "name": "cardHighlightPulseV25",
+          "opacity": 0.903463,
+          "content": "\"\"",
+          "pointer": "none",
+          "rect": [
+            30,
+            779.0999755859375,
+            124,
+            192
+          ],
+          "color": "rgb(23, 140, 147)"
+        },
+        {
+          "name": "cardHighlightPulseV25",
+          "opacity": 0.54375,
+          "content": "\"\"",
+          "pointer": "none",
+          "rect": [
+            30,
+            779.0999755859375,
+            124,
+            192
+          ],
+          "color": "rgb(23, 140, 147)"
+        },
+        {
+          "name": "cardHighlightPulseV25",
+          "opacity": 0.18918,
+          "content": "\"\"",
+          "pointer": "none",
+          "rect": [
+            30,
+            779.0999755859375,
+            124,
+            192
+          ],
+          "color": "rgb(23, 140, 147)"
+        },
+        {
+          "name": "cardHighlightPulseV25",
+          "opacity": 0.149177,
+          "content": "\"\"",
+          "pointer": "none",
+          "rect": [
+            30,
+            779.0999755859375,
+            124,
+            192
+          ],
+          "color": "rgb(23, 140, 147)"
+        }
+      ],
+      "blockerPulse": [
+        {
+          "name": "cardHighlightPulseV25",
+          "opacity": 0.202431,
+          "content": "\"\"",
+          "pointer": "none",
+          "rect": [
+            30,
+            286.5,
+            124,
+            192
+          ],
+          "color": "rgb(47, 154, 184)"
+        },
+        {
+          "name": "cardHighlightPulseV25",
+          "opacity": 0.602368,
+          "content": "\"\"",
+          "pointer": "none",
+          "rect": [
+            30,
+            286.5,
+            124,
+            192
+          ],
+          "color": "rgb(47, 154, 184)"
+        },
+        {
+          "name": "cardHighlightPulseV25",
+          "opacity": 0.797879,
+          "content": "\"\"",
+          "pointer": "none",
+          "rect": [
+            30,
+            286.5,
+            124,
+            192
+          ],
+          "color": "rgb(47, 154, 184)"
+        },
+        {
+          "name": "cardHighlightPulseV25",
+          "opacity": 0.995611,
+          "content": "\"\"",
+          "pointer": "none",
+          "rect": [
+            30,
+            286.5,
+            124,
+            192
+          ],
+          "color": "rgb(47, 154, 184)"
+        },
+        {
+          "name": "cardHighlightPulseV25",
+          "opacity": 0.986096,
+          "content": "\"\"",
+          "pointer": "none",
+          "rect": [
+            30,
+            286.5,
+            124,
+            192
+          ],
+          "color": "rgb(47, 154, 184)"
+        },
+        {
+          "name": "cardHighlightPulseV25",
+          "opacity": 0.574044,
+          "content": "\"\"",
+          "pointer": "none",
+          "rect": [
+            30,
+            286.5,
+            124,
+            192
+          ],
+          "color": "rgb(47, 154, 184)"
+        }
+      ],
+      "off": [
+        {
+          "name": "none",
+          "opacity": 0.65,
+          "content": "\"\"",
+          "pointer": "none",
+          "rect": [
+            30,
+            286.5,
+            124,
+            192
+          ],
+          "color": "rgb(47, 154, 184)"
+        }
+      ],
+      "result": "PASS"
+    },
+    {
+      "scope": "solo",
+      "w": 844,
+      "h": 390,
+      "theme": "dark",
+      "mode": "compact",
+      "reduce": false,
+      "imm": true,
+      "errors": [],
+      "gutters": [
+        {
+          "name": "Panthère d’Acier",
+          "paddingLeft": 12,
+          "paddingRight": 6,
+          "stripe": 6,
+          "scale": 1,
+          "space": 7,
+          "footer": [
+            1,
+            1,
+            1.000030517578125
+          ],
+          "fits": true,
+          "width": 124,
+          "height": 192
+        },
+        {
+          "name": "Panthère d’Acier",
+          "paddingLeft": 12,
+          "paddingRight": 6,
+          "stripe": 6,
+          "scale": 1,
+          "space": 7,
+          "footer": [
+            1,
+            1,
+            1.000030517578125
+          ],
+          "fits": true,
+          "width": 124,
+          "height": 192
+        },
+        {
+          "name": "Panthère d’Acier",
+          "paddingLeft": 12,
+          "paddingRight": 6,
+          "stripe": 6,
+          "scale": 1,
+          "space": 7,
+          "footer": [
+            1,
+            1,
+            1
+          ],
+          "fits": true,
+          "width": 124,
+          "height": 192
+        },
+        {
+          "name": "Panthère d’Acier",
+          "paddingLeft": 12,
+          "paddingRight": 6,
+          "stripe": 6,
+          "scale": 1,
+          "space": 7,
+          "footer": [
+            1,
+            1,
+            1
+          ],
+          "fits": true,
+          "width": 124,
+          "height": 192
+        },
+        {
+          "name": "Panthère d’Acier",
+          "paddingLeft": 12,
+          "paddingRight": 6,
+          "stripe": 6,
+          "scale": 1,
+          "space": 7,
+          "footer": [
+            1,
+            1,
+            1
+          ],
+          "fits": true,
+          "width": 124,
+          "height": 192
+        }
+      ],
+      "immersiveGutters": [
+        {
+          "name": "Panthère d’Acier",
+          "paddingLeft": 12,
+          "paddingRight": 6,
+          "stripe": 6,
+          "scale": 0.7760753016318044,
+          "space": 6.992718909967547,
+          "footer": [
+            1.0093614014702983,
+            0.9878910652526469,
+            0.9878714037725941
+          ],
+          "fits": true,
+          "width": 96.23333740234375,
+          "height": 149
+        },
+        {
+          "name": "Panthère d’Acier",
+          "paddingLeft": 12,
+          "paddingRight": 6,
+          "stripe": 6,
+          "scale": 0.7760751785770539,
+          "space": 6.992720970097581,
+          "footer": [
+            1.0093419000318231,
+            0.9878715604098278,
+            0.9878715604098278
+          ],
+          "fits": true,
+          "width": 96.23332214355469,
+          "height": 149
+        },
+        {
+          "name": "Panthère d’Acier",
+          "paddingLeft": 12,
+          "paddingRight": 6,
+          "stripe": 6,
+          "scale": 0.7760751785770539,
+          "space": 6.992701308614411,
+          "footer": [
+            1.0093419000318231,
+            0.9878715604098278,
+            0.9878715604098278
+          ],
+          "fits": true,
+          "width": 96.23332214355469,
+          "height": 149
+        },
+        {
+          "name": "Panthère d’Acier",
+          "paddingLeft": 12,
+          "paddingRight": 6,
+          "stripe": 6,
+          "scale": 0.7760753016318044,
+          "space": 6.992699248487494,
+          "footer": [
+            1.0093417399902453,
+            0.9878910652526469,
+            0.9878714037725941
+          ],
+          "fits": true,
+          "width": 96.23333740234375,
+          "height": 149
+        },
+        {
+          "name": "Panthère d’Acier",
+          "paddingLeft": 12,
+          "paddingRight": 6,
+          "stripe": 6,
+          "scale": 0.739516104421308,
+          "space": 7.004001729884147,
+          "footer": [
+            0.9916449391154328,
+            0.9916449391154328,
+            0.9916655725931506
+          ],
+          "fits": true,
+          "width": 91.69999694824219,
+          "height": 142
+        }
+      ],
+      "handPulse": [
+        {
+          "name": "cardHighlightPulseV25",
+          "opacity": 0.141012,
+          "content": "\"\"",
+          "pointer": "none",
+          "rect": [
+            8,
+            240,
+            91.69999694824219,
+            142
+          ],
+          "color": "rgb(214, 182, 93)"
+        },
+        {
+          "name": "cardHighlightPulseV25",
+          "opacity": 0.452083,
+          "content": "\"\"",
+          "pointer": "none",
+          "rect": [
+            8,
+            240,
+            91.69999694824219,
+            142
+          ],
+          "color": "rgb(214, 182, 93)"
+        },
+        {
+          "name": "cardHighlightPulseV25",
+          "opacity": 0.864878,
+          "content": "\"\"",
+          "pointer": "none",
+          "rect": [
+            8,
+            240,
+            91.69999694824219,
+            142
+          ],
+          "color": "rgb(214, 182, 93)"
+        },
+        {
+          "name": "cardHighlightPulseV25",
+          "opacity": 0.999796,
+          "content": "\"\"",
+          "pointer": "none",
+          "rect": [
+            8,
+            240,
+            91.69999694824219,
+            142
+          ],
+          "color": "rgb(214, 182, 93)"
+        },
+        {
+          "name": "cardHighlightPulseV25",
+          "opacity": 0.845975,
+          "content": "\"\"",
+          "pointer": "none",
+          "rect": [
+            8,
+            240,
+            91.69999694824219,
+            142
+          ],
+          "color": "rgb(214, 182, 93)"
+        },
+        {
+          "name": "cardHighlightPulseV25",
+          "opacity": 0.484342,
+          "content": "\"\"",
+          "pointer": "none",
+          "rect": [
+            8,
+            240,
+            91.69999694824219,
+            142
+          ],
+          "color": "rgb(214, 182, 93)"
+        }
+      ],
+      "unitPulse": [
+        {
+          "name": "cardHighlightPulseV25",
+          "opacity": 0.136193,
+          "content": "\"\"",
+          "pointer": "none",
+          "rect": [
+            373.73333740234375,
+            60,
+            96.23332214355469,
+            149
+          ],
+          "color": "rgb(214, 182, 93)"
+        },
+        {
+          "name": "cardHighlightPulseV25",
+          "opacity": 0.481894,
+          "content": "\"\"",
+          "pointer": "none",
+          "rect": [
+            373.73333740234375,
+            60,
+            96.23332214355469,
+            149
+          ],
+          "color": "rgb(214, 182, 93)"
+        },
+        {
+          "name": "cardHighlightPulseV25",
+          "opacity": 0.844177,
+          "content": "\"\"",
+          "pointer": "none",
+          "rect": [
+            373.73333740234375,
+            60,
+            96.23332214355469,
+            149
+          ],
+          "color": "rgb(214, 182, 93)"
+        },
+        {
+          "name": "cardHighlightPulseV25",
+          "opacity": 0.999809,
+          "content": "\"\"",
+          "pointer": "none",
+          "rect": [
+            373.73333740234375,
+            60,
+            96.23332214355469,
+            149
+          ],
+          "color": "rgb(214, 182, 93)"
+        },
+        {
+          "name": "cardHighlightPulseV25",
+          "opacity": 0.845582,
+          "content": "\"\"",
+          "pointer": "none",
+          "rect": [
+            373.73333740234375,
+            60,
+            96.23332214355469,
+            149
+          ],
+          "color": "rgb(214, 182, 93)"
+        },
+        {
+          "name": "cardHighlightPulseV25",
+          "opacity": 0.454401,
+          "content": "\"\"",
+          "pointer": "none",
+          "rect": [
+            373.73333740234375,
+            60,
+            96.23332214355469,
+            149
+          ],
+          "color": "rgb(214, 182, 93)"
+        }
+      ],
+      "targetPulse": [
+        {
+          "name": "cardHighlightPulseV25",
+          "opacity": 0.254138,
+          "content": "\"\"",
+          "pointer": "none",
+          "rect": [
+            36,
+            423.3833312988281,
+            124,
+            192
+          ],
+          "color": "rgb(98, 234, 219)"
+        },
+        {
+          "name": "cardHighlightPulseV25",
+          "opacity": 0.690865,
+          "content": "\"\"",
+          "pointer": "none",
+          "rect": [
+            36,
+            423.3833312988281,
+            124,
+            192
+          ],
+          "color": "rgb(98, 234, 219)"
+        },
+        {
+          "name": "cardHighlightPulseV25",
+          "opacity": 0.94774,
+          "content": "\"\"",
+          "pointer": "none",
+          "rect": [
+            36,
+            423.3833312988281,
+            124,
+            192
+          ],
+          "color": "rgb(98, 234, 219)"
+        },
+        {
+          "name": "cardHighlightPulseV25",
+          "opacity": 0.960255,
+          "content": "\"\"",
+          "pointer": "none",
+          "rect": [
+            36,
+            423.3833312988281,
+            124,
+            192
+          ],
+          "color": "rgb(98, 234, 219)"
+        },
+        {
+          "name": "cardHighlightPulseV25",
+          "opacity": 0.663769,
+          "content": "\"\"",
+          "pointer": "none",
+          "rect": [
+            36,
+            423.3833312988281,
+            124,
+            192
+          ],
+          "color": "rgb(98, 234, 219)"
+        },
+        {
+          "name": "cardHighlightPulseV25",
+          "opacity": 0.297625,
+          "content": "\"\"",
+          "pointer": "none",
+          "rect": [
+            36,
+            423.3833312988281,
+            124,
+            192
+          ],
+          "color": "rgb(98, 234, 219)"
+        }
+      ],
+      "blockerPulse": [
+        {
+          "name": "cardHighlightPulseV25",
+          "opacity": 0.164807,
+          "content": "\"\"",
+          "pointer": "none",
+          "rect": [
+            36,
+            99,
+            124,
+            192
+          ],
+          "color": "rgb(214, 182, 93)"
+        },
+        {
+          "name": "cardHighlightPulseV25",
+          "opacity": 0.164807,
+          "content": "\"\"",
+          "pointer": "none",
+          "rect": [
+            36,
+            99,
+            124,
+            192
+          ],
+          "color": "rgb(214, 182, 93)"
+        },
+        {
+          "name": "cardHighlightPulseV25",
+          "opacity": 0.844177,
+          "content": "\"\"",
+          "pointer": "none",
+          "rect": [
+            36,
+            99,
+            124,
+            192
+          ],
+          "color": "rgb(214, 182, 93)"
+        },
+        {
+          "name": "cardHighlightPulseV25",
+          "opacity": 0.999809,
+          "content": "\"\"",
+          "pointer": "none",
+          "rect": [
+            36,
+            99,
+            124,
+            192
+          ],
+          "color": "rgb(214, 182, 93)"
+        },
+        {
+          "name": "cardHighlightPulseV25",
+          "opacity": 0.94855,
+          "content": "\"\"",
+          "pointer": "none",
+          "rect": [
+            36,
+            99,
+            124,
+            192
+          ],
+          "color": "rgb(214, 182, 93)"
+        },
+        {
+          "name": "cardHighlightPulseV25",
+          "opacity": 0.799409,
+          "content": "\"\"",
+          "pointer": "none",
+          "rect": [
+            36,
+            99,
+            124,
+            192
+          ],
+          "color": "rgb(214, 182, 93)"
+        }
+      ],
+      "off": [
+        {
+          "name": "none",
+          "opacity": 0.65,
+          "content": "\"\"",
+          "pointer": "none",
+          "rect": [
+            36,
+            99,
+            124,
+            192
+          ],
+          "color": "rgb(214, 182, 93)"
+        }
+      ],
+      "result": "PASS"
+    },
+    {
+      "scope": "solo",
+      "w": 1280,
+      "h": 800,
+      "theme": "light",
+      "mode": "normal",
+      "reduce": false,
+      "imm": false,
+      "errors": [],
+      "gutters": [
+        {
+          "name": "Panthère d’Acier",
+          "paddingLeft": 12,
+          "paddingRight": 12,
+          "stripe": 6,
+          "scale": 1,
+          "space": 7,
+          "footer": [
+            1,
+            1,
+            1
+          ],
+          "fits": true,
+          "width": 165,
+          "height": 250
+        },
+        {
+          "name": "Panthère d’Acier",
+          "paddingLeft": 12,
+          "paddingRight": 12,
+          "stripe": 6,
+          "scale": 1,
+          "space": 7,
+          "footer": [
+            1,
+            1,
+            1
+          ],
+          "fits": true,
+          "width": 165,
+          "height": 250
+        },
+        {
+          "name": "Panthère d’Acier",
+          "paddingLeft": 12,
+          "paddingRight": 12,
+          "stripe": 6,
+          "scale": 1,
+          "space": 7,
+          "footer": [
+            1,
+            1,
+            1
+          ],
+          "fits": true,
+          "width": 165,
+          "height": 250
+        },
+        {
+          "name": "Panthère d’Acier",
+          "paddingLeft": 12,
+          "paddingRight": 12,
+          "stripe": 6,
+          "scale": 1,
+          "space": 7,
+          "footer": [
+            1,
+            1,
+            1
+          ],
+          "fits": true,
+          "width": 165,
+          "height": 250
+        },
+        {
+          "name": "Panthère d’Acier",
+          "paddingLeft": 12,
+          "paddingRight": 12,
+          "stripe": 6,
+          "scale": 1,
+          "space": 7,
+          "footer": [
+            1,
+            1,
+            1
+          ],
+          "fits": true,
+          "width": 165,
+          "height": 250
+        }
+      ],
+      "handPulse": [
+        {
+          "name": "cardHighlightPulseV25",
+          "opacity": 0.218113,
+          "content": "\"\"",
+          "pointer": "none",
+          "rect": [
+            16,
+            275,
+            165,
+            250
+          ],
+          "color": "rgb(47, 154, 184)"
+        },
+        {
+          "name": "cardHighlightPulseV25",
+          "opacity": 0.541813,
+          "content": "\"\"",
+          "pointer": "none",
+          "rect": [
+            16,
+            275,
+            165,
+            250
+          ],
+          "color": "rgb(47, 154, 184)"
+        },
+        {
+          "name": "cardHighlightPulseV25",
+          "opacity": 0.797829,
+          "content": "\"\"",
+          "pointer": "none",
+          "rect": [
+            16,
+            275,
+            165,
+            250
+          ],
+          "color": "rgb(47, 154, 184)"
+        },
+        {
+          "name": "cardHighlightPulseV25",
+          "opacity": 0.991682,
+          "content": "\"\"",
+          "pointer": "none",
+          "rect": [
+            16,
+            275,
+            165,
+            250
+          ],
+          "color": "rgb(47, 154, 184)"
+        },
+        {
+          "name": "cardHighlightPulseV25",
+          "opacity": 0.886009,
+          "content": "\"\"",
+          "pointer": "none",
+          "rect": [
+            16,
+            275,
+            165,
+            250
+          ],
+          "color": "rgb(47, 154, 184)"
+        },
+        {
+          "name": "cardHighlightPulseV25",
+          "opacity": 0.425565,
+          "content": "\"\"",
+          "pointer": "none",
+          "rect": [
+            16,
+            275,
+            165,
+            250
+          ],
+          "color": "rgb(47, 154, 184)"
+        }
+      ],
+      "unitPulse": [
+        {
+          "name": "cardHighlightPulseV25",
+          "opacity": 0.190763,
+          "content": "\"\"",
+          "pointer": "none",
+          "rect": [
+            36,
+            275,
+            165,
+            250
+          ],
+          "color": "rgb(47, 154, 184)"
+        },
+        {
+          "name": "cardHighlightPulseV25",
+          "opacity": 0.985705,
+          "content": "\"\"",
+          "pointer": "none",
+          "rect": [
+            36,
+            275,
+            165,
+            250
+          ],
+          "color": "rgb(47, 154, 184)"
+        },
+        {
+          "name": "cardHighlightPulseV25",
+          "opacity": 0.960256,
+          "content": "\"\"",
+          "pointer": "none",
+          "rect": [
+            36,
+            275,
+            165,
+            250
+          ],
+          "color": "rgb(47, 154, 184)"
+        },
+        {
+          "name": "cardHighlightPulseV25",
+          "opacity": 0.747366,
+          "content": "\"\"",
+          "pointer": "none",
+          "rect": [
+            36,
+            275,
+            165,
+            250
+          ],
+          "color": "rgb(47, 154, 184)"
+        },
+        {
+          "name": "cardHighlightPulseV25",
+          "opacity": 0.147484,
+          "content": "\"\"",
+          "pointer": "none",
+          "rect": [
+            36,
+            275,
+            165,
+            250
+          ],
+          "color": "rgb(47, 154, 184)"
+        },
+        {
+          "name": "cardHighlightPulseV25",
+          "opacity": 0.217061,
+          "content": "\"\"",
+          "pointer": "none",
+          "rect": [
+            36,
+            275,
+            165,
+            250
+          ],
+          "color": "rgb(47, 154, 184)"
+        }
+      ],
+      "targetPulse": [
+        {
+          "name": "cardHighlightPulseV25",
+          "opacity": 0.486107,
+          "content": "\"\"",
+          "pointer": "none",
+          "rect": [
+            36,
+            358.20001220703125,
+            165,
+            250
+          ],
+          "color": "rgb(23, 140, 147)"
+        },
+        {
+          "name": "cardHighlightPulseV25",
+          "opacity": 0.797828,
+          "content": "\"\"",
+          "pointer": "none",
+          "rect": [
+            36,
+            358.20001220703125,
+            165,
+            250
+          ],
+          "color": "rgb(23, 140, 147)"
+        },
+        {
+          "name": "cardHighlightPulseV25",
+          "opacity": 0.99842,
+          "content": "\"\"",
+          "pointer": "none",
+          "rect": [
+            36,
+            358.20001220703125,
+            165,
+            250
+          ],
+          "color": "rgb(23, 140, 147)"
+        },
+        {
+          "name": "cardHighlightPulseV25",
+          "opacity": 0.920411,
+          "content": "\"\"",
+          "pointer": "none",
+          "rect": [
+            36,
+            358.20001220703125,
+            165,
+            250
+          ],
+          "color": "rgb(23, 140, 147)"
+        },
+        {
+          "name": "cardHighlightPulseV25",
+          "opacity": 0.483754,
+          "content": "\"\"",
+          "pointer": "none",
+          "rect": [
+            36,
+            358.20001220703125,
+            165,
+            250
+          ],
+          "color": "rgb(23, 140, 147)"
+        },
+        {
+          "name": "cardHighlightPulseV25",
+          "opacity": 0.140784,
+          "content": "\"\"",
+          "pointer": "none",
+          "rect": [
+            36,
+            358.20001220703125,
+            165,
+            250
+          ],
+          "color": "rgb(23, 140, 147)"
+        }
+      ],
+      "blockerPulse": [
+        {
+          "name": "cardHighlightPulseV25",
+          "opacity": 0.13,
+          "content": "\"\"",
+          "pointer": "none",
+          "rect": [
+            36,
+            275,
+            165,
+            250
+          ],
+          "color": "rgb(47, 154, 184)"
+        },
+        {
+          "name": "cardHighlightPulseV25",
+          "opacity": 0.296171,
+          "content": "\"\"",
+          "pointer": "none",
+          "rect": [
+            36,
+            275,
+            165,
+            250
+          ],
+          "color": "rgb(47, 154, 184)"
+        },
+        {
+          "name": "cardHighlightPulseV25",
+          "opacity": 0.296171,
+          "content": "\"\"",
+          "pointer": "none",
+          "rect": [
+            36,
+            275,
+            165,
+            250
+          ],
+          "color": "rgb(47, 154, 184)"
+        },
+        {
+          "name": "cardHighlightPulseV25",
+          "opacity": 0.999808,
+          "content": "\"\"",
+          "pointer": "none",
+          "rect": [
+            36,
+            275,
+            165,
+            250
+          ],
+          "color": "rgb(47, 154, 184)"
+        },
+        {
+          "name": "cardHighlightPulseV25",
+          "opacity": 0.986105,
+          "content": "\"\"",
+          "pointer": "none",
+          "rect": [
+            36,
+            275,
+            165,
+            250
+          ],
+          "color": "rgb(47, 154, 184)"
+        },
+        {
+          "name": "cardHighlightPulseV25",
+          "opacity": 0.454527,
+          "content": "\"\"",
+          "pointer": "none",
+          "rect": [
+            36,
+            275,
+            165,
+            250
+          ],
+          "color": "rgb(47, 154, 184)"
+        }
+      ],
+      "off": [
+        {
+          "name": "none",
+          "opacity": 0.65,
+          "content": "\"\"",
+          "pointer": "none",
+          "rect": [
+            36,
+            275,
+            165,
+            250
+          ],
+          "color": "rgb(47, 154, 184)"
+        }
+      ],
+      "result": "PASS"
+    },
+    {
+      "scope": "solo",
+      "w": 390,
+      "h": 844,
+      "theme": "dark",
+      "mode": "comfort",
+      "reduce": true,
+      "imm": false,
+      "errors": [],
+      "gutters": [
+        {
+          "name": "Panthère d’Acier",
+          "paddingLeft": 12,
+          "paddingRight": 12,
+          "stripe": 6,
+          "scale": 1,
+          "space": 7,
+          "footer": [
+            1,
+            1,
+            1
+          ],
+          "fits": true,
+          "width": 270,
+          "height": 370
+        },
+        {
+          "name": "Panthère d’Acier",
+          "paddingLeft": 12,
+          "paddingRight": 12,
+          "stripe": 6,
+          "scale": 1,
+          "space": 7,
+          "footer": [
+            1,
+            1,
+            1
+          ],
+          "fits": true,
+          "width": 270,
+          "height": 370
+        },
+        {
+          "name": "Panthère d’Acier",
+          "paddingLeft": 12,
+          "paddingRight": 12,
+          "stripe": 6,
+          "scale": 1,
+          "space": 7,
+          "footer": [
+            1,
+            1,
+            1
+          ],
+          "fits": true,
+          "width": 270,
+          "height": 370
+        },
+        {
+          "name": "Panthère d’Acier",
+          "paddingLeft": 12,
+          "paddingRight": 12,
+          "stripe": 6,
+          "scale": 1,
+          "space": 7,
+          "footer": [
+            1,
+            1,
+            1
+          ],
+          "fits": true,
+          "width": 270,
+          "height": 370
+        },
+        {
+          "name": "Panthère d’Acier",
+          "paddingLeft": 12,
+          "paddingRight": 12,
+          "stripe": 6,
+          "scale": 1,
+          "space": 7,
+          "footer": [
+            1,
+            1,
+            1
+          ],
+          "fits": true,
+          "width": 270,
+          "height": 370
+        }
+      ],
+      "handPulse": [
+        {
+          "name": "none",
+          "opacity": 0.65,
+          "content": "\"\"",
+          "pointer": "none",
+          "rect": [
+            10,
+            250.5,
+            270,
+            370
+          ],
+          "color": "rgb(214, 182, 93)"
+        }
+      ],
+      "unitPulse": [
+        {
+          "name": "none",
+          "opacity": 0.65,
+          "content": "\"\"",
+          "pointer": "none",
+          "rect": [
+            22,
+            197.5,
+            270,
+            370
+          ],
+          "color": "rgb(214, 182, 93)"
+        }
+      ],
+      "targetPulse": [
+        {
+          "name": "none",
+          "opacity": 0.65,
+          "content": "\"\"",
+          "pointer": "none",
+          "rect": [
+            22,
+            779.0999755859375,
+            270,
+            370
+          ],
+          "color": "rgb(98, 234, 219)"
+        }
+      ],
+      "blockerPulse": [
+        {
+          "name": "none",
+          "opacity": 0.65,
+          "content": "\"\"",
+          "pointer": "none",
+          "rect": [
+            22,
+            197.5,
+            270,
+            370
+          ],
+          "color": "rgb(214, 182, 93)"
+        }
+      ],
+      "off": [
+        {
+          "name": "none",
+          "opacity": 0.65,
+          "content": "\"\"",
+          "pointer": "none",
+          "rect": [
+            22,
+            197.5,
+            270,
+            370
+          ],
+          "color": "rgb(214, 182, 93)"
+        }
+      ],
+      "result": "PASS"
+    }
+  ]
+}

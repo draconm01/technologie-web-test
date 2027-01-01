@@ -1,3 +1,16 @@
+# TECHNOLOGIE - complement V25 du 1er janvier 2027
+
+**Reference autorisee pour main.** HTML SHA-256 bf3e68d5dff7f381a1649a680abcc66b5b24b7f7e2a6d91d883e0ee418f479f5. Animations tactiques, 47 sons originaux dont sept instrumentales de louange martiale avec violon sans orgue, mixage exclusif et correctifs de marge compact/surbrillance. Suivi automatique du bandeau Tour annule. Derniere recette du produit : 6/6 groupes Firefox sur l'HTML final, 22/22 controles unitaires de vue/plan ; 9/9 groupes audio (47/47 sons) sur le candidat sonore precedent. Derniere qualification complete : 820/820 sur V25 lot 47 R2 du 31/12/2026, non rejouee. Voir [rapport de livraison](QA_V25_PUBLICATION_20270101.md).
+
+---
+
+## Archive - travaux du 31 decembre 2026
+# Candidat local V25 — animations et identité sonore (31/12/2026)
+
+**Non publié.** Candidat audio : 47 WAV originaux, moteur partagé, réglages indépendants et mixage dynamique. HTML SHA-256 `ce7cbfe9ce93dd6958940d36431fe7a2f2771720c0e4b7f61b006f0e5fff2a09`. Recette ciblée Firefox : 8/8 groupes audio et 9/9 groupes tactiques/audio, dont deux clients réels en local. Voir [rapport audio](QA_V25_AUDIO_20261231.md) et [animations](QA_V25_ANIMATIONS_20261231.md). Référence publique précédente inchangée ; 820/820 historiques du lot 47 R2, non rejoués pour ce candidat.
+
+---
+
 # Complément V25 — 31 décembre 2026
 
 **Complément V25 post-lot 47 — 31/12/2026.** Diffusion sur main autorisée exceptionnellement sans nouvelle campagne à 19 h 56 CET. HTML : `41a843c9aa396ba36a55f25f806cc7976a03b3148e6a20c93ec7abfc710f572e`. Bandeau desktop lot 48 conservé, trois bases harmonisées, galerie des six bases, badges cliquables et dialogues épurés. Dernière qualification complète : V25 lot 47 R2 (820/820), non rejouée sur ce complément. [Périmètre et preuves ciblées](QA_V25_POST47_20261231.md).

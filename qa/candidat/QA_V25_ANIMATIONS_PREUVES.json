@@ -1,0 +1,2093 @@
+{
+  "sha": "d23297be54d9f407e71f60af35e402c222443ffcc2a8506e9e3a476a70e4fce2",
+  "browser": "firefox",
+  "rows": [
+    {
+      "scenario": "blocked",
+      "w": 390,
+      "h": 844,
+      "theme": "light",
+      "imm": true,
+      "reduced": false,
+      "off": false,
+      "errors": [],
+      "events": [
+        {
+          "kind": "attack",
+          "effect": "",
+          "text": "",
+          "side": "",
+          "pointer": "none",
+          "overlay": true,
+          "aria": "true",
+          "inert": true,
+          "frames": [
+            "translate(0px) scale(1)",
+            "translate(0px, -155.185px) scale(0.8)",
+            "translate(0px, -168.433px) scale(0.72)",
+            "translate(0px) scale(1)"
+          ],
+          "visible": true
+        },
+        {
+          "kind": "block",
+          "effect": "",
+          "text": "",
+          "side": "",
+          "pointer": "none",
+          "overlay": true,
+          "aria": "true",
+          "inert": true,
+          "frames": [
+            "scale(0.42)",
+            "scale(0.85)",
+            "scale(1.4)"
+          ],
+          "visible": true
+        },
+        {
+          "kind": "hp",
+          "effect": "",
+          "text": "-3 PV",
+          "side": "",
+          "pointer": "none",
+          "overlay": true,
+          "aria": "true",
+          "inert": true,
+          "frames": [
+            "translate(-50%, -20%) scale(0.8)",
+            "translate(-50%, -65%) scale(1.08)",
+            "",
+            "translate(-50%, -145%) scale(0.96)"
+          ],
+          "visible": true
+        },
+        {
+          "kind": "destroy",
+          "effect": "",
+          "text": "",
+          "side": "",
+          "pointer": "none",
+          "overlay": true,
+          "aria": "true",
+          "inert": true,
+          "frames": [
+            "scale(1)",
+            "scale(1.04)",
+            "scale(0.66)"
+          ],
+          "visible": true
+        },
+        {
+          "kind": "particle",
+          "effect": "",
+          "text": "",
+          "side": "",
+          "pointer": "none",
+          "overlay": true,
+          "aria": "true",
+          "inert": true,
+          "frames": [
+            "translate(0px) scale(0.5)",
+            "",
+            "translate(22px) rotate(0deg) scale(0.15)"
+          ],
+          "visible": true
+        },
+        {
+          "kind": "particle",
+          "effect": "",
+          "text": "",
+          "side": "",
+          "pointer": "none",
+          "overlay": true,
+          "aria": "true",
+          "inert": true,
+          "frames": [
+            "translate(0px) scale(0.5)",
+            "",
+            "translate(31.5517px, 22.9236px) rotate(57deg) scale(0.15)"
+          ],
+          "visible": true
+        },
+        {
+          "kind": "particle",
+          "effect": "",
+          "text": "",
+          "side": "",
+          "pointer": "none",
+          "overlay": true,
+          "aria": "true",
+          "inert": true,
+          "frames": [
+            "translate(0px) scale(0.5)",
+            "",
+            "translate(7.41641px, 22.8254px) rotate(114deg) scale(0.15)"
+          ],
+          "visible": true
+        },
+        {
+          "kind": "particle",
+          "effect": "",
+          "text": "",
+          "side": "",
+          "pointer": "none",
+          "overlay": true,
+          "aria": "true",
+          "inert": true,
+          "frames": [
+            "translate(0px) scale(0.5)",
+            "",
+            "translate(-12.6697px, 38.9933px) rotate(171deg) scale(0.15)"
+          ],
+          "visible": true
+        },
+        {
+          "kind": "particle",
+          "effect": "",
+          "text": "",
+          "side": "",
+          "pointer": "none",
+          "overlay": true,
+          "aria": "true",
+          "inert": true,
+          "frames": [
+            "translate(0px) scale(0.5)",
+            "",
+            "translate(-21.0344px, 15.2824px) rotate(228deg) scale(0.15)"
+          ],
+          "visible": true
+        },
+        {
+          "kind": "particle",
+          "effect": "",
+          "text": "",
+          "side": "",
+          "pointer": "none",
+          "overlay": true,
+          "aria": "true",
+          "inert": true,
+          "frames": [
+            "translate(0px) scale(0.5)",
+            "",
+            "translate(-43px, 5.26598e-15px) rotate(285deg) scale(0.15)"
+          ],
+          "visible": true
+        },
+        {
+          "kind": "particle",
+          "effect": "",
+          "text": "",
+          "side": "",
+          "pointer": "none",
+          "overlay": true,
+          "aria": "true",
+          "inert": true,
+          "frames": [
+            "translate(0px) scale(0.5)",
+            "",
+            "translate(-22.6525px, -16.458px) rotate(342deg) scale(0.15)"
+          ],
+          "visible": true
+        },
+        {
+          "kind": "particle",
+          "effect": "",
+          "text": "",
+          "side": "",
+          "pointer": "none",
+          "overlay": true,
+          "aria": "true",
+          "inert": true,
+          "frames": [
+            "translate(0px) scale(0.5)",
+            "",
+            "translate(-13.9058px, -42.7975px) rotate(399deg) scale(0.15)"
+          ],
+          "visible": true
+        },
+        {
+          "kind": "particle",
+          "effect": "",
+          "text": "",
+          "side": "",
+          "pointer": "none",
+          "overlay": true,
+          "aria": "true",
+          "inert": true,
+          "frames": [
+            "translate(0px) scale(0.5)",
+            "",
+            "translate(9.27051px, -28.5317px) rotate(456deg) scale(0.15)"
+          ],
+          "visible": true
+        },
+        {
+          "kind": "particle",
+          "effect": "",
+          "text": "",
+          "side": "",
+          "pointer": "none",
+          "overlay": true,
+          "aria": "true",
+          "inert": true,
+          "frames": [
+            "translate(0px) scale(0.5)",
+            "",
+            "translate(38.0238px, -27.6259px) rotate(513deg) scale(0.15)"
+          ],
+          "visible": true
+        },
+        {
+          "kind": "hp",
+          "effect": "",
+          "text": "-3 PV",
+          "side": "",
+          "pointer": "none",
+          "overlay": true,
+          "aria": "true",
+          "inert": true,
+          "frames": [
+            "translate(-50%, -20%) scale(0.8)",
+            "translate(-50%, -65%) scale(1.08)",
+            "",
+            "translate(-50%, -145%) scale(0.96)"
+          ],
+          "visible": true
+        },
+        {
+          "kind": "destroy",
+          "effect": "",
+          "text": "",
+          "side": "",
+          "pointer": "none",
+          "overlay": true,
+          "aria": "true",
+          "inert": true,
+          "frames": [
+            "scale(1)",
+            "scale(1.04)",
+            "scale(0.66)"
+          ],
+          "visible": true
+        },
+        {
+          "kind": "particle",
+          "effect": "",
+          "text": "",
+          "side": "",
+          "pointer": "none",
+          "overlay": true,
+          "aria": "true",
+          "inert": true,
+          "frames": [
+            "translate(0px) scale(0.5)",
+            "",
+            "translate(22px) rotate(0deg) scale(0.15)"
+          ],
+          "visible": true
+        },
+        {
+          "kind": "particle",
+          "effect": "",
+          "text": "",
+          "side": "",
+          "pointer": "none",
+          "overlay": true,
+          "aria": "true",
+          "inert": true,
+          "frames": [
+            "translate(0px) scale(0.5)",
+            "",
+            "translate(31.5517px, 22.9236px) rotate(57deg) scale(0.15)"
+          ],
+          "visible": true
+        },
+        {
+          "kind": "particle",
+          "effect": "",
+          "text": "",
+          "side": "",
+          "pointer": "none",
+          "overlay": true,
+          "aria": "true",
+          "inert": true,
+          "frames": [
+            "translate(0px) scale(0.5)",
+            "",
+            "translate(7.41641px, 22.8254px) rotate(114deg) scale(0.15)"
+          ],
+          "visible": true
+        },
+        {
+          "kind": "particle",
+          "effect": "",
+          "text": "",
+          "side": "",
+          "pointer": "none",
+          "overlay": true,
+          "aria": "true",
+          "inert": true,
+          "frames": [
+            "translate(0px) scale(0.5)",
+            "",
+            "translate(-12.6697px, 38.9933px) rotate(171deg) scale(0.15)"
+          ],
+          "visible": true
+        },
+        {
+          "kind": "particle",
+          "effect": "",
+          "text": "",
+          "side": "",
+          "pointer": "none",
+          "overlay": true,
+          "aria": "true",
+          "inert": true,
+          "frames": [
+            "translate(0px) scale(0.5)",
+            "",
+            "translate(-21.0344px, 15.2824px) rotate(228deg) scale(0.15)"
+          ],
+          "visible": true
+        },
+        {
+          "kind": "particle",
+          "effect": "",
+          "text": "",
+          "side": "",
+          "pointer": "none",
+          "overlay": true,
+          "aria": "true",
+          "inert": true,
+          "frames": [
+            "translate(0px) scale(0.5)",
+            "",
+            "translate(-43px, 5.26598e-15px) rotate(285deg) scale(0.15)"
+          ],
+          "visible": true
+        },
+        {
+          "kind": "particle",
+          "effect": "",
+          "text": "",
+          "side": "",
+          "pointer": "none",
+          "overlay": true,
+          "aria": "true",
+          "inert": true,
+          "frames": [
+            "translate(0px) scale(0.5)",
+            "",
+            "translate(-22.6525px, -16.458px) rotate(342deg) scale(0.15)"
+          ],
+          "visible": true
+        },
+        {
+          "kind": "particle",
+          "effect": "",
+          "text": "",
+          "side": "",
+          "pointer": "none",
+          "overlay": true,
+          "aria": "true",
+          "inert": true,
+          "frames": [
+            "translate(0px) scale(0.5)",
+            "",
+            "translate(-13.9058px, -42.7975px) rotate(399deg) scale(0.15)"
+          ],
+          "visible": true
+        },
+        {
+          "kind": "particle",
+          "effect": "",
+          "text": "",
+          "side": "",
+          "pointer": "none",
+          "overlay": true,
+          "aria": "true",
+          "inert": true,
+          "frames": [
+            "translate(0px) scale(0.5)",
+            "",
+            "translate(9.27051px, -28.5317px) rotate(456deg) scale(0.15)"
+          ],
+          "visible": true
+        },
+        {
+          "kind": "particle",
+          "effect": "",
+          "text": "",
+          "side": "",
+          "pointer": "none",
+          "overlay": true,
+          "aria": "true",
+          "inert": true,
+          "frames": [
+            "translate(0px) scale(0.5)",
+            "",
+            "translate(38.0238px, -27.6259px) rotate(513deg) scale(0.15)"
+          ],
+          "visible": true
+        }
+      ],
+      "result": "PASS"
+    },
+    {
+      "scenario": "direct",
+      "w": 844,
+      "h": 390,
+      "theme": "dark",
+      "imm": true,
+      "reduced": false,
+      "off": false,
+      "errors": [],
+      "events": [
+        {
+          "kind": "base-hp",
+          "effect": "",
+          "text": "♥ 17 / 20 PV",
+          "side": "",
+          "pointer": "auto",
+          "overlay": false,
+          "aria": "",
+          "inert": false,
+          "frames": [
+            "brightness(1)",
+            "brightness(1.45) drop-shadow(rgb(255, 130, 148) 0px 0px 5px)",
+            "brightness(1)"
+          ],
+          "visible": true
+        },
+        {
+          "kind": "attack",
+          "effect": "",
+          "text": "",
+          "side": "",
+          "pointer": "none",
+          "overlay": true,
+          "aria": "true",
+          "inert": true,
+          "frames": [
+            "translate(0px) scale(1)",
+            "translate(-305.942px, -33.005px) scale(0.8)",
+            "translate(-332.059px, -35.8225px) scale(0.72)",
+            "translate(0px) scale(1)"
+          ],
+          "visible": true
+        },
+        {
+          "kind": "impact",
+          "effect": "",
+          "text": "",
+          "side": "",
+          "pointer": "none",
+          "overlay": true,
+          "aria": "true",
+          "inert": true,
+          "frames": [
+            "scale(0.42)",
+            "scale(0.85)",
+            "scale(1.4)"
+          ],
+          "visible": true
+        },
+        {
+          "kind": "hp",
+          "effect": "",
+          "text": "-3 PV",
+          "side": "",
+          "pointer": "none",
+          "overlay": true,
+          "aria": "true",
+          "inert": true,
+          "frames": [
+            "translate(-50%, -20%) scale(0.8)",
+            "translate(-50%, -65%) scale(1.08)",
+            "",
+            "translate(-50%, -145%) scale(0.96)"
+          ],
+          "visible": true
+        }
+      ],
+      "result": "PASS"
+    },
+    {
+      "scenario": "technology",
+      "w": 1366,
+      "h": 900,
+      "theme": "dark",
+      "imm": false,
+      "reduced": false,
+      "off": false,
+      "errors": [],
+      "events": [
+        {
+          "kind": "base-hp",
+          "effect": "",
+          "text": "♥ 20 / 20 PV",
+          "side": "",
+          "pointer": "auto",
+          "overlay": false,
+          "aria": "",
+          "inert": false,
+          "frames": [
+            "brightness(1)",
+            "brightness(1.45) drop-shadow(rgb(102, 223, 153) 0px 0px 5px)",
+            "brightness(1)"
+          ],
+          "visible": true
+        },
+        {
+          "kind": "hp",
+          "effect": "",
+          "text": "+4 PV",
+          "side": "",
+          "pointer": "none",
+          "overlay": true,
+          "aria": "true",
+          "inert": true,
+          "frames": [
+            "translate(-50%, -20%) scale(0.8)",
+            "translate(-50%, -65%) scale(1.08)",
+            "",
+            "translate(-50%, -145%) scale(0.96)"
+          ],
+          "visible": true
+        },
+        {
+          "kind": "technology",
+          "effect": "strike",
+          "text": "",
+          "side": "",
+          "pointer": "none",
+          "overlay": true,
+          "aria": "true",
+          "inert": true,
+          "frames": [
+            "scale(0.45)",
+            "scale(0.85)",
+            "scale(1.5)"
+          ],
+          "visible": true
+        },
+        {
+          "kind": "technology",
+          "effect": "heal",
+          "text": "",
+          "side": "",
+          "pointer": "none",
+          "overlay": true,
+          "aria": "true",
+          "inert": true,
+          "frames": [
+            "scale(0.45)",
+            "scale(0.85)",
+            "scale(1.5)"
+          ],
+          "visible": true
+        },
+        {
+          "kind": "technology",
+          "effect": "countered",
+          "text": "",
+          "side": "",
+          "pointer": "none",
+          "overlay": true,
+          "aria": "true",
+          "inert": true,
+          "frames": [
+            "scale(0.45)",
+            "scale(0.85)",
+            "scale(1.5)"
+          ],
+          "visible": true
+        }
+      ],
+      "result": "PASS"
+    },
+    {
+      "scenario": "technology",
+      "w": 390,
+      "h": 844,
+      "theme": "light",
+      "imm": true,
+      "reduced": false,
+      "off": false,
+      "errors": [],
+      "events": [
+        {
+          "kind": "base-hp",
+          "effect": "",
+          "text": "♥ 20 / 20 PV",
+          "side": "",
+          "pointer": "auto",
+          "overlay": false,
+          "aria": "",
+          "inert": false,
+          "frames": [
+            "brightness(1)",
+            "brightness(1.45) drop-shadow(rgb(102, 223, 153) 0px 0px 5px)",
+            "brightness(1)"
+          ],
+          "visible": true
+        },
+        {
+          "kind": "hp",
+          "effect": "",
+          "text": "+4 PV",
+          "side": "",
+          "pointer": "none",
+          "overlay": true,
+          "aria": "true",
+          "inert": true,
+          "frames": [
+            "translate(-50%, -20%) scale(0.8)",
+            "translate(-50%, -65%) scale(1.08)",
+            "",
+            "translate(-50%, -145%) scale(0.96)"
+          ],
+          "visible": true
+        },
+        {
+          "kind": "hp",
+          "effect": "",
+          "text": "-3 PV",
+          "side": "",
+          "pointer": "none",
+          "overlay": true,
+          "aria": "true",
+          "inert": true,
+          "frames": [
+            "translate(-50%, -20%) scale(0.8)",
+            "translate(-50%, -65%) scale(1.08)",
+            "",
+            "translate(-50%, -145%) scale(0.96)"
+          ],
+          "visible": true
+        },
+        {
+          "kind": "destroy",
+          "effect": "",
+          "text": "",
+          "side": "",
+          "pointer": "none",
+          "overlay": true,
+          "aria": "true",
+          "inert": true,
+          "frames": [
+            "scale(1)",
+            "scale(1.04)",
+            "scale(0.66)"
+          ],
+          "visible": true
+        },
+        {
+          "kind": "particle",
+          "effect": "",
+          "text": "",
+          "side": "",
+          "pointer": "none",
+          "overlay": true,
+          "aria": "true",
+          "inert": true,
+          "frames": [
+            "translate(0px) scale(0.5)",
+            "",
+            "translate(22px) rotate(0deg) scale(0.15)"
+          ],
+          "visible": true
+        },
+        {
+          "kind": "particle",
+          "effect": "",
+          "text": "",
+          "side": "",
+          "pointer": "none",
+          "overlay": true,
+          "aria": "true",
+          "inert": true,
+          "frames": [
+            "translate(0px) scale(0.5)",
+            "",
+            "translate(31.5517px, 22.9236px) rotate(57deg) scale(0.15)"
+          ],
+          "visible": true
+        },
+        {
+          "kind": "particle",
+          "effect": "",
+          "text": "",
+          "side": "",
+          "pointer": "none",
+          "overlay": true,
+          "aria": "true",
+          "inert": true,
+          "frames": [
+            "translate(0px) scale(0.5)",
+            "",
+            "translate(7.41641px, 22.8254px) rotate(114deg) scale(0.15)"
+          ],
+          "visible": true
+        },
+        {
+          "kind": "particle",
+          "effect": "",
+          "text": "",
+          "side": "",
+          "pointer": "none",
+          "overlay": true,
+          "aria": "true",
+          "inert": true,
+          "frames": [
+            "translate(0px) scale(0.5)",
+            "",
+            "translate(-12.6697px, 38.9933px) rotate(171deg) scale(0.15)"
+          ],
+          "visible": true
+        },
+        {
+          "kind": "particle",
+          "effect": "",
+          "text": "",
+          "side": "",
+          "pointer": "none",
+          "overlay": true,
+          "aria": "true",
+          "inert": true,
+          "frames": [
+            "translate(0px) scale(0.5)",
+            "",
+            "translate(-21.0344px, 15.2824px) rotate(228deg) scale(0.15)"
+          ],
+          "visible": true
+        },
+        {
+          "kind": "particle",
+          "effect": "",
+          "text": "",
+          "side": "",
+          "pointer": "none",
+          "overlay": true,
+          "aria": "true",
+          "inert": true,
+          "frames": [
+            "translate(0px) scale(0.5)",
+            "",
+            "translate(-43px, 5.26598e-15px) rotate(285deg) scale(0.15)"
+          ],
+          "visible": true
+        },
+        {
+          "kind": "particle",
+          "effect": "",
+          "text": "",
+          "side": "",
+          "pointer": "none",
+          "overlay": true,
+          "aria": "true",
+          "inert": true,
+          "frames": [
+            "translate(0px) scale(0.5)",
+            "",
+            "translate(-22.6525px, -16.458px) rotate(342deg) scale(0.15)"
+          ],
+          "visible": true
+        },
+        {
+          "kind": "particle",
+          "effect": "",
+          "text": "",
+          "side": "",
+          "pointer": "none",
+          "overlay": true,
+          "aria": "true",
+          "inert": true,
+          "frames": [
+            "translate(0px) scale(0.5)",
+            "",
+            "translate(-13.9058px, -42.7975px) rotate(399deg) scale(0.15)"
+          ],
+          "visible": true
+        },
+        {
+          "kind": "particle",
+          "effect": "",
+          "text": "",
+          "side": "",
+          "pointer": "none",
+          "overlay": true,
+          "aria": "true",
+          "inert": true,
+          "frames": [
+            "translate(0px) scale(0.5)",
+            "",
+            "translate(9.27051px, -28.5317px) rotate(456deg) scale(0.15)"
+          ],
+          "visible": true
+        },
+        {
+          "kind": "particle",
+          "effect": "",
+          "text": "",
+          "side": "",
+          "pointer": "none",
+          "overlay": true,
+          "aria": "true",
+          "inert": true,
+          "frames": [
+            "translate(0px) scale(0.5)",
+            "",
+            "translate(38.0238px, -27.6259px) rotate(513deg) scale(0.15)"
+          ],
+          "visible": true
+        },
+        {
+          "kind": "technology",
+          "effect": "strike",
+          "text": "",
+          "side": "",
+          "pointer": "none",
+          "overlay": true,
+          "aria": "true",
+          "inert": true,
+          "frames": [
+            "scale(0.45)",
+            "scale(0.85)",
+            "scale(1.5)"
+          ],
+          "visible": true
+        },
+        {
+          "kind": "technology",
+          "effect": "heal",
+          "text": "",
+          "side": "",
+          "pointer": "none",
+          "overlay": true,
+          "aria": "true",
+          "inert": true,
+          "frames": [
+            "scale(0.45)",
+            "scale(0.85)",
+            "scale(1.5)"
+          ],
+          "visible": true
+        },
+        {
+          "kind": "technology",
+          "effect": "countered",
+          "text": "",
+          "side": "",
+          "pointer": "none",
+          "overlay": true,
+          "aria": "true",
+          "inert": true,
+          "frames": [
+            "scale(0.45)",
+            "scale(0.85)",
+            "scale(1.5)"
+          ],
+          "visible": true
+        }
+      ],
+      "result": "PASS"
+    },
+    {
+      "scenario": "direct",
+      "w": 1366,
+      "h": 1100,
+      "theme": "light",
+      "imm": false,
+      "reduced": false,
+      "off": false,
+      "errors": [],
+      "events": [
+        {
+          "kind": "base-hp",
+          "effect": "",
+          "text": "♥ 17 / 20 PV",
+          "side": "",
+          "pointer": "auto",
+          "overlay": false,
+          "aria": "",
+          "inert": false,
+          "frames": [
+            "brightness(1)",
+            "brightness(1.45) drop-shadow(rgb(255, 130, 148) 0px 0px 5px)",
+            "brightness(1)"
+          ],
+          "visible": true
+        },
+        {
+          "kind": "attack",
+          "effect": "",
+          "text": "",
+          "side": "",
+          "pointer": "none",
+          "overlay": true,
+          "aria": "true",
+          "inert": true,
+          "frames": [
+            "translate(0px) scale(1)",
+            "translate(692.08px, -419.02px) scale(0.8)",
+            "translate(751.16px, -454.79px) scale(0.72)",
+            "translate(0px) scale(1)"
+          ],
+          "visible": true
+        },
+        {
+          "kind": "impact",
+          "effect": "",
+          "text": "",
+          "side": "",
+          "pointer": "none",
+          "overlay": true,
+          "aria": "true",
+          "inert": true,
+          "frames": [
+            "scale(0.42)",
+            "scale(0.85)",
+            "scale(1.4)"
+          ],
+          "visible": true
+        },
+        {
+          "kind": "hp",
+          "effect": "",
+          "text": "-3 PV",
+          "side": "",
+          "pointer": "none",
+          "overlay": true,
+          "aria": "true",
+          "inert": true,
+          "frames": [
+            "translate(-50%, -20%) scale(0.8)",
+            "translate(-50%, -65%) scale(1.08)",
+            "",
+            "translate(-50%, -145%) scale(0.96)"
+          ],
+          "visible": true
+        }
+      ],
+      "result": "PASS"
+    },
+    {
+      "scenario": "rhythm",
+      "w": 390,
+      "h": 844,
+      "theme": "light",
+      "imm": true,
+      "reduced": false,
+      "off": false,
+      "errors": [],
+      "play": [
+        {
+          "kind": "flight",
+          "effect": "",
+          "text": "⚡ 1Louveteau ChroméUNITÉ · TerreAttaque ",
+          "side": "",
+          "pointer": "none",
+          "overlay": false,
+          "aria": "",
+          "inert": false,
+          "frames": [
+            "translate(0px) scale(1)",
+            "translate(79.65px, -212.133px) scale(0.783251)",
+            "translate(79.65px, -212.133px) scale(0.783251)"
+          ],
+          "visible": true
+        },
+        {
+          "kind": "energy",
+          "effect": "",
+          "text": "⚡ 3/4",
+          "side": "",
+          "pointer": "auto",
+          "overlay": false,
+          "aria": "",
+          "inert": false,
+          "frames": [
+            "brightness(1)",
+            "brightness(1.45) drop-shadow(rgb(149, 176, 193) 0px 0px 5px)",
+            "brightness(1)"
+          ],
+          "visible": true
+        },
+        {
+          "kind": "energy-spent",
+          "effect": "",
+          "text": "",
+          "side": "",
+          "pointer": "auto",
+          "overlay": false,
+          "aria": "",
+          "inert": false,
+          "frames": [
+            "brightness(1)",
+            "brightness(1.45) drop-shadow(rgb(149, 176, 193) 0px 0px 5px)",
+            "brightness(1)"
+          ],
+          "visible": true
+        },
+        {
+          "kind": "energy-spent",
+          "effect": "",
+          "text": "",
+          "side": "",
+          "pointer": "auto",
+          "overlay": false,
+          "aria": "",
+          "inert": false,
+          "frames": [
+            "brightness(1)",
+            "brightness(1.45) drop-shadow(rgb(149, 176, 193) 0px 0px 5px)",
+            "brightness(1)"
+          ],
+          "visible": false
+        }
+      ],
+      "turn": [
+        {
+          "kind": "energy",
+          "effect": "",
+          "text": "⚡ 3/3",
+          "side": "",
+          "pointer": "auto",
+          "overlay": false,
+          "aria": "",
+          "inert": false,
+          "frames": [
+            "brightness(1)",
+            "brightness(1.45) drop-shadow(rgb(255, 218, 120) 0px 0px 5px)",
+            "brightness(1)"
+          ],
+          "visible": true
+        },
+        {
+          "kind": "energy-gain",
+          "effect": "",
+          "text": "",
+          "side": "",
+          "pointer": "auto",
+          "overlay": false,
+          "aria": "",
+          "inert": false,
+          "frames": [
+            "brightness(1)",
+            "brightness(1.45) drop-shadow(rgb(255, 218, 120) 0px 0px 5px)",
+            "brightness(1)"
+          ],
+          "visible": true
+        },
+        {
+          "kind": "energy-gain",
+          "effect": "",
+          "text": "",
+          "side": "",
+          "pointer": "auto",
+          "overlay": false,
+          "aria": "",
+          "inert": false,
+          "frames": [
+            "brightness(1)",
+            "brightness(1.45) drop-shadow(rgb(255, 218, 120) 0px 0px 5px)",
+            "brightness(1)"
+          ],
+          "visible": true
+        },
+        {
+          "kind": "energy-gain",
+          "effect": "",
+          "text": "",
+          "side": "",
+          "pointer": "auto",
+          "overlay": false,
+          "aria": "",
+          "inert": false,
+          "frames": [
+            "brightness(1)",
+            "brightness(1.45) drop-shadow(rgb(255, 218, 120) 0px 0px 5px)",
+            "brightness(1)"
+          ],
+          "visible": true
+        },
+        {
+          "kind": "energy-gain",
+          "effect": "",
+          "text": "",
+          "side": "",
+          "pointer": "auto",
+          "overlay": false,
+          "aria": "",
+          "inert": false,
+          "frames": [
+            "brightness(1)",
+            "brightness(1.45) drop-shadow(rgb(255, 218, 120) 0px 0px 5px)",
+            "brightness(1)"
+          ],
+          "visible": false
+        },
+        {
+          "kind": "energy-gain",
+          "effect": "",
+          "text": "",
+          "side": "",
+          "pointer": "auto",
+          "overlay": false,
+          "aria": "",
+          "inert": false,
+          "frames": [
+            "brightness(1)",
+            "brightness(1.45) drop-shadow(rgb(255, 218, 120) 0px 0px 5px)",
+            "brightness(1)"
+          ],
+          "visible": false
+        },
+        {
+          "kind": "energy-gain",
+          "effect": "",
+          "text": "",
+          "side": "",
+          "pointer": "auto",
+          "overlay": false,
+          "aria": "",
+          "inert": false,
+          "frames": [
+            "brightness(1)",
+            "brightness(1.45) drop-shadow(rgb(255, 218, 120) 0px 0px 5px)",
+            "brightness(1)"
+          ],
+          "visible": false
+        },
+        {
+          "kind": "turn",
+          "effect": "",
+          "text": "VOTRE BASEFERRIQUE♥ 20 / 20 PV⚡ 5/5🂠 1 ",
+          "side": "",
+          "pointer": "auto",
+          "overlay": false,
+          "aria": "",
+          "inert": false,
+          "frames": [
+            "brightness(1)",
+            "brightness(1.45) drop-shadow(rgb(212, 161, 255) 0px 0px 5px)",
+            "brightness(1)"
+          ],
+          "visible": true
+        },
+        {
+          "kind": "energy",
+          "effect": "",
+          "text": "⚡ 5/5",
+          "side": "",
+          "pointer": "auto",
+          "overlay": false,
+          "aria": "",
+          "inert": false,
+          "frames": [
+            "brightness(1)",
+            "brightness(1.45) drop-shadow(rgb(255, 218, 120) 0px 0px 5px)",
+            "brightness(1)"
+          ],
+          "visible": true
+        },
+        {
+          "kind": "energy-gain",
+          "effect": "",
+          "text": "",
+          "side": "",
+          "pointer": "auto",
+          "overlay": false,
+          "aria": "",
+          "inert": false,
+          "frames": [
+            "brightness(1)",
+            "brightness(1.45) drop-shadow(rgb(255, 218, 120) 0px 0px 5px)",
+            "brightness(1)"
+          ],
+          "visible": true
+        },
+        {
+          "kind": "energy-gain",
+          "effect": "",
+          "text": "",
+          "side": "",
+          "pointer": "auto",
+          "overlay": false,
+          "aria": "",
+          "inert": false,
+          "frames": [
+            "brightness(1)",
+            "brightness(1.45) drop-shadow(rgb(255, 218, 120) 0px 0px 5px)",
+            "brightness(1)"
+          ],
+          "visible": false
+        },
+        {
+          "kind": "energy-gain",
+          "effect": "",
+          "text": "",
+          "side": "",
+          "pointer": "auto",
+          "overlay": false,
+          "aria": "",
+          "inert": false,
+          "frames": [
+            "brightness(1)",
+            "brightness(1.45) drop-shadow(rgb(255, 218, 120) 0px 0px 5px)",
+            "brightness(1)"
+          ],
+          "visible": false
+        },
+        {
+          "kind": "energy-gain",
+          "effect": "",
+          "text": "",
+          "side": "",
+          "pointer": "auto",
+          "overlay": false,
+          "aria": "",
+          "inert": false,
+          "frames": [
+            "brightness(1)",
+            "brightness(1.45) drop-shadow(rgb(255, 218, 120) 0px 0px 5px)",
+            "brightness(1)"
+          ],
+          "visible": false
+        },
+        {
+          "kind": "draw",
+          "effect": "",
+          "text": "⬡",
+          "side": "opp",
+          "pointer": "none",
+          "overlay": false,
+          "aria": "",
+          "inert": false,
+          "frames": [
+            "translateX(0px)",
+            "translateX(-42.816px)",
+            "translateX(-237.867px)",
+            "translateX(-237.867px)"
+          ],
+          "visible": true
+        },
+        {
+          "kind": "draw",
+          "effect": "",
+          "text": "⚡ 1Bouclier de phase⚡ TECHNOLOGIE INSTAN",
+          "side": "you",
+          "pointer": "none",
+          "overlay": false,
+          "aria": "",
+          "inert": false,
+          "frames": [
+            "translateX(0px)",
+            "translateX(-41.736px)",
+            "translateX(-231.867px)",
+            "translateX(-231.867px)"
+          ],
+          "visible": true
+        }
+      ],
+      "result": "PASS"
+    },
+    {
+      "scenario": "direct",
+      "w": 390,
+      "h": 844,
+      "theme": "dark",
+      "imm": true,
+      "reduced": true,
+      "off": false,
+      "errors": [],
+      "events": [],
+      "result": "PASS"
+    },
+    {
+      "scenario": "direct",
+      "w": 390,
+      "h": 844,
+      "theme": "light",
+      "imm": true,
+      "reduced": false,
+      "off": true,
+      "errors": [],
+      "events": [],
+      "result": "PASS"
+    },
+    {
+      "scenario": "online",
+      "errors": [],
+      "actions": [
+        "turn",
+        "deploy",
+        "turn",
+        "technology",
+        "turn",
+        "deploy",
+        "turn",
+        "deploy",
+        "turn",
+        "combat"
+      ],
+      "result": "PASS",
+      "tech": [
+        [
+          {
+            "kind": "flight",
+            "effect": "",
+            "text": "⚡ 2Tir perforantTECHNOLOGIE INSTANTANÉEI",
+            "side": "",
+            "pointer": "none",
+            "overlay": false,
+            "aria": "",
+            "inert": false,
+            "frames": [
+              "translate(0px) scale(1)",
+              "translate(0px, -278.275px) scale(1.05)",
+              "translate(0px, -278.275px) scale(1.05)"
+            ],
+            "visible": true
+          },
+          {
+            "kind": "energy",
+            "effect": "",
+            "text": "⚡ 0/2",
+            "side": "",
+            "pointer": "auto",
+            "overlay": false,
+            "aria": "",
+            "inert": false,
+            "frames": [
+              "brightness(1)",
+              "brightness(1.45) drop-shadow(rgb(149, 176, 193) 0px 0px 5px)",
+              "brightness(1)"
+            ],
+            "visible": true
+          },
+          {
+            "kind": "energy-spent",
+            "effect": "",
+            "text": "",
+            "side": "",
+            "pointer": "auto",
+            "overlay": false,
+            "aria": "",
+            "inert": false,
+            "frames": [
+              "brightness(1)",
+              "brightness(1.45) drop-shadow(rgb(149, 176, 193) 0px 0px 5px)",
+              "brightness(1)"
+            ],
+            "visible": true
+          },
+          {
+            "kind": "energy-spent",
+            "effect": "",
+            "text": "",
+            "side": "",
+            "pointer": "auto",
+            "overlay": false,
+            "aria": "",
+            "inert": false,
+            "frames": [
+              "brightness(1)",
+              "brightness(1.45) drop-shadow(rgb(149, 176, 193) 0px 0px 5px)",
+              "brightness(1)"
+            ],
+            "visible": true
+          },
+          {
+            "kind": "energy-spent",
+            "effect": "",
+            "text": "",
+            "side": "",
+            "pointer": "auto",
+            "overlay": false,
+            "aria": "",
+            "inert": false,
+            "frames": [
+              "brightness(1)",
+              "brightness(1.45) drop-shadow(rgb(149, 176, 193) 0px 0px 5px)",
+              "brightness(1)"
+            ],
+            "visible": false
+          },
+          {
+            "kind": "energy-spent",
+            "effect": "",
+            "text": "",
+            "side": "",
+            "pointer": "auto",
+            "overlay": false,
+            "aria": "",
+            "inert": false,
+            "frames": [
+              "brightness(1)",
+              "brightness(1.45) drop-shadow(rgb(149, 176, 193) 0px 0px 5px)",
+              "brightness(1)"
+            ],
+            "visible": false
+          },
+          {
+            "kind": "hp",
+            "effect": "",
+            "text": "-2 PV",
+            "side": "",
+            "pointer": "none",
+            "overlay": true,
+            "aria": "true",
+            "inert": true,
+            "frames": [
+              "translate(-50%, -20%) scale(0.8)",
+              "translate(-50%, -65%) scale(1.08)",
+              "",
+              "translate(-50%, -145%) scale(0.96)"
+            ],
+            "visible": true
+          },
+          {
+            "kind": "destroy",
+            "effect": "",
+            "text": "",
+            "side": "",
+            "pointer": "none",
+            "overlay": true,
+            "aria": "true",
+            "inert": true,
+            "frames": [
+              "scale(1)",
+              "scale(1.04)",
+              "scale(0.66)"
+            ],
+            "visible": true
+          },
+          {
+            "kind": "particle",
+            "effect": "",
+            "text": "",
+            "side": "",
+            "pointer": "none",
+            "overlay": true,
+            "aria": "true",
+            "inert": true,
+            "frames": [
+              "translate(0px) scale(0.5)",
+              "",
+              "translate(22px) rotate(0deg) scale(0.15)"
+            ],
+            "visible": true
+          },
+          {
+            "kind": "particle",
+            "effect": "",
+            "text": "",
+            "side": "",
+            "pointer": "none",
+            "overlay": true,
+            "aria": "true",
+            "inert": true,
+            "frames": [
+              "translate(0px) scale(0.5)",
+              "",
+              "translate(31.5517px, 22.9236px) rotate(57deg) scale(0.15)"
+            ],
+            "visible": true
+          },
+          {
+            "kind": "particle",
+            "effect": "",
+            "text": "",
+            "side": "",
+            "pointer": "none",
+            "overlay": true,
+            "aria": "true",
+            "inert": true,
+            "frames": [
+              "translate(0px) scale(0.5)",
+              "",
+              "translate(7.41641px, 22.8254px) rotate(114deg) scale(0.15)"
+            ],
+            "visible": true
+          },
+          {
+            "kind": "particle",
+            "effect": "",
+            "text": "",
+            "side": "",
+            "pointer": "none",
+            "overlay": true,
+            "aria": "true",
+            "inert": true,
+            "frames": [
+              "translate(0px) scale(0.5)",
+              "",
+              "translate(-12.6697px, 38.9933px) rotate(171deg) scale(0.15)"
+            ],
+            "visible": true
+          },
+          {
+            "kind": "particle",
+            "effect": "",
+            "text": "",
+            "side": "",
+            "pointer": "none",
+            "overlay": true,
+            "aria": "true",
+            "inert": true,
+            "frames": [
+              "translate(0px) scale(0.5)",
+              "",
+              "translate(-21.0344px, 15.2824px) rotate(228deg) scale(0.15)"
+            ],
+            "visible": true
+          },
+          {
+            "kind": "particle",
+            "effect": "",
+            "text": "",
+            "side": "",
+            "pointer": "none",
+            "overlay": true,
+            "aria": "true",
+            "inert": true,
+            "frames": [
+              "translate(0px) scale(0.5)",
+              "",
+              "translate(-43px, 5.26598e-15px) rotate(285deg) scale(0.15)"
+            ],
+            "visible": true
+          },
+          {
+            "kind": "particle",
+            "effect": "",
+            "text": "",
+            "side": "",
+            "pointer": "none",
+            "overlay": true,
+            "aria": "true",
+            "inert": true,
+            "frames": [
+              "translate(0px) scale(0.5)",
+              "",
+              "translate(-22.6525px, -16.458px) rotate(342deg) scale(0.15)"
+            ],
+            "visible": true
+          },
+          {
+            "kind": "particle",
+            "effect": "",
+            "text": "",
+            "side": "",
+            "pointer": "none",
+            "overlay": true,
+            "aria": "true",
+            "inert": true,
+            "frames": [
+              "translate(0px) scale(0.5)",
+              "",
+              "translate(-13.9058px, -42.7975px) rotate(399deg) scale(0.15)"
+            ],
+            "visible": true
+          },
+          {
+            "kind": "particle",
+            "effect": "",
+            "text": "",
+            "side": "",
+            "pointer": "none",
+            "overlay": true,
+            "aria": "true",
+            "inert": true,
+            "frames": [
+              "translate(0px) scale(0.5)",
+              "",
+              "translate(9.27051px, -28.5317px) rotate(456deg) scale(0.15)"
+            ],
+            "visible": true
+          },
+          {
+            "kind": "particle",
+            "effect": "",
+            "text": "",
+            "side": "",
+            "pointer": "none",
+            "overlay": true,
+            "aria": "true",
+            "inert": true,
+            "frames": [
+              "translate(0px) scale(0.5)",
+              "",
+              "translate(38.0238px, -27.6259px) rotate(513deg) scale(0.15)"
+            ],
+            "visible": true
+          },
+          {
+            "kind": "technology",
+            "effect": "ping",
+            "text": "",
+            "side": "",
+            "pointer": "none",
+            "overlay": true,
+            "aria": "true",
+            "inert": true,
+            "frames": [
+              "scale(0.45)",
+              "scale(0.85)",
+              "scale(1.5)"
+            ],
+            "visible": true
+          }
+        ],
+        [
+          {
+            "kind": "technology-reveal",
+            "effect": "",
+            "text": "⚡ 2Tir perforant⚡ TECHNOLOGIE INSTANTANÉ",
+            "side": "",
+            "pointer": "none",
+            "overlay": false,
+            "aria": "",
+            "inert": false,
+            "frames": [
+              "brightness(0.7)",
+              "brightness(1.3) drop-shadow(rgb(243, 211, 126) 0px 0px 7px)",
+              "brightness(1)"
+            ],
+            "visible": true
+          },
+          {
+            "kind": "energy",
+            "effect": "",
+            "text": "⚡ 0/2",
+            "side": "",
+            "pointer": "auto",
+            "overlay": false,
+            "aria": "",
+            "inert": false,
+            "frames": [
+              "brightness(1)",
+              "brightness(1.45) drop-shadow(rgb(149, 176, 193) 0px 0px 5px)",
+              "brightness(1)"
+            ],
+            "visible": true
+          },
+          {
+            "kind": "energy-spent",
+            "effect": "",
+            "text": "",
+            "side": "",
+            "pointer": "auto",
+            "overlay": false,
+            "aria": "",
+            "inert": false,
+            "frames": [
+              "brightness(1)",
+              "brightness(1.45) drop-shadow(rgb(149, 176, 193) 0px 0px 5px)",
+              "brightness(1)"
+            ],
+            "visible": true
+          },
+          {
+            "kind": "energy-spent",
+            "effect": "",
+            "text": "",
+            "side": "",
+            "pointer": "auto",
+            "overlay": false,
+            "aria": "",
+            "inert": false,
+            "frames": [
+              "brightness(1)",
+              "brightness(1.45) drop-shadow(rgb(149, 176, 193) 0px 0px 5px)",
+              "brightness(1)"
+            ],
+            "visible": true
+          },
+          {
+            "kind": "energy-spent",
+            "effect": "",
+            "text": "",
+            "side": "",
+            "pointer": "auto",
+            "overlay": false,
+            "aria": "",
+            "inert": false,
+            "frames": [
+              "brightness(1)",
+              "brightness(1.45) drop-shadow(rgb(149, 176, 193) 0px 0px 5px)",
+              "brightness(1)"
+            ],
+            "visible": false
+          },
+          {
+            "kind": "energy-spent",
+            "effect": "",
+            "text": "",
+            "side": "",
+            "pointer": "auto",
+            "overlay": false,
+            "aria": "",
+            "inert": false,
+            "frames": [
+              "brightness(1)",
+              "brightness(1.45) drop-shadow(rgb(149, 176, 193) 0px 0px 5px)",
+              "brightness(1)"
+            ],
+            "visible": false
+          },
+          {
+            "kind": "hp",
+            "effect": "",
+            "text": "-2 PV",
+            "side": "",
+            "pointer": "none",
+            "overlay": true,
+            "aria": "true",
+            "inert": true,
+            "frames": [
+              "translate(-50%, -20%) scale(0.8)",
+              "translate(-50%, -65%) scale(1.08)",
+              "",
+              "translate(-50%, -145%) scale(0.96)"
+            ],
+            "visible": true
+          },
+          {
+            "kind": "destroy",
+            "effect": "",
+            "text": "",
+            "side": "",
+            "pointer": "none",
+            "overlay": true,
+            "aria": "true",
+            "inert": true,
+            "frames": [
+              "scale(1)",
+              "scale(1.04)",
+              "scale(0.66)"
+            ],
+            "visible": true
+          },
+          {
+            "kind": "particle",
+            "effect": "",
+            "text": "",
+            "side": "",
+            "pointer": "none",
+            "overlay": true,
+            "aria": "true",
+            "inert": true,
+            "frames": [
+              "translate(0px) scale(0.5)",
+              "",
+              "translate(22px) rotate(0deg) scale(0.15)"
+            ],
+            "visible": true
+          },
+          {
+            "kind": "particle",
+            "effect": "",
+            "text": "",
+            "side": "",
+            "pointer": "none",
+            "overlay": true,
+            "aria": "true",
+            "inert": true,
+            "frames": [
+              "translate(0px) scale(0.5)",
+              "",
+              "translate(31.5517px, 22.9236px) rotate(57deg) scale(0.15)"
+            ],
+            "visible": true
+          },
+          {
+            "kind": "particle",
+            "effect": "",
+            "text": "",
+            "side": "",
+            "pointer": "none",
+            "overlay": true,
+            "aria": "true",
+            "inert": true,
+            "frames": [
+              "translate(0px) scale(0.5)",
+              "",
+              "translate(7.41641px, 22.8254px) rotate(114deg) scale(0.15)"
+            ],
+            "visible": true
+          },
+          {
+            "kind": "particle",
+            "effect": "",
+            "text": "",
+            "side": "",
+            "pointer": "none",
+            "overlay": true,
+            "aria": "true",
+            "inert": true,
+            "frames": [
+              "translate(0px) scale(0.5)",
+              "",
+              "translate(-12.6697px, 38.9933px) rotate(171deg) scale(0.15)"
+            ],
+            "visible": true
+          },
+          {
+            "kind": "particle",
+            "effect": "",
+            "text": "",
+            "side": "",
+            "pointer": "none",
+            "overlay": true,
+            "aria": "true",
+            "inert": true,
+            "frames": [
+              "translate(0px) scale(0.5)",
+              "",
+              "translate(-21.0344px, 15.2824px) rotate(228deg) scale(0.15)"
+            ],
+            "visible": true
+          },
+          {
+            "kind": "particle",
+            "effect": "",
+            "text": "",
+            "side": "",
+            "pointer": "none",
+            "overlay": true,
+            "aria": "true",
+            "inert": true,
+            "frames": [
+              "translate(0px) scale(0.5)",
+              "",
+              "translate(-43px, 5.26598e-15px) rotate(285deg) scale(0.15)"
+            ],
+            "visible": true
+          },
+          {
+            "kind": "particle",
+            "effect": "",
+            "text": "",
+            "side": "",
+            "pointer": "none",
+            "overlay": true,
+            "aria": "true",
+            "inert": true,
+            "frames": [
+              "translate(0px) scale(0.5)",
+              "",
+              "translate(-22.6525px, -16.458px) rotate(342deg) scale(0.15)"
+            ],
+            "visible": true
+          },
+          {
+            "kind": "particle",
+            "effect": "",
+            "text": "",
+            "side": "",
+            "pointer": "none",
+            "overlay": true,
+            "aria": "true",
+            "inert": true,
+            "frames": [
+              "translate(0px) scale(0.5)",
+              "",
+              "translate(-13.9058px, -42.7975px) rotate(399deg) scale(0.15)"
+            ],
+            "visible": true
+          },
+          {
+            "kind": "particle",
+            "effect": "",
+            "text": "",
+            "side": "",
+            "pointer": "none",
+            "overlay": true,
+            "aria": "true",
+            "inert": true,
+            "frames": [
+              "translate(0px) scale(0.5)",
+              "",
+              "translate(9.27051px, -28.5317px) rotate(456deg) scale(0.15)"
+            ],
+            "visible": true
+          },
+          {
+            "kind": "particle",
+            "effect": "",
+            "text": "",
+            "side": "",
+            "pointer": "none",
+            "overlay": true,
+            "aria": "true",
+            "inert": true,
+            "frames": [
+              "translate(0px) scale(0.5)",
+              "",
+              "translate(38.0238px, -27.6259px) rotate(513deg) scale(0.15)"
+            ],
+            "visible": true
+          },
+          {
+            "kind": "technology",
+            "effect": "ping",
+            "text": "",
+            "side": "",
+            "pointer": "none",
+            "overlay": true,
+            "aria": "true",
+            "inert": true,
+            "frames": [
+              "scale(0.45)",
+              "scale(0.85)",
+              "scale(1.5)"
+            ],
+            "visible": true
+          }
+        ]
+      ],
+      "combat": [
+        [
+          {
+            "kind": "base-hp",
+            "effect": "",
+            "text": "♥ 18 / 20 PV",
+            "side": "",
+            "pointer": "auto",
+            "overlay": false,
+            "aria": "",
+            "inert": false,
+            "frames": [
+              "brightness(1)",
+              "brightness(1.45) drop-shadow(rgb(255, 130, 148) 0px 0px 5px)",
+              "brightness(1)"
+            ],
+            "visible": true
+          },
+          {
+            "kind": "attack",
+            "effect": "",
+            "text": "",
+            "side": "",
+            "pointer": "none",
+            "overlay": true,
+            "aria": "true",
+            "inert": true,
+            "frames": [
+              "translate(0px) scale(1)",
+              "translate(-96.0698px, 183.974px) scale(0.8)",
+              "translate(-104.271px, 199.679px) scale(0.72)",
+              "translate(0px) scale(1)"
+            ],
+            "visible": true
+          },
+          {
+            "kind": "impact",
+            "effect": "",
+            "text": "",
+            "side": "",
+            "pointer": "none",
+            "overlay": true,
+            "aria": "true",
+            "inert": true,
+            "frames": [
+              "scale(0.42)",
+              "scale(0.85)",
+              "scale(1.4)"
+            ],
+            "visible": false
+          },
+          {
+            "kind": "hp",
+            "effect": "",
+            "text": "-2 PV",
+            "side": "",
+            "pointer": "none",
+            "overlay": true,
+            "aria": "true",
+            "inert": true,
+            "frames": [
+              "translate(-50%, -20%) scale(0.8)",
+              "translate(-50%, -65%) scale(1.08)",
+              "",
+              "translate(-50%, -145%) scale(0.96)"
+            ],
+            "visible": true
+          }
+        ],
+        [
+          {
+            "kind": "base-hp",
+            "effect": "",
+            "text": "♥ 18 / 20 PV",
+            "side": "",
+            "pointer": "auto",
+            "overlay": false,
+            "aria": "",
+            "inert": false,
+            "frames": [
+              "brightness(1)",
+              "brightness(1.45) drop-shadow(rgb(255, 130, 148) 0px 0px 5px)",
+              "brightness(1)"
+            ],
+            "visible": true
+          },
+          {
+            "kind": "attack",
+            "effect": "",
+            "text": "",
+            "side": "",
+            "pointer": "none",
+            "overlay": true,
+            "aria": "true",
+            "inert": true,
+            "frames": [
+              "translate(0px) scale(1)",
+              "translate(-302.949px, -28.905px) scale(0.8)",
+              "translate(-328.811px, -31.3725px) scale(0.72)",
+              "translate(0px) scale(1)"
+            ],
+            "visible": true
+          },
+          {
+            "kind": "impact",
+            "effect": "",
+            "text": "",
+            "side": "",
+            "pointer": "none",
+            "overlay": true,
+            "aria": "true",
+            "inert": true,
+            "frames": [
+              "scale(0.42)",
+              "scale(0.85)",
+              "scale(1.4)"
+            ],
+            "visible": false
+          },
+          {
+            "kind": "hp",
+            "effect": "",
+            "text": "-2 PV",
+            "side": "",
+            "pointer": "none",
+            "overlay": true,
+            "aria": "true",
+            "inert": true,
+            "frames": [
+              "translate(-50%, -20%) scale(0.8)",
+              "translate(-50%, -65%) scale(1.08)",
+              "",
+              "translate(-50%, -145%) scale(0.96)"
+            ],
+            "visible": true
+          }
+        ]
+      ]
+    }
+  ]
+}

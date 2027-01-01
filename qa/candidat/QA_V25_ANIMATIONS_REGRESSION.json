@@ -1,0 +1,167 @@
+{
+  "html_sha256": "d23297be54d9f407e71f60af35e402c222443ffcc2a8506e9e3a476a70e4fce2",
+  "regressions": {
+    "vol": {
+      "browser": "firefox",
+      "count": 11,
+      "passed": 11,
+      "sha256_raw": "f42cddfc120ed8812b5b362e4e4d7e024a03e3d057a93b44a5ce321add7fbec5",
+      "profils": [
+        {
+          "kind": "unit",
+          "width": 1280,
+          "height": 800,
+          "immersive": false,
+          "reduced": false,
+          "result": "PASS"
+        },
+        {
+          "kind": "module",
+          "width": 1280,
+          "height": 800,
+          "immersive": false,
+          "reduced": false,
+          "result": "PASS"
+        },
+        {
+          "kind": "tech-immediate",
+          "width": 1280,
+          "height": 800,
+          "immersive": false,
+          "reduced": false,
+          "result": "PASS"
+        },
+        {
+          "kind": "tech-target",
+          "width": 1280,
+          "height": 800,
+          "immersive": false,
+          "reduced": false,
+          "result": "PASS"
+        },
+        {
+          "kind": "unit",
+          "width": 360,
+          "height": 800,
+          "immersive": true,
+          "reduced": false,
+          "result": "PASS"
+        },
+        {
+          "kind": "module",
+          "width": 844,
+          "height": 390,
+          "immersive": true,
+          "reduced": false,
+          "result": "PASS"
+        },
+        {
+          "kind": "tech-immediate",
+          "width": 360,
+          "height": 800,
+          "immersive": true,
+          "reduced": false,
+          "result": "PASS"
+        },
+        {
+          "kind": "tech-target",
+          "width": 844,
+          "height": 390,
+          "immersive": true,
+          "reduced": false,
+          "result": "PASS"
+        },
+        {
+          "kind": "tech-immediate",
+          "width": 1280,
+          "height": 800,
+          "immersive": false,
+          "reduced": true,
+          "result": "PASS"
+        },
+        {
+          "kind": "unit",
+          "width": 360,
+          "height": 800,
+          "immersive": false,
+          "reduced": false,
+          "result": "PASS"
+        },
+        {
+          "kind": "tech-immediate",
+          "width": 360,
+          "height": 800,
+          "immersive": false,
+          "reduced": false,
+          "result": "PASS"
+        }
+      ]
+    },
+    "pioche": {
+      "browser": "firefox",
+      "count": 7,
+      "passed": 7,
+      "sha256_raw": "ea9983ac33d8f4aeeaf0e79880c2f53ad6a4cef46294a6086bd907f19a6e2980",
+      "profils": [
+        {
+          "mode": "solo",
+          "w": 360,
+          "h": 800,
+          "imm": false,
+          "reduced": false,
+          "empty": false,
+          "result": "PASS"
+        },
+        {
+          "mode": "solo",
+          "w": 844,
+          "h": 390,
+          "imm": false,
+          "reduced": false,
+          "empty": false,
+          "result": "PASS"
+        },
+        {
+          "mode": "solo",
+          "w": 360,
+          "h": 800,
+          "imm": true,
+          "reduced": false,
+          "empty": false,
+          "result": "PASS"
+        },
+        {
+          "mode": "solo",
+          "w": 844,
+          "h": 390,
+          "imm": true,
+          "reduced": false,
+          "empty": false,
+          "result": "PASS"
+        },
+        {
+          "mode": "solo",
+          "w": 320,
+          "h": 568,
+          "imm": true,
+          "reduced": true,
+          "empty": false,
+          "result": "PASS"
+        },
+        {
+          "mode": "solo",
+          "w": 360,
+          "h": 800,
+          "imm": false,
+          "reduced": false,
+          "empty": true,
+          "result": "PASS"
+        },
+        {
+          "mode": "multi",
+          "result": "PASS"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,2069 @@
+{
+  "sha": "0d4c283954ec4cb132f1d73ecafd59a38df80a120d05fe4c73af6f76256dd6bd",
+  "browser": "firefox",
+  "rows": [
+    {
+      "name": "decode-catalog",
+      "w": 1280,
+      "h": 900,
+      "status": "PASS",
+      "errors": [],
+      "decoded": [
+        {
+          "n": "click",
+          "seconds": 0.1,
+          "max": 0.7539224028587341,
+          "rms": 0.15390517853795738,
+          "ends": [
+            -0.0001321516465395689,
+            0.0000010367075446993113
+          ]
+        },
+        {
+          "n": "select",
+          "seconds": 0.16,
+          "max": 0.7334981560707092,
+          "rms": 0.15803817079038926,
+          "ends": [
+            0.0000893324613571167,
+            -0.000012168973626103252
+          ]
+        },
+        {
+          "n": "select2",
+          "seconds": 0.17004166666666667,
+          "max": 0.7397885322570801,
+          "rms": 0.1641852943221493,
+          "ends": [
+            -0.000048716552555561066,
+            -0.0000032506977731827646
+          ]
+        },
+        {
+          "n": "cancel",
+          "seconds": 0.2,
+          "max": 0.7375178933143616,
+          "rms": 0.14326840636528113,
+          "ends": [
+            0.00006464053876698017,
+            0.0000028341651159280445
+          ]
+        },
+        {
+          "n": "draw",
+          "seconds": 0.38,
+          "max": 0.7265153527259827,
+          "rms": 0.1306891302903941,
+          "ends": [
+            -0.0003772920463234186,
+            -0.00000558351803192636
+          ]
+        },
+        {
+          "n": "draw2",
+          "seconds": 0.3499791666666667,
+          "max": 0.7339736819267273,
+          "rms": 0.14210004234184728,
+          "ends": [
+            0.0001339595764875412,
+            -0.000003910142822860507
+          ]
+        },
+        {
+          "n": "deploy",
+          "seconds": 0.46,
+          "max": 0.7444674968719482,
+          "rms": 0.12807784575079384,
+          "ends": [
+            -0.000013963785022497177,
+            -0.000001497881726209016
+          ]
+        },
+        {
+          "n": "install",
+          "seconds": 0.5699791666666667,
+          "max": 0.7517799139022827,
+          "rms": 0.13793890561029198,
+          "ends": [
+            -0.0000704391859471798,
+            0.000014778384866076522
+          ]
+        },
+        {
+          "n": "attack",
+          "seconds": 0.42,
+          "max": 0.7533706426620483,
+          "rms": 0.11780343564116262,
+          "ends": [
+            0.00003537221346050501,
+            0.000016100791981443763
+          ]
+        },
+        {
+          "n": "attack2",
+          "seconds": 0.42,
+          "max": 0.7713320255279541,
+          "rms": 0.14958577952376215,
+          "ends": [
+            0.00010049156844615936,
+            0.000011134723536088131
+          ]
+        },
+        {
+          "n": "impact",
+          "seconds": 0.42,
+          "max": 0.7925934195518494,
+          "rms": 0.11221272416009763,
+          "ends": [
+            -0.00018149305833503604,
+            0.000002259293751194491
+          ]
+        },
+        {
+          "n": "impact2",
+          "seconds": 0.4,
+          "max": 0.7509516477584839,
+          "rms": 0.11810235844361913,
+          "ends": [
+            0.000621448562014848,
+            0.0000023849015633459203
+          ]
+        },
+        {
+          "n": "shield",
+          "seconds": 0.5299791666666667,
+          "max": 0.7450612187385559,
+          "rms": 0.16362994309535997,
+          "ends": [
+            0.00007728440687060356,
+            0.000007750750228296965
+          ]
+        },
+        {
+          "n": "destroy",
+          "seconds": 0.72,
+          "max": 0.7601757049560547,
+          "rms": 0.12936055257739806,
+          "ends": [
+            -0.00000917515717446804,
+            0.000006620027306780685
+          ]
+        },
+        {
+          "n": "tech",
+          "seconds": 0.5500416666666667,
+          "max": 0.7373318672180176,
+          "rms": 0.17270031336173897,
+          "ends": [
+            -0.0000255596823990345,
+            0.0000015209170669550076
+          ]
+        },
+        {
+          "n": "ping",
+          "seconds": 0.32997916666666666,
+          "max": 0.7418904900550842,
+          "rms": 0.14583015651297762,
+          "ends": [
+            -0.00024967011995613575,
+            0.000004380253812996671
+          ]
+        },
+        {
+          "n": "strike",
+          "seconds": 0.5699791666666667,
+          "max": 0.7651413679122925,
+          "rms": 0.1257446375322847,
+          "ends": [
+            0.00031166570261120796,
+            -0.000003633394726421102
+          ]
+        },
+        {
+          "n": "heal",
+          "seconds": 0.64,
+          "max": 0.7382969856262207,
+          "rms": 0.2034723516299676,
+          "ends": [
+            -0.00003312574699521065,
+            -0.00002646817301865667
+          ]
+        },
+        {
+          "n": "boost",
+          "seconds": 0.56,
+          "max": 0.7388215065002441,
+          "rms": 0.19098558697399456,
+          "ends": [
+            0.00004587089642882347,
+            -0.00001163670458481647
+          ]
+        },
+        {
+          "n": "jam",
+          "seconds": 0.6499791666666667,
+          "max": 0.7581292390823364,
+          "rms": 0.12852799659618924,
+          "ends": [
+            0.00028298189863562584,
+            0.000001138322318183782
+          ]
+        },
+        {
+          "n": "counter",
+          "seconds": 0.58,
+          "max": 0.7492700815200806,
+          "rms": 0.17496248136370146,
+          "ends": [
+            0.000040612416341900826,
+            -0.000016154965123860165
+          ]
+        },
+        {
+          "n": "countered",
+          "seconds": 0.42,
+          "max": 0.7479966878890991,
+          "rms": 0.1435174904544265,
+          "ends": [
+            -0.00009052199311554432,
+            2.1064670363557525e-7
+          ]
+        },
+        {
+          "n": "energy_gain",
+          "seconds": 0.3,
+          "max": 0.7465529441833496,
+          "rms": 0.1835429831286111,
+          "ends": [
+            0.000016569159924983978,
+            0.00001533205977466423
+          ]
+        },
+        {
+          "n": "energy_spent",
+          "seconds": 0.24997916666666667,
+          "max": 0.7341978549957275,
+          "rms": 0.16151860772488688,
+          "ends": [
+            0.00006910460069775581,
+            -0.0000039231831578945275
+          ]
+        },
+        {
+          "n": "warning",
+          "seconds": 0.44997916666666665,
+          "max": 0.7385362386703491,
+          "rms": 0.12878636556432008,
+          "ends": [
+            -7.69738107919693e-7,
+            0.0000201487127924338
+          ]
+        },
+        {
+          "n": "danger",
+          "seconds": 0.78,
+          "max": 0.7505071759223938,
+          "rms": 0.18487821480638336,
+          "ends": [
+            -0.000013319076970219612,
+            0.000017767139070201665
+          ]
+        },
+        {
+          "n": "tour_joueur",
+          "seconds": 0.42,
+          "max": 0.7399781942367554,
+          "rms": 0.12870713085632765,
+          "ends": [
+            -0.00005830451846122742,
+            -0.000003017466042365413
+          ]
+        },
+        {
+          "n": "tour_adversaire",
+          "seconds": 0.44,
+          "max": 0.7446131706237793,
+          "rms": 0.11779664795243017,
+          "ends": [
+            -0.000011207535862922668,
+            0.000014815828762948513
+          ]
+        },
+        {
+          "n": "draw_game",
+          "seconds": 1,
+          "max": 0.7392146587371826,
+          "rms": 0.14118366082565564,
+          "ends": [
+            0.000014141667634248734,
+            0.0000017014444892993197
+          ]
+        },
+        {
+          "n": "victory",
+          "seconds": 2.2,
+          "max": 0.6821322441101074,
+          "rms": 0.18720008686890582,
+          "ends": [
+            -6.013874553900678e-8,
+            0
+          ]
+        },
+        {
+          "n": "defeat",
+          "seconds": 2.2,
+          "max": 0.6801691055297852,
+          "rms": 0.1910181184089927,
+          "ends": [
+            1.9730350686586462e-7,
+            0
+          ]
+        },
+        {
+          "n": "music_menu",
+          "seconds": 16,
+          "max": 0.6100049018859863,
+          "rms": 0.16362614748347754,
+          "ends": [
+            -0.0000017699530872050673,
+            0.000012334634448052384
+          ]
+        },
+        {
+          "n": "music_strategy",
+          "seconds": 16,
+          "max": 0.6101909875869751,
+          "rms": 0.1601671116307205,
+          "ends": [
+            -0.0000019474682630971074,
+            0.00001250745845027268
+          ]
+        },
+        {
+          "n": "music_combat",
+          "seconds": 16,
+          "max": 0.6100144386291504,
+          "rms": 0.15570200943031742,
+          "ends": [
+            6.445370672736317e-7,
+            -0.000005436097126221284
+          ]
+        },
+        {
+          "n": "amb_helios",
+          "seconds": 6,
+          "max": 0.5910361409187317,
+          "rms": 0.21526366424658552,
+          "ends": [
+            8.117676770780236e-7,
+            0.00001738327591738198
+          ]
+        },
+        {
+          "n": "sig_helios",
+          "seconds": 0.5,
+          "max": 0.5659863948822021,
+          "rms": 0.11465555334142948,
+          "ends": [
+            -0.0000069784000515937805,
+            0.000014130491763353348
+          ]
+        },
+        {
+          "n": "amb_nyx",
+          "seconds": 6,
+          "max": 0.59433913230896,
+          "rms": 0.20540485113578447,
+          "ends": [
+            0.000005123616574564949,
+            3.273635229561478e-8
+          ]
+        },
+        {
+          "n": "sig_nyx",
+          "seconds": 0.5,
+          "max": 0.5778604745864868,
+          "rms": 0.10538674255415074,
+          "ends": [
+            0.000009507639333605766,
+            0.000014720024410053156
+          ]
+        },
+        {
+          "n": "amb_synode",
+          "seconds": 6,
+          "max": 0.5900715589523315,
+          "rms": 0.223272577841708,
+          "ends": [
+            -0.0000023719803721178323,
+            -0.0000172279014805099
+          ]
+        },
+        {
+          "n": "sig_synode",
+          "seconds": 0.5,
+          "max": 0.5691455602645874,
+          "rms": 0.12166778051736414,
+          "ends": [
+            0.00001194467768073082,
+            -0.000010644176654750481
+          ]
+        },
+        {
+          "n": "amb_spectre",
+          "seconds": 6,
+          "max": 0.5886695981025696,
+          "rms": 0.192857497271672,
+          "ends": [
+            0.0000023498951122746803,
+            0.000004590136541082757
+          ]
+        },
+        {
+          "n": "sig_spectre",
+          "seconds": 0.5,
+          "max": 0.5670027732849121,
+          "rms": 0.09473306704560927,
+          "ends": [
+            -0.0003363352734595537,
+            -0.0000018807913875207305
+          ]
+        },
+        {
+          "n": "amb_biosyn",
+          "seconds": 6,
+          "max": 0.5899211168289185,
+          "rms": 0.21602811682000442,
+          "ends": [
+            0.0000016982739907689393,
+            -0.000004097451892448589
+          ]
+        },
+        {
+          "n": "sig_biosyn",
+          "seconds": 0.5,
+          "max": 0.5727983713150024,
+          "rms": 0.11498653240230433,
+          "ends": [
+            0.000032779527828097343,
+            0.00000894516779226251
+          ]
+        },
+        {
+          "n": "amb_nexus",
+          "seconds": 6,
+          "max": 0.5898960828781128,
+          "rms": 0.20458734096406075,
+          "ends": [
+            -4.7620414989069104e-7,
+            0.000017069180103135295
+          ]
+        },
+        {
+          "n": "sig_nexus",
+          "seconds": 0.5,
+          "max": 0.5616373419761658,
+          "rms": 0.11500472224701325,
+          "ends": [
+            0.000025266548618674278,
+            -0.000012552856787806377
+          ]
+        },
+        {
+          "n": "amb_menu",
+          "seconds": 6,
+          "max": 0.5499985218048096,
+          "rms": 0.3020171145420443,
+          "ends": [
+            0.00000170213206729386,
+            -0.000001991479621210601
+          ]
+        }
+      ]
+    },
+    {
+      "name": "exclusive-background-transitions",
+      "w": 390,
+      "h": 844,
+      "status": "PASS",
+      "errors": [],
+      "maxBackground": 1
+    },
+    {
+      "name": "settings-and-mixing-desktop",
+      "w": 1366,
+      "h": 900,
+      "status": "PASS",
+      "errors": [],
+      "initial": {
+        "events": [
+          {
+            "kind": "loop",
+            "channel": "music",
+            "name": "music_menu"
+          },
+          {
+            "kind": "effect",
+            "name": "click",
+            "kindName": "click",
+            "team": null,
+            "priority": false,
+            "pan": 0
+          },
+          {
+            "kind": "effect",
+            "name": "click",
+            "kindName": "click",
+            "team": null,
+            "priority": false,
+            "pan": 0
+          },
+          {
+            "kind": "effect",
+            "name": "click",
+            "kindName": "click",
+            "team": null,
+            "priority": false,
+            "pan": 0
+          },
+          {
+            "kind": "effect",
+            "name": "click",
+            "kindName": "click",
+            "team": null,
+            "priority": false,
+            "pan": 0
+          },
+          {
+            "kind": "effect",
+            "name": "click",
+            "kindName": "click",
+            "team": null,
+            "priority": false,
+            "pan": 0
+          },
+          {
+            "kind": "effect",
+            "name": "click",
+            "kindName": "click",
+            "team": null,
+            "priority": false,
+            "pan": 0
+          },
+          {
+            "kind": "effect",
+            "name": "sig_nyx",
+            "kindName": "sig_nyx",
+            "team": "p",
+            "priority": false,
+            "pan": -0.3799999952316284
+          },
+          {
+            "kind": "loop",
+            "channel": "ambience",
+            "name": "amb_nyx"
+          },
+          {
+            "kind": "effect",
+            "name": "tour_joueur",
+            "kindName": "tour_joueur",
+            "team": "p",
+            "priority": true,
+            "pan": -0.3799999952316284
+          }
+        ],
+        "loops": {
+          "music": null,
+          "ambience": {
+            "name": "amb_nyx",
+            "paused": false,
+            "volume": 0.03807736041512633,
+            "ready": 4
+          }
+        },
+        "voices": [
+          {
+            "name": "sig_nyx",
+            "paused": false,
+            "volume": 0.095,
+            "pan": -0.3799999952316284,
+            "ready": 4
+          },
+          {
+            "name": "tour_joueur",
+            "paused": false,
+            "volume": 0.14,
+            "pan": -0.3799999952316284,
+            "ready": 4
+          }
+        ],
+        "unlocked": true,
+        "context": "running",
+        "ducking": false
+      },
+      "final": {
+        "events": [],
+        "loops": {
+          "music": null,
+          "ambience": null
+        },
+        "voices": [],
+        "unlocked": false,
+        "context": "none",
+        "ducking": false
+      }
+    },
+    {
+      "name": "combat-portrait-reduced",
+      "w": 390,
+      "h": 844,
+      "status": "PASS",
+      "errors": [],
+      "audio": {
+        "events": [
+          {
+            "kind": "loop",
+            "channel": "music",
+            "name": "music_menu"
+          },
+          {
+            "kind": "effect",
+            "name": "click",
+            "kindName": "click",
+            "team": null,
+            "priority": false,
+            "pan": 0
+          },
+          {
+            "kind": "effect",
+            "name": "click",
+            "kindName": "click",
+            "team": null,
+            "priority": false,
+            "pan": 0
+          },
+          {
+            "kind": "effect",
+            "name": "click",
+            "kindName": "click",
+            "team": null,
+            "priority": false,
+            "pan": 0
+          },
+          {
+            "kind": "effect",
+            "name": "click",
+            "kindName": "click",
+            "team": null,
+            "priority": false,
+            "pan": 0
+          },
+          {
+            "kind": "effect",
+            "name": "click",
+            "kindName": "click",
+            "team": null,
+            "priority": false,
+            "pan": 0
+          },
+          {
+            "kind": "effect",
+            "name": "click",
+            "kindName": "click",
+            "team": null,
+            "priority": false,
+            "pan": 0
+          },
+          {
+            "kind": "effect",
+            "name": "sig_nyx",
+            "kindName": "sig_nyx",
+            "team": "p",
+            "priority": false,
+            "pan": -0.3799999952316284
+          },
+          {
+            "kind": "loop",
+            "channel": "ambience",
+            "name": "amb_nyx"
+          },
+          {
+            "kind": "effect",
+            "name": "tour_joueur",
+            "kindName": "tour_joueur",
+            "team": "p",
+            "priority": true,
+            "pan": -0.3799999952316284
+          },
+          {
+            "kind": "effect",
+            "name": "click",
+            "kindName": "click",
+            "team": null,
+            "priority": false,
+            "pan": 0
+          },
+          {
+            "kind": "loop",
+            "channel": "music",
+            "name": "music_menu"
+          },
+          {
+            "kind": "effect",
+            "name": "click",
+            "kindName": "click",
+            "team": null,
+            "priority": false,
+            "pan": 0
+          },
+          {
+            "kind": "effect",
+            "name": "click",
+            "kindName": "click",
+            "team": null,
+            "priority": false,
+            "pan": 0
+          },
+          {
+            "kind": "effect",
+            "name": "click",
+            "kindName": "click",
+            "team": null,
+            "priority": false,
+            "pan": 0
+          },
+          {
+            "kind": "effect",
+            "name": "click",
+            "kindName": "click",
+            "team": null,
+            "priority": false,
+            "pan": 0
+          },
+          {
+            "kind": "effect",
+            "name": "click",
+            "kindName": "click",
+            "team": null,
+            "priority": false,
+            "pan": 0
+          },
+          {
+            "kind": "effect",
+            "name": "click",
+            "kindName": "click",
+            "team": null,
+            "priority": false,
+            "pan": 0
+          },
+          {
+            "kind": "effect",
+            "name": "sig_nyx",
+            "kindName": "sig_nyx",
+            "team": "p",
+            "priority": false,
+            "pan": -0.3799999952316284
+          },
+          {
+            "kind": "loop",
+            "channel": "music",
+            "name": "music_combat"
+          },
+          {
+            "kind": "effect",
+            "name": "click",
+            "kindName": "click",
+            "team": null,
+            "priority": false,
+            "pan": 0
+          },
+          {
+            "kind": "effect",
+            "name": "attack",
+            "kindName": "attack",
+            "team": "p",
+            "priority": true,
+            "pan": -0.3799999952316284
+          },
+          {
+            "kind": "effect",
+            "name": "shield",
+            "kindName": "shield",
+            "team": "a",
+            "priority": true,
+            "pan": 0.3799999952316284
+          },
+          {
+            "kind": "effect",
+            "name": "destroy",
+            "kindName": "destroy",
+            "team": "p",
+            "priority": true,
+            "pan": -0.3799999952316284
+          },
+          {
+            "kind": "effect",
+            "name": "destroy",
+            "kindName": "destroy",
+            "team": "a",
+            "priority": true,
+            "pan": 0.3799999952316284
+          }
+        ],
+        "loops": {
+          "music": {
+            "name": "music_combat",
+            "paused": false,
+            "volume": 0.025235365524721557,
+            "ready": 4
+          },
+          "ambience": null
+        },
+        "voices": [],
+        "unlocked": true,
+        "context": "running",
+        "ducking": false
+      }
+    },
+    {
+      "name": "energy-alerts-and-installation",
+      "w": 844,
+      "h": 390,
+      "status": "PASS",
+      "errors": [],
+      "audio": {
+        "events": [
+          {
+            "kind": "loop",
+            "channel": "music",
+            "name": "music_menu"
+          },
+          {
+            "kind": "effect",
+            "name": "click",
+            "kindName": "click",
+            "team": null,
+            "priority": false,
+            "pan": 0
+          },
+          {
+            "kind": "effect",
+            "name": "click",
+            "kindName": "click",
+            "team": null,
+            "priority": false,
+            "pan": 0
+          },
+          {
+            "kind": "effect",
+            "name": "click",
+            "kindName": "click",
+            "team": null,
+            "priority": false,
+            "pan": 0
+          },
+          {
+            "kind": "effect",
+            "name": "click",
+            "kindName": "click",
+            "team": null,
+            "priority": false,
+            "pan": 0
+          },
+          {
+            "kind": "effect",
+            "name": "click",
+            "kindName": "click",
+            "team": null,
+            "priority": false,
+            "pan": 0
+          },
+          {
+            "kind": "effect",
+            "name": "click",
+            "kindName": "click",
+            "team": null,
+            "priority": false,
+            "pan": 0
+          },
+          {
+            "kind": "effect",
+            "name": "sig_nyx",
+            "kindName": "sig_nyx",
+            "team": "p",
+            "priority": false,
+            "pan": -0.3799999952316284
+          },
+          {
+            "kind": "loop",
+            "channel": "ambience",
+            "name": "amb_nyx"
+          },
+          {
+            "kind": "effect",
+            "name": "tour_joueur",
+            "kindName": "tour_joueur",
+            "team": "p",
+            "priority": true,
+            "pan": -0.3799999952316284
+          },
+          {
+            "kind": "effect",
+            "name": "click",
+            "kindName": "click",
+            "team": null,
+            "priority": false,
+            "pan": 0
+          },
+          {
+            "kind": "loop",
+            "channel": "music",
+            "name": "music_menu"
+          },
+          {
+            "kind": "effect",
+            "name": "click",
+            "kindName": "click",
+            "team": null,
+            "priority": false,
+            "pan": 0
+          },
+          {
+            "kind": "effect",
+            "name": "click",
+            "kindName": "click",
+            "team": null,
+            "priority": false,
+            "pan": 0
+          },
+          {
+            "kind": "effect",
+            "name": "click",
+            "kindName": "click",
+            "team": null,
+            "priority": false,
+            "pan": 0
+          },
+          {
+            "kind": "effect",
+            "name": "click",
+            "kindName": "click",
+            "team": null,
+            "priority": false,
+            "pan": 0
+          },
+          {
+            "kind": "effect",
+            "name": "click",
+            "kindName": "click",
+            "team": null,
+            "priority": false,
+            "pan": 0
+          },
+          {
+            "kind": "effect",
+            "name": "click",
+            "kindName": "click",
+            "team": null,
+            "priority": false,
+            "pan": 0
+          },
+          {
+            "kind": "effect",
+            "name": "sig_nyx",
+            "kindName": "sig_nyx",
+            "team": "p",
+            "priority": false,
+            "pan": -0.3799999952316284
+          },
+          {
+            "kind": "loop",
+            "channel": "ambience",
+            "name": "amb_nyx"
+          },
+          {
+            "kind": "effect",
+            "name": "warning",
+            "kindName": "warning",
+            "team": "p",
+            "priority": true,
+            "pan": -0.3799999952316284
+          },
+          {
+            "kind": "effect",
+            "name": "click",
+            "kindName": "click",
+            "team": null,
+            "priority": false,
+            "pan": 0
+          },
+          {
+            "kind": "loop",
+            "channel": "music",
+            "name": "music_menu"
+          },
+          {
+            "kind": "effect",
+            "name": "click",
+            "kindName": "click",
+            "team": null,
+            "priority": false,
+            "pan": 0
+          },
+          {
+            "kind": "effect",
+            "name": "click",
+            "kindName": "click",
+            "team": null,
+            "priority": false,
+            "pan": 0
+          },
+          {
+            "kind": "effect",
+            "name": "click",
+            "kindName": "click",
+            "team": null,
+            "priority": false,
+            "pan": 0
+          },
+          {
+            "kind": "effect",
+            "name": "click",
+            "kindName": "click",
+            "team": null,
+            "priority": false,
+            "pan": 0
+          },
+          {
+            "kind": "effect",
+            "name": "click",
+            "kindName": "click",
+            "team": null,
+            "priority": false,
+            "pan": 0
+          },
+          {
+            "kind": "effect",
+            "name": "click",
+            "kindName": "click",
+            "team": null,
+            "priority": false,
+            "pan": 0
+          },
+          {
+            "kind": "effect",
+            "name": "sig_nyx",
+            "kindName": "sig_nyx",
+            "team": "p",
+            "priority": false,
+            "pan": -0.3799999952316284
+          },
+          {
+            "kind": "loop",
+            "channel": "ambience",
+            "name": "amb_nyx"
+          },
+          {
+            "kind": "effect",
+            "name": "select",
+            "kindName": "select",
+            "team": "p",
+            "priority": false,
+            "pan": -0.3799999952316284
+          },
+          {
+            "kind": "effect",
+            "name": "click",
+            "kindName": "click",
+            "team": null,
+            "priority": false,
+            "pan": 0
+          },
+          {
+            "kind": "effect",
+            "name": "install",
+            "kindName": "install",
+            "team": "p",
+            "priority": false,
+            "pan": -0.3799999952316284
+          },
+          {
+            "kind": "effect",
+            "name": "energy_spent",
+            "kindName": "energy_spent",
+            "team": "p",
+            "priority": false,
+            "pan": -0.3799999952316284
+          }
+        ],
+        "loops": {
+          "music": null,
+          "ambience": {
+            "name": "amb_nyx",
+            "paused": false,
+            "volume": 0.047992127926608424,
+            "ready": 4
+          }
+        },
+        "voices": [],
+        "unlocked": true,
+        "context": "running",
+        "ducking": false
+      }
+    },
+    {
+      "name": "danger-alert",
+      "w": 390,
+      "h": 844,
+      "status": "PASS",
+      "errors": [],
+      "danger": {
+        "events": [
+          {
+            "kind": "loop",
+            "channel": "music",
+            "name": "music_menu"
+          },
+          {
+            "kind": "effect",
+            "name": "click",
+            "kindName": "click",
+            "team": null,
+            "priority": false,
+            "pan": 0
+          },
+          {
+            "kind": "effect",
+            "name": "click",
+            "kindName": "click",
+            "team": null,
+            "priority": false,
+            "pan": 0
+          },
+          {
+            "kind": "effect",
+            "name": "click",
+            "kindName": "click",
+            "team": null,
+            "priority": false,
+            "pan": 0
+          },
+          {
+            "kind": "effect",
+            "name": "click",
+            "kindName": "click",
+            "team": null,
+            "priority": false,
+            "pan": 0
+          },
+          {
+            "kind": "effect",
+            "name": "click",
+            "kindName": "click",
+            "team": null,
+            "priority": false,
+            "pan": 0
+          },
+          {
+            "kind": "effect",
+            "name": "click",
+            "kindName": "click",
+            "team": null,
+            "priority": false,
+            "pan": 0
+          },
+          {
+            "kind": "effect",
+            "name": "sig_nyx",
+            "kindName": "sig_nyx",
+            "team": "p",
+            "priority": false,
+            "pan": -0.3799999952316284
+          },
+          {
+            "kind": "loop",
+            "channel": "ambience",
+            "name": "amb_nyx"
+          },
+          {
+            "kind": "effect",
+            "name": "tour_joueur",
+            "kindName": "tour_joueur",
+            "team": "p",
+            "priority": true,
+            "pan": -0.3799999952316284
+          },
+          {
+            "kind": "effect",
+            "name": "click",
+            "kindName": "click",
+            "team": null,
+            "priority": false,
+            "pan": 0
+          },
+          {
+            "kind": "loop",
+            "channel": "music",
+            "name": "music_menu"
+          },
+          {
+            "kind": "effect",
+            "name": "click",
+            "kindName": "click",
+            "team": null,
+            "priority": false,
+            "pan": 0
+          },
+          {
+            "kind": "effect",
+            "name": "click",
+            "kindName": "click",
+            "team": null,
+            "priority": false,
+            "pan": 0
+          },
+          {
+            "kind": "effect",
+            "name": "click",
+            "kindName": "click",
+            "team": null,
+            "priority": false,
+            "pan": 0
+          },
+          {
+            "kind": "effect",
+            "name": "click",
+            "kindName": "click",
+            "team": null,
+            "priority": false,
+            "pan": 0
+          },
+          {
+            "kind": "effect",
+            "name": "click",
+            "kindName": "click",
+            "team": null,
+            "priority": false,
+            "pan": 0
+          },
+          {
+            "kind": "effect",
+            "name": "click",
+            "kindName": "click",
+            "team": null,
+            "priority": false,
+            "pan": 0
+          },
+          {
+            "kind": "effect",
+            "name": "sig_nyx",
+            "kindName": "sig_nyx",
+            "team": "p",
+            "priority": false,
+            "pan": -0.3799999952316284
+          },
+          {
+            "kind": "loop",
+            "channel": "music",
+            "name": "music_combat"
+          },
+          {
+            "kind": "effect",
+            "name": "click",
+            "kindName": "click",
+            "team": null,
+            "priority": false,
+            "pan": 0
+          },
+          {
+            "kind": "effect",
+            "name": "sig_nyx",
+            "kindName": "sig_nyx",
+            "team": "p",
+            "priority": false,
+            "pan": -0.3799999952316284
+          },
+          {
+            "kind": "effect",
+            "name": "attack",
+            "kindName": "attack",
+            "team": "a",
+            "priority": true,
+            "pan": 0.3799999952316284
+          },
+          {
+            "kind": "effect",
+            "name": "energy_gain",
+            "kindName": "energy_gain",
+            "team": "p",
+            "priority": false,
+            "pan": -0.3799999952316284
+          },
+          {
+            "kind": "effect",
+            "name": "danger",
+            "kindName": "danger",
+            "team": "p",
+            "priority": true,
+            "pan": -0.3799999952316284
+          },
+          {
+            "kind": "effect",
+            "name": "draw",
+            "kindName": "draw",
+            "team": "p",
+            "priority": false,
+            "pan": -0.3799999952316284
+          },
+          {
+            "kind": "effect",
+            "name": "tour_joueur",
+            "kindName": "tour_joueur",
+            "team": "p",
+            "priority": true,
+            "pan": -0.3799999952316284
+          },
+          {
+            "kind": "effect",
+            "name": "impact",
+            "kindName": "impact",
+            "team": "p",
+            "priority": true,
+            "pan": -0.3799999952316284
+          }
+        ],
+        "loops": {
+          "music": {
+            "name": "music_combat",
+            "paused": false,
+            "volume": 0.0628815421075096,
+            "ready": 4
+          },
+          "ambience": null
+        },
+        "voices": [],
+        "unlocked": true,
+        "context": "running",
+        "ducking": false
+      }
+    },
+    {
+      "name": "result-victory",
+      "w": 390,
+      "h": 844,
+      "status": "PASS",
+      "errors": [],
+      "victory": {
+        "events": [
+          {
+            "kind": "loop",
+            "channel": "music",
+            "name": "music_menu"
+          },
+          {
+            "kind": "effect",
+            "name": "click",
+            "kindName": "click",
+            "team": null,
+            "priority": false,
+            "pan": 0
+          },
+          {
+            "kind": "effect",
+            "name": "click",
+            "kindName": "click",
+            "team": null,
+            "priority": false,
+            "pan": 0
+          },
+          {
+            "kind": "effect",
+            "name": "click",
+            "kindName": "click",
+            "team": null,
+            "priority": false,
+            "pan": 0
+          },
+          {
+            "kind": "effect",
+            "name": "click",
+            "kindName": "click",
+            "team": null,
+            "priority": false,
+            "pan": 0
+          },
+          {
+            "kind": "effect",
+            "name": "click",
+            "kindName": "click",
+            "team": null,
+            "priority": false,
+            "pan": 0
+          },
+          {
+            "kind": "effect",
+            "name": "click",
+            "kindName": "click",
+            "team": null,
+            "priority": false,
+            "pan": 0
+          },
+          {
+            "kind": "effect",
+            "name": "sig_nyx",
+            "kindName": "sig_nyx",
+            "team": "p",
+            "priority": false,
+            "pan": -0.3799999952316284
+          },
+          {
+            "kind": "loop",
+            "channel": "ambience",
+            "name": "amb_nyx"
+          },
+          {
+            "kind": "effect",
+            "name": "tour_joueur",
+            "kindName": "tour_joueur",
+            "team": "p",
+            "priority": true,
+            "pan": -0.3799999952316284
+          },
+          {
+            "kind": "effect",
+            "name": "click",
+            "kindName": "click",
+            "team": null,
+            "priority": false,
+            "pan": 0
+          },
+          {
+            "kind": "loop",
+            "channel": "music",
+            "name": "music_menu"
+          },
+          {
+            "kind": "effect",
+            "name": "click",
+            "kindName": "click",
+            "team": null,
+            "priority": false,
+            "pan": 0
+          },
+          {
+            "kind": "effect",
+            "name": "click",
+            "kindName": "click",
+            "team": null,
+            "priority": false,
+            "pan": 0
+          },
+          {
+            "kind": "effect",
+            "name": "click",
+            "kindName": "click",
+            "team": null,
+            "priority": false,
+            "pan": 0
+          },
+          {
+            "kind": "effect",
+            "name": "click",
+            "kindName": "click",
+            "team": null,
+            "priority": false,
+            "pan": 0
+          },
+          {
+            "kind": "effect",
+            "name": "click",
+            "kindName": "click",
+            "team": null,
+            "priority": false,
+            "pan": 0
+          },
+          {
+            "kind": "effect",
+            "name": "click",
+            "kindName": "click",
+            "team": null,
+            "priority": false,
+            "pan": 0
+          },
+          {
+            "kind": "effect",
+            "name": "sig_nyx",
+            "kindName": "sig_nyx",
+            "team": "p",
+            "priority": false,
+            "pan": -0.3799999952316284
+          },
+          {
+            "kind": "loop",
+            "channel": "music",
+            "name": "music_combat"
+          },
+          {
+            "kind": "effect",
+            "name": "click",
+            "kindName": "click",
+            "team": null,
+            "priority": false,
+            "pan": 0
+          },
+          {
+            "kind": "effect",
+            "name": "attack",
+            "kindName": "attack",
+            "team": "p",
+            "priority": true,
+            "pan": -0.3799999952316284
+          },
+          {
+            "kind": "loop",
+            "channel": "music",
+            "name": "music_menu"
+          },
+          {
+            "kind": "effect",
+            "name": "victory",
+            "kindName": "victory",
+            "team": null,
+            "priority": true,
+            "pan": 0
+          },
+          {
+            "kind": "effect",
+            "name": "impact",
+            "kindName": "impact",
+            "team": "a",
+            "priority": true,
+            "pan": 0.3799999952316284
+          }
+        ],
+        "loops": {
+          "music": {
+            "name": "music_menu",
+            "paused": false,
+            "volume": 0.025163479521129354,
+            "ready": 4
+          },
+          "ambience": null
+        },
+        "voices": [
+          {
+            "name": "attack",
+            "paused": false,
+            "volume": 0.14,
+            "pan": -0.3799999952316284,
+            "ready": 4
+          },
+          {
+            "name": "victory",
+            "paused": false,
+            "volume": 0.14,
+            "pan": 0,
+            "ready": 4
+          },
+          {
+            "name": "impact",
+            "paused": false,
+            "volume": 0.14,
+            "pan": 0.3799999952316284,
+            "ready": 4
+          }
+        ],
+        "unlocked": true,
+        "context": "running",
+        "ducking": true
+      }
+    },
+    {
+      "name": "result-defeat",
+      "w": 390,
+      "h": 844,
+      "status": "PASS",
+      "errors": [],
+      "defeat": {
+        "events": [
+          {
+            "kind": "loop",
+            "channel": "music",
+            "name": "music_menu"
+          },
+          {
+            "kind": "effect",
+            "name": "click",
+            "kindName": "click",
+            "team": null,
+            "priority": false,
+            "pan": 0
+          },
+          {
+            "kind": "effect",
+            "name": "click",
+            "kindName": "click",
+            "team": null,
+            "priority": false,
+            "pan": 0
+          },
+          {
+            "kind": "effect",
+            "name": "click",
+            "kindName": "click",
+            "team": null,
+            "priority": false,
+            "pan": 0
+          },
+          {
+            "kind": "effect",
+            "name": "click",
+            "kindName": "click",
+            "team": null,
+            "priority": false,
+            "pan": 0
+          },
+          {
+            "kind": "effect",
+            "name": "click",
+            "kindName": "click",
+            "team": null,
+            "priority": false,
+            "pan": 0
+          },
+          {
+            "kind": "effect",
+            "name": "click",
+            "kindName": "click",
+            "team": null,
+            "priority": false,
+            "pan": 0
+          },
+          {
+            "kind": "effect",
+            "name": "sig_nyx",
+            "kindName": "sig_nyx",
+            "team": "p",
+            "priority": false,
+            "pan": -0.3799999952316284
+          },
+          {
+            "kind": "loop",
+            "channel": "ambience",
+            "name": "amb_nyx"
+          },
+          {
+            "kind": "effect",
+            "name": "tour_joueur",
+            "kindName": "tour_joueur",
+            "team": "p",
+            "priority": true,
+            "pan": -0.3799999952316284
+          },
+          {
+            "kind": "effect",
+            "name": "click",
+            "kindName": "click",
+            "team": null,
+            "priority": false,
+            "pan": 0
+          },
+          {
+            "kind": "loop",
+            "channel": "music",
+            "name": "music_menu"
+          },
+          {
+            "kind": "effect",
+            "name": "click",
+            "kindName": "click",
+            "team": null,
+            "priority": false,
+            "pan": 0
+          },
+          {
+            "kind": "effect",
+            "name": "click",
+            "kindName": "click",
+            "team": null,
+            "priority": false,
+            "pan": 0
+          },
+          {
+            "kind": "effect",
+            "name": "click",
+            "kindName": "click",
+            "team": null,
+            "priority": false,
+            "pan": 0
+          },
+          {
+            "kind": "effect",
+            "name": "click",
+            "kindName": "click",
+            "team": null,
+            "priority": false,
+            "pan": 0
+          },
+          {
+            "kind": "effect",
+            "name": "click",
+            "kindName": "click",
+            "team": null,
+            "priority": false,
+            "pan": 0
+          },
+          {
+            "kind": "effect",
+            "name": "click",
+            "kindName": "click",
+            "team": null,
+            "priority": false,
+            "pan": 0
+          },
+          {
+            "kind": "effect",
+            "name": "sig_nyx",
+            "kindName": "sig_nyx",
+            "team": "p",
+            "priority": false,
+            "pan": -0.3799999952316284
+          },
+          {
+            "kind": "loop",
+            "channel": "music",
+            "name": "music_combat"
+          },
+          {
+            "kind": "effect",
+            "name": "click",
+            "kindName": "click",
+            "team": null,
+            "priority": false,
+            "pan": 0
+          },
+          {
+            "kind": "effect",
+            "name": "attack",
+            "kindName": "attack",
+            "team": "a",
+            "priority": true,
+            "pan": 0.3799999952316284
+          },
+          {
+            "kind": "loop",
+            "channel": "music",
+            "name": "music_menu"
+          },
+          {
+            "kind": "effect",
+            "name": "defeat",
+            "kindName": "defeat",
+            "team": null,
+            "priority": true,
+            "pan": 0
+          }
+        ],
+        "loops": {
+          "music": {
+            "name": "music_menu",
+            "paused": false,
+            "volume": 0.025163479521129354,
+            "ready": 4
+          },
+          "ambience": null
+        },
+        "voices": [
+          {
+            "name": "defeat",
+            "paused": false,
+            "volume": 0.14,
+            "pan": 0,
+            "ready": 4
+          }
+        ],
+        "unlocked": true,
+        "context": "running",
+        "ducking": true
+      }
+    },
+    {
+      "name": "factions-and-visibility",
+      "w": 390,
+      "h": 844,
+      "status": "PASS",
+      "errors": [],
+      "factions": [
+        {
+          "f": "helios",
+          "ambience": {
+            "name": "amb_helios",
+            "paused": false,
+            "volume": 0.013522118399999998,
+            "ready": 4
+          }
+        },
+        {
+          "f": "nyx",
+          "ambience": {
+            "name": "amb_nyx",
+            "paused": false,
+            "volume": 0.007055999999999999,
+            "ready": 4
+          }
+        },
+        {
+          "f": "synode",
+          "ambience": {
+            "name": "amb_synode",
+            "paused": false,
+            "volume": 0.013522118399999998,
+            "ready": 4
+          }
+        },
+        {
+          "f": "spectre",
+          "ambience": {
+            "name": "amb_spectre",
+            "paused": false,
+            "volume": 0.013522118399999998,
+            "ready": 4
+          }
+        },
+        {
+          "f": "biosyn",
+          "ambience": {
+            "name": "amb_biosyn",
+            "paused": false,
+            "volume": 0.0318528,
+            "ready": 4
+          }
+        },
+        {
+          "f": "nexus",
+          "ambience": {
+            "name": "amb_nexus",
+            "paused": false,
+            "volume": 0.038634624,
+            "ready": 4
+          }
+        }
+      ],
+      "audio": {
+        "events": [
+          {
+            "kind": "loop",
+            "channel": "music",
+            "name": "music_menu"
+          },
+          {
+            "kind": "effect",
+            "name": "click",
+            "kindName": "click",
+            "team": null,
+            "priority": false,
+            "pan": 0
+          },
+          {
+            "kind": "effect",
+            "name": "click",
+            "kindName": "click",
+            "team": null,
+            "priority": false,
+            "pan": 0
+          },
+          {
+            "kind": "effect",
+            "name": "click",
+            "kindName": "click",
+            "team": null,
+            "priority": false,
+            "pan": 0
+          },
+          {
+            "kind": "effect",
+            "name": "click",
+            "kindName": "click",
+            "team": null,
+            "priority": false,
+            "pan": 0
+          },
+          {
+            "kind": "effect",
+            "name": "click",
+            "kindName": "click",
+            "team": null,
+            "priority": false,
+            "pan": 0
+          },
+          {
+            "kind": "effect",
+            "name": "click",
+            "kindName": "click",
+            "team": null,
+            "priority": false,
+            "pan": 0
+          },
+          {
+            "kind": "effect",
+            "name": "sig_nyx",
+            "kindName": "sig_nyx",
+            "team": "p",
+            "priority": false,
+            "pan": -0.3799999952316284
+          },
+          {
+            "kind": "loop",
+            "channel": "ambience",
+            "name": "amb_nyx"
+          },
+          {
+            "kind": "effect",
+            "name": "tour_joueur",
+            "kindName": "tour_joueur",
+            "team": "p",
+            "priority": true,
+            "pan": -0.3799999952316284
+          },
+          {
+            "kind": "effect",
+            "name": "sig_helios",
+            "kindName": "sig_helios",
+            "team": "p",
+            "priority": false,
+            "pan": -0.3799999952316284
+          },
+          {
+            "kind": "loop",
+            "channel": "ambience",
+            "name": "amb_helios"
+          },
+          {
+            "kind": "loop",
+            "channel": "ambience",
+            "name": "amb_nyx"
+          },
+          {
+            "kind": "effect",
+            "name": "sig_synode",
+            "kindName": "sig_synode",
+            "team": "p",
+            "priority": false,
+            "pan": -0.3799999952316284
+          },
+          {
+            "kind": "loop",
+            "channel": "ambience",
+            "name": "amb_synode"
+          },
+          {
+            "kind": "effect",
+            "name": "sig_spectre",
+            "kindName": "sig_spectre",
+            "team": "p",
+            "priority": false,
+            "pan": -0.3799999952316284
+          },
+          {
+            "kind": "loop",
+            "channel": "ambience",
+            "name": "amb_spectre"
+          },
+          {
+            "kind": "effect",
+            "name": "sig_biosyn",
+            "kindName": "sig_biosyn",
+            "team": "p",
+            "priority": false,
+            "pan": -0.3799999952316284
+          },
+          {
+            "kind": "loop",
+            "channel": "ambience",
+            "name": "amb_biosyn"
+          },
+          {
+            "kind": "effect",
+            "name": "sig_nexus",
+            "kindName": "sig_nexus",
+            "team": "p",
+            "priority": false,
+            "pan": -0.3799999952316284
+          },
+          {
+            "kind": "loop",
+            "channel": "ambience",
+            "name": "amb_nexus"
+          },
+          {
+            "kind": "loop",
+            "channel": "ambience",
+            "name": "amb_nexus"
+          }
+        ],
+        "loops": {
+          "music": null,
+          "ambience": {
+            "name": "amb_nexus",
+            "paused": false,
+            "volume": 0.0318528,
+            "ready": 4
+          }
+        },
+        "voices": [],
+        "unlocked": true,
+        "context": "running",
+        "ducking": false
+      }
+    }
+  ],
+  "requests": [
+    "/assets/audio/click.wav",
+    "/assets/audio/select.wav",
+    "/assets/audio/select2.wav",
+    "/assets/audio/cancel.wav",
+    "/assets/audio/draw.wav",
+    "/assets/audio/draw2.wav",
+    "/assets/audio/deploy.wav",
+    "/assets/audio/install.wav",
+    "/assets/audio/attack.wav",
+    "/assets/audio/attack2.wav",
+    "/assets/audio/impact.wav",
+    "/assets/audio/impact2.wav",
+    "/assets/audio/shield.wav",
+    "/assets/audio/destroy.wav",
+    "/assets/audio/tech.wav",
+    "/assets/audio/ping.wav",
+    "/assets/audio/strike.wav",
+    "/assets/audio/heal.wav",
+    "/assets/audio/boost.wav",
+    "/assets/audio/jam.wav",
+    "/assets/audio/counter.wav",
+    "/assets/audio/countered.wav",
+    "/assets/audio/energy_gain.wav",
+    "/assets/audio/energy_spent.wav",
+    "/assets/audio/warning.wav",
+    "/assets/audio/danger.wav",
+    "/assets/audio/tour_joueur.wav",
+    "/assets/audio/tour_adversaire.wav",
+    "/assets/audio/draw_game.wav",
+    "/assets/audio/victory.wav",
+    "/assets/audio/defeat.wav",
+    "/assets/audio/music_menu.wav",
+    "/assets/audio/music_strategy.wav",
+    "/assets/audio/music_combat.wav",
+    "/assets/audio/amb_helios.wav",
+    "/assets/audio/sig_helios.wav",
+    "/assets/audio/amb_nyx.wav",
+    "/assets/audio/sig_nyx.wav",
+    "/assets/audio/amb_synode.wav",
+    "/assets/audio/sig_synode.wav",
+    "/assets/audio/amb_spectre.wav",
+    "/assets/audio/sig_spectre.wav",
+    "/assets/audio/amb_biosyn.wav",
+    "/assets/audio/sig_biosyn.wav",
+    "/assets/audio/amb_nexus.wav",
+    "/assets/audio/sig_nexus.wav",
+    "/assets/audio/amb_menu.wav"
+  ]
+}

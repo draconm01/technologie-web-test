@@ -1,0 +1,86 @@
+
+'use strict';
+const fs=require('node:fs'),path=require('node:path'),http=require('node:http'),assert=require('node:assert/strict'),crypto=require('node:crypto');
+const {firefox}=require(process.env.PLAYWRIGHT_CORE_PATH||'playwright-core');
+const {openSyntheticSave,installSyntheticFixture,storedGame,waitForSavedGame,waitForInputReady}=require('../../tests/web45-helpers.cjs');
+const root=path.resolve(__dirname,'../..'),out=process.env.QA_REPORT_DIR||require('node:os').tmpdir(),html=fs.readFileSync(path.join(root,'index.html'),'utf8'),sha=crypto.createHash('sha256').update(html).digest('hex');
+const rows=[];
+const fixture=({key,scenario})=>{const s=JSON.parse(localStorage.getItem(key)),g=s.game,uid=g.uid+1;g.uid=uid+1;Object.assign(g,{turn:4,seq:4,phase:'reaction',reaction:{after:'player_attack',attackers:[uid],blocks:scenario==='blocked'?{[uid]:[uid+1]}:{}},stack:[],pendingAttack:[],aiStage:null,blocks:{}});Object.assign(g.p,{gold:0,goldMax:4,turns:2,hp:20,hand:['t7'],units:[{uid,id:'n2',atk:3,hp:3,dmg:0,entered:0,bonus:0,exhaust:false}]});Object.assign(g.a,{gold:0,goldMax:2,turns:2,hp:20,hand:['t7'],units:scenario==='blocked'?[{uid:uid+1,id:'n2',atk:3,hp:3,dmg:0,entered:0,bonus:0,exhaust:false}]:[]});
+if(scenario==='technology'){Object.assign(g,{phase:'reaction',reaction:{after:'player_main',phase:'main1'},stack:[{kind:'tech',sid:1,owner:'a',id:'t6',target:{team:'p',uid},countered:true},{kind:'tech',sid:2,owner:'p',id:'t2',target:{team:'p',base:true},countered:false},{kind:'tech',sid:3,owner:'p',id:'t1',target:{team:'a',uid:uid+1},countered:false}]});g.p.hp=16;g.a.units=[{uid:uid+1,id:'n2',atk:3,hp:3,dmg:0,entered:0,bonus:0,exhaust:false}];}
+if(scenario==='rhythm'){Object.assign(g,{phase:'main1',reaction:null,stack:[]});Object.assign(g.p,{hand:['n1'],gold:4,units:[]});g.a.units=[];g.a.deck[g.a.deck.length-1]='t7';}
+localStorage.setItem(key,JSON.stringify(s));};
+async function observe(p){await p.evaluate(()=>{window.__tfxEvidence=[];const seen=new WeakMap();function capture(n){if(!(n instanceof Element))return;const kind=n.dataset.fxKind||n.dataset.tfxKind||(n.classList.contains('play-card-ghost')?'flight':n.classList.contains('turn-draw-card')?'draw':'');if(!kind||seen.get(n)===kind)return;seen.set(n,kind);const e={kind,effect:n.dataset.effect||'',text:n.textContent.slice(0,40),side:n.dataset.drawSide||'',pointer:getComputedStyle(n).pointerEvents,overlay:!!n.closest('.tfx-overlay'),aria:n.closest('.tfx-overlay')?.getAttribute('aria-hidden')||'',inert:!!n.closest('.tfx-overlay')?.inert,frames:[],visible:false};window.__tfxEvidence.push(e);let frames=0;const tick=()=>{if(!n.isConnected||frames++>28)return;const a=n.getAnimations()[0];if(a)e.frames=a.effect.getKeyframes().map(k=>k.transform||k.filter||'');const r=n.getBoundingClientRect();if(r.width&&r.height&&Number(getComputedStyle(n).opacity)>.12)e.visible=true;requestAnimationFrame(tick)};requestAnimationFrame(tick)}
+new MutationObserver(records=>{for(const r of records){if(r.type==='attributes')capture(r.target);for(const n of r.addedNodes)if(n instanceof Element){capture(n);n.querySelectorAll('[data-fx-kind],[data-tfx-kind],.play-card-ghost,.turn-draw-card').forEach(capture)}}}).observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['data-fx-kind','data-tfx-kind']});});}
+const ev=p=>p.evaluate(()=>window.__tfxEvidence);
+async function clearEvents(p){await p.waitForTimeout(1400);await p.evaluate(()=>window.__tfxEvidence.length=0)}
+async function waitClean(p){await p.waitForFunction(()=>!document.querySelector('.tfx-overlay,.play-card-ghost,.turn-draw-card'),null,{timeout:8000});}
+function has(events,kind){return events.some(x=>x.kind===kind)}
+function verify(events){for(const e of events.filter(e=>e.overlay)){assert.equal(e.pointer,'none');assert.equal(e.aria,'true');assert(e.inert);}}
+const state=p=>p.evaluate(()=>window.TECHNOLOGIE_ONLINE.getState().view?.game);
+const sound=p=>p.evaluate(()=>window.TechnologieAudio.diagnostics());
+const heard=(d,k)=>d.events.some(x=>x.kind==='effect'&&x.kindName===k);
+async function solo(browser,base){
+ for(const [scenario,w,h,theme,imm,reduced,off] of [['blocked',390,844,'light',true,false,false],['direct',844,390,'dark',true,false,false],['technology',1366,900,'dark',false,false,false],['technology',390,844,'light',true,false,false],['direct',1366,1100,'light',false,false,false],['rhythm',390,844,'light',true,false,false],['direct',390,844,'dark',true,true,false],['direct',390,844,'light',true,false,true]]){
+  const row={scenario,w,h,theme,imm,reduced,off,errors:[]};rows.push(row);
+  const c=await browser.newContext({viewport:{width:w,height:h},colorScheme:theme,hasTouch:w<1000,reducedMotion:reduced?'reduce':'no-preference'});const p=await c.newPage();p.on('pageerror',e=>row.errors.push(e.message));p.on('console',m=>{if(m.type()==='warning'&&m.text().includes('FX '))row.errors.push(m.text())});
+  await p.route('**/*',r=>new URL(r.request().url()).hostname==='127.0.0.1'?r.continue():r.abort());
+  try{
+   await openSyntheticSave(p,base,fixture,{scenario});
+   if(off){await p.locator('#effectsBtn').click();assert(await p.evaluate(()=>document.body.classList.contains('fx-off')));}
+   if(imm){await p.locator('#ux1Toggle').click();await p.waitForFunction(()=>document.body.classList.contains('ux1-immersive'));}
+   await observe(p);await p.waitForTimeout(350);assert.equal((await ev(p)).length,0,'no effect on initial/re-render');
+   const b=await storedGame(p);
+   if(scenario==='rhythm'){
+    await p.locator('#handSection [data-act="hand"][data-i="0"]').click();await p.locator('[data-act="playselected"]').click();const a=await waitForSavedGame(p,g=>g.p.units.length===1);assert(a.p.gold<b.p.gold);
+    await p.waitForTimeout(1600);row.play=await ev(p);assert(has(row.play,'flight'),'existing card flight');assert(has(row.play,'energy-spent'),'energy spending pips');verify(row.play);
+    await clearEvents(p);
+    const end=p.locator('[data-act="quickend"],[data-act="end"]').first();await end.click();const confirm=p.locator('[data-act="confirmquickend"]:visible');if(await confirm.count())await confirm.click();
+    await waitForSavedGame(p,g=>g.p.turns>b.p.turns&&g.phase==='main1',15000);await p.waitForTimeout(2000);row.turn=await ev(p);assert(has(row.turn,'turn'),'actual turn halo');assert(has(row.turn,'draw'),'actual draw');verify(row.turn);
+   }else{
+    await waitForInputReady(p);await p.locator('[data-act="resolveReact"]').click();const a=await waitForSavedGame(p,g=>g.phase!=='reaction',12000);await p.waitForTimeout(1250);row.events=await ev(p);verify(row.events);
+    if(scenario==='blocked'){assert.equal(a.p.units.length,0);assert.equal(a.a.units.length,0);assert(has(row.events,'attack')&&has(row.events,'block')&&has(row.events,'destroy')&&has(row.events,'particle')&&has(row.events,'hp'),'blocked combat effects');}
+    if(scenario==='direct'){assert.equal(a.a.hp,17);if(reduced||off)assert.equal(row.events.length,0,'effects disabled');else assert(has(row.events,'attack')&&has(row.events,'impact')&&has(row.events,'hp')&&has(row.events,'base-hp'),'direct combat effects');}
+    if(scenario==='technology'){assert.equal(a.p.hp,20);assert.equal(a.a.units.length,0);for(const effect of ['heal','strike','countered'])assert(row.events.some(e=>e.kind==='technology'&&e.effect===effect),'technology '+effect);assert(has(row.events,'hp'));if(imm)assert(has(row.events,'destroy'),'visible destroyed unit');}
+   }
+   await waitClean(p);row.audio=await sound(p);assert(!row.audio.events.some(x=>x.kind==='media-error'||x.kind==='play-blocked'),'audio playback');if(scenario==='rhythm'){for(const k of ['select','deploy','energy_spent','draw','tour_joueur','tour_adversaire'])assert(heard(row.audio,k),'audio '+k);}else if(scenario==='technology'){for(const k of ['heal','strike','countered','destroy'])assert(heard(row.audio,k),'audio '+k);}else {assert(heard(row.audio,'attack'),'confirmed attack audio independent of visual effects');assert(heard(row.audio,scenario==='blocked'?'shield':'impact'),'confirmed hit audio');}assert.deepEqual(row.errors,[]);row.result='PASS';
+  }catch(e){row.error=String(e.stack||e);row.result='FAIL';row.events=row.events||await ev(p).catch(()=>[]);try{await p.screenshot({path:path.join(out,'tfx-'+scenario+'-'+w+'-fail.png')})}catch{}}
+  finally{await c.close();}
+  console.log(JSON.stringify({scenario,w,h,imm,reduced,off,result:row.result,error:row.error,events:(row.events||row.play||[]).map(e=>e.kind+':'+e.effect)}));
+ }
+}
+async function room(h,g,base){for(const p of [h,g]){await p.goto(base);await p.locator('[data-online-open]').first().click();await p.waitForFunction(()=>!!document.querySelector('[data-online-action="queue-join"]')&&!document.querySelector('[data-online-action="queue-join"]').disabled);}
+await h.locator('[data-online-action="pick-faction"][data-target="home"][data-faction="helios"]').click();await h.locator('[data-online-action="create"]').click();await h.locator('.online-code').waitFor();const code=(await h.locator('.online-code').innerText()).trim();
+await g.locator('[data-online-action="pick-faction"][data-target="home"][data-faction="nexus"]').click();await g.fill('#onlineCodeInput',code);await g.locator('[data-online-action="join"]').click();await g.locator('[data-online-action="copy-code"]').waitFor();await g.locator('[data-online-action="lobby-ready"]').click();await h.locator('[data-online-action="lobby-ready"]').click();await h.waitForFunction(()=>!document.querySelector('[data-online-action="lobby-start"]')?.disabled);await h.locator('[data-online-action="lobby-start"]').click();await g.locator('.online-card').first().waitFor();}
+async function passReactions(pair){
+ await pair[0].waitForFunction(()=>window.TECHNOLOGIE_ONLINE.getState().view?.game?.phase==='reaction');
+ for(let j=0;j<10;j++){const gg=await Promise.all(pair.map(state));if(gg[0].phase!=='reaction')return;const ix=gg.findIndex(g=>g.reaction?.isPriority);assert(ix>=0);const previous=gg[ix].reaction.prioritySeat;await pair[ix].locator('[data-online-action="pass-reaction"]').click();await pair[ix].waitForFunction(k=>{const g=window.TECHNOLOGIE_ONLINE.getState().view?.game;return !!g&&(g.phase!=='reaction'||g.reaction?.prioritySeat!==k)},previous);}
+ throw Error('Reaction did not resolve');
+}
+async function online(browser,base,worker){
+ const row={scenario:'online',errors:[],actions:[],result:'FAIL'};rows.push(row);const cs=[];let pair=[];
+ try{for(const [w,h,theme] of [[390,844,'light'],[844,390,'dark']]){const c=await browser.newContext({viewport:{width:w,height:h},colorScheme:theme,hasTouch:true});cs.push(c);const p=await c.newPage();pair.push(p);p.on('pageerror',e=>row.errors.push(e.message));p.on('console',m=>{if(m.type()==='warning'&&m.text().includes('FX '))row.errors.push(m.text())});const allowed=new Set([new URL(base).origin,new URL(worker).origin]);await p.route('**/*',r=>allowed.has(new URL(r.request().url()).origin)?r.continue():r.abort());}
+ await room(pair[0],pair[1],base);for(const p of pair){await p.locator('.online-fullscreen-btn').click();await p.waitForFunction(()=>document.documentElement.classList.contains('online-immersive'));await observe(p);}
+ for(let step=0;step<40;step++){
+  const ss=await Promise.all(pair.map(state)),x=ss.findIndex(g=>g?.yourTurn&&g.canAct);assert(x>=0);const a=pair[x],b=pair[1-x],s=ss[x],t=s.turn;
+  if(!row.actions.includes('technology')){
+   const i=s.you.hand.findIndex(c=>c.kind==='tech'&&c.cost<=s.you.gold&&(['draw','jam'].includes(c.effect)||(c.effect==='boost'&&s.you.units.length>0)||(['strike','ping'].includes(c.effect)&&s.opp.units.length>0)));
+   if(i>=0){const card=s.you.hand[i];await Promise.all(pair.map(clearEvents));await a.locator('[data-online-action="play-card"][data-index="'+i+'"]').click();if(['boost','strike','ping'].includes(card.effect)){const side=card.effect==='boost'?'self':'opp';await a.locator('.online-terrain-card[data-online-action="target-unit"][data-side="'+side+'"]').first().click();}
+    await b.waitForFunction(()=>window.TECHNOLOGIE_ONLINE.getState().view?.game?.phase==='reaction');await b.locator('.opponent-tech-card').waitFor({state:'visible'});await b.waitForTimeout(300);const reveal=await ev(b);assert(has(reveal,'technology-reveal'),'incoming technology revealed on real confirmation');
+    await passReactions(pair);await a.waitForFunction(()=>window.TECHNOLOGIE_ONLINE.getState().view?.game?.phase!=='reaction');await a.waitForTimeout(950);row.tech=await Promise.all(pair.map(ev));for(const e of row.tech){verify(e);assert(e.some(v=>v.kind==='technology'&&v.effect===card.effect),'online resolution '+card.effect);}
+    const sounds=await Promise.all(pair.map(sound));for(const d of sounds){assert(heard(d,'tech'),'online activation audio');assert(heard(d,card.effect==='draw'?'draw':card.effect),'online resolution audio '+card.effect);assert(!d.events.some(x=>x.kind==='media-error'||x.kind==='play-blocked'));}row.techAudio=sounds;row.actions.push('technology');if(row.actions.includes('combat'))break;continue;
+   }
+  }
+  const ready=s.you.units.filter(u=>u.canAttack);
+  if(!row.actions.includes('combat')&&ready.length&&s.canAttack){await Promise.all(pair.map(clearEvents));await a.locator('[data-online-action="choose-attack"]').click();await a.locator('[data-online-action="all-attack"]').click();await a.locator('[data-online-action="declare-attack"]').click();await b.waitForFunction(()=>window.TECHNOLOGIE_ONLINE.getState().view?.game?.phase==='block');await b.locator('[data-online-action="submit-blocks"]').click();await passReactions(pair);
+    await a.waitForFunction(()=>window.TECHNOLOGIE_ONLINE.getState().view?.game?.phase==='main2');await a.waitForTimeout(950);row.combat=await Promise.all(pair.map(ev));for(const e of row.combat){verify(e);assert(has(e,'attack'),'online attack ghost');assert(has(e,'impact')&&has(e,'hp'),'online confirmed impact');}const sounds=await Promise.all(pair.map(sound));for(const d of sounds){assert(heard(d,'attack'),'confirmed online attack audio');assert(heard(d,'impact'),'confirmed online impact audio');}row.combatAudio=sounds;row.actions.push('combat');if(row.actions.includes('technology'))break;continue;
+  }
+  const i=s.you.hand.findIndex(c=>c.kind==='unit'&&c.cost<=s.you.gold);
+  if(i>=0){await Promise.all(pair.map(clearEvents));await a.locator('[data-online-action="play-card"][data-index="'+i+'"]').click();await a.waitForFunction(n=>window.TECHNOLOGIE_ONLINE.getState().view?.game?.you.units.length>n,s.you.units.length);await a.waitForTimeout(1250);const evidence=await ev(a);assert(has(evidence,'energy-spent')||has(evidence,'energy'));row.actions.push('deploy');}
+  await Promise.all(pair.map(clearEvents));await a.locator('[data-online-action="end-turn"]').click();await b.waitForFunction(t=>window.TECHNOLOGIE_ONLINE.getState().view?.game?.turn===t+1&&window.TECHNOLOGIE_ONLINE.getState().view?.game?.yourTurn,t);await b.waitForTimeout(1200);const e=await ev(b);assert(has(e,'turn'),'online turn halo');assert(has(e,'draw'),'online draw');const sounds=await Promise.all(pair.map(sound));assert(heard(sounds[x],'tour_adversaire'));assert(heard(sounds[1-x],'tour_joueur'));assert(sounds.every(d=>heard(d,'draw')),'both online draw audio');row.turnAudio=sounds;row.actions.push('turn');
+ }
+ assert(row.actions.includes('deploy')&&row.actions.includes('combat')&&row.actions.includes('technology')&&row.actions.includes('turn'));await Promise.all(pair.map(waitClean));assert.deepEqual(row.errors,[]);row.result='PASS';
+ }catch(e){row.error=String(e.stack||e);row.failed=await Promise.all(pair.map(p=>ev(p).catch(()=>[])));row.final=await Promise.all(pair.map(p=>state(p).then(g=>({phase:g?.phase,turn:g?.turn,priority:g?.reaction?.prioritySeat})).catch(()=>null)));}finally{for(const c of cs)await c.close();}console.log(JSON.stringify({scenario:row.scenario,result:row.result,actions:row.actions,error:row.error}));
+}
+(async()=>{const worker=process.env.ONLINE_BASE||'',scope=process.env.QA_SCOPE||'solo';const body=worker?html.replace('https://technologie-online.draconm01.workers.dev',worker):html;
+const server=http.createServer((req,res)=>{const u=new URL(req.url,'http://127.0.0.1').pathname;if(u==='/'||u==='/index.html'){res.writeHead(200,{'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-store'});res.end(body);return;}if(!u.startsWith('/assets/')&&!u.startsWith('/quality/')){res.writeHead(404).end();return;}const f=path.resolve(root,'.'+u);if(!f.startsWith(root+path.sep)||!fs.existsSync(f)){res.writeHead(404).end();return;}res.writeHead(200,{'Content-Type':u.endsWith('.wav')?'audio/wav':u.endsWith('.webp')?'image/webp':'application/octet-stream'});fs.createReadStream(f).pipe(res);});
+await new Promise(r=>server.listen(0,'127.0.0.1',r));const base='http://127.0.0.1:'+server.address().port+'/index.html';const b=await firefox.launch({headless:true});try{if(scope!=='online')await solo(b,base);if(scope!=='solo'){assert(worker.startsWith('http://127.0.0.1:'));await online(b,base,worker);}}finally{await b.close();server.close();fs.writeFileSync(path.join(out,'tfx-results-'+scope+'.json'),JSON.stringify({sha,browser:'firefox',rows},null,2));}if(rows.some(r=>r.result!=='PASS'))process.exitCode=1;})().catch(e=>{console.error(e);process.exitCode=1});

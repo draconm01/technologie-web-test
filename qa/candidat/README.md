@@ -1,3 +1,18 @@
+# Recettes du complement V25 du 01/01/2027
+Firefox exclusivement. La suite de presentation inclut maintenant le test d'animations tactiques, le test audio (9 groupes : 47 decodages, 10 boucles, mixage, exclusivite, alertes et factions) et le test compact / surbrillance (6 groupes : 5 solo et 1 multijoueur reel sur Worker local). Les commandes autonomes : node qa/candidat/test_v25_audio.cjs ; node qa/candidat/test_v25_tactical_fx.cjs ; node qa/candidat/test_v25_card_highlight.cjs. QA_REPORT_DIR doit etre un repertoire existant ; QA_SCOPE=all et ONLINE_BASE=adresse loopback du Worker local pour les recettes reelles en ligne. Aucun Worker de production. Historique date et limites : ../../QA_V25_PUBLICATION_20270101.md.
+---
+# Recette identité sonore — 31/12/2026
+
+Firefox exclusif, candidat local. `node qa/candidat/test_v25_audio.cjs` (8 groupes ; QA_REPORT_DIR et PLAYWRIGHT_CORE_PATH facultatifs), puis `test_v25_tactical_fx.cjs` (QA_SCOPE=all, ONLINE_BASE=Worker local). Voir [rapport audio](../../QA_V25_AUDIO_20261231.md). Tests anciens de réglages maintenus ; pas de nouvelle qualification globale.
+
+---
+
+# Recette animations tactiques — candidat privé du 31/12/2026
+
+Recette Firefox locale : test_v25_tactical_fx.cjs (QA_SCOPE=solo, online ou all ; ONLINE_BASE en loopback pour online). Régression : test_v25_scroll_flight.cjs et test_v25_turn_draw.cjs. Voir QA_V25_ANIMATIONS_20261231.md à la racine, preuves et résumé de régression dans ce dossier. 27 groupes ciblés, pas de qualification globale.
+
+---
+
 # Recettes du complément V25 post-lot 47
 
 Firefox uniquement. Voir [rapport de livraison](../../QA_V25_POST47_20261231.md) et [résultats des descriptions](QA_V25_POST47_DESCRIPTIONS.json). Recettes locales : test_v25_lot48_bandeau_desktop.cjs et test_v25_badges_capacites.cjs. Pas de nouvelle campagne lors de la publication exceptionnelle ; la référence complète demeure le lot 47 R2.

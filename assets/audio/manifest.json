@@ -1,0 +1,466 @@
+{
+  "origin": "Original procedural audio; original instrumental praise ambiences; no external media.",
+  "format": "PCM 16-bit mono 22050 Hz",
+  "assets": {
+    "music_menu": {
+      "file": "music_menu.wav",
+      "seconds": 40.85106575963719,
+      "sha256": "a3d19649f723ce6066729c6da9834d2f0789af627b7dc2cdd06f63ce47f504fe",
+      "bytes": 1801576,
+      "peak": 0.6,
+      "loop": true
+    },
+    "music_strategy": {
+      "file": "music_strategy.wav",
+      "seconds": 46.829251700680274,
+      "sha256": "c3c044cb2654eb10b25d4b05e46c913d2ab60c84a26e18fe4485b595398dbe26",
+      "bytes": 2065214,
+      "peak": 0.6,
+      "loop": true
+    },
+    "music_combat": {
+      "file": "music_combat.wav",
+      "seconds": 33.10344671201814,
+      "sha256": "baa924a4bed0ad833a09f74bcefc8e49ed187bfd9ae8055056091fd848b16f20",
+      "bytes": 1459906,
+      "peak": 0.6,
+      "loop": true
+    },
+    "amb_menu": {
+      "file": "amb_menu.wav",
+      "seconds": 34.90907029478458,
+      "sha256": "04c7305f94442b937cce283967c17bc0475077fc90304333300ed07be166ed91",
+      "bytes": 1539534,
+      "peak": 0.56,
+      "loop": true,
+      "title": "Debout dans la foi",
+      "bpm": 110,
+      "style": "original instrumental praise / martial cinematic",
+      "instruments": [
+        "piano",
+        "guitar",
+        "violin",
+        "strings",
+        "brass",
+        "bass",
+        "percussion"
+      ]
+    },
+    "amb_helios": {
+      "file": "amb_helios.wav",
+      "seconds": 30.0,
+      "sha256": "096bcdd768bb0efe1703eee0ba520069a23a4d7696f03e54684893163c83f8fa",
+      "bytes": 1323044,
+      "peak": 0.56,
+      "loop": true,
+      "title": "Victoire dans la lumiere",
+      "bpm": 128,
+      "style": "original instrumental praise / martial cinematic",
+      "instruments": [
+        "piano",
+        "guitar",
+        "violin",
+        "strings",
+        "brass",
+        "bass",
+        "percussion"
+      ]
+    },
+    "amb_nyx": {
+      "file": "amb_nyx.wav",
+      "seconds": 30.967755102040815,
+      "sha256": "0515a2993946b838a839adcc179ab354531c0a84955251737f4deabea7e44025",
+      "bytes": 1365722,
+      "peak": 0.56,
+      "loop": true,
+      "title": "Un roc inebranlable",
+      "bpm": 124,
+      "style": "original instrumental praise / martial cinematic",
+      "instruments": [
+        "piano",
+        "guitar",
+        "violin",
+        "strings",
+        "brass",
+        "bass",
+        "percussion"
+      ]
+    },
+    "amb_synode": {
+      "file": "amb_synode.wav",
+      "seconds": 33.68421768707483,
+      "sha256": "e1f5f99defb32409e2fd7d0d7107c99ae6a690b40de386e8172ecd63a84ce19c",
+      "bytes": 1485518,
+      "peak": 0.56,
+      "loop": true,
+      "title": "Couronne de lumiere",
+      "bpm": 114,
+      "style": "original instrumental praise / martial cinematic",
+      "instruments": [
+        "piano",
+        "guitar",
+        "violin",
+        "strings",
+        "brass",
+        "bass",
+        "percussion"
+      ]
+    },
+    "amb_spectre": {
+      "file": "amb_spectre.wav",
+      "seconds": 33.10344671201814,
+      "sha256": "c67510e5902871927665dbb8d06402e13830445ca5e68f9fcea590b66d7d7a89",
+      "bytes": 1459906,
+      "peak": 0.56,
+      "loop": true,
+      "title": "Au-dela des ombres",
+      "bpm": 116,
+      "style": "original instrumental praise / martial cinematic",
+      "instruments": [
+        "piano",
+        "guitar",
+        "violin",
+        "strings",
+        "brass",
+        "bass",
+        "percussion"
+      ]
+    },
+    "amb_biosyn": {
+      "file": "amb_biosyn.wav",
+      "seconds": 36.92308390022676,
+      "sha256": "ae399d1ed4cac281773b4da4e82cf256c39f1f8e9906293850e28586330da4a7",
+      "bytes": 1628352,
+      "peak": 0.56,
+      "loop": true,
+      "title": "Souffle de vie",
+      "bpm": 104,
+      "style": "original instrumental praise / martial cinematic",
+      "instruments": [
+        "piano",
+        "guitar",
+        "violin",
+        "strings",
+        "brass",
+        "bass",
+        "percussion"
+      ]
+    },
+    "amb_nexus": {
+      "file": "amb_nexus.wav",
+      "seconds": 32.0,
+      "sha256": "f622412a53226b513989990dc422500ca3075cc66ec45efdd2ec8d6a040a6850",
+      "bytes": 1411244,
+      "peak": 0.56,
+      "loop": true,
+      "title": "Unis dans le combat",
+      "bpm": 120,
+      "style": "original instrumental praise / martial cinematic",
+      "instruments": [
+        "piano",
+        "guitar",
+        "violin",
+        "strings",
+        "brass",
+        "bass",
+        "percussion"
+      ]
+    },
+    "click": {
+      "file": "click.wav",
+      "seconds": 0.11501133786848072,
+      "sha256": "7f8407a13ad6e7427e8b1199dbdf6e26f4532a081d95088821cd176a7c32947f",
+      "bytes": 5116,
+      "peak": 0.61,
+      "loop": false
+    },
+    "draw": {
+      "file": "draw.wav",
+      "seconds": 0.4,
+      "sha256": "af98d72d931167d0a5469dfa73342b7b8d7eab4f3600755a89708a24e13190a6",
+      "bytes": 17684,
+      "peak": 0.55,
+      "loop": false
+    },
+    "draw2": {
+      "file": "draw2.wav",
+      "seconds": 0.42,
+      "sha256": "e0983c0f25079dd43773893cfe91f19228b20f9ae4f1a1812452a2e77ebda4ee",
+      "bytes": 18566,
+      "peak": 0.55,
+      "loop": false
+    },
+    "deploy": {
+      "file": "deploy.wav",
+      "seconds": 0.48,
+      "sha256": "620fe31ce42a5f77361253dec3f325f0cbd83bc463d73029e9a4ee7bfc6c5b94",
+      "bytes": 21212,
+      "peak": 0.7,
+      "loop": false
+    },
+    "install": {
+      "file": "install.wav",
+      "seconds": 0.6099773242630385,
+      "sha256": "3afa0ee4a304031d5c98ed57ba983792fa4d3ce2c72058a3b3cc4feb2c39111e",
+      "bytes": 26944,
+      "peak": 0.7,
+      "loop": false
+    },
+    "attack": {
+      "file": "attack.wav",
+      "seconds": 0.46,
+      "sha256": "3839dbc226199fbe6e4e98fec939f13997e1f8bce9283c28bb329ff34db6c499",
+      "bytes": 20330,
+      "peak": 0.7,
+      "loop": false
+    },
+    "attack2": {
+      "file": "attack2.wav",
+      "seconds": 0.47002267573696144,
+      "sha256": "1df40dfedc034a63c81daa1866d7e856b94106bc0437ea44c50ee88df8e3413d",
+      "bytes": 20772,
+      "peak": 0.7,
+      "loop": false
+    },
+    "impact": {
+      "file": "impact.wav",
+      "seconds": 0.42,
+      "sha256": "9b2aded46f3b4be15293a3c1e2f6f6d64606bc06151045e819993f76159fcf21",
+      "bytes": 18566,
+      "peak": 0.7,
+      "loop": false
+    },
+    "impact2": {
+      "file": "impact2.wav",
+      "seconds": 0.44,
+      "sha256": "584eb2d6e63a09243b0ba89b3e188988446a4a344140ff0454188ab8296d1752",
+      "bytes": 19448,
+      "peak": 0.7,
+      "loop": false
+    },
+    "shield": {
+      "file": "shield.wav",
+      "seconds": 0.6099773242630385,
+      "sha256": "c8d0680258966f409cf214f2b6585bb2121a2c65e618ee5e07929d7669020376",
+      "bytes": 26944,
+      "peak": 0.61,
+      "loop": false
+    },
+    "destroy": {
+      "file": "destroy.wav",
+      "seconds": 0.7900226757369615,
+      "sha256": "c03e8bda6474fdf849941ed2a87c75c6474e32672b812d4769e3307a6c59bd60",
+      "bytes": 34884,
+      "peak": 0.64,
+      "loop": false
+    },
+    "select": {
+      "file": "select.wav",
+      "seconds": 0.22,
+      "sha256": "a4bed96f6f177d9084a870970ef5129ae9c59606f2694135c70b1f0f5f1ef7fb",
+      "bytes": 9746,
+      "peak": 0.6,
+      "loop": false
+    },
+    "select2": {
+      "file": "select2.wav",
+      "seconds": 0.23002267573696145,
+      "sha256": "669447cacb9cde5fb2611c5c76b572c35c75714c7de5b3d82854f7985d1a418f",
+      "bytes": 10188,
+      "peak": 0.6,
+      "loop": false
+    },
+    "cancel": {
+      "file": "cancel.wav",
+      "seconds": 0.23002267573696145,
+      "sha256": "82c3d734dc2a9506340a456d86e7d1abeb7ee13c5ebe35e7eaf0eadc0b8c4ea2",
+      "bytes": 10188,
+      "peak": 0.58,
+      "loop": false
+    },
+    "tech": {
+      "file": "tech.wav",
+      "seconds": 0.7900226757369615,
+      "sha256": "8fa6be9d4f5462d9172cb891bce505e9b8a693fbb7eec9b7859d4fe7d4413ca5",
+      "bytes": 34884,
+      "peak": 0.66,
+      "loop": false
+    },
+    "ping": {
+      "file": "ping.wav",
+      "seconds": 0.34,
+      "sha256": "c89e6c8430302bb45fe85db1c784790615671ff0967e50a921e4c3d957805a9f",
+      "bytes": 15038,
+      "peak": 0.59,
+      "loop": false
+    },
+    "strike": {
+      "file": "strike.wav",
+      "seconds": 0.64,
+      "sha256": "a11db05da71416dafcff00448ce0af3ecc6e2487f10df2fdc29e74dbad0f95f0",
+      "bytes": 28268,
+      "peak": 0.68,
+      "loop": false
+    },
+    "heal": {
+      "file": "heal.wav",
+      "seconds": 0.8499773242630385,
+      "sha256": "165ccc0a5a260dc7d7829fcc0b6c356869b674a04692e8764c486af6f7eec728",
+      "bytes": 37528,
+      "peak": 0.64,
+      "loop": false
+    },
+    "boost": {
+      "file": "boost.wav",
+      "seconds": 0.6499773242630386,
+      "sha256": "c78caca078469f8f152c48c84f59514c43fedb0066232554c95b51033ae5faf3",
+      "bytes": 28708,
+      "peak": 0.65,
+      "loop": false
+    },
+    "jam": {
+      "file": "jam.wav",
+      "seconds": 0.62,
+      "sha256": "073b0379b648c8a406cea32869090631ce482be9411e3af68bcc62b66e0fc12d",
+      "bytes": 27386,
+      "peak": 0.64,
+      "loop": false
+    },
+    "counter": {
+      "file": "counter.wav",
+      "seconds": 0.6499773242630386,
+      "sha256": "14138ac9ac6feed41458ff0a8e3738bc8a0fc721952d42de62c130a17340f7e3",
+      "bytes": 28708,
+      "peak": 0.64,
+      "loop": false
+    },
+    "countered": {
+      "file": "countered.wav",
+      "seconds": 0.5699773242630386,
+      "sha256": "9acf554bfc2e6f0e8018a9a9edcee24d08a65abe8b4635f5bed3463997f78a32",
+      "bytes": 25180,
+      "peak": 0.61,
+      "loop": false
+    },
+    "energy_gain": {
+      "file": "energy_gain.wav",
+      "seconds": 0.3900226757369615,
+      "sha256": "504687b6fd9af3622dd5295b84eda46a6452047017088ba1e07e6d6f3235f610",
+      "bytes": 17244,
+      "peak": 0.62,
+      "loop": false
+    },
+    "energy_spent": {
+      "file": "energy_spent.wav",
+      "seconds": 0.32997732426303855,
+      "sha256": "ba6f2a12f3089e5a4ba618d63806a12fb2b2098096ff1f8d00c3630860fc8672",
+      "bytes": 14596,
+      "peak": 0.58,
+      "loop": false
+    },
+    "warning": {
+      "file": "warning.wav",
+      "seconds": 0.4899773242630385,
+      "sha256": "391e2e2efc55f4e8ce86f281d4de32053c6e164df1a77c6d13157e55ef40f4e2",
+      "bytes": 21652,
+      "peak": 0.64,
+      "loop": false
+    },
+    "danger": {
+      "file": "danger.wav",
+      "seconds": 0.8700226757369615,
+      "sha256": "1df401c73d416950dce003f5ceaaca17a94a69ecca6379b27d77a85e59bd0c3f",
+      "bytes": 38412,
+      "peak": 0.66,
+      "loop": false
+    },
+    "tour_joueur": {
+      "file": "tour_joueur.wav",
+      "seconds": 0.58,
+      "sha256": "aba295025418dd7441cabbeb0ac4730a4b9ffc844a4f7e617f59a258c59f3caa",
+      "bytes": 25622,
+      "peak": 0.65,
+      "loop": false
+    },
+    "tour_adversaire": {
+      "file": "tour_adversaire.wav",
+      "seconds": 0.5900226757369614,
+      "sha256": "4c15be64b2bb46645f3f0e04b44063cb95306c6b09c8a0cbd0128107173f5d5e",
+      "bytes": 26064,
+      "peak": 0.63,
+      "loop": false
+    },
+    "draw_game": {
+      "file": "draw_game.wav",
+      "seconds": 1.2499773242630385,
+      "sha256": "8c79f0b074538fc9f5b67c05ad3c188c96f8dfa3aa94418f44170542ce25a888",
+      "bytes": 55168,
+      "peak": 0.63,
+      "loop": false
+    },
+    "victory": {
+      "file": "victory.wav",
+      "seconds": 2.6499773242630384,
+      "sha256": "bf9c42f955f2aae3be003ee3c40d836c041c42897ea63b34b89c8f9d92c69775",
+      "bytes": 116908,
+      "peak": 0.67,
+      "loop": false
+    },
+    "defeat": {
+      "file": "defeat.wav",
+      "seconds": 2.3500226757369616,
+      "sha256": "65de2b0e7c38d058d141043487ca317ef6068faf3ba9a1ef42e83f8dd1b2bc56",
+      "bytes": 103680,
+      "peak": 0.64,
+      "loop": false
+    },
+    "sig_helios": {
+      "file": "sig_helios.wav",
+      "seconds": 0.66,
+      "sha256": "6417ed7d760762570c71657d9a41351838c10789e6c5f4901fe0f21f9f689c22",
+      "bytes": 29150,
+      "peak": 0.59,
+      "loop": false
+    },
+    "sig_nyx": {
+      "file": "sig_nyx.wav",
+      "seconds": 0.66,
+      "sha256": "f58bc1e2e9e1e7db858de6267d06ac3a852a382b23248de190a26e12e4d8d4e7",
+      "bytes": 29150,
+      "peak": 0.59,
+      "loop": false
+    },
+    "sig_synode": {
+      "file": "sig_synode.wav",
+      "seconds": 0.66,
+      "sha256": "be0103a76767478c532ba018632b7d3f362ef26a657df7ee2960bd95eb224fbb",
+      "bytes": 29150,
+      "peak": 0.59,
+      "loop": false
+    },
+    "sig_spectre": {
+      "file": "sig_spectre.wav",
+      "seconds": 0.66,
+      "sha256": "35bd73647777431a4608560e17d988cf6f2eab499a5d1bbf1872df55e9901a84",
+      "bytes": 29150,
+      "peak": 0.59,
+      "loop": false
+    },
+    "sig_biosyn": {
+      "file": "sig_biosyn.wav",
+      "seconds": 0.66,
+      "sha256": "8a4ab525c44581fec1975839d6ebfcbd3f41b7cb2e9956fc5e6e8de860112b40",
+      "bytes": 29150,
+      "peak": 0.59,
+      "loop": false
+    },
+    "sig_nexus": {
+      "file": "sig_nexus.wav",
+      "seconds": 0.66,
+      "sha256": "7c800c3ae43631578760730d5e93652abdaf31d57788525e62e0da9e167dfb84",
+      "bytes": 29150,
+      "peak": 0.59,
+      "loop": false
+    }
+  }
+}

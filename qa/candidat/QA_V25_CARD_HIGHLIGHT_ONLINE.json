@@ -1,0 +1,321 @@
+{
+  "sha": "bf3e68d5dff7f381a1649a680abcc66b5b24b7f7e2a6d91d883e0ee418f479f5",
+  "browser": "firefox",
+  "rows": [
+    {
+      "scope": "multi",
+      "errors": [],
+      "views": [
+        [
+          {
+            "name": "Fantassin orbital",
+            "paddingLeft": 12,
+            "paddingRight": 6,
+            "stripe": 6,
+            "scale": 1.0032786384957735,
+            "space": 6.957516986000062,
+            "footer": [
+              0.9967320758461585,
+              0.9967320758461585,
+              0.9967320758461585
+            ],
+            "fits": true,
+            "width": 122.39999389648438,
+            "height": 192
+          },
+          {
+            "name": "Escadron Comète",
+            "paddingLeft": 12,
+            "paddingRight": 6,
+            "stripe": 6,
+            "scale": 1.003278763567815,
+            "space": 6.957515370673233,
+            "footer": [
+              0.9967319515902486,
+              0.9967319515902486,
+              0.9967319515902486
+            ],
+            "fits": true,
+            "width": 122.40000915527344,
+            "height": 192
+          },
+          {
+            "name": "Blindé Mammouth",
+            "paddingLeft": 12,
+            "paddingRight": 6,
+            "stripe": 6,
+            "scale": 1.003278763567815,
+            "space": 6.957515370673233,
+            "footer": [
+              0.9967319515902486,
+              0.9967319515902486,
+              0.9967319515902486
+            ],
+            "fits": true,
+            "width": 122.40000915527344,
+            "height": 192
+          },
+          {
+            "name": "Char Béhémoth",
+            "paddingLeft": 12,
+            "paddingRight": 6,
+            "stripe": 6,
+            "scale": 1.0032786384957735,
+            "space": 6.957516986000062,
+            "footer": [
+              0.9967320758461585,
+              0.9967320758461585,
+              0.9967320758461585
+            ],
+            "fits": true,
+            "width": 122.39999389648438,
+            "height": 192
+          },
+          {
+            "name": "Escadron Comète",
+            "paddingLeft": 12,
+            "paddingRight": 6,
+            "stripe": 6,
+            "scale": 1.0032786384957735,
+            "space": 6.957516986000062,
+            "footer": [
+              0.9967320758461585,
+              0.9967320758461585,
+              0.9967320758461585
+            ],
+            "fits": true,
+            "width": 122.39999389648438,
+            "height": 192
+          }
+        ],
+        [
+          {
+            "name": "Fantassin orbital",
+            "paddingLeft": 12,
+            "paddingRight": 6,
+            "stripe": 6,
+            "scale": 1.0032786384957735,
+            "space": 6.957516986000062,
+            "footer": [
+              0.9967320758461585,
+              0.9967320758461585,
+              0.9967320758461585
+            ],
+            "fits": true,
+            "width": 122.39999389648438,
+            "height": 192
+          },
+          {
+            "name": "Fantassin synthétique",
+            "paddingLeft": 12,
+            "paddingRight": 6,
+            "stripe": 6,
+            "scale": 1.0032786384957735,
+            "space": 6.957516986000062,
+            "footer": [
+              0.9967320758461585,
+              0.9967320758461585,
+              0.9967320758461585
+            ],
+            "fits": true,
+            "width": 122.39999389648438,
+            "height": 192
+          },
+          {
+            "name": "Drone réparateur",
+            "paddingLeft": 12,
+            "paddingRight": 6,
+            "stripe": 6,
+            "scale": 1.0032786384957735,
+            "space": 6.957516986000062,
+            "footer": [
+              0.9967320758461585,
+              0.9967320758461585,
+              0.9967320758461585
+            ],
+            "fits": true,
+            "width": 122.39999389648438,
+            "height": 192
+          },
+          {
+            "name": "Centurion d’acier",
+            "paddingLeft": 12,
+            "paddingRight": 6,
+            "stripe": 6,
+            "scale": 1.0032786384957735,
+            "space": 6.957516986000062,
+            "footer": [
+              0.9967320758461585,
+              0.9967320758461585,
+              0.9967320758461585
+            ],
+            "fits": true,
+            "width": 122.39999389648438,
+            "height": 192
+          }
+        ]
+      ],
+      "handPulse": [
+        {
+          "name": "cardHighlightPulseV25",
+          "opacity": 0.13,
+          "content": "\"\"",
+          "pointer": "none",
+          "rect": [
+            146.39999389648438,
+            418.3999938964844,
+            122.40000915527344,
+            192
+          ],
+          "color": "rgb(214, 182, 93)"
+        },
+        {
+          "name": "cardHighlightPulseV25",
+          "opacity": 0.343753,
+          "content": "\"\"",
+          "pointer": "none",
+          "rect": [
+            146.39999389648438,
+            418.3999938964844,
+            122.40000915527344,
+            192
+          ],
+          "color": "rgb(214, 182, 93)"
+        },
+        {
+          "name": "cardHighlightPulseV25",
+          "opacity": 0.772694,
+          "content": "\"\"",
+          "pointer": "none",
+          "rect": [
+            146.39999389648438,
+            418.3999938964844,
+            122.40000915527344,
+            192
+          ],
+          "color": "rgb(214, 182, 93)"
+        },
+        {
+          "name": "cardHighlightPulseV25",
+          "opacity": 0.991372,
+          "content": "\"\"",
+          "pointer": "none",
+          "rect": [
+            146.39999389648438,
+            418.3999938964844,
+            122.40000915527344,
+            192
+          ],
+          "color": "rgb(214, 182, 93)"
+        },
+        {
+          "name": "cardHighlightPulseV25",
+          "opacity": 0.935285,
+          "content": "\"\"",
+          "pointer": "none",
+          "rect": [
+            146.39999389648438,
+            418.3999938964844,
+            122.40000915527344,
+            192
+          ],
+          "color": "rgb(214, 182, 93)"
+        },
+        {
+          "name": "cardHighlightPulseV25",
+          "opacity": 0.60427,
+          "content": "\"\"",
+          "pointer": "none",
+          "rect": [
+            146.39999389648438,
+            418.3999938964844,
+            122.40000915527344,
+            192
+          ],
+          "color": "rgb(214, 182, 93)"
+        }
+      ],
+      "unitPulse": [
+        {
+          "name": "cardHighlightPulseV25",
+          "opacity": 0.132729,
+          "content": "\"\"",
+          "pointer": "none",
+          "rect": [
+            32,
+            35.30000305175781,
+            122.39999389648438,
+            192
+          ],
+          "color": "rgb(214, 182, 93)"
+        },
+        {
+          "name": "cardHighlightPulseV25",
+          "opacity": 0.319311,
+          "content": "\"\"",
+          "pointer": "none",
+          "rect": [
+            32,
+            35.30000305175781,
+            122.39999389648438,
+            192
+          ],
+          "color": "rgb(214, 182, 93)"
+        },
+        {
+          "name": "cardHighlightPulseV25",
+          "opacity": 0.797829,
+          "content": "\"\"",
+          "pointer": "none",
+          "rect": [
+            32,
+            35.30000305175781,
+            122.39999389648438,
+            192
+          ],
+          "color": "rgb(214, 182, 93)"
+        },
+        {
+          "name": "cardHighlightPulseV25",
+          "opacity": 0.995604,
+          "content": "\"\"",
+          "pointer": "none",
+          "rect": [
+            32,
+            35.30000305175781,
+            122.39999389648438,
+            192
+          ],
+          "color": "rgb(214, 182, 93)"
+        },
+        {
+          "name": "cardHighlightPulseV25",
+          "opacity": 0.886057,
+          "content": "\"\"",
+          "pointer": "none",
+          "rect": [
+            32,
+            35.30000305175781,
+            122.39999389648438,
+            192
+          ],
+          "color": "rgb(214, 182, 93)"
+        },
+        {
+          "name": "cardHighlightPulseV25",
+          "opacity": 0.543777,
+          "content": "\"\"",
+          "pointer": "none",
+          "rect": [
+            32,
+            35.30000305175781,
+            122.39999389648438,
+            192
+          ],
+          "color": "rgb(214, 182, 93)"
+        }
+      ],
+      "result": "PASS"
+    }
+  ]
+}

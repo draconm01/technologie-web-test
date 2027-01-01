@@ -1,0 +1,7 @@
+# TECHNOLOGIE - correction du chevauchement audio (01/01/2027)
+
+Reproduction Firefox sur la reference ce7cbfe9ce93dd6958940d36431fe7a2f2771720c0e4b7f61b006f0e5fff2a09 : music_strategy et amb_nyx non pauses simultanement (readyState 4 chacun, volumes 0.072 et 0.048).
+Correction localisee dans TechnologieAudio : un seul fond sonore. Avec les deux familles activees, musique des menus et combats, ambiance de faction pendant la phase strategique ; si une famille est seule activee ou audible, elle couvre toutes les scenes. L'ancien fond est coupe avant le suivant. Les effets ponctuels, volumes, spatialisation, ressources et regles restent inchanges.
+HTML SHA-256 : 0d4c283954ec4cb132f1d73ecafd59a38df80a120d05fe4c73af6f76256dd6bd.
+Firefox : 9/9 groupes audio PASS, 47/47 fichiers decodes, maximum une boucle audible sur la recette de transitions rapides, retour en visibilite, reglages, alertes et combat. Test de regression specifique ajoute ; les assertions de l'ancien mixage simultane sont adaptees. Les preuves historiques du 31/12 restent conservees. Pas de nouvelle campagne integrale ni de recette physique Android. Pas de publication publique.
+Preuves : qa/candidat/QA_V25_AUDIO_EXCLUSIVITE_PREUVES.json.
